@@ -43,6 +43,8 @@ public:
     int field_2c;
     Tuple *src;
     Tuple *dst;
+    int field_38;
+    int field_3c;
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
@@ -51,4 +53,9 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static Tuple *FindUse(Tuple *t, Tuple **out);
+    static void Unlink(Tuple *t);
+    static Tuple *GetListTail(Tuple *t);
+    static int HasBranchLabel(Tuple *t);
+    static bool LeafListsAreEquivalent(Tuple *a, Tuple *b);
 };
