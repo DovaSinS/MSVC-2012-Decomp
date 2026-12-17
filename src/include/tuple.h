@@ -31,6 +31,8 @@ struct tagFUNC {
 enum tagMEMPOOL { MEMPOOL_DEFAULT = 0 };
 struct tagBV;
 struct tagMEMPOOL;
+struct tagBV;
+enum tagMEMPOOL { MP_HEAP = 0 };
 
 // Tuple::kind
 enum {
@@ -227,3 +229,50 @@ extern __declspec(thread) TupleType tls_dc98;
     static Tuple *__fastcall Copy(Tuple *t);
 };
 
+    static Tuple *AppendDst(Tuple *t, Tuple *sym);
+    static void AppendTmpregDst(Tuple *t, Tuple *sym);
+    static void Free(Tuple *t);
+    static Tuple *FindSrcSym(Tuple *t, tagSYM *sym);
+    static Tuple *Copy(Tuple *t, tagMEMPOOL pool);
+    static Tuple *CopyList(Tuple *first);
+    static void RemoveCaseList(Tuple *t);
+    static Tuple *FindNextUseBB(Tuple *t, tagSYM *sym);
+    static int CmpInstrs(Tuple *a, Tuple *b);
+    static int CmpInstrsRename(Tuple *a, Tuple *b);
+    static unsigned char IsOpcodeBinary(unsigned long opcode);
+    static Tuple *FindSrcRegInterf(Tuple *t, tagSYM *sym);
+    static Tuple *FindNextLabelOrInstrBB(Tuple *t);
+    static Tuple *FindRegUseBB(Tuple *t, tagSYM *sym, Tuple **out);
+private:
+    static void * __fastcall operator new(unsigned n, tagMEMPOOL pool);
+public:
+    static Tuple *MakeTextConst(char *text);
+    static Tuple *MakePhysRegTmpVar(unsigned long reg, TupleType type);
+    static tagSYMBOL *GetCallFeSym(Tuple *t);
+    static int CallHasIEEE(Tuple *t);
+    static Tuple *MakeSplit(tagBV *bv);
+    static unsigned char IsOpcodeUnary(unsigned long opcode);
+    static Tuple *ExtractLeaf(Tuple *t, TupleType type, unsigned imm, void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
+    static void ReplaceJumpTableTarget(Tuple *t, Tuple *a, Tuple *b);
+    static unsigned char QuerySideEffectForDeadStore(Tuple *t);
+    static Tuple *ReplaceRefInstrLeaf(Tuple *t, Tuple *a, Tuple *b);
+    static Tuple *FindProperDefSymBBLimited(Tuple *t, tagSYM *sym, Tuple **out, int limit);
+    static Tuple *MakeReg(unsigned long reg, TupleType type, tagSYM *a, tagSYM *b);
+    static Tuple *MakeIndir(unsigned long reg, TupleType type, tagSYM *sym, long imm, Tuple *a, Tuple *b, unsigned char flags);
+    static void RemoveFromBranchList(Tuple *t, Tuple *b);
+    static Tuple *MakeLabelRef(Tuple *t, short label);
+    static void AddToBranchList(Tuple *t, Tuple *a, Tuple *b);
+    static Tuple *FindNext(Tuple *t, unsigned char kind);
+    static Tuple *HoistLeaf(Tuple *t, void (__fastcall *fn)(Tuple *, Tuple *), Tuple *arg);
+    static void ChangeToExtract(Tuple *t);
+    static Tuple *ChangeLeafType(Tuple *t, TupleType type);
+    static unsigned char QuerySideEffectHelper(Tuple *t, unsigned char flags);
+    static int QueryCallSideEffect(Tuple *t);
+    static Tuple *FindDstSym(Tuple *t, tagSYM *sym);
+    static int CmpLeafs(Tuple *a, Tuple *b);
+    static void ReplaceSrc(Tuple *t, Tuple *a, Tuple *b);
+};
+
+tagSYM * __fastcall SymMakeTmpVar(TupleType type);
+unsigned long __fastcall MapOpcode(unsigned long op);
+int __fastcall ItfPartialInterfSymLeaf(tagSYM *sym, Tuple *t);
