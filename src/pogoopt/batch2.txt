@@ -1,0 +1,103 @@
+
+// @ 0x10214dd0 open
+void __fastcall PogoOptMergeCatchRegions(tagFUNC *func)
+{
+    for (REGIONNODE *n = func->regions; n; n = n->next)
+        n->region->startTuple = 0;
+    RgnWalkRegionBoundaries(func, PogoOptStartCatchRegion, PogoOptEndCatchRegion, 0, 0, 0);
+}
+
+// @ 0x102157f0 open
+void __fastcall PogoOptRemoveCodesegInBB(tagBLOCK *b)
+{
+    Tuple *end = b->last;
+    for (Tuple *t = b->first->next; t != end; ) {
+        Tuple *next = t->next;
+        if (t->opcode == 0x5a0)
+            Tuple::Remove(t, 0);
+        t = next;
+    }
+}
+
+// @ 0x10214da0 open
+void __fastcall PogoOptLayoutTrace(tagTRACE **head, tagTRACE *t, tagTRACE ***tail)
+{
+    tagTRACE *p = *head;
+    if (t == p)
+        *head = p->next;
+    else {
+        while (p->next != t)
+            p = p->next;
+        p->next = t->next;
+    }
+    t->flags |= 2;
+    tagTRACE *old = *tail;
+    *tail = t;
+    old->next = t;
+}
+
+// @ 0x102158a0 open
+tagBLOCK *__fastcall PogoOptReorderTrace(tagBLOCK *b, tagTRACE *t, tagFUNC *func, int flag)
+{
+    tagBLOCK *last = 0;
+    for (TRACEBLOCK *n = t->blocks; n; n = n->next) {
+        tagBLOCK *block = n->block;
+        PogoOptMoveBlock(b, block, func, flag);
+        last = block;
+    }
+    return last;
+}
+
+// @ 0x102147f0 open
+tagBLOCK *__fastcall PogoOptFormMetaBlock(tagFUNC *func, tagTRACE *t)
+{
+    TRACEBLOCK *head = t->blocks;
+    tagBLOCK *first = head->block;
+    for (TRACEBLOCK *n = head->next; n; n = n->next)
+        PogoOptMergeForMetaBlock(func, first, n->block);
+    first->trace = 0;
+    first->flags &= ~1u;
+    return first;
+}
+
+// @ 0x102157b0 open
+void __fastcall PogoOptRemoveCodesegAnnotation(tagFUNC *func)
+{
+    tagFLOWGRAPH *g = func->graph;
+    Tuple *end = g->last->last;
+    for (Tuple *t = g->first->first->next; t != end; ) {
+        Tuple *next = t->next;
+        if (t->opcode == 0x5a0)
+            Tuple::Remove(t, 0);
+        t = next;
+    }
+}
+
+// @ 0x10214eb0 open
+void __fastcall PogoOptMergeSEHRegions(tagFUNC *func)
+{
+    for (REGIONNODE *n = func->regions; n; n = n->next)
+        n->region->startTuple = 0;
+    RgnPropagateRegionsThruFlowGraph(func);
+    RgnWalkRegionBoundaries(func, PogoOptStartSEHRegion, PogoOptEndSEHRegion, 0, 0, 0);
+}
+
+// @ 0x102161a0 open
+void __fastcall PogoOptSplitTraces(tagTRACE *t, tagTRACE **live, tagTRACE **dead)
+{
+    tagTRACE **lp = live;
+    tagTRACE **dp = dead;
+    while (t) {
+        tagTRACE *next = t->next;
+        if (PogoOptTraceIsDead(t)) {
+            *dp = t;
+            dp = &t->next;
+        } else {
+            *lp = t;
+            lp = &t->next;
+        }
+        t = next;
+    }
+    *lp = 0;
+    *dp = 0;
+}
