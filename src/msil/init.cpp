@@ -1,5 +1,5 @@
 // MSIL module initialisation and global variable creation (msil.obj).
-#include "../include/tuple.h"
+#include "tuple.h"
 
 struct tagCILMETASCOPE;
 struct tagFUNC;

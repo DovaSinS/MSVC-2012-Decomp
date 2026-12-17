@@ -1,5 +1,5 @@
 // Lowering: aligned loads and stores.
-#include "../globopt/globopt.h"
+#include "globopt.h"
 
 extern __declspec(thread) unsigned char tls_0[0x12000];
 extern int g_100068e8[];

@@ -1,5 +1,5 @@
 // Rewriting unfoldable comparisons.
-#include "../globopt/globopt.h"
+#include "globopt.h"
 
 extern TupleType g_103e7904;
 Tuple *MakeHshBinary(unsigned long opcode, TupleType type, Tuple *a, Tuple *b,

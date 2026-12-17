@@ -1,5 +1,5 @@
 // Global data-flow: killing lists of symbols.
-#include "../globopt/globopt.h"
+#include "globopt.h"
 
 void GdfKillSym(tagSYM *sym);
 

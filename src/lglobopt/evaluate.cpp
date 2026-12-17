@@ -1,5 +1,5 @@
 // Global data-flow: evaluating upper bits.
-#include "../globopt/globopt.h"
+#include "globopt.h"
 
 struct tagBlkInfo {
     unsigned char data[4];

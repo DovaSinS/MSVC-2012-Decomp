@@ -1,5 +1,5 @@
 // MSIL procedure reading and byte-to-tuple decoding (msil.obj).
-#include "../include/tuple.h"
+#include "tuple.h"
 
 struct tagCILMETASCOPE;
 struct tagFUNC;

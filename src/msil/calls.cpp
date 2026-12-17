@@ -1,7 +1,7 @@
 // MSIL lowering: call sites and comparisons (msil.obj).
 // Public names are known; the CIL scope/callsite structures and the callees' exact signatures are not in the
 // public symbol data, so the bodies cannot yet be written as C++.
-#include "../include/tuple.h"
+#include "tuple.h"
 
 struct tagCILMETASCOPE;
 struct tagFUNC;
