@@ -8,7 +8,7 @@
   functions that own such blocks all lie below 0x101b4560. Above that address there is not one. So the linker put the
   functions that ran while the compiler was being profiled first, and the ones that never ran after them.
 
-Leaving out library templates (1,226 more functions) and imported code, that gives three kinds:
+Leaving out library templates (1,251 more functions) and imported code, that gives three kinds:
 
 | kind | functions | bytes |
 |---|---|---|
