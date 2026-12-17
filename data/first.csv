@@ -1,46 +1,46 @@
 tier,group,va,name
-1,coloring: the 2005 and 2008 allocator,0x101b7c60,Color
-1,coloring: the 2005 and 2008 allocator,0x101bbb10,Spillcosts
-1,coloring: the 2005 and 2008 allocator,0x101bad50,OrderGlobregs
-1,coloring: the 2005 and 2008 allocator,0x101b9fd0,InsertByBenefit
-1,coloring: the 2005 and 2008 allocator,0x101b7110,ChoosePhysReg
-1,coloring: the 2005 and 2008 allocator,0x101b6a50,AddPref
-1,coloring: the 2005 and 2008 allocator,0x101bb570,SpillOrDefer
-1,coloring: the 2005 and 2008 allocator,0x101baec0,RestrictToReg
-1,coloring: the 2005 and 2008 allocator,0x101b6f70,CanColorPseudoreg
-1,coloring: the 2005 and 2008 allocator,0x101b7860,ColSpill
-1,coloring: the 2005 and 2008 allocator,0x101bb700,SpillPseudo
-1,coloring: the 2005 and 2008 allocator,0x101bb490,SpillObvious
-1,coloring: the 2005 and 2008 allocator,0x101bc990,TryToRecalc
-1,coloring: the 2005 and 2008 allocator,0x101b70b0,CanRecalc
-1,coloring: the 2005 and 2008 allocator,0x101b8c80,FoldTooCheapDefs
-1,coloring: the 2005 and 2008 allocator,0x101b9240,InitialSplitPoints
-1,coloring: the 2005 and 2008 allocator,0x101ba150,InsertSplitPoints
-1,coloring: the 2005 and 2008 allocator,0x101b9970,InsertAdditionalSplits
-1,coloring: the 2005 and 2008 allocator,0x101b9d50,InsertAdditionalSplitsOne
-1,coloring: the 2005 and 2008 allocator,0x101b6ad0,BlockSplits
-1,coloring: the 2005 and 2008 allocator,0x101b6cd0,BlockSplitsOne
-1,coloring: the 2005 and 2008 allocator,0x101b8990,FlagSplitAppears
-1,coloring: the 2005 and 2008 allocator,0x101b7640,ColProcessSplitGlobregs
-1,coloring: the 2005 and 2008 allocator,0x101b8e80,ForceNoAirlocks
-1,coloring: the 2005 and 2008 allocator,0x101b9010,HandleCurrUncolorable
-1,coloring: the 2005 and 2008 allocator,0x101bc2a0,SubsumeGlobregs
-1,coloring: the 2005 and 2008 allocator,0x101bc640,SubsumePseudos
-1,coloring: the 2005 and 2008 allocator,0x101e3400,RegBuildGlobalConflict
-1,coloring: the 2005 and 2008 allocator,0x101e3040,RegBuildConflict
-1,coloring: the 2005 and 2008 allocator,0x101e3b50,RegFixConflict
-1,coloring: the 2005 and 2008 allocator,0x101bcf60,UpdateAffectedGlobregs
-1,coloring: the 2005 and 2008 allocator,0x101b9090,HoistOutOfLoop
-1,coloring: the 2005 and 2008 allocator,0x101e2a90,RegAssign
-1,coloring: the 2005 and 2008 allocator,0x101e2dd0,RegAssignDsts
-1,coloring: the 2005 and 2008 allocator,0x101e2f20,RegAssignSrcs
-1,coloring: the 2005 and 2008 allocator,0x101e3d40,RegSimpleAssignBody
-1,coloring: the 2005 and 2008 allocator,0x101e3e40,RegSpill
-1,coloring: the 2005 and 2008 allocator,0x101e3a70,RegFindPhysRegUse
-1,coloring: the 2005 and 2008 allocator,0x101e39e0,RegFindAssignedReg
-1,coloring: the 2005 and 2008 allocator,0x101e3b10,RegFindPseudoUse
-1,coloring: the 2005 and 2008 allocator,0x101bad10,NoOverlappingEnregisterableSyms
-1,coloring: the 2005 and 2008 allocator,0x101b7fb0,ComponentKilled
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b7c60,Color
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bbb10,Spillcosts
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bad50,OrderGlobregs
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b9fd0,InsertByBenefit
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b7110,ChoosePhysReg
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b6a50,AddPref
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bb570,SpillOrDefer
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101baec0,RestrictToReg
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b6f70,CanColorPseudoreg
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b7860,ColSpill
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bb700,SpillPseudo
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bb490,SpillObvious
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bc990,TryToRecalc
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b70b0,CanRecalc
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b8c80,FoldTooCheapDefs
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b9240,InitialSplitPoints
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101ba150,InsertSplitPoints
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b9970,InsertAdditionalSplits
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b9d50,InsertAdditionalSplitsOne
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b6ad0,BlockSplits
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b6cd0,BlockSplitsOne
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b8990,FlagSplitAppears
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b7640,ColProcessSplitGlobregs
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b8e80,ForceNoAirlocks
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b9010,HandleCurrUncolorable
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bc2a0,SubsumeGlobregs
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bc640,SubsumePseudos
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3400,RegBuildGlobalConflict
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3040,RegBuildConflict
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3b50,RegFixConflict
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bcf60,UpdateAffectedGlobregs
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b9090,HoistOutOfLoop
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e2a90,RegAssign
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e2dd0,RegAssignDsts
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e2f20,RegAssignSrcs
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3d40,RegSimpleAssignBody
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3e40,RegSpill
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3a70,RegFindPhysRegUse
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e39e0,RegFindAssignedReg
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101e3b10,RegFindPseudoUse
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101bad10,NoOverlappingEnregisterableSyms
+1,"coloring: the 2005 and 2008 allocator, kept in 2012 but unused",0x101b7fb0,ComponentKilled
 2,coloring: the new allocator,0x10066390,NColor
 2,coloring: the new allocator,0x10184d70,NColPrioritizeCandidates
 2,coloring: the new allocator,0x10068300,NColProcessCandidate

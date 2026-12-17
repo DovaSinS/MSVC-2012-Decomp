@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:5px 10px 5px 0;text-alig
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.bar{width:34%;min-width:140px}
 .track{display:flex;gap:2px;height:10px;background:var(--rest);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;min-width:2px}
 .e{background:var(--exact)}.f{background:var(--forced)}.l{background:var(--layout)}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:4px 0 10px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
-svg text{fill:var(--soft);font-size:12px}a{color:inherit}details summary{cursor:pointer;margin:8px 0}
+svg text{fill:var(--soft);font-size:12px}a{color:inherit}.links{margin:12px 0 0;font-size:14px}.links a{color:var(--exact)}details summary{cursor:pointer;margin:8px 0}
 """
 DONE = ("exact", "forced")     # what counts (docs/acceptance.md)
 KEY = ('<div class="key"><span style="--c:var(--exact)">byte-exact</span><span style="--c:var(--forced)">byte-exact with the '
@@ -91,11 +91,22 @@ def chart(points):
     return s + "</svg>"
 
 
+def repo_url():
+    """The repository's web address: GITHUB_REPOSITORY in Actions, else the origin remote."""
+    if os.environ.get("GITHUB_REPOSITORY"):
+        return "https://github.com/" + os.environ["GITHUB_REPOSITORY"]
+    u = git("remote", "get-url", "origin").strip()
+    m = re.match(r"(?:git@github\.com:|https://github\.com/)(.+?)(?:\.git)?$", u)
+    return "https://github.com/" + m.group(1) if m else "https://github.com/NoahBPeterson/MSVC-2012-Decomp"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="_site")
     ap.add_argument("--pulls")
     a = ap.parse_args()
+    global REPO
+    REPO = repo_url()
     marks, problems = markers.read()
     if problems:
         sys.exit("\n".join(problems))
@@ -138,7 +149,10 @@ def main():
     page = ['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>Visual C++ 2012 back end: decompilation progress</title><style>%s</style><main>" % CSS,
             "<h1>Visual C++ 2012 back end</h1><p class=\"soft\">c2.dll 17.00.61030, the part of the compiler that turns a "
-            "program into x64 code, rebuilt function by function from source that compiles to the same machine code.</p>",
+            "program into x64 code, rebuilt function by function from source that compiles to the same machine code.</p>"
+            '<p class="links"><a href="{r}">Source on GitHub</a> · <a href="{r}#start">How to help</a> · '
+            '<a href="{r}/blob/main/AGENTS.md">Guide for contributors</a> · <a href="{r}/pulls">Work in progress</a> · '
+            '<a href="https://github.com/NoahBPeterson/c2scope">c2force (forcing the compiler)</a></p>'.format(r=html.escape(REPO)),
             '<div class="tiles"><div class="card"><b>%d</b>of %s functions done: %d byte-exact, %d with the original\'s block order forced</div><div class="card"><b>%d</b>more wait for proof of their block placement</div>'
             '<div class="card"><b>%.2f%%</b>of %s bytes</div><div class="card"><b>%d</b>of %s library templates, counted apart</div></div>'
             % (e + p, f"{total:,}", e, p, l, 100 * bytes_done / bytes_all, f"{bytes_all:,}", le, f"{len(lib):,}"),
