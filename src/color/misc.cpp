@@ -1,0 +1,46 @@
+// Small helpers of the old register allocator.
+#include "color.h"
+
+// @ 0x101b6aa0 exact
+int __fastcall BetterToDefer(tagSYM *)
+{
+    assert(g_1001b2f0, 0x1bd);
+}
+
+// The instruction block a tuple belongs to, skipping empty block markers.
+// @ 0x101b74a0 exact
+tagBLOCK *__fastcall ColGetInstrBlock(Tuple *t)
+{
+    if (t->kind != 0x19 || t->sym == 0)
+        return ColGetInstrBlock(t->prev);
+    return (tagBLOCK *)t->sym;
+}
+
+// @ 0x101b6ab0 exact
+int __fastcall BlockIsPred(tagBLOCK *block, tagBLOCK *pred)
+{
+    for (tagBLOCKLIST *p = (tagBLOCKLIST *)block->field_8; p; p = p->next) {
+        if (p->block == pred)
+            return 1;
+    }
+    return 0;
+}
+
+// @ 0x101bae30 exact
+tagBV *__fastcall ProcessFoldableDefs(tagDEFLIST *defs, tagSYM *)
+{
+    if (defs)
+        assert(g_1001b2f0, 0x1bd);
+    return 0;
+}
+
+// @ 0x101baa90 exact
+void __fastcall MakeComponentsEquivalent(tagCOMPONENT *a, tagCOMPONENT *b)
+{
+    while (a->field_4)
+        a = (tagCOMPONENT *)a->field_4;
+    while (b->field_4)
+        b = (tagCOMPONENT *)b->field_4;
+    if (b != a)
+        b->field_4 = (int)a;
+}
