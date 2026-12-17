@@ -140,6 +140,7 @@ public:
     unsigned short field_48;
 
     static Tuple *__fastcall FindPrev(Tuple *list, unsigned char kind);
+    static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
