@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Find a function to work on, or read what is known about one.
 
-  python3 tools/task.py                       the list: first the code that decides the shape of compiled code
+  python3 tools/task.py                       the list: register coloring first, then the other decisions, then the rest
+  python3 tools/task.py --first               only the decision functions (data/first.csv)
   python3 tools/task.py --group scheduling    one group (data/priority.csv)     --groups lists them
   python3 tools/task.py --object ncolor.obj   one object file
   python3 tools/task.py --max-size 64         small ones; --min-size N
@@ -10,8 +11,10 @@
   python3 tools/task.py --library             instantiations of the C++ library (the source is in the headers)
   python3 tools/task.py 0x100e4df0            one function: object file, profile, state, its disassembly
 
-In the list: group first, then functions the 2005 or 2008 compiler has too (marked 05, 08), then size band, then those
-a byte-exact match is most likely for (never run, then run without a cold piece, then split). Among equals the order is your own, so people starting together pick different ones. Functions claimed in an open pull
+In the list: the functions of data/first.csv before all others, by tier: the coloring the 2005 and 2008 compilers use, the
+new coloring, then scheduling, shared values, addresses, loops and inlining. After them the groups of data/priority.csv,
+each with functions the 2005 or 2008 compiler has too (marked 05, 08) first, then size band, then those a byte-exact match
+is most likely for (never run, then run without a cold piece, then split). Among equals the order is your own, so people starting together pick different ones. Functions claimed in an open pull
 request are hidden (they are on the `claims` branch).
 """
 import argparse, csv, hashlib, os, random, subprocess, sys
@@ -25,6 +28,12 @@ def groups():
     with open(os.path.join(ROOT, "data", "priority.csv"), newline="") as f:
         rows = list(csv.DictReader(f))
     return rows, {o + ".obj": r for r in rows for o in r["objects"].split()}
+
+
+def first():
+    """{va: (tier, group)} of the functions that decide something: handed out before all others."""
+    with open(os.path.join(ROOT, "data", "first.csv"), newline="") as f:
+        return {int(r["va"], 16): (int(r["tier"]), r["group"]) for r in csv.DictReader(f)}
 
 
 def claims():
@@ -62,11 +71,13 @@ def one(what):
     import check, compare
     im = target.Image()
     f = im.find(what)
-    g = groups()[1].get(f.object)
+    g, d = groups()[1].get(f.object), first().get(f.va)
     print("0x%08x  %s" % (f.va, f.name))
     for n in f.names[1:9]:
         print("            also %s" % n)
     print("object file %s%s" % (f.object, " (%s: %s)" % (g["group"], g["why"]) if g else ""))
+    if d:
+        print("first       %s (data/first.csv, tier %d)" % (d[1], d[0]))
     print("size        %d bytes%s" % (f.total, " (%d of them in the cold area)" % (f.total - f.size) if f.cold else ""))
     print("profile     " + {"never run": "never run while the compiler was profiled: compiled for size, so a byte-exact match is likely with the right source",
                             "run": "run while the compiler was profiled: the order of its blocks may follow the profile",
@@ -96,6 +107,7 @@ def main():
     ap.add_argument("what", nargs="?")
     ap.add_argument("--group")
     ap.add_argument("--groups", action="store_true")
+    ap.add_argument("--first", action="store_true")
     ap.add_argument("--object")
     ap.add_argument("--min-size", type=int, default=0)
     ap.add_argument("--max-size", type=int, default=1 << 30)
@@ -112,7 +124,7 @@ def main():
         return
     if a.what:
         return one(a.what)
-    marks, taken = markers.read()[0], claims()
+    marks, taken, lead = markers.read()[0], claims(), first()
     if a.group and a.group not in {r["group"] for r in rows}:
         sys.exit("no such group; --groups lists them")
     out = []
@@ -127,16 +139,19 @@ def main():
             continue
         if a.object and f.object != a.object or a.group and (not g or g["group"] != a.group):
             continue
-        if not g and not (a.all or a.object or a.library or a.open):
+        d = lead.get(f.va)
+        if a.first and not d:
             continue
-        out.append((int(g["rank"]) if g else 99, 0 if f.older else 1, band(f.total), 0 if not f.trained else 1 if not f.cold else 2, f, g, m))
+        if not d and not g and not (a.all or a.object or a.library or a.open):
+            continue
+        out.append((d[0] if d else 100 + int(g["rank"]) if g else 999, 0 if d or f.older else 1, 0 if d else band(f.total), 0 if not f.trained else 1 if not f.cold else 2, f, d, g, m))
     r = random.Random(seed())
     r.shuffle(out)
     out.sort(key=lambda x: x[:4])
     print("%d functions%s" % (len(out), "" if len(out) <= a.limit else ", the first %d" % a.limit))
-    for _r, _o, _k, _b, f, g, m in out[:a.limit]:
+    for _r, _o, _k, _b, f, d, g, m in out[:a.limit]:
         older = " ".join(x[2:] for x in f.older)
-        print("0x%08x %6d  %-9s %-5s %-15s %-20s %s%s" % (f.va, f.total, kind(f), older, f.object, g["group"] if g else "",
+        print("0x%08x %6d  %-9s %-5s %-15s %-37s %s%s" % (f.va, f.total, kind(f), older, f.object, d[1] if d else g["group"] if g else "",
               target.base_name(f.name)[:60], "\n             " + m[1] if m and m[1] else ""))
 
 

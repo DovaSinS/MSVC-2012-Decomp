@@ -106,6 +106,12 @@ def main():
         by_obj[f.object].append(f)
     with open(os.path.join(ROOT, "data", "priority.csv"), newline="") as f:
         groups = [(r["group"], [g for o in r["objects"].split() for g in by_obj.get(o + ".obj", [])], done) for r in csv.DictReader(f)]
+    va_of = {f.va: f for f in own}
+    with open(os.path.join(ROOT, "data", "first.csv"), newline="") as f:
+        lead = collections.OrderedDict()
+        for r in csv.DictReader(f):
+            lead.setdefault(r["group"], []).append(va_of[int(r["va"], 16)])
+    lead = [(g, fs, done) for g, fs in lead.items()]
     days = {}
     for l in git("log", "--first-parent", "--format=%H %cs", "HEAD").splitlines():
         c, d = l.split()
@@ -136,6 +142,7 @@ def main():
             '<div class="card"><b>%.2f%%</b>of %s bytes</div><div class="card"><b>%d</b>of %s library templates, counted apart</div></div>'
             % (e + l, f"{total:,}", e, 100 * bytes_done / bytes_all, f"{bytes_all:,}", le, f"{len(lib):,}"),
             "<h2>Over time</h2><div class=\"card\">%s<p class=\"soft\">Library templates are included here.</p></div>" % chart(points),
+            "<h2>First: register coloring and the other decisions</h2><div class=\"card\">%s%s</div>" % (KEY, table(lead, "group")),
             "<h2>The code that decides what compiled code looks like</h2><div class=\"card\">%s%s</div>" % (KEY, table(groups, "group")),
             "<h2>By what the profile did</h2><p class=\"soft\">The original was built with a recorded profile that we do not have. "
             "Functions it never ran can match byte for byte; the others may only match apart from the order of their blocks.</p>"

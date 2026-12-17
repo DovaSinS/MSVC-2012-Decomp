@@ -6,4 +6,4 @@ lowering,4,lower lowerw finlower switch switchmd mdmisc lur,how source operation
 ssa peepholes,5,ssapeeps ssapeepscommon ssa_core ssa_alias peeps sizeopt,late pattern rewrites
 inlining and layout,6,inline fgopt fg pogolayout stack,what is inlined and where blocks and stack slots go
 vectoriser,7,vect vect_vnf,new in this version
-old register allocator,8,color regasg,the 2005 and 2008 allocator: still in the file but x64 code does not go through it
+old register allocator,0,color regasg,the allocator 2005 and 2008 use: x64 code does not go through it but it explains every x86 program those compilers built

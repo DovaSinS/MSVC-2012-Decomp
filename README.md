@@ -1,4 +1,4 @@
-# msvc2012-decomp
+# MSVC-2012-Decomp
 
 Rebuilding the back end of Visual C++ 2012 as readable C++ that compiles to the same machine code.
 
@@ -45,3 +45,8 @@ python3 tools/check.py 0x10160c40      # EXACT, LAYOUT, or the first difference 
 * **layout**: the same instructions with the same operands and the same branches, but the blocks stand in another
   order. Microsoft built this DLL with a recorded profile, which decided that order for the functions the profile ran.
   Nobody outside has the profile. [`docs/acceptance.md`](docs/acceptance.md) gives the exact rule and the numbers.
+
+## Licence
+
+The source and tools here are under the GNU General Public License, version 2 ([`LICENSE`](LICENSE)). Visual C++ is
+Microsoft's; nothing of it is included, and this project has no connection with Microsoft.

@@ -11,9 +11,20 @@ So the order of work is by what a part explains, not by what is easy.
 
 ## Order
 
+**Register coloring and the other decision functions come before everything else.** `data/first.csv` names them, and
+`tools/task.py` hands them out in this order:
+
+1. the coloring in `color` and `regasg`. It is the allocator of the 2005 and 2008 compilers. x64 code does not go through
+   it, so it never ran while this DLL was profiled: it was compiled without profile effects, which makes a byte-exact
+   match likely, and the result serves all three compilers.
+2. the new coloring (`NCol...`) and what feeds it (`globregs`).
+3. the other decisions: copies and shared values, instruction order, addresses and loops, inlining.
+
+After those, the rest of each part:
+
 | | part | object files | what it answers |
 |---|---|---|---|
-| 1 | register allocation | ncolor, ncolormd, globregs, interf | why a value is in this register, why it is spilled |
+| 1 | register allocation | color, regasg, ncolor, ncolormd, globregs, interf | why a value is in this register, why it is spilled |
 | 2 | scheduling | sched, schedmd, dag | why these two instructions are in this order |
 | 3 | global optimisation | globopt, lglobopt, opeq, globdf, hash | why an expression is computed once or twice, why a copy stays |
 | 4 | lowering | lower, finlower, switch, mdmisc, lur | why this instruction, this addressing mode, this loop form |
