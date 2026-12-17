@@ -1,0 +1,222 @@
+// build: ltcg
+// Small msil.obj helpers.
+#include "tuple.h"
+
+struct tagLABELOFFSETLIST;
+struct tagCILMETASCOPE {
+    void *mappedView;
+    char field_4[0x14];
+    Tuple *field_18;
+};
+struct tagMOD;
+struct tagSYMBOL;
+struct RVAMapStruct;
+struct tagMEMPOOL;
+
+typedef void (__fastcall *PFN)(Tuple *, Tuple *);
+
+extern int tls_index;
+extern void *g_1003be00;
+extern unsigned g_103fa184;
+extern void *g_103fa16c;
+extern int g_103fa170;
+
+void __fastcall IMetaExeReadFinish(tagCILMETASCOPE *);
+int __fastcall IMetaIsMethodToken(tagCILMETASCOPE *, unsigned);
+tagSYMBOL *__fastcall MSILMakeTokenSym(tagCILMETASCOPE *, unsigned long, int);
+Tuple *__fastcall MSILGetArgSym(unsigned);
+Tuple *__fastcall MSILGetLocSym(unsigned);
+Tuple *__fastcall MSILGenFieldAddress(tagCILMETASCOPE *, Tuple *, Tuple *, Tuple *, int);
+Tuple *__fastcall MSILGenArrayElemAddress(Tuple *, Tuple *, Tuple *, Tuple *);
+Tuple *__fastcall MSILGetTargetLabel(tagLABELOFFSETLIST *, unsigned);
+// MakeBranch is Tuple::MakeBranch from tuple.h
+Tuple *__fastcall MakeUnaryNoDst(unsigned, TupleType, Tuple *, PFN, Tuple *);
+Tuple *__fastcall MakeTmpUnary(unsigned, TupleType, Tuple *, PFN, Tuple *);
+Tuple *__fastcall MakeExcept(unsigned, TupleType);
+Tuple *__fastcall MakeIntConst(TupleType, __int64);
+Tuple *__fastcall Copy(Tuple *, tagMEMPOOL);
+Tuple *__fastcall AppendSrc(Tuple *, Tuple *, Tuple *);
+void __fastcall Free(Tuple *);
+// InsertBefore is Tuple::InsertBefore from tuple.h
+extern "C" __declspec(dllimport) void __stdcall UnmapViewOfFile(void *);
+__declspec(noreturn) void __fastcall assert(const char *, unsigned);
+int __fastcall MSILRvaToSection(void *, void *, void *, unsigned, void **);
+
+void __fastcall set_isGcPtrRef(Tuple *t, unsigned char v);
+
+struct tagMOD {
+    char field_0[0x2f4];
+    tagCILMETASCOPE scope;
+};
+
+typedef void (__cdecl *BranchFn)(Tuple *, Tuple *);
+
+// @ 0x101fe5d0 open frame: an extra push/pop ecx stack slot remains around the MakeBranch call
+void __fastcall MSILJmp(Tuple *a, Tuple *b)
+{
+    Tuple *tmp = a;
+    Tuple::MakeBranch(0x547, 0, tmp, 0, 0, (PFN)&Tuple::InsertBefore, b);
+}
+
+// @ 0x101fe5f0 exact
+Tuple *__fastcall MSILJmpI(Tuple *a, Tuple *b)
+{
+    Tuple *old = a->prev;
+    Tuple::MakeBranch(0x547, 0, a, 0, 0, (PFN)&Tuple::InsertBefore, b);
+    return old;
+}
+
+struct tagSYMBOLInner { char field_0[0x14]; unsigned char corMethodType; };
+
+struct tagLABELOFFSETLIST {
+    tagLABELOFFSETLIST *next;
+    Tuple *label;
+    unsigned offset;
+};
+
+// @ 0x101fdad0 open
+Tuple *__fastcall MSILGetTargetLabel(tagLABELOFFSETLIST *list, unsigned off)
+{
+    for (tagLABELOFFSETLIST *p = list; ; p = p->next) {
+        if (!p) {
+            unsigned line = 0x864;
+            const char *msg = (const char *)g_1003be00;
+            assert(msg, line);
+        }
+        if (p->offset == off)
+            return p->label;
+    }
+}
+
+// @ 0x101fc1a0 open schedule: the original loads the TupleType early and reserves its stack slot with push/mov, the build pushes it directly
+Tuple *__fastcall MSILCkfinite(Tuple *t, Tuple *b)
+{
+    Tuple *old = t->prev;
+    TupleType ty = t->type;
+    Tuple *r = Tuple::MakeTmpUnary(0x51c, ty, t, (PFN)&Tuple::InsertBefore, b);
+    Tuple *c = Tuple::Copy(r->dst, 0);
+    c->prev = old;
+    return c;
+}
+
+// @ 0x101ff4a0 open schedule: the original reserves a stack slot with push/mov for the TupleType argument, the build pushes it directly
+Tuple *__fastcall MSILLoweredUnary(unsigned long opcode, Tuple *t, Tuple *b, int gc)
+{
+    Tuple *r = Tuple::MakeUnaryNoDst(opcode, t->type, t, (PFN)&Tuple::InsertBefore, b);
+    r->set_isGcPtrRef((unsigned char)gc);
+    return r;
+}
+
+// @ 0x101fd1a0 open frame: an extra push/pop ecx slot and a push/mov TupleType argument remain around the calls
+Tuple *__fastcall MSILExceptSrc(Tuple *t, unsigned long code, Tuple *b)
+{
+    Tuple *e = Tuple::MakeExcept(code, t->type);
+    Tuple::AppendSrc(e, t, b);
+    Tuple::InsertBefore(b, e);
+    return t->prev;
+}
+
+// @ 0x101feac0 open frame: the original keeps one extra push/pop ecx slot around GenFieldAddress
+Tuple *__fastcall MSILLoadFieldA(tagCILMETASCOPE *scope, Tuple *a, Tuple *b, Tuple *c)
+{
+    Tuple *prev = a->prev;
+    Tuple *r = MSILGenFieldAddress(scope, a, b, c, 0);
+    r->prev = prev;
+    return r;
+}
+
+// @ 0x101fe8d0 exact
+Tuple *__fastcall MSILLoadElemA(Tuple *t, Tuple *a, Tuple *b)
+{
+    Tuple *base = t->prev;
+    Tuple *old = base->prev;
+    Tuple *r = MSILGenArrayElemAddress(base, t, a, b);
+    r->prev = old;
+    return r;
+}
+
+// @ 0x102009e0 exact
+void __fastcall MSILSetCorMethodType(Tuple *t, int type)
+{
+    tagSYMBOL *sym = Tuple::GetCallFeSym(t);
+    if (!sym)
+        return;
+    tagSYMBOLInner *inner = *(tagSYMBOLInner **)((char *)sym + 0x54);
+    if (inner->corMethodType != 0xff)
+        return;
+    inner->corMethodType = (unsigned char)type;
+}
+
+// @ 0x101fd1e0 exact
+void __fastcall MSILFinish(tagMOD *mod)
+{
+    tagCILMETASCOPE *scope = &mod->scope;
+    IMetaExeReadFinish(scope);
+    UnmapViewOfFile(scope->mappedView);
+}
+
+// @ 0x101ffa70 exact
+Tuple *__fastcall MSILReadArgNum_S(tagCILMETASCOPE *scope, unsigned char **instr, unsigned int *count)
+{
+    unsigned int n = (unsigned char)**instr;
+    --*count;
+    ++*instr;
+    return MSILGetArgSym(n);
+}
+
+// @ 0x101ffba0 exact
+Tuple *__fastcall MSILReadLocNum_S(tagCILMETASCOPE *scope, unsigned char **instr, unsigned int *count)
+{
+    unsigned int n = (unsigned char)**instr;
+    --*count;
+    ++*instr;
+    return MSILGetLocSym(n);
+}
+
+// @ 0x101ffa50 exact
+Tuple *__fastcall MSILReadArgNum(tagCILMETASCOPE *scope, unsigned char **instr, unsigned int *count)
+{
+    unsigned int n = *(unsigned short *)*instr;
+    *count -= 2;
+    (unsigned short *&)*instr += 1;
+    return MSILGetArgSym(n);
+}
+
+// @ 0x101ffb80 exact
+Tuple *__fastcall MSILReadLocNum(tagCILMETASCOPE *scope, unsigned char **instr, unsigned int *count)
+{
+    unsigned int n = *(unsigned short *)*instr;
+    *count -= 2;
+    (unsigned short *&)*instr += 1;
+    return MSILGetLocSym(n);
+}
+
+// @ 0x101ffa20 exact
+Tuple *__fastcall MSILReadAnnPhi(tagCILMETASCOPE *scope, unsigned char **instr, unsigned int *count)
+{
+    unsigned int n = (unsigned char)**instr;
+    int delta = -1 - 2 * n;
+    *count += delta;
+    *instr += 2 * n + 1;
+    return 0;
+}
+
+// @ 0x101ff580 open other: the original reserves one stack slot with push ecx/pop ecx around the call, the build does not
+tagSYMBOL *__fastcall MSILMakeSsrFromToken(tagCILMETASCOPE *scope, unsigned long token)
+{
+    int isMethod = IMetaIsMethodToken(scope, token);
+    return MSILMakeTokenSym(scope, token, isMethod);
+}
+
+// @ 0x102014d0 exact
+int __fastcall MSIL_itoa_Hex(char *const buf, unsigned char v)
+{
+    unsigned char hi = v >> 4;
+    if (hi < 10) hi += '0'; else hi += 'A';
+    buf[0] = hi;
+    v &= 0xf;
+    if (v < 10) v += '0'; else v += 'A';
+    buf[1] = v;
+    buf[2] = 0;
+    return 2;
+}

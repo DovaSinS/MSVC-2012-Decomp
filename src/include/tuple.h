@@ -68,4 +68,17 @@ public:
     static Tuple *__fastcall MakeLabel(tagSYMBOL *sym);
     static Tuple *__fastcall MakeIntConst(TupleType type, __int64 value);
     static tagBLOCK *__fastcall FindBlock(Tuple *t);
+    static Tuple *MakeBranch(unsigned long opcode, unsigned char cond, Tuple *a, Tuple *b, Tuple *c,
+                             void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
+    static tagSYMBOL *GetCallFeSym(Tuple *t);
+    static Tuple *MakeTmpUnary(unsigned long opcode, TupleType type, Tuple *t,
+                               void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
+    static Tuple *MakeUnaryNoDst(unsigned long opcode, TupleType type, Tuple *t,
+                                 void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
+    static Tuple *MakeExcept(unsigned long code, TupleType type);
+    static Tuple *Copy(Tuple *t, int pool);
+    static Tuple *AppendSrc(Tuple *t, Tuple *a, Tuple *b);
+    static void Free(Tuple *t);
+    void set_isGcPtrRef(unsigned char v);
+    static Tuple *MakeIntConst(TupleType type, __int64 value);
 };
