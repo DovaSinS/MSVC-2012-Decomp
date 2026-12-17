@@ -108,10 +108,15 @@ class Mine:
         return {o - a: self.c.rel[o] for o in range(a, a + n) if o in self.c.rel}
 
     def local(self, t, sym, addend):
-        """Offset inside this function when the reference is to one of its own labels, else None."""
+        """Offset inside this function (its cold section counted after it) when the reference is to one of its own
+        labels, else None."""
         if sym.section == self.same.section and sym.section > 0:
             off = sym.value - self.same.value + addend
             return off if 0 <= off < len(self.b) else None
+        for sec, first, base, n in getattr(self.c, "pieces", [])[1:]:
+            if sym.section == sec:
+                off = base + sym.value - first + addend
+                return off if base <= off < base + n else None
         return None
 
 
@@ -151,23 +156,36 @@ def exact(image, f, code, own=None):
     """List of problems; empty when the function is byte-exact."""
     names = Names(image, own)
     m, b, o = Mine(code, names), code.bytes, bytearray(image.bytes(f.va, f.size))
-    if getattr(code, "trimmed", False) and 0 < f.size - len(b) < 16 and set(o[len(b):]) == {0xCC}:
+    pieces = getattr(code, "pieces", [(0, 0, 0, len(b))])
+    main = pieces[0][3]
+    if getattr(code, "trimmed", False) and len(pieces) == 1 and 0 < f.size - len(b) < 16 and set(o[len(b):]) == {0xCC}:
         b += b"\xcc" * (f.size - len(b))     # the int3 after a call that never returns looks like padding in a linked image
-    if len(b) != f.size:
-        return ["%d bytes, the original has %d" % (len(b), f.size)]
-    if f.cold:
-        return ["the original keeps %d of its bytes in the cold area" % sum(n for _a, n in f.cold)]
+        main = len(b)
+    if main != f.size:
+        return ["%d bytes, the original has %d" % (main, f.size)]
+    if len(pieces) - 1 != len(f.cold):
+        return ["%d cold piece(s), the original has %d (%d bytes)" % (len(pieces) - 1, len(f.cold), sum(n for _a, n in f.cold))]
+    spans = [(0, f.va, f.size)]               # (offset in b, address in the original, length)
+    for (_s, _v, base, n), (ca, cn) in zip(pieces[1:], f.cold):
+        if n != cn:
+            return ["a cold piece of %d bytes, the original's has %d" % (n, cn)]
+        spans.append((base, ca, cn))
+        o += image.bytes(ca, cn)
+
+    def va(off):
+        return next(a + off - s for s, a, n in spans if s <= off < s + n)
+    size = len(o)
     out, b = [], bytearray(b)
-    theirs = {a - f.va for a in image.relocs(f.va, f.size)}
+    theirs = {s + x - a for s, a, n in spans for x in image.relocs(a, n)}
     for off, (t, sym) in sorted(code.rel.items()):
-        if off + 4 > f.size:
+        if off + 4 > size:
             continue
         e, t4 = None, bytes(o[off:off + 4])
         if t == REL32:
-            target = (f.va + off + 4 + struct.unpack("<i", t4)[0]) & 0xFFFFFFFF
+            target = (va(off) + 4 + struct.unpack("<i", t4)[0]) & 0xFFFFFFFF
             a = struct.unpack_from("<i", b, off)[0]
             loc = m.local(t, sym, a)
-            e = (None if f.va + loc == target else "jumps elsewhere") if loc is not None else names.check(code.obj, sym, a, target)
+            e = (None if va(loc) == target else "jumps elsewhere") if loc is not None else names.check(code.obj, sym, a, target)
         elif t == SECREL:
             e = _ref(m, names, off, 0, bytes(b[off:off + 4]), t4, t, sym)
         elif t == DIR32:
@@ -178,7 +196,7 @@ def exact(image, f, code, own=None):
             elif off not in theirs:
                 e = "refers to %s where the original has a plain number" % sym.name
             elif loc is not None:
-                e = None if f.va + loc == target else "refers to another place in the function"
+                e = None if va(loc) == target else "refers to another place in the function"
             else:
                 e = names.check(code.obj, sym, a, target)
             theirs.discard(off)
@@ -188,16 +206,17 @@ def exact(image, f, code, own=None):
             out.append("+%x: %s" % (off, e))
         b[off:off + 4] = o[off:off + 4] = b"\0" * 4
     for off in sorted(theirs):
-        out.append("+%x: the original has an address here (%s), the source a number" % (off, names.at(image.dword(f.va + off))))
+        out.append("+%x: the original has an address here (%s), the source a number" % (off, names.at(image.dword(va(off)))))
     if b != o:
-        i = next(i for i in range(f.size) if b[i] != o[i])
+        i = next(i for i in range(size) if b[i] != o[i])
         out.insert(0, "%d bytes differ, the first at +%x" % (sum(x != y for x, y in zip(b, o)), i))
         return out
     # a call the source resolves by itself (no relocation) must not be one that leaves the original function
-    for i in MD.disasm(image.bytes(f.va, f.size), f.va):
-        if i.bytes[0] in (0xE8, 0xE9) and i.size == 5 and not f.va <= int(i.op_str, 16) < f.va + f.size \
-                and i.address + 1 - f.va not in code.rel:
-            out.append("+%x: a call without a name" % (i.address - f.va))
+    for s, a, n in spans:
+        for i in MD.disasm(image.bytes(a, n), a):
+            if i.bytes[0] in (0xE8, 0xE9) and i.size == 5 and not any(x <= int(i.op_str, 16) < x + k for _s, x, k in spans) \
+                    and i.address + 1 - a + s not in code.rel:
+                out.append("+%x: a call without a name" % (i.address - a + s))
     return out
 
 
@@ -275,9 +294,13 @@ def layout(image, f, code, own=None, limit=20000):
         if cx is not None or cy is not None:
             if cx is None or cy is None:
                 return [here + "%s / %s" % (x[3] + " " + x[4], y[3] + " " + y[4])]
-            if m.rels(a, x[1]) or not t.inside(int(y[4], 16)):
+            tx = int(x[4], 16)
+            if m.rels(a, x[1]):                # to its own cold section: a relocation to a label there
+                (_o, (rt, rs)), = m.rels(a, x[1]).items()
+                tx = m.local(rt, rs, struct.unpack("<i", xb[-4:])[0]) if rt == REL32 else None
+            if tx is None or not t.inside(int(y[4], 16)):
                 return [here + "a conditional jump out of the function"]
-            tx, fx, ty, fy = int(x[4], 16), a + x[1], int(y[4], 16), b + y[1]
+            fx, ty, fy = a + x[1], int(y[4], 16), b + y[1]
             if cx == cy:
                 todo += [(tx, ty), (fx, fy)]
             elif INVERSE.get(cx) == cy:

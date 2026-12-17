@@ -53,3 +53,13 @@ class Code:
         if later:
             self.bytes = self.bytes.rstrip(b"\xcc\x90")
         self.rel = {o - sym.value: (t, obj.symbols[i]) for o, i, t in rel if sym.value <= o < end}
+        # (section, its first byte, offset in self.bytes, length): the function, then its cold section (.text$zy:
+        # the blocks a profile, or c2force's `layout` after a `/`, sends away), appended where the code jumps to it
+        self.pieces = [(sym.section, sym.value, 0, len(self.bytes))]
+        for i in sorted({s.section for _t, s in self.rel.values() if s.section > 0 and s.section != sym.section
+                         and obj.sections[s.section][0] == ".text$zy"}):
+            _n, raw2, rel2, _c = obj.sections[i]
+            base = len(self.bytes)
+            self.rel.update({base + o: (t, obj.symbols[k]) for o, k, t in rel2})
+            self.bytes += raw2
+            self.pieces.append((i, 0, base, len(raw2)))

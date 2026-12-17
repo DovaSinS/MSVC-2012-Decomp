@@ -64,6 +64,11 @@ were proven on 2026-12-17: 9 of the 10 layout functions of that day.
 
 A pull request may still add layout functions: they are the candidates for the proof.
 
+A function whose original keeps rare blocks in the cold area is compared piece by piece: the compiled function's
+`.text$zy` section (what c2 makes of blocks after a `/` in a forced `layout` line) against the original's cold piece, with
+every jump between the two checked. First seen working on 2026-12-17 (`MscGetDstPasIndex`, which also needs a register
+forced, so it stays `open` under the rule below).
+
 `layout` is strict, and a program decides it (`layout()` in `tools/lib/compare.py`). It walks both versions from the
 entry together. At every step the two instructions must be the same bytes: same registers, same stack slots, same
 constants, same order, and the same thing referred to. At every branch both must go on to the same places. Only this may
