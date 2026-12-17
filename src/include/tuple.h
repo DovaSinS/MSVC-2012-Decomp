@@ -33,6 +33,9 @@ struct tagBV;
 struct tagMEMPOOL;
 struct tagBV;
 enum tagMEMPOOL { MP_HEAP = 0 };
+struct tagBV;
+enum tagMEMPOOL { MEMPOOL_DEFAULT };
+struct tagREGION;
 
 // Tuple::kind
 enum {
@@ -213,6 +216,34 @@ public:
     static Tuple *UseLeaf(Tuple *t);
     static Tuple *MakeIntConst(TupleType type, __int64 value);
     static void InsertAfter(Tuple *where, Tuple *t);
+
+    // Helpers in tuple.obj named by their public symbols.
+    static Tuple *FindSrcRegInterf(Tuple *t, tagSYM *sym);
+    static Tuple *FindNextInstr(Tuple *t);
+    static Tuple *FindPrev(Tuple *t, unsigned char kind);
+    static Tuple *AppendDst(Tuple *t, Tuple *leaf);
+    static Tuple *AppendSrc(Tuple *t, Tuple *leaf);
+    static Tuple *MakePhysReg(unsigned long reg, TupleType type);
+    static Tuple *MakeUnary(unsigned long op, TupleType type, Tuple *a, Tuple *b,
+                            void (__fastcall *cb)(Tuple *, Tuple *), Tuple *tail);
+    static Tuple *MakeBinary(unsigned long op, TupleType type, Tuple *a, Tuple *b, Tuple *c,
+                             void (__fastcall *cb)(Tuple *, Tuple *), Tuple *tail);
+    static Tuple *MakeCall(unsigned long op, TupleType type, Tuple *a, Tuple *b, unsigned char cc,
+                           void (__fastcall *cb)(Tuple *, Tuple *), Tuple *tail);
+    static Tuple *MakeIndir(unsigned long op, TupleType type, tagSYM *sym, long off, Tuple *a, Tuple *b,
+                            unsigned int n, unsigned char cc);
+    static Tuple *MakeDataAddr(unsigned long op, tagSYM *sym);
+    static Tuple *MakeSym(unsigned long op, TupleType type, tagSYM *sym);
+    static Tuple *MakeIntConst(TupleType type, __int64 value);
+    static Tuple *MakeInstr(unsigned long op, TupleType type,
+                            void (__fastcall *cb)(Tuple *, Tuple *), Tuple *tail);
+    static void InsertAfter(Tuple *where, Tuple *t);
+    static void InsertListAfter(Tuple *where, Tuple *t);
+    static void Free(Tuple *t);
+    static Tuple *Copy(Tuple *t, tagMEMPOOL pool);
+    static Tuple *ChangeToReg(Tuple *t, tagSYM *sym);
+    static Tuple *MakeRegSet(tagBV *bv);
+    void set_region(tagREGION *region);
 };
 
 // OpenMP symbol: the first word is the type used when making a temporary.
