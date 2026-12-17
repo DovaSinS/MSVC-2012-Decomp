@@ -10,8 +10,8 @@ Passes when every `exact` and `layout` marker is true, no function that had a ma
 one function is new or has moved up (layout, forced, exact). A `forced` marker says that the function is byte-exact with
 the block order it gives forced inside c2 (and any other lines it names). This program has no patched c2: it checks that
 the function is `layout` (with other lines: that it builds), and
-fails on every new or changed claim until a maintainer has run c2scope's tools/prove_layout.py on it and says so with
---forced-proven (the label forced-proven; docs/acceptance.md). A change that only touches comments (notes on open
+fails on every new or changed claim unless --forced-proven says they were proven: the pull-request workflow runs c2scope's
+tools/prove_layout.py on them first (docs/acceptance.md). A change that only touches comments (notes on open
 functions) needs no new match. --notes-only says that the caller has seen that; --cleanup that a maintainer allowed it.
 """
 import argparse, json, os, sys
@@ -87,8 +87,8 @@ def main():
         new = [va for va, m in marks.items() if ORDER[m[0]] and not ORDER[base.get(va, "open")] and ORDER[true.get(va, "open")] >= ORDER[m[0]]]
         better = [va for va, m in marks.items() if m[0] == true.get(va) and ORDER[base.get(va, "open")] and ORDER[m[0]] > ORDER[base[va]]]
         if claims and not a.forced_proven:
-            bad.append("new or changed forced markers, which this check cannot prove: %s. A maintainer runs c2scope's "
-                       "tools/prove_layout.py on them and sets the label forced-proven" % " ".join("0x%08x" % va for va in claims))
+            bad.append("new or changed forced markers, not proven: %s. The pull-request check proves them with c2scope's "
+                       "tools/prove_layout.py (or a maintainer does, with the label forced-proven)" % " ".join("0x%08x" % va for va in claims))
         if not (new or better or a.notes_only or a.cleanup):
             bad.append("no function is new here: a pull request needs at least one new match, or has to change only comments")
     n = lambda s: sum(1 for m in marks.values() if m[0] == s)
