@@ -60,6 +60,16 @@ public:
     int field_38;
     int field_3c;
 
+    // More fields read by pogo.obj.
+    struct tagPROBELABELINFO *labelInfo;            // 0x38
+    int field_3c;
+    int field_40;
+    int field_44;
+    unsigned short opcode16;                       // 0x48
+    unsigned char flags_4a;                        // 0x4a
+
+    static Tuple *MakeTmpVar(TupleType type);
+    static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
