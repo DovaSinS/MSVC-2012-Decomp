@@ -70,13 +70,17 @@ for this project. (`--c2 17.00` is the one that makes x64 code, for programs bui
 ```sh
 uv run tools/prove_layout.py                       # every layout and forced function
 uv run tools/prove_layout.py 0x1004cd00 --record   # one; writes `forced 0,3,1,4,2` into its marker when proven
+uv run tools/prove_layout.py 0x10153c20 --force layout:0,3,1,5,7,2/4,6 --force 'reg:*=ecx' --record
+                                                   # byte-exact only with more choices forced: all go into the marker
 ```
 
 It reads the block order off the original, forces it, and asks this project's own check whether the result is
 byte-exact. The numbers in the marker are our blocks in the original's order; after a slash, the ones in the cold area.
 The pull-request check cannot repeat this (it has no patched compiler). It lists new `forced` markers, and a maintainer runs
-the command on them before merging. Not possible yet: functions with rare blocks moved away, because the comparison cannot
-join the two pieces, and functions that only match with `// build: ltcg`.
+the command on them before merging. Functions with rare blocks moved away work too: the comparison joins the cold piece.
+A marker may carry other c2force lines after the order (`forced 0,3,1,5,7,2/4,6; reg * ecx`): registers, spills,
+instruction order, inlining and the other choices the profile steers count; `fpreg` and `conv` do not
+(`docs/acceptance.md`). Not possible yet: functions that only match with `// build: ltcg`.
 
 ### Force anything in one function
 

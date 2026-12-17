@@ -27,7 +27,7 @@ svg text{fill:var(--soft);font-size:12px}a{color:inherit}.links{margin:12px 0 0;
 """
 DONE = ("exact", "forced")     # what counts (docs/acceptance.md)
 KEY = ('<div class="key"><span style="--c:var(--exact)">byte-exact</span><span style="--c:var(--forced)">byte-exact with the '
-       'original\'s block order forced</span><span style="--c:var(--layout)">exact but for block placement: not proven, not counted</span><span style="--c:var(--rest)">not yet</span></div>')
+       'profile\'s choices forced</span><span style="--c:var(--layout)">exact but for block placement: not proven, not counted</span><span style="--c:var(--rest)">not yet</span></div>')
 
 
 def git(*a, raw=False):
@@ -55,7 +55,7 @@ def track(e, p, l, total):
     if not total:
         return ""
     part = lambda n, c: '<i class="%s" style="width:%.3f%%"></i>' % (c, 100 * n / total) if n else ""
-    return '<div class="track" title="%d byte-exact, %d with the block order forced, %d unproven, of %d">%s%s%s</div>' % (
+    return '<div class="track" title="%d byte-exact, %d with the profile&#39;s choices forced, %d unproven, of %d">%s%s%s</div>' % (
         e, p, l, total, part(e, "e"), part(p, "f"), part(l, "l"))
 
 
@@ -153,14 +153,14 @@ def main():
             '<p class="links"><a href="{r}">Source on GitHub</a> · <a href="{r}#start">How to help</a> · '
             '<a href="{r}/blob/main/AGENTS.md">Guide for contributors</a> · <a href="{r}/pulls">Work in progress</a> · '
             '<a href="https://github.com/NoahBPeterson/c2scope">c2force (forcing the compiler)</a></p>'.format(r=html.escape(REPO)),
-            '<div class="tiles"><div class="card"><b>%d</b>of %s functions done: %d byte-exact, %d with the original\'s block order forced</div><div class="card"><b>%d</b>more wait for proof of their block placement</div>'
+            '<div class="tiles"><div class="card"><b>%d</b>of %s functions done: %d byte-exact, %d with the profile\'s choices forced</div><div class="card"><b>%d</b>more wait for proof of their block placement</div>'
             '<div class="card"><b>%.2f%%</b>of %s bytes</div><div class="card"><b>%d</b>of %s library templates, counted apart</div></div>'
             % (e + p, f"{total:,}", e, p, l, 100 * bytes_done / bytes_all, f"{bytes_all:,}", le, f"{len(lib):,}"),
             "<h2>Over time</h2><div class=\"card\">%s<p class=\"soft\">Library templates are included here.</p></div>" % chart(points),
             "<h2>First: register coloring and the other decisions</h2><div class=\"card\">%s%s</div>" % (KEY, table(lead, "group")),
             "<h2>The code that decides what compiled code looks like</h2><div class=\"card\">%s%s</div>" % (KEY, table(groups, "group")),
             "<h2>By what the profile did</h2><p class=\"soft\">The original was built with a recorded profile that we do not have. "
-            "Functions it never ran can match byte for byte; for the others the profile placed the blocks, and such a function counts once it is byte-exact with that placement forced inside the compiler.</p>"
+            "Functions it never ran can match byte for byte; for the others the profile placed the blocks, and such a function counts once it is byte-exact with the profile's choices (block order, registers and the like) forced inside the compiler.</p>"
             "<div class=\"card\">%s%s</div>" % (KEY, table(kinds, "kind"))]
     if credit:
         page.append("<h2>Contributors</h2><div class=\"card\"><table><tr><th>name</th><th class=\"n\">functions</th></tr>%s</table></div>" % "".join(

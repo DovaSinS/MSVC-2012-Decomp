@@ -82,11 +82,17 @@ differ:
 Two functions that pass do the same thing on every input, because they run the same instructions in the same order. So
 this needs no judgement and no prover.
 
-**Not accepted for now: "proven equivalent" in other ways** (other registers, another instruction order). The profile
-does influence those too, through the weights the register allocator gives to blocks, so some functions may never get
-past it. But a prover is a large program to trust, and code in other registers may also simply be the wrong source.
-Such a function stays `open` with a note that says what differs. The question can be reopened when there are enough of
-them to look at.
+**Other forced choices count too** (decided 2026-12-17). The profile also steers registers, spills and instruction
+order, through the weights the register allocator and the scheduler give to blocks. A function that is byte-exact with
+the block order and other c2force lines forced is `forced`, and its marker keeps every line:
+`// @ 0x10153c20 forced 0,3,1,5,7,2/4,6; reg * ecx`. Why that is sound: the forced build is the original, byte for byte,
+so it behaves as the original does; and each of these lines only picks among choices c2 makes itself among equivalent
+code (which free register, which block order, spill or not, which of two independent instructions first, inline or
+not, share a value or not), with c2's own checks still in force. So the stock compiler's code for the same source does the
+same as the forced build, which is to say the source is right. Two kinds change what code does and never count: `fpreg`
+(an x87 value kept on the stack or stored has another precision) and `conv` (another calling convention, which callers
+would have to share). `tools/lib/markers.py` lists the kinds that count. The evidence that each kind keeps behaviour is
+c2scope's tests, which run both versions and compare what they print; it is a test, not a proof.
 
 What is judgement here and not measurement: that the share of exact functions does not depend on who wrote the source;
 that block placement is most of what the profile changed for small functions and inlining most of it for large ones.

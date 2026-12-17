@@ -8,7 +8,8 @@
 
 Passes when every `exact` and `layout` marker is true, no function that had a match on main has fallen back, and at least
 one function is new or has moved up (layout, forced, exact). A `forced` marker says that the function is byte-exact with
-the block order it gives forced inside c2. This program has no patched c2: it checks that the function is `layout`, and
+the block order it gives forced inside c2 (and any other lines it names). This program has no patched c2: it checks that
+the function is `layout` (with other lines: that it builds), and
 lists every new or changed claim for a maintainer, who runs c2scope's tools/prove_layout.py (docs/acceptance.md). A change that only touches comments (notes on open
 functions) needs no new match. --notes-only says that the caller has seen that; --cleanup that a maintainer allowed it.
 """
@@ -63,7 +64,10 @@ def main():
             bad.append("%s: nothing in the build is 0x%08x %s" % (p, va, f.name))
             continue
         verdict, why = check.judge(image, f, code)
-        true[va] = "open" if verdict == "differs" else "forced" if (verdict, state) == ("layout", "forced") else verdict
+        extra = state == "forced" and (markers.forced_parts(_note) or ("", []))[1]
+        # a forced marker with lines besides the block order: no layout check can see it, a maintainer proves it
+        true[va] = ("forced" if (verdict, state) == ("layout", "forced") or (extra and verdict == "differs") else
+                    "open" if verdict == "differs" else verdict)
         if ORDER[true[va]] < ORDER[state]:
             bad.append("%s: 0x%08x %s is marked %s but is not:\n    %s" % (p, va, check.short(f.name), state, "\n    ".join(why[:3])))
         elif ORDER[true[va]] > ORDER[state]:

@@ -144,7 +144,7 @@ def main():
             if not a.quiet:
                 show(image, f, code)
         elif a.record:
-            if not (verdict == "layout" and state == "forced"):       # proven already (tools/ci/gate.py)
+            if not (state == "forced" and verdict != "exact"):        # proven already (tools/ci/gate.py)
                 markers.set_state(os.path.join(ROOT, path), va, verdict)
     return 1 if bad else 0
 
