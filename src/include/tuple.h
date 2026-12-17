@@ -269,6 +269,11 @@ public:
     static void FreeList(Tuple *list);
     static Tuple *FindDstSym(Tuple *t, tagSYM *sym);
     static void Remove(Tuple *t, int n);
+    void UnlinkSrc();
+    void InsertAfterLeaf(Tuple *after, Tuple *leaf);
+    static Tuple *UnlinkSrc(Tuple *instr, Tuple *leaf);
+    static Tuple *InsertAfterLeaf(Tuple *instr, Tuple *after, Tuple *leaf);
+    static void Free(Tuple *t);
 };
 
 // OpenMP symbol: the first word is the type used when making a temporary.
