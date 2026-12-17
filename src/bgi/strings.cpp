@@ -1,0 +1,17 @@
+// String helpers.
+// build: /Oi- ltcg
+#include "bgi.h"
+
+extern "C" int __cdecl memcmp(const void *a, const void *b, unsigned n);
+
+// @ 0x101c6fd0 layout
+int HasVaAListName(tagSYM *sym)
+{
+    tagSYMBOL *s = sym->field_4;
+    if (!s)
+        return 0;
+    char *name = (char *)s->field_4;
+    if (!name)
+        return 0;
+    return memcmp(name, g_10027d18, 9) == 0 || memcmp(name, g_10027d24, 10) == 0;
+}
