@@ -1,0 +1,70 @@
+// Adding and removing call graph edges and their call sites.
+#include "cg.h"
+
+template<class T> T *__fastcall MscListNew(int, T **);
+
+// @ 0x101b6040 exact
+tagCALLGRAPHEDGE *CgAllocCallee(tagCALLGRAPHNODE *callee)
+{
+    tagCALLGRAPHEDGE *edge = MscListNew<tagCALLGRAPHEDGE>((int)callee, &g_103e5f48);
+    edge->callee = callee;
+    return edge;
+}
+
+// @ 0x101b61b0 exact
+void CgRemoveOneCallSite(tagCALLGRAPHCALLSITE *site)
+{
+    site->next = g_103e5f4c;
+    g_103e5f4c = site;
+}
+
+// @ 0x101b6020 open regalloc: the original keeps caller in esi and callee in edi and saves ecx across the pool allocation
+tagCALLGRAPHEDGE *CgAllocCallEdge(tagCALLGRAPHNODE *caller, tagCALLGRAPHNODE *callee)
+{
+    tagCALLGRAPHEDGE *edge = MscListNew<tagCALLGRAPHEDGE>((int)caller, &g_103e5f48);
+    edge->callee = callee;
+    edge->caller = caller;
+    return edge;
+}
+
+// @ 0x101b5f30 open schedule: the compiler emits push esi / mov esi,ecx / push edi; the original pushes esi and edi before copying the arguments
+tagCALLGRAPHEDGE *CgAddCalleeEdge(tagCALLGRAPHEDGE *edge, tagCALLGRAPHNODE *node)
+{
+    tagCALLGRAPHEDGE *existing = CgFindCalleeEdge(node, (tagCALLGRAPHNODE *)edge->callee);
+    if (existing)
+        return existing;
+    edge->calleeNext = node->callees;
+    node->callees = edge;
+    return edge;
+}
+
+// @ 0x101b5fb0 open schedule: the compiler emits push esi / mov esi,ecx / push edi; the original pushes esi and edi before copying the arguments
+tagCALLGRAPHEDGE *CgAddCallerEdge(tagCALLGRAPHEDGE *edge, tagCALLGRAPHNODE *node)
+{
+    tagCALLGRAPHEDGE *existing = CgFindCallerEdge(node, edge->caller);
+    if (existing)
+        return existing;
+    edge->callerNext = node->callers;
+    node->callers = edge;
+    return edge;
+}
+
+// @ 0x101b6130 open schedule: the original tests the call-site head before pushing esi and keeps the loop test at the bottom
+void CgRemoveCallSites(tagCALLGRAPHEDGE *edge)
+{
+    tagCALLGRAPHCALLSITE *site = edge->callSites;
+    while (site) {
+        tagCALLGRAPHCALLSITE *next = site->next;
+        CgRemoveOneCallSite(site);
+        site = next;
+    }
+    edge->callSites = 0;
+}
+
+// @ 0x101b61c0 exact
+void CgRemoveOneCallee(tagCALLGRAPHEDGE *edge)
+{
+    CgRemoveCallSites(edge);
+    edge->calleeNext = g_103e5f48;
+    g_103e5f48 = (tagCALLGRAPHEDGE *)edge;
+}
