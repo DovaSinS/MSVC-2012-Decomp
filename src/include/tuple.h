@@ -47,6 +47,8 @@ public:
     void *field_3c;
     unsigned char field_40[8];
     unsigned short field_48;
+    int field_38;
+    void *field_3c;                                 // a larger vectoriser record (see src/include/vect.h)
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
