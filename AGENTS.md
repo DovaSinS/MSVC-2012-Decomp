@@ -27,11 +27,15 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
    outside `src/`: `--file work/scratch/a.cpp`. `--try` runs the other ways to compile.
 6. **Record.** `--record` writes the result into the marker (`exact` or `layout`).
    A `layout` function can be proven and then counts: see *Forcing* below.
-7. **Before the pull request is marked ready:** `python3 tools/ci/gate.py` must say `PASSED`.
+7. **Bookkeeping.** `python3 tools/manifests.py` writes each directory's `manifest.txt` (byte-exact), `forced.txt`,
+   `nonmatching.txt` (whole bodies, not byte-exact) and `partial.txt` (bodies that are not the whole function yet) from
+   the markers, as spore-decomp keeps them. Never edit them by hand; the gate fails when they are out of date.
+8. **Before the pull request is marked ready:** `python3 tools/ci/gate.py` must say `PASSED`.
 
 **Stuck?** Force the choice that differs (*Forcing* below): it tells you whether that choice is all that is wrong.
 After 10 honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
-word for the cause: `regalloc:`, `schedule:`, `frame:`, `inline:`, `layout:`, `type:` or `other:`. A pull request that
+word for the cause: `regalloc:`, `schedule:`, `frame:`, `inline:`, `layout:`, `type:` or `other:`; or `partial:` when the
+body is not the whole function yet (it then goes to `partial.txt`). A pull request that
 only adds or improves notes is welcome. A pull request that changes code needs at least one new match.
 
 ## Forcing: c2force

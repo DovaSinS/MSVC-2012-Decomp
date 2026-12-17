@@ -13,7 +13,7 @@ a branch cut from an older main would otherwise undo later work in the files it 
 """
 import argparse, os, re, subprocess, sys
 
-ALLOWED = re.compile(r"src/[A-Za-z0-9_./-]+\.(cpp|c|h|hpp|inl)")
+ALLOWED = re.compile(r"src/[A-Za-z0-9_./-]+\.(cpp|c|h|hpp|inl)|src/[A-Za-z0-9_./-]+/(manifest|forced|nonmatching|partial)\.txt")
 
 
 def git(*a, **k):
