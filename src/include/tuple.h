@@ -103,6 +103,8 @@ public:
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static void Remove(Tuple *t, int flag);
     static int GetParameterNumberFromSym(Tuple *t, tagSYM *sym);
+    static unsigned __fastcall IsOpcodeBinary(unsigned op);
+    static Tuple *MakeProbeWithInfo(tagPROBEINFO *info);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
