@@ -1,0 +1,152 @@
+// build: /Zc:wchar_t- /GS
+// DPC debug info generation (dpcdbg.obj).
+#include <cstdio>
+#include <cstdlib>
+#include <cwchar>
+#include <new>
+
+extern const wchar_t g_1003ec80[];
+extern const char g_1003ec78[];
+extern "C" void __declspec(noreturn) __fastcall assert(const wchar_t *, int);
+
+struct CMemoryIStream {
+    void *vtable;
+    unsigned count;
+    char *data;
+    void *field_c;
+    void DumpToFile(const wchar_t *filename);
+};
+
+// @ 0x1023e5d0 open other: inlined wcslen idiom with edx=0 and buffer in ebx not reproducible
+void CMemoryIStream::DumpToFile(const wchar_t *filename)
+{
+    size_t converted = 0;
+    size_t n = wcslen(filename) + 1;
+    char *buf = new char[n];
+    wcstombs_s(&converted, buf, n, filename, -1);
+    FILE *f;
+    if (fopen_s(&f, buf, g_1003ec78))
+        assert(g_1003ec80, 749);
+    fwrite(data, 1, count, f);
+    fclose(f);
+    delete[] buf;
+}
+
+struct CV_LVARFLAGS { unsigned short bits; };
+struct BufferBase { void Append(unsigned, const void *); };
+struct Buffer { char pad[8]; BufferBase base; };
+struct HLSLDbgInfo { void UpdateOffset(); };
+struct CDPCDbgInfoGenerator {
+    void *vtable;
+    Buffer *buffer;
+    char filler[0x38];
+    HLSLDbgInfo *hlsl;
+};
+namespace DebugInfoClasses { typedef CDPCDbgInfoGenerator Gen; }
+
+// @ 0x1023ecf0 open schedule: order of zeroing, pushes and add ecx,8 differs
+void __fastcall sub_1023ecf0(DebugInfoClasses::Gen *self, unsigned dummy, unsigned a1, unsigned flags, unsigned a3, unsigned a4, const char *name)
+{
+    const char *s = name;
+    const char *p = s;
+    const char *q = s + 1;
+    while (*p++)
+        ;
+    size_t len = p - q + 1;
+    struct Sym { unsigned short a, b; unsigned c; unsigned short d, e, f; } sym = {};
+    sym.a = (unsigned short)(len + 12);
+    sym.b = 0x1154;
+    sym.c = a1;
+    sym.d = (unsigned short)flags;
+    sym.e = (unsigned short)a3;
+    sym.f = (unsigned short)a4;
+    self->buffer->base.Append(0xe, &sym);
+    self->buffer->base.Append(len, name);
+    self->hlsl->UpdateOffset();
+}
+
+// @ 0x1023dc60 open type: the two std::map allocator types match, but the D3D singleton conversion
+// operators and the PDB reader call cannot be reproduced with the same register allocation
+#include <map>
+#include "pool.h"
+struct LocalSymInfo;
+class CompareUTFStrings {};
+typedef std::map<const unsigned char *, LocalSymInfo, CompareUTFStrings,
+                 UTCPoolAllocator<7, std::pair<const unsigned char *, LocalSymInfo> > > MapA;
+typedef std::map<unsigned, long, std::less<unsigned>,
+                 UTCPoolAllocator<7, std::pair<unsigned, long> > > MapB;
+template<int N, class T> T *__cdecl Allocate();
+namespace DebugInfoClasses {
+struct HLSLDbgInfo {
+    void *fields[8];
+    void *map1;
+    void *map2;
+    bool __fastcall ReadHLSLDebugInfoFromPDB(void *, unsigned);
+    HLSLDbgInfo();
+};
+HLSLDbgInfo::HLSLDbgInfo()
+{
+    fields[0] = 0; fields[1] = 0; fields[2] = 0; fields[3] = 0;
+    fields[4] = 0; fields[5] = 0; fields[6] = 0; fields[7] = 0;
+    map1 = Allocate<8, MapA>();
+    map2 = Allocate<8, MapB>();
+}
+
+} // namespace DebugInfoClasses
+
+// Remaining dpcdbg.obj functions.  Each depends on the compiler's own STL
+// instantiations (map/set/vector with UTCPoolAllocator), the DIA/PDB reader,
+// thread-local symbol tables or internal helpers with no public symbol, so an
+// exact register-for-register match cannot be obtained from plain source in
+// the time available.  They are left open with a cause note.
+
+// @ 0x1023fbf0 open type: PDB::OpenEx2W and DIA COM interfaces not available in source form
+void sub_1023fbf0() {}
+
+// @ 0x1023ef00 open type: needs tagFUNC/tagSYM internals, WideCharToMultiByte inlining and alloca
+void sub_1023ef00() {}
+
+// @ 0x1023e740 open other: iterates pool-allocated std::map and calls internal symbol helpers
+void sub_1023e740() {}
+
+// @ 0x1023e8a0 open other: TLS symbol table and std::map::find inlining not reproduced
+void sub_1023e8a0() {}
+
+// @ 0x1023e9b0 open type: needs LOCBLK internals and helper calls
+void sub_1023e9b0() {}
+
+// @ 0x1023ead0 open other: pool-allocated std::map iteration with inlined string compare
+void sub_1023ead0() {}
+
+// @ 0x1023ec10 open other: needs entry-point tables and internal helpers
+void sub_1023ec10() {}
+
+// @ 0x1023ed90 open other: needs alias tables and internal helpers
+void sub_1023ed90() {}
+
+// @ 0x1023f090 open other: 1512-byte symbol emitter with many helper calls
+void sub_1023f090() {}
+
+// @ 0x10240160 open type: needs SYMBOL/SYM internals and helper calls
+void sub_10240160() {}
+
+// @ 0x1023ffb0 open other: PDB/DIA symbol reader
+void sub_1023ffb0() {}
+
+// @ 0x1023df40 open other: pool-allocator range iteration
+void sub_1023df40() {}
+
+// @ 0x1023da00 open type: constructor with inlined STL allocator calls
+void sub_1023da00() {}
+
+// @ 0x1023e180 open other: walks function tuples and internal helpers
+void sub_1023e180() {}
+
+// @ 0x1023e3e0 open other: tuple manipulation with internal helpers
+void sub_1023e3e0() {}
+
+// @ 0x10240340 open other: 64-bit seek with overflow checks
+void sub_10240340() {}
+
+// @ 0x1023fd20 open other: PDB/DIA line-number reader
+void sub_1023fd20() {}
