@@ -57,6 +57,8 @@ public:
     int field_4c;
     int field_50;
     int field_54;
+    int field_38;
+    int field_3c;
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
@@ -108,4 +110,9 @@ public:
     static int CmpLeafs(Tuple *a, Tuple *b);
     static int ListUsesReg(Tuple *t, struct tagSYM *);
 
+    static Tuple *FindUse(Tuple *t, Tuple **out);
+    static void Unlink(Tuple *t);
+    static Tuple *GetListTail(Tuple *t);
+    static int HasBranchLabel(Tuple *t);
+    static bool LeafListsAreEquivalent(Tuple *a, Tuple *b);
 };
