@@ -49,6 +49,8 @@ public:
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
     static Tuple *FindNextInstrSegment(Tuple *t);
     static void InsertBefore(Tuple *where, Tuple *t);
+    static Tuple *__fastcall MakeTmpUnary(unsigned long, TupleType, Tuple *, void (__fastcall *)(Tuple *, Tuple *), Tuple *);
+    static Tuple *__fastcall MakeCodeAddr(unsigned long, tagSYMBOL *);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
 };
