@@ -26,7 +26,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.bar{width:34%;mi
 svg text{fill:var(--soft);font-size:12px}a{color:inherit}details summary{cursor:pointer;margin:8px 0}
 """
 KEY = ('<div class="key"><span style="--c:var(--exact)">byte-exact</span><span style="--c:var(--layout)">exact but for '
-       'block placement</span><span style="--c:var(--rest)">not yet</span></div>')
+       'block placement: not proven, not counted</span><span style="--c:var(--rest)">not yet</span></div>')
 
 
 def git(*a, raw=False):
@@ -59,10 +59,10 @@ def track(e, l, total):
 
 
 def table(rows, first):
-    out = '<table><tr><th>%s</th><th class="n">functions</th><th class="n">exact</th><th class="n">layout</th><th></th><th class="n">bytes done</th></tr>' % first
+    out = '<table><tr><th>%s</th><th class="n">functions</th><th class="n">exact</th><th class="n">layout, unproven</th><th></th><th class="n">bytes done</th></tr>' % first
     for name, fs, done in rows:
         e, l = (sum(1 for f in fs if done.get(f.va) == s) for s in ("exact", "layout"))
-        b, t = sum(f.total for f in fs if f.va in done), sum(f.total for f in fs)
+        b, t = sum(f.total for f in fs if done.get(f.va) == "exact"), sum(f.total for f in fs)
         out += '<tr><td>%s</td><td class="n">%d</td><td class="n">%d</td><td class="n">%d</td><td class="bar">%s</td><td class="n">%.2f%%</td></tr>' % (
             html.escape(name), len(fs), e, l, track(e, l, len(fs)), 100 * b / t if t else 0)
     return out + "</table>"
@@ -79,12 +79,12 @@ def chart(points):
     s = '<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="Functions done over time">' % (W, H)
     for v in sorted({0, top // 2, top}):
         s += '<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="var(--line)"/><text x="%d" y="%.1f" text-anchor="end">%d</text>' % (L, W - R, y(v), y(v), L - 6, y(v) + 4, v)
-    for name, color, f in (("all done", "var(--ink)", lambda p: p[1] + p[2]), ("byte-exact", "var(--exact)", lambda p: p[1])):
+    for name, color, f in (("with unproven", "var(--layout)", lambda p: p[1] + p[2]), ("byte-exact", "var(--exact)", lambda p: p[1])):
         s += '<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (color, " ".join("%.1f,%.1f" % (x(i), y(f(p))) for i, p in enumerate(points)))
         s += '<text x="%.1f" y="%.1f">%s %d</text>' % (W - R + 8, y(f(points[-1])) + 4, name, f(points[-1]))
     w = (W - L - R) / (len(points) - 1)
     for i, (d, e, l) in enumerate(points):
-        s += '<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="transparent"><title>%s: %d byte-exact, %d layout</title></rect>' % (x(i) - w / 2, T, w, H - T - B, d, e, l)
+        s += '<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="transparent"><title>%s: %d byte-exact, %d layout (unproven)</title></rect>' % (x(i) - w / 2, T, w, H - T - B, d, e, l)
     for i, a in ((0, "start"), (len(points) - 1, "end")):
         s += '<text x="%.1f" y="%d" text-anchor="%s">%s</text>' % (x(i), H - 6, a, points[i][0])
     return s + "</svg>"
@@ -126,11 +126,11 @@ def main():
         if re.fullmatch(r"[0-9a-f]{40}", c) and git("cat-file", "-t", c).strip() == "commit":
             now, was = states(c), states(c + "^")
             credit[(p.get("author") or {}).get("login") or "unknown"] += sum(
-                1 for va, s in now.items() if s != "open" and was.get(va, "open") == "open")
+                1 for va, s in now.items() if s == "exact" and was.get(va) != "exact")
     e, l = (sum(1 for f in own if done.get(f.va) == s) for s in ("exact", "layout"))
     total, bytes_all = len(own), sum(f.total for f in own)
-    bytes_done = sum(f.total for f in own if f.va in done)
-    le = sum(1 for f in lib if f.va in done)
+    bytes_done = sum(f.total for f in own if done.get(f.va) == "exact")
+    le = sum(1 for f in lib if done.get(f.va) == "exact")
     kinds = [("never run while profiled", [f for f in own if not f.trained], done),
              ("run, in one piece", [f for f in own if f.trained and not f.cold], done),
              ("run, rare blocks moved away", [f for f in own if f.cold], done)]
@@ -138,19 +138,19 @@ def main():
             "<title>Visual C++ 2012 back end: decompilation progress</title><style>%s</style><main>" % CSS,
             "<h1>Visual C++ 2012 back end</h1><p class=\"soft\">c2.dll 17.00.61030, the part of the compiler that turns a "
             "program into x64 code, rebuilt function by function from source that compiles to the same machine code.</p>",
-            '<div class="tiles"><div class="card"><b>%d</b>of %s functions done</div><div class="card"><b>%d</b>of those byte-exact</div>'
+            '<div class="tiles"><div class="card"><b>%d</b>of %s functions done</div><div class="card"><b>%d</b>more wait for proof of their block placement</div>'
             '<div class="card"><b>%.2f%%</b>of %s bytes</div><div class="card"><b>%d</b>of %s library templates, counted apart</div></div>'
-            % (e + l, f"{total:,}", e, 100 * bytes_done / bytes_all, f"{bytes_all:,}", le, f"{len(lib):,}"),
+            % (e, f"{total:,}", l, 100 * bytes_done / bytes_all, f"{bytes_all:,}", le, f"{len(lib):,}"),
             "<h2>Over time</h2><div class=\"card\">%s<p class=\"soft\">Library templates are included here.</p></div>" % chart(points),
             "<h2>First: register coloring and the other decisions</h2><div class=\"card\">%s%s</div>" % (KEY, table(lead, "group")),
             "<h2>The code that decides what compiled code looks like</h2><div class=\"card\">%s%s</div>" % (KEY, table(groups, "group")),
             "<h2>By what the profile did</h2><p class=\"soft\">The original was built with a recorded profile that we do not have. "
-            "Functions it never ran can match byte for byte; the others may only match apart from the order of their blocks.</p>"
+            "Functions it never ran can match byte for byte; for the others the profile placed the blocks, and such a function counts once that placement is proven.</p>"
             "<div class=\"card\">%s%s</div>" % (KEY, table(kinds, "kind"))]
     if credit:
         page.append("<h2>Contributors</h2><div class=\"card\"><table><tr><th>name</th><th class=\"n\">functions</th></tr>%s</table></div>" % "".join(
             "<tr><td>%s</td><td class=\"n\">%d</td></tr>" % (html.escape(n), k) for n, k in credit.most_common() if k))
-    rows = sorted(((o, fs, done) for o, fs in by_obj.items()), key=lambda r: (-sum(1 for f in r[1] if f.va in done), -len(r[1])))
+    rows = sorted(((o, fs, done) for o, fs in by_obj.items()), key=lambda r: (-sum(1 for f in r[1] if done.get(f.va) == "exact"), -len(r[1])))
     page.append("<h2>Object files</h2><details><summary>All %d</summary><div class=\"card\">%s</div></details></main></html>" % (len(rows), table(rows, "object file")))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "index.html"), "w", encoding="utf-8") as f:
@@ -158,7 +158,7 @@ def main():
     with open(os.path.join(a.out, "progress.json"), "w") as f:
         json.dump({"functions": total, "exact": e, "layout": l, "bytes": bytes_all, "bytes_done": bytes_done,
                    "library_functions": len(lib), "library_done": le}, f, indent=1)
-    print("%s/index.html: %d of %d functions, %d of %d library templates" % (a.out, e + l, total, le, len(lib)))
+    print("%s/index.html: %d of %d functions, %d of %d library templates" % (a.out, e, total, le, len(lib)))
 
 
 if __name__ == "__main__":

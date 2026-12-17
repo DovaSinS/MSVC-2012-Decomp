@@ -52,8 +52,16 @@ that large functions reach it. The split functions, over half of the code, canno
 
 ## The rule
 
-**exact** and **layout** both count. They are shown separately. A function that can be exact should be: making a layout
-function exact is a contribution of its own.
+Only **exact** counts today. **layout** is recorded and shown next to it, as not proven.
+
+A layout function counts once it is **proven by forcing**: the same source is compiled with the original's block placement
+forced at the point where the compiler decides it, and the result has to be byte-exact. That shows two things the layout
+check alone does not: the compiler really can produce the original from this source, and block placement is the only thing
+that stood in the way. Such a function is shown as a kind of its own, never as plain `exact`, and the forced choices are
+kept with the source so that anybody can repeat it. The 2005 project's `c2force` works this way. The tool for this
+compiler is not written yet (docs/PLAN.md), so the marker for it does not exist yet either.
+
+A pull request may still add layout functions: they are the candidates for the proof.
 
 `layout` is strict, and a program decides it (`layout()` in `tools/lib/compare.py`). It walks both versions from the
 entry together. At every step the two instructions must be the same bytes: same registers, same stack slots, same
@@ -75,5 +83,4 @@ Such a function stays `open` with a note that says what differs. The question ca
 them to look at.
 
 What is judgement here and not measurement: that the share of exact functions does not depend on who wrote the source;
-that block placement is most of what the profile changed for small functions and inlining most of it for large ones; and
-that readers will accept `layout` as a match.
+that block placement is most of what the profile changed for small functions and inlining most of it for large ones.

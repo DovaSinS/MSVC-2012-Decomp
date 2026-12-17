@@ -42,9 +42,11 @@ python3 tools/check.py 0x10160c40      # EXACT, LAYOUT, or the first difference 
 ## What counts
 
 * **exact**: every byte is the original's, and every call, global and thread-local variable is the right one.
-* **layout**: the same instructions with the same operands and the same branches, but the blocks stand in another
-  order. Microsoft built this DLL with a recorded profile, which decided that order for the functions the profile ran.
-  Nobody outside has the profile. [`docs/acceptance.md`](docs/acceptance.md) gives the exact rule and the numbers.
+* **layout, not proven** (does not count yet): the same instructions with the same operands and the same branches, but
+  the blocks stand in another order. Microsoft built this DLL with a recorded profile, which decided that order for the functions the profile ran.
+  Nobody outside has the profile. It counts once it is proven: with the original's block placement forced inside the
+  compiler, and nothing else changed, the build has to come out byte for byte. The tool for that is not written yet.
+  [`docs/acceptance.md`](docs/acceptance.md) gives the exact rule and the numbers.
 
 ## Licence
 

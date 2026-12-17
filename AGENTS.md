@@ -72,5 +72,5 @@ does better when its callees are in the same file.
 ## What the check does
 
 `.github/workflows/match.yml` runs main's tools on the source files of the pull request: no forbidden constructs,
-everything compiles, every `exact` and `layout` marker is true, nothing that matched is lost, and something is new. The
-code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.
+everything compiles, every `exact` and `layout` marker is true, nothing that matched is lost, and something is new. A `layout` function
+can be merged but does not count as done until its block placement is proven (`docs/acceptance.md`). The code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.

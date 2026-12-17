@@ -81,7 +81,7 @@ def one(what):
     print("size        %d bytes%s" % (f.total, " (%d of them in the cold area)" % (f.total - f.size) if f.cold else ""))
     print("profile     " + {"never run": "never run while the compiler was profiled: compiled for size, so a byte-exact match is likely with the right source",
                             "run": "run while the compiler was profiled: the order of its blocks may follow the profile",
-                            "split": "run while the compiler was profiled, and its rare blocks were moved away: it can only count as `layout`"}[kind(f)])
+                            "split": "run while the compiler was profiled, and its rare blocks were moved away: it needs its block placement proven (docs/acceptance.md)"}[kind(f)])
     if f.older:
         print("also in     the %s compiler, by name" % " and ".join(f.older))
     m = markers.read()[0].get(f.va)
