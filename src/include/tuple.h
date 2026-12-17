@@ -70,6 +70,7 @@ public:
 
     static Tuple *MakeTmpVar(TupleType type);
     static Tuple *FindNext(Tuple *t, unsigned char kind);
+    static void Remove(Tuple *t, int flag);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
