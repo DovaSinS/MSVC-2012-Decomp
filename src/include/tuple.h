@@ -45,6 +45,7 @@ public:
     Tuple *dst;
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
+    static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
     static Tuple *FindNextInstrSegment(Tuple *t);
