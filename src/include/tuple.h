@@ -51,4 +51,19 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+
+    // More static lookups used by the profile-guided passes.
+    static Tuple *FindPrevInstr(Tuple *);
+    static Tuple *FindNext(Tuple *, unsigned char);
+    static Tuple *FindNextInstr(Tuple *);
+    static Tuple *FindPrevInstrBB(Tuple *);
+    static Tuple *FindNextInstrBB(Tuple *);
+    static Tuple *FindNextLabelOrInstrBB(Tuple *);
+    static Tuple *FindNextLabelOrInstr(Tuple *);
+    static Tuple *FindNextOpcodeBB(Tuple *, unsigned long);
+    static void Unlink(Tuple *);
+    static void Free(Tuple *);
+    static void Remove(Tuple *, int);
+    static tagBLOCK *FindBlock(Tuple *);
+    static tagSYMBOL *GetCallFeSym(Tuple *);
 };
