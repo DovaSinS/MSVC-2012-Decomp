@@ -51,4 +51,9 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    void UnlinkSrc();
+    void InsertAfterLeaf(Tuple *after, Tuple *leaf);
+    static Tuple *UnlinkSrc(Tuple *instr, Tuple *leaf);
+    static Tuple *InsertAfterLeaf(Tuple *instr, Tuple *after, Tuple *leaf);
+    static void Free(Tuple *t);
 };
