@@ -5,6 +5,10 @@ struct tagSYM;
 struct tagSYMBOL;
 struct tagBLOCK;
 struct tagFUNC;
+struct tagTRYINFO {
+    char pad[0xac];
+    int field_ac;
+};
 
 // Tuple::kind
 enum {
@@ -21,7 +25,10 @@ class TupleType {
 public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
+    static bool __fastcall EquivType(const TupleType &a, const TupleType &b);
 };
+
+extern TupleType *g_103f9834;                       // the empty-class type
 
 class Tuple {
 public:
@@ -38,12 +45,19 @@ public:
     tagBLOCK *block;
     unsigned short line;
     unsigned short field_22;
-    int field_24;
-    int field_28;
+    tagSYM *field_24;
+    tagTRYINFO *field_28;
     int field_2c;
     Tuple *src;
     Tuple *dst;
+    // Appended fields, used by the warning and SEH passes.
+    int field_38;
+    int field_3c;
+    int field_40;
+    int field_44;
+    unsigned short field_48;
 
+    static Tuple *__fastcall FindPrev(Tuple *list, unsigned char kind);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
