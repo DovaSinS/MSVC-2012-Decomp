@@ -48,7 +48,9 @@ That is why open functions with a good note stay in the tree.
   about 100 functions of `pgodb110.dll` (delay-loaded, named in its import table: `PogoDbReadCallGraphNode`,
   `PogoDbReadFlowGraph`, `PogoDbReadSimpleProbeEx` ...). That DLL is not in the free package. A small stand-in of our own
   that answers with counts from a text file could make the compiler choose block order, inlining and size or speed the
-  way the original did: exact builds from source plus a short file of counts. Untested. It would also settle what the
+  way the original did: exact builds from source plus a short file of counts. Untested,
+  and there is an obstacle: the free edition's linker ignores `/LTCG:PGOPTIMIZE` ("not available in this edition", LNK4256).
+  Getting past an edition check is a question for the maintainers, not something to just do. It would also settle what the
   profile changes in register allocation. Counts must be ones the compiler itself accepts, and such a function would be
   shown as a kind of its own, never as `exact`.
 * Should "proven equivalent" count, once there are enough such functions? (acceptance.md)
