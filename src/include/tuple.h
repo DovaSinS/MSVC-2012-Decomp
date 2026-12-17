@@ -76,6 +76,7 @@ public:
     unsigned short line;
     unsigned short field_22;
     SymInfo *field_24;
+    Tuple *field_24;
     int field_28;
     int field_2c;
     Tuple *src;
@@ -245,6 +246,9 @@ public:
     static Tuple *ChangeToReg(Tuple *t, tagSYM *sym);
     static Tuple *MakeRegSet(tagBV *bv);
     void set_region(tagREGION *region);
+    static void FreeList(Tuple *list);
+    static Tuple *FindDstSym(Tuple *t, tagSYM *sym);
+    static void Remove(Tuple *t, int n);
 };
 
 // OpenMP symbol: the first word is the type used when making a temporary.
