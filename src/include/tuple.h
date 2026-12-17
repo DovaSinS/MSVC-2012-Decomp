@@ -105,6 +105,14 @@ public:
     static int GetParameterNumberFromSym(Tuple *t, tagSYM *sym);
     static unsigned __fastcall IsOpcodeBinary(unsigned op);
     static Tuple *MakeProbeWithInfo(tagPROBEINFO *info);
+    char field_38[0x10];                // up to 0x48
+    unsigned short field_48;
+
+    static Tuple *Volatilize(Tuple *t, int flag);
+    static Tuple *FindUse(Tuple *t, Tuple **uses);
+    static Tuple *FindNext(Tuple *t, unsigned char kind);
+    static Tuple *FindNextInstr(Tuple *t);
+    static void InsertListAfter(Tuple *where, Tuple *list, Tuple *extra);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
