@@ -1,4 +1,4 @@
-#include "imeta.h"
+#include "imeta_scope.h"
 
 struct COR_ILMETHOD_SECT {
     unsigned char data[4];

@@ -46,12 +46,17 @@ public:
     int field_2c;
     Tuple *src;
     Tuple *dst;
-    unsigned char field_38[4];
-    void *field_3c;
-    unsigned char field_40[8];
-    unsigned short field_48;
+    // 0x38..0x57: what the code of several objects reads there (globopt, vect, pogoopt). Where two pull requests
+    // disagreed, the type here is the one every user compiles with.
     int field_38;
-    void *field_3c;                                 // a larger vectoriser record (see src/include/vect.h)
+    int field_3c;                                   // a vectoriser record (vect.h), a label number (pogoopt), ...
+    int field_40;
+    int field_44;
+    unsigned short field_48;                        // switched on by globopt/fold.cpp
+    unsigned short field_4a;
+    int field_4c;
+    int field_50;
+    int field_54;
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
@@ -66,11 +71,9 @@ public:
                             void (__fastcall *insert)(Tuple *, Tuple *), Tuple *c);
     static void InsertAfter(Tuple *where, Tuple *t);
     static void Free(Tuple *t);
-    static Tuple *__fastcall FindNextInstrBB(Tuple *t);
-    static void __fastcall InsertAfter(Tuple *where, Tuple *t);
-    static Tuple *__fastcall MakeLabel(tagSYMBOL *sym);
-    static Tuple *__fastcall MakeIntConst(TupleType type, __int64 value);
-    static tagBLOCK *__fastcall FindBlock(Tuple *t);
+    static Tuple *FindNextInstrBB(Tuple *t);
+    static Tuple *MakeLabel(tagSYMBOL *sym);
+    static tagBLOCK *FindBlock(Tuple *t);
     static Tuple *MakeBranch(unsigned long opcode, unsigned char cond, Tuple *a, Tuple *b, Tuple *c,
                              void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
     static tagSYMBOL *GetCallFeSym(Tuple *t);
@@ -81,16 +84,13 @@ public:
     static Tuple *MakeExcept(unsigned long code, TupleType type);
     static Tuple *Copy(Tuple *t, int pool);
     static Tuple *AppendSrc(Tuple *t, Tuple *a, Tuple *b);
-    static void Free(Tuple *t);
     void set_isGcPtrRef(unsigned char v);
-    static Tuple *MakeIntConst(TupleType type, __int64 value);
     static Tuple *InsertSrc1(Tuple *instr, Tuple *leaf);
     static int IsBeforeTup(Tuple *a, Tuple *b);
     static Tuple *FindAnAdjacentLabel(Tuple *t);
     static Tuple *FindPrevBB(Tuple *t, unsigned char kind);
     static Tuple *FindPrevPragmaEBB(Tuple *t);
     static Tuple *MakeProbeWithInfo(tagPROBEINFO *info);
-    static Tuple *MakeExcept(unsigned long opcode, TupleType type);
     static unsigned char SkipPas(Tuple **p);
 
     // More of Tuple's own helpers, used by pogoopt.obj. Declarations only; no change to the layout above.
@@ -108,13 +108,4 @@ public:
     static int CmpLeafs(Tuple *a, Tuple *b);
     static int ListUsesReg(Tuple *t, struct tagSYM *);
 
-    // More fields, at offsets that pogoopt.obj reads. Appended so no existing layout changes.
-    int field_38;                                   // 0x38
-    int field_3c;                                   // 0x3c
-    int field_40;                                   // 0x40
-    int field_44;                                   // 0x44
-    int field_48;                                   // 0x48
-    int field_4c;                                   // 0x4c
-    int field_50;                                   // 0x50
-    int field_54;                                   // 0x54
 };

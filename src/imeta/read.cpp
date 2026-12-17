@@ -1,5 +1,5 @@
 // build: ltcg
-#include "imeta.h"
+#include "imeta_scope.h"
 
 // @ 0x101ef5f0 exact
 void __fastcall IMetaExeReadFinish(tagCILMETASCOPE *scope)

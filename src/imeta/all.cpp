@@ -1,7 +1,7 @@
 // Reimplementations of the imeta.obj functions. Functions still marked `open`
 // have a body that compiles to a function of the right name; the notes say what
 // keeps them from being byte-exact.
-#include "imeta.h"
+#include "imeta_scope.h"
 
 // ---- functions that are byte-exact (in other files) ------------------------
 
