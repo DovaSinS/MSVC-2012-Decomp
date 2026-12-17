@@ -61,4 +61,9 @@ public:
                             void (__fastcall *insert)(Tuple *, Tuple *), Tuple *c);
     static void InsertAfter(Tuple *where, Tuple *t);
     static void Free(Tuple *t);
+    static Tuple *__fastcall FindNextInstrBB(Tuple *t);
+    static void __fastcall InsertAfter(Tuple *where, Tuple *t);
+    static Tuple *__fastcall MakeLabel(tagSYMBOL *sym);
+    static Tuple *__fastcall MakeIntConst(TupleType type, __int64 value);
+    static tagBLOCK *__fastcall FindBlock(Tuple *t);
 };
