@@ -1,0 +1,18 @@
+// Expanding intrinsics after instruction selection.
+#include "encode.h"
+
+// @ 0x101c1de0 exact
+void __fastcall EncExpandLateIntrins(tagFUNC *func)
+{
+    tagINSTR *instr = func->inner->list->head;
+    while (instr) {
+        if (instr->opcode == 0x51b) {
+            tls_dcbc = instr->field_20;
+            unsigned short n = instr->field_20;
+            if (n)
+                tls_dcb0 = n + func->field_48;
+            assert(g_1001b240, 0x177d);
+        }
+        instr = instr->next;
+    }
+}
