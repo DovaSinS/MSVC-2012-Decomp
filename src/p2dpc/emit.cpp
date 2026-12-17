@@ -1,0 +1,101 @@
+// DPC/HLSL emitter methods.
+
+struct tagLOOP {
+    tagLOOP *field_0;
+    tagLOOP *field_4;
+};
+
+class Tuple;
+struct ptrInfo;
+
+enum BASE_TYPE_ID_TYPE { BT_VOID = 0 };
+
+class DPCCodeEmitter {
+public:
+    __declspec(noinline) void LoopFastOptCheck(tagLOOP *loop);
+    void LoopFastOptCheckNests(tagLOOP *loop);
+    class TextBuffer {
+    public:
+        template <class T> void Append(T s);
+        void NewLine();
+    };
+protected:
+    virtual void dummy();
+    char field_4[0x14];
+    TextBuffer buffer;
+    void GenDefaultPrimType();
+    void GenMemResourceStoreComplete();
+    void GenVar(Tuple *t, int a, int b, int c, int d);
+    void GenVarDecl(Tuple *t, int n);
+    template <int T> void GenMemoryOp(unsigned a, ptrInfo const &p, Tuple *t, unsigned b, unsigned c, BASE_TYPE_ID_TYPE d, unsigned e);
+    int GenMemResourceNameToTmp(unsigned a, ptrInfo const &p);
+    template <int T> void GenReadWrite(int tmp, unsigned a, ptrInfo const &p, Tuple *t);
+};
+
+class HLSLEmitter {
+    virtual void dummy();
+    char field_0[0x14];
+    DPCCodeEmitter::TextBuffer buffer;
+    virtual void GenGroupVarStorageClass();
+};
+
+extern char g_10021e68[];
+extern char g_10022030[];
+extern char g_100176cc[];
+extern char g_1002853c[];
+extern char g_1003afdc[];
+
+// @ 0x10235350 open other: the original passes the endl manipulator through a global function pointer and calls operator<< by name, this build uses the DLL-imported std::endl
+void DPCCodeEmitter::TextBuffer::NewLine()
+{
+}
+
+// @ 0x10234c60 exact
+void DPCCodeEmitter::LoopFastOptCheckNests(tagLOOP *loop)
+{
+    for (; loop; loop = loop->field_0) {
+        LoopFastOptCheckNests(loop->field_4);
+        LoopFastOptCheck(loop);
+    }
+}
+
+// @ 0x102303d0 exact
+void HLSLEmitter::GenGroupVarStorageClass()
+{
+    buffer.Append(g_10021e68);
+}
+
+// @ 0x10226bb0 exact
+template <> void DPCCodeEmitter::GenMemoryOp<1>(unsigned a, ptrInfo const &p, Tuple *t, unsigned b, unsigned c, BASE_TYPE_ID_TYPE d, unsigned e)
+{
+    int tmp = GenMemResourceNameToTmp(a, p);
+    GenReadWrite<0>(tmp, a, p, t);
+}
+
+// @ 0x102270f0 open other: the original dispatches the write through a vtable slot, this build calls the GenReadWrite template directly
+template <> void DPCCodeEmitter::GenMemoryOp<3>(unsigned a, ptrInfo const &p, Tuple *t, unsigned b, unsigned c, BASE_TYPE_ID_TYPE d, unsigned e)
+{
+    int tmp = GenMemResourceNameToTmp(a, p);
+    GenReadWrite<1>(tmp, a, p, t);
+}
+
+// @ 0x102337c0 open regalloc: the original saves ecx in the prologue and passes it as the third argument, this build passes esi and omits the save
+void DPCCodeEmitter::GenVarDecl(Tuple *t, int n)
+{
+    GenVar(t, 1, (int)this, n, 0);
+    buffer.Append(g_1003afdc);
+}
+
+// @ 0x1022f710 exact
+void DPCCodeEmitter::GenDefaultPrimType()
+{
+    buffer.Append(g_10022030);
+    buffer.Append(g_100176cc);
+}
+
+// @ 0x102314f0 exact
+void DPCCodeEmitter::GenMemResourceStoreComplete()
+{
+    buffer.Append(g_1002853c);
+    buffer.Append(g_1003afdc);
+}
