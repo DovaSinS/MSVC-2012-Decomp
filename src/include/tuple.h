@@ -38,7 +38,7 @@ public:
     tagBLOCK *block;
     unsigned short line;
     unsigned short field_22;
-    int field_24;
+    Tuple *field_24;
     int field_28;
     int field_2c;
     Tuple *src;
@@ -51,4 +51,7 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static void FreeList(Tuple *list);
+    static Tuple *FindDstSym(Tuple *t, tagSYM *sym);
+    static void Remove(Tuple *t, int n);
 };
