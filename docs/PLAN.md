@@ -44,8 +44,13 @@ That is why open functions with a good note stay in the tree.
 
 ## Open questions
 
-* Can a profile be made up? The linker looks for `pgodb110.dll`, which is in the paid editions only. With it, invented
-  counts might put the blocks where Microsoft's did.
+* Can a profile be made up? The public `c2.dll` still has all the profile-guided code, and reads the profile only through
+  about 100 functions of `pgodb110.dll` (delay-loaded, named in its import table: `PogoDbReadCallGraphNode`,
+  `PogoDbReadFlowGraph`, `PogoDbReadSimpleProbeEx` ...). That DLL is not in the free package. A small stand-in of our own
+  that answers with counts from a text file could make the compiler choose block order, inlining and size or speed the
+  way the original did: exact builds from source plus a short file of counts. Untested. It would also settle what the
+  profile changes in register allocation. Counts must be ones the compiler itself accepts, and such a function would be
+  shown as a kind of its own, never as `exact`.
 * Should "proven equivalent" count, once there are enough such functions? (acceptance.md)
 * Functions that are never run in training: does every one come out exact from the right source? All that were right so
   far did, but none of those was longer than 284 bytes.
