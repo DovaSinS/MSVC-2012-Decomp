@@ -71,6 +71,10 @@ jobs:
         env:
           C2SCOPE: c28b63b8a8e0cf0d344185b57dea6c902c832bee
           ALL: ${{ inputs.all_forced }}
+          # the prefix tools/setup.py prepared; without the overrides a new prefix waits on wine's Mono and Gecko installers
+          VS8_PREFIX: ${{ github.workspace }}/work/wineprefix
+          WINEDEBUG: -all
+          WINEDLLOVERRIDES: mscoree,mshtml=
         run: |
           if [ "$ALL" = true ]; then python3 tools/ci/forced_claims.py --all; else python3 tools/ci/forced_claims.py "$RUNNER_TEMP/base.json"; fi > "$RUNNER_TEMP/claims.txt"
           if [ ! -s "$RUNNER_TEMP/claims.txt" ]; then echo "no new forced markers"; exit 0; fi
