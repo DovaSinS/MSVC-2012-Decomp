@@ -10,7 +10,8 @@ Passes when every `exact` and `layout` marker is true, no function that had a ma
 one function is new or has moved up (layout, forced, exact). A `forced` marker says that the function is byte-exact with
 the block order it gives forced inside c2 (and any other lines it names). This program has no patched c2: it checks that
 the function is `layout` (with other lines: that it builds), and
-lists every new or changed claim for a maintainer, who runs c2scope's tools/prove_layout.py (docs/acceptance.md). A change that only touches comments (notes on open
+fails on every new or changed claim until a maintainer has run c2scope's tools/prove_layout.py on it and says so with
+--forced-proven (the label forced-proven; docs/acceptance.md). A change that only touches comments (notes on open
 functions) needs no new match. --notes-only says that the caller has seen that; --cleanup that a maintainer allowed it.
 """
 import argparse, json, os, sys
@@ -30,6 +31,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--notes-only", action="store_true")
     ap.add_argument("--cleanup", action="store_true")
+    ap.add_argument("--forced-proven", action="store_true",
+                    help="a maintainer ran prove_layout.py on the new forced claims (label forced-proven)")
     ap.add_argument("--summary", help="append a table in Markdown to this file")
     a = ap.parse_args()
     marks, bad = markers.read()
@@ -83,13 +86,17 @@ def main():
                 bad.append("0x%08x was %s on main and is %s here" % (va, was, now if va in marks else "gone"))
         new = [va for va, m in marks.items() if ORDER[m[0]] and not ORDER[base.get(va, "open")] and ORDER[true.get(va, "open")] >= ORDER[m[0]]]
         better = [va for va, m in marks.items() if m[0] == true.get(va) and ORDER[base.get(va, "open")] and ORDER[m[0]] > ORDER[base[va]]]
+        if claims and not a.forced_proven:
+            bad.append("new or changed forced markers, which this check cannot prove: %s. A maintainer runs c2scope's "
+                       "tools/prove_layout.py on them and sets the label forced-proven" % " ".join("0x%08x" % va for va in claims))
         if not (new or better or a.notes_only or a.cleanup):
             bad.append("no function is new here: a pull request needs at least one new match, or has to change only comments")
     n = lambda s: sum(1 for m in marks.values() if m[0] == s)
     print("%d exact, %d forced, %d layout, %d open; new here: %d, moved up: %d" % (
         n("exact"), n("forced"), n("layout"), n("open"), len(new), len(better)))
     if claims:
-        print("not checked here, for a maintainer: prove_layout.py " + " ".join("0x%08x" % va for va in claims))
+        print(("proven by a maintainer (forced-proven): " if a.forced_proven else "not checked here, for a maintainer: prove_layout.py ")
+              + " ".join("0x%08x" % va for va in claims))
     if a.summary:
         with open(a.summary, "a") as s:
             s.write("## %s\n\n" % ("Not yet" if bad else "Passed"))

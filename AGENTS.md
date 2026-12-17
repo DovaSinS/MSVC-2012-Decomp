@@ -76,8 +76,8 @@ uv run tools/prove_layout.py 0x10153c20 --force layout:0,3,1,5,7,2/4,6 --force '
 
 It reads the block order off the original, forces it, and asks this project's own check whether the result is
 byte-exact. The numbers in the marker are our blocks in the original's order; after a slash, the ones in the cold area.
-The pull-request check cannot repeat this (it has no patched compiler). It lists new `forced` markers, and a maintainer runs
-the command on them before merging. Functions with rare blocks moved away work too: the comparison joins the cold piece.
+The pull-request check cannot repeat this (it has no patched compiler). It fails on new or changed `forced` markers until a
+maintainer has run the command on them and set the label `forced-proven`. Functions with rare blocks moved away work too: the comparison joins the cold piece.
 A marker may carry other c2force lines after the order (`forced 0,3,1,5,7,2/4,6; reg * ecx`): registers, spills,
 instruction order, inlining and the other choices the profile steers count; `fpreg` and `conv` do not
 (`docs/acceptance.md`). Files with `// build: ltcg` work the same way: the forcing happens in the traced link.
@@ -169,4 +169,4 @@ does better when its callees are in the same file.
 `.github/workflows/match.yml` runs main's tools on the source files of the pull request: no forbidden constructs,
 everything compiles, every `exact` and `layout` marker is true, nothing that matched is lost, and something is new. A
 `layout` function can be merged but does not count as done until its block placement is proven, which makes it `forced`
-(`docs/acceptance.md`); new `forced` markers are listed for a maintainer to prove. The code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.
+(`docs/acceptance.md`); new `forced` markers fail the check until a maintainer has proven them (label `forced-proven`). The code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.

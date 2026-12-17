@@ -18,7 +18,7 @@ from target import ROOT
 
 WORDS = [(re.compile(r"\b(__?asm|__?emit)\b|\b__declspec\s*\(\s*naked\s*\)|\bnaked\b"), "inline assembly"),
          (re.compile(r"\bgoto\b"), "goto"),
-         (re.compile(r"(#\s*pragma|__pragma\s*\()\s*(code_seg|section|alloc_text)\b|\b__declspec\s*\(\s*(allocate|code_seg)\b"),
+         (re.compile(r"(#\s*pragma|__pragma\s*\()\s*(code_seg|const_seg|data_seg|bss_seg|section|alloc_text)\b|\b__declspec\s*\(\s*(allocate|code_seg)\b"),
           "placing data or code in a section by hand")]
 DIRECTIVES = re.compile(r"^\s*#\s*(import|using)\b|^\s*#\s*pragma\s+comment\b|__pragma\s*\(\s*comment\b", re.M)
 INCLUDE = re.compile(r'^\s*#\s*include\s*["<]([^">]+)[">]', re.M)

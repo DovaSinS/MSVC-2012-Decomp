@@ -67,8 +67,11 @@ jobs:
         env:
           CLEANUP: ${{ contains(github.event.pull_request.labels.*.name, 'cleanup-approved') }}
           MAINTAINER: ${{ contains(github.event.pull_request.labels.*.name, 'maintainer-change') }}
+          # `forced-proven`: a maintainer ran c2scope's prove_layout.py on the pull request's new forced markers
+          PROVEN: ${{ contains(github.event.pull_request.labels.*.name, 'forced-proven') }}
         run: |
           flags=""
+          if [ "$PROVEN" = true ]; then flags="--forced-proven"; fi
           if [ "$CLEANUP" = true ] || [ "$MAINTAINER" = true ]; then flags="--cleanup"; fi
           if xargs -r -d '\n' python3 tools/ci/source_check.py --only-comments "$BASE" < "$RUNNER_TEMP/changed.txt"; then
             flags="$flags --notes-only"
