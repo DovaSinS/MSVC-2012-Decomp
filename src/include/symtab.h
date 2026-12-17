@@ -1,0 +1,142 @@
+// p2symtab.obj: the symbol table and the front-end symbol map. Offsets read off 17.00.61030.
+#pragma once
+
+struct tagSYMBOL;
+struct tagSYMTAB;
+struct tagMOD;
+struct tagSYMLIST;
+struct tagFUNC {
+    char field_0[0x44];
+    char *name_short;   // 0x44
+};
+struct tagILPDB;
+struct initil;
+
+// An entry of the import alias list pointed at by g_103ea490.
+struct tagIMPORT {
+    tagIMPORT *next;        // 0x00
+    tagSYMBOL *importsym;   // 0x04
+    tagSYMBOL *sym;         // 0x08
+};
+
+enum tagMEMPOOL { MEMPOOL_ZERO = 0 };
+
+struct FESYMMAP {
+    // An entry of the front-end map: a symbol plus its flags byte.
+    struct MapEntry {
+        tagSYMBOL *sym;
+        char field_4[0xc];
+        unsigned char field_10_0 : 1;          // bit 0 of 0x10
+        unsigned char isLocalWpaNoConst : 1;   // bit 1 of 0x10
+        unsigned char field_10_2_7 : 6;
+        char field_11[7];
+    };
+
+    MapEntry **buckets;  // 0x00: hash table of 0x400 pointers to entries
+    // MapEntry::flags is at offset 0x10 of an entry.
+private:
+    MapEntry *GetEntry(tagSYMBOL *sym, bool insert, bool expanding);
+public:
+    int RemoveEntry(tagSYMBOL *sym);
+    void SetIsLocalWpaNoConst(tagSYMBOL *sym, int set);
+    int TransferEntry(tagSYMBOL *sym, unsigned long flags);
+};
+
+// The field of a symbol at +8: its initializer list lives at +0x24 in here.
+struct tagINITINFO {
+    char field_0[0x24];
+    tagSYMLIST *initlist;   // 0x24
+};
+
+struct tagSYMBOL {
+    tagSYMBOL *next;        // 0x00
+    char *name;             // 0x04
+    tagINITINFO *initinfo;  // 0x08
+    char field_c[0x1c];
+    unsigned hash;          // 0x28
+    char field_2c[8];
+    unsigned char field_34;
+    char field_35[6];
+    unsigned long flags_3b; // 0x3b
+    char field_3f[5];
+    void *field_44;
+};
+
+struct tagSYMTAB {
+    tagSYMBOL *buckets[0x400];
+};
+
+struct initil {
+    char field_0[8];
+    initil *next;           // 0x08
+    char field_c[4];
+    unsigned long value;    // 0x10
+};
+
+struct tagMOD {
+    char field_0[0x10];
+    initil *initlist;       // 0x10
+    char field_14[0x380];
+    unsigned char charflags; // 0x394
+    char field_395[3];
+    unsigned char flags_398; // 0x398
+};
+
+struct tagILMAP {
+    char *start;            // 0x00
+    char *cur;              // 0x04
+    int end;                // 0x08
+};
+
+#pragma pack(push, 1)
+struct TagSymbolPacked {
+    char field_0[0x3b];
+    unsigned long flags_3b;
+};
+#pragma pack(pop)
+
+// The compiler's global state at thread offset 0x850.
+struct tagGLOBALSTATE {
+    char field_0[0x2e0];
+    tagILPDB *pdb;          // 0x2e0
+    char field_2e4[0xb0];
+    unsigned char charflags; // 0x394
+    char field_395[3];
+    unsigned char flags_398; // 0x398
+};
+
+// The thread block at offset 8 (used by remove_libentry).
+struct tagTLS8 {
+    char field_0[0x6e4];
+    int field_6e4;
+};
+
+// Calls into p2symtab.obj and friends; the signatures give the public decorated names.
+int SsrRemoveFromGAllocSymList(tagSYMBOL *sym, tagSYMLIST **list);
+tagSYMBOL *get_import_helper(tagSYMBOL *sym, int);
+tagSYMBOL *get_nonimport_helper(tagSYMBOL *sym, int);
+tagSYMBOL *dupsym(tagSYMBOL *sym, tagMEMPOOL pool);
+char *GetMoreIL(tagILPDB *pdb, char *out, unsigned int *end);
+char *cxx_undname_aux(char *name, int, int);
+tagSYMBOL *get_nonimport(tagSYMBOL *sym);
+char *pstrdup(const char *s, tagMEMPOOL pool);
+initil *find_initil(unsigned long key, tagMOD *mod);
+void assert(const unsigned short *expr, int line);
+char *namestring2(tagSYMBOL *sym, unsigned char);
+int UncStrIsUTF8(const char *s);
+
+// The Windows imports used by the name-formatting functions.
+extern "C" {
+    __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned, unsigned, const char *, int, unsigned short *, int);
+    __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned, unsigned, const unsigned short *, int, char *, int, const char *, int *);
+    __declspec(dllimport) char *__stdcall strrchr(const char *, int);
+    __declspec(dllimport) char *__stdcall strchr(const char *, int);
+    __declspec(dllimport) int __stdcall isalnum(int);
+}
+
+extern int g_103e794c;   // BGIEnabled
+extern __declspec(thread) char tls_0[];
+extern __declspec(thread) tagGLOBALSTATE *tls_850;
+extern __declspec(thread) unsigned short tls_3898[0x1020];
+extern __declspec(thread) char tls_2878[0x1020];
+extern __declspec(thread) tagTLS8 tls_8;
