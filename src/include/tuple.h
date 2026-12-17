@@ -21,6 +21,8 @@ class TupleType {
 public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
+    TupleType() {}
+    TupleType(const TupleType &o) : bits(o.bits) {}
 };
 
 class Tuple {
@@ -51,4 +53,5 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static Tuple *__fastcall MakeTmpVar(TupleType t);
 };
