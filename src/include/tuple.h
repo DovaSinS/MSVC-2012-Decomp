@@ -43,6 +43,10 @@ public:
     int field_2c;
     Tuple *src;
     Tuple *dst;
+    unsigned char field_38[4];
+    void *field_3c;
+    unsigned char field_40[8];
+    unsigned short field_48;
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
@@ -51,4 +55,10 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static Tuple *MakeIntConst(TupleType type, __int64 value);
+    static Tuple *UnlinkDst(Tuple *t, Tuple *dst);
+    static Tuple *MakeUnary(unsigned long opcode, TupleType type, Tuple *a, Tuple *b,
+                            void (__fastcall *insert)(Tuple *, Tuple *), Tuple *c);
+    static void InsertAfter(Tuple *where, Tuple *t);
+    static void Free(Tuple *t);
 };
