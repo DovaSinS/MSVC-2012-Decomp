@@ -1,0 +1,22 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10240e50  open  other: 32 KB static data initializer; not attempted
+10248fb0  open  other: 747-byte expansion; requires the original's instruction selection
+10249770  open  other: 620-byte expansion; requires the original's instruction scheduling
+10249cc0  open  other: 390-byte expansion; the build keeps temporaries in different registers
+1024a3c0  open  other: 599-byte expansion; temporary lifetime and register allocation differ
+1024a6f0  open  other: 431-byte expansion; switch lowering and temporaries differ
+1024ae30  open  other: 737-byte expansion; temporaries and register allocation differ
+1024b630  open  other: 955-byte expansion; requires the original's register allocation
+1024bd80  open  other: 992-byte expansion with stack arguments; frame layout differs
+1024c160  open  other: 591-byte expansion with stack arguments; frame layout differs
+1024c400  open  other: 545-byte expansion; conditionals and temporaries differ
+1024ca20  open  other: 1092-byte expansion; requires the original's temporaries and scheduling
+1024ce70  open  other: 1912-byte loop unroller; requires the original's control-flow layout
+1024dad0  open  other: 384-byte expansion; frame layout and helper-call argument interleaving differ
+1024e0a0  open  other: large intrinsic expansion; the build spills ecx/edx in the prologue and sets up the
+1024e660  open  other: 409-byte expansion; TLS base computation and temporaries differ
+1024e800  open  other: 770-byte expansion; requires the original's register allocation
+1024f2a0  open  other: 633-byte expansion; requires the original's register allocation
+1024f5e0  open  other: 502-byte expansion; va_arg lowering needs the original's register allocation
+1024f950  open  other: 430-byte expansion; the build's register assignment differs
+102501e0  open  other: 1843-byte expansion; requires the original's temporaries and scheduling

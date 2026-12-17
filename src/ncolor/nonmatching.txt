@@ -1,0 +1,4 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1009cbb0  open  -
+100c8770  open  regalloc: the original reuses ecx (root) for a length, the build keeps it and takes edi
+101874a0  open  other: the original sets eax to 0 again before the last ret, the build knows it is 0

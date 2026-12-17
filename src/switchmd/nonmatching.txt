@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+102541a0  open  regalloc: cdq byte-fitting idiom and ebx/esi/edi loop registers not reproduced

@@ -1,0 +1,10 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e2a90  open  other: an 821-byte function with many interacting copies, compatibility tests and a
+101e2dd0  open  other: the 0xa case keeps `SbvNextEx` walking until -1 after fixing a conflict, and the
+101e2f20  open  type: the symbol's register number is read through its field_c pointer, not at +0x20;
+101e3040  open  other: a 952-byte function that builds per-register bit vectors with SbvSetBit,
+101e3400  open  other: a 1489-byte function with stack realignment that builds the global
+101e3a70  open  regalloc: the original keeps sym, cls, count and the cursor in esi, ebx, edi and edx across the
+101e3b50  open  other: the build differs in stack-slot assignment and in how the bit-vector loop is
+101e3d40  open  schedule: the original schedules `mov ecx,func` between the last cmp and jne, and keeps the
+101e3e40  open  other: a 598-byte function that rewrites a tuple sequence with MakeTmpVar, MakeReg,

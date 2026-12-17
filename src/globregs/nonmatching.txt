@@ -1,0 +1,3 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101c3a20  open  regalloc: the original keeps the symbol list head in esi and the loop in edi; the build chooses the reverse
+101c3a60  open  regalloc: the build re-zeroes the return and shifts the TLS load past the callee-saved pushes

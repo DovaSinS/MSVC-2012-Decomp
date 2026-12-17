@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+vect/ops.cpp  ?VECT_GetOperationWidth@@YIHPAVTuple@@IH@Z  101eab20

@@ -1,0 +1,30 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101fa890  open  other: 5558-byte MSILBytesToTuples; opcode dispatch tables and many MSIL lowering helpers unknown
+101fbe50  open  other: 629-byte MSILCall; CIL call-site/signature struct layout and ~12 callees unknown
+101fc1a0  open  schedule: the original loads the TupleType early and reserves its stack slot with push/mov, the build pushes it directly
+101fc1d0  open  type: 790-byte MSILCmp; type-arithmetic result struct and conversion helpers unknown
+101fc760  open  schedule: the build hoists the empty-list test ahead of push edi and splits the return path
+101fc9a0  open  other: 1182-byte MSILCreateGlobalVars; module/segment/init struct layouts unknown
+101fd1a0  open  frame: an extra push/pop ecx slot and a push/mov TupleType argument remain around the calls
+101fd200  open  other: 626-byte MSILFixMkRefAny; CIL scope/symbol struct layout and rewrite helpers unknown
+101fd5c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd600  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd640  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd680  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd6c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd700  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd740  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd780  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd7c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fd800  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101fda40  open  regalloc: the original keeps the base in eax and the found index in edx, the build uses edi/eax
+101fdad0  open  -
+101fdc80  open  other: 1608-byte MSILInit; PE/CLI header layouts and Win32 import thunks unknown
+101fe5d0  open  frame: an extra push/pop ecx stack slot remains around the MakeBranch call
+101feac0  open  frame: the original keeps one extra push/pop ecx slot around GenFieldAddress
+101feb60  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
+101ff160  open  other: 577-byte call lowering; CIL scope/callsite struct layout and ~11 callees unknown
+101ff4a0  open  schedule: the original reserves a stack slot with push/mov for the TupleType argument, the build pushes it directly
+101ff580  open  other: the original reserves one stack slot with push ecx/pop ecx around the call, the build does not
+101ffbc0  open  other: 1952-byte MSILReadProc; module/function/local-symbol struct layouts unknown
+102009a0  open  schedule: the build moves scope into esi later and pushes that instead of the incoming ecx

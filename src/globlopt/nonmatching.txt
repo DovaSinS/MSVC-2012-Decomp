@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101c2e60  open  other: the build orders the stack arguments of MakeIntConst and MakeHshBinary differently

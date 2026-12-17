@@ -1,0 +1,3 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e6490  open  other: long chain of FindNextInstr checks not yet reconstructed
+101e65f0  open  other: jump-table switch over twelve parameters; cases not yet reconstructed

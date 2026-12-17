@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+vect_vnf/loops.cpp  ?VNF_IsTriangularLoop@@YI_NPAVTuple@@@Z  101ebb80
+vect_vnf/loops.cpp  ?VNF_RemoveAllDoLoops@@YIXPAUtagFUNC@@@Z  101ebbc0

@@ -1,0 +1,8 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+regasg/assigned.cpp  ?RegAssigned@@YIPAUtagSYM@@KPAU1@@Z  101e3000
+regasg/assigned.cpp  ?RegFindAssignedReg@@YIPAUtagSYM@@PAU1@@Z  101e39e0
+regasg/lists.cpp  ?RegFindInDstList@@YIPAVTuple@@PAUtagSYM@@PAV1@@Z  101e3a30
+regasg/lists.cpp  ?RegFindInSrcList@@YIPAVTuple@@PAUtagSYM@@PAV1@@Z  101e3a50
+regasg/pseudo.cpp  ?RegFindPseudoUse@@YIPAVTuple@@PAUtagSYM@@PAV1@PAPAV1@@Z  101e3b10
+regasg/reset.cpp  ?RegResetRegMap@@YIXPAVTuple@@@Z  101e3ce0
+regasg/uses.cpp  ?RegUsedAgain@@YIHPAVTuple@@@Z  101e40a0

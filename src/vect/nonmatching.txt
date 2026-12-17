@@ -1,0 +1,6 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e88c0  open  other: std::string with UTCPoolAllocator cannot be reproduced with the public headers
+101e8a20  open  other: the original reads the TLS bit vector with the fs:[2c] model, the build with fs:[0]
+101ea8f0  open  other: many nested loops over instruction chains, too large to reproduce byte-exactly here
+101eabe0  open  other: long dependence chain with many register masks and block comparisons
+101eae00  open  other: the original spills two pointers into [ebp-0x18] and [ebp-0x14], the build keeps them in registers

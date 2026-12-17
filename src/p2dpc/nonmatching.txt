@@ -1,0 +1,40 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10226be0  open  other: needs the memory-op helper calls and exact operand order
+10226e90  open  other: needs the memory-op helper calls and exact operand order
+10227120  open  other: needs the memory-op helper calls and exact operand order
+102273f0  open  other: needs the memory-op helper calls and exact operand order
+10227710  open  other: needs the memory-op helper calls and exact operand order
+102279f0  open  other: needs the memory-op helper calls and exact operand order
+10229e90  open  other: constructor copies fields from tagFUNC; helper layout not reconstructed
+1022acc0  open  other: needs the array allocations and the AddressOfPhase1 calls
+1022afd0  open  other: needs the thread-local state and symbol-table walk
+1022b360  open  other: very large pass, needs the whole symbol analysis
+1022c3b0  open  other: needs CFInfo layout and the dominance/tree helper calls
+1022cb00  open  other: needs the tagFUNC field layout and context error checks
+1022d4b0  open  other: large block emitter, needs every statement helper
+1022e290  open  other: needs the buffer-list walk and exact TextBuffer appends
+1022e420  open  other: needs the ptrInfo map and interface-class emission
+1022e820  open  other: needs the interface declarations and string globals
+1022ea50  open  other: long macro-emitting sequence with string globals
+1022f1b0  open  other: needs the array-declaration helper calls and thread-local state
+1022f3e0  open  other: needs UseArray/GenPrimType/GenSymName calls and string globals
+1022f540  open  other: iterates every symbol and calls the declaration helpers
+10230460  open  other: opcode switch with string globals; exact method table not rebuilt
+102306f0  open  other: needs GenInterlockedMethodForInterface and the operand helpers
+10230f40  open  other: needs the math-memory prolog helper calls and opcode tests
+10231730  open  other: large opcode switch with many helper calls
+10231e10  open  other: comparison lowering needs IsTuplePtr and GenVarDecl
+10232850  open  other: walks the symbol table and needs exact callback signatures
+10232a60  open  other: array-use loop needs GenArrayUse and the flag-bit test
+10232c70  open  other: needs the text-buffer appends and operator helpers in order
+10232f80  open  other: needs texture-index helpers and exact Format calls
+10233250  open  other: needs texture-index helpers and exact Format calls
+10233640  open  other: switch on operand kind and format; needs exact Format/Append signatures
+10233860  open  other: needs the double-use helper and the exact format string
+10234c90  open  other: large intrinsic switch with exact opcode constants
+102356d0  open  other: needs the thread-local list walk and symbol flag updates
+10235be0  open  type: the nested TAddrOf* parameter's tag cannot be reproduced by a C++ declaration
+102368b0  open  other: needs FindDefSym and the exact opcode constants
+10236d50  open  other: needs the ID3D10Blob reflection calls and string globals
+10237300  open  other: needs the thread-local symbol flags and their exact offsets
+10237ac0  open  other: needs SymWalkFunction/GetSymHLSLArraySize and exact helpers

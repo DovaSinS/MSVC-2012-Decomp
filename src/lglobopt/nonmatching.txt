@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1021e6e0  open  other: the original is a 1892-byte switch over tuple opcodes; reproducing its block layout byte-for-byte is impractical

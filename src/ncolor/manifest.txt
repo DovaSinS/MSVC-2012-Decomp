@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ncolor/region.cpp  ?NColGetTransferSpillCode@@YIPAUtagNCOLTRANSFERSPILL@@PAU1@I@Z  10222210

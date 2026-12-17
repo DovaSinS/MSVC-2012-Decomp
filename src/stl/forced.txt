@@ -1,0 +1,6 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+stl/tuple_containers.cpp  ?_Grow_to@?$vector@IV?$UTCPoolAllocator@$07I@@@std@@IBEII@Z  100f2740  0,2,3,4,5,1
+stl/tuple_containers.cpp  ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$UTCPoolAllocator@$07D@@@std@@QAEX_NI@Z  101018d0  0,1,4,2/3
+stl/tuple_containers.cpp  ?_Inside@?$basic_string@DU?$char_traits@D@std@@V?$UTCPoolAllocator@$07D@@@std@@QAE_NPBD@Z  10101a80  0,1,3,4,5,7,8,10,11,2,6,9
+stl/tuple_containers.cpp  ?_Inside@?$vector@PAVTuple@@V?$UTCPoolAllocator@$07PAVTuple@@@@@std@@IBE_NPBQAVTuple@@@Z  101665e0  0,3,4,1,2
+stl/tuple_containers.cpp  ?_Buynode0@?$_List_alloc@$0A@U?$_List_base_types@PAVTuple@@V?$UTCPoolAllocator@$0CB@PAVTuple@@@@@std@@@std@@QAEPAU?$_List_node@PAVTuple@@PAX@2@PAU32@0@Z  101a9510  0,2,3,4,5,6,7,1

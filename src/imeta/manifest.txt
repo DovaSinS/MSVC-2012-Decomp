@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+imeta/sections.cpp  ?DataSize@COR_ILMETHOD_SECT@@QBEIXZ  101ee250
+imeta/read.cpp  ?IMetaExeReadFinish@@YIXPAUtagCILMETASCOPE@@@Z  101ef5f0  ltcg

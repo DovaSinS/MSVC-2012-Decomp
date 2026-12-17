@@ -1,0 +1,38 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101d1c90  open  other: not attempted yet
+101d1d30  open  other: not attempted yet
+101d1dd0  open  other: not attempted yet
+101d1e80  open  other: not attempted yet
+101d1f20  open  layout: empty-exit test placed in a cold block instead of inline
+101d1f60  open  layout: loop rotated with duplicated head check
+101d1f80  open  other: not attempted yet
+101d2030  open  layout: loop rotated, loop argument kept in esi
+101d20a0  open  other: not attempted yet
+101d20f0  layout  -
+101d2100  open  other: not attempted yet
+101d2380  open  other: not attempted yet
+101d2530  open  frame: original saves ecx in prologue (extra push/pop pair) though the value is copied to edi
+101d2570  open  regalloc: header kept in ecx here, original keeps it in edx with the counter in ecx
+101d25b0  open  other: not attempted yet
+101d2640  open  other: not attempted yet
+101d26d0  open  other: not attempted yet
+101d2800  open  other: not attempted yet
+101d2bb0  open  other: not attempted yet
+101d2d10  open  layout: compiler places the return-0 blocks out of source order and saves edi
+101d2d50  open  other: not attempted yet
+101d2e70  open  other: not attempted yet
+101d2f30  open  regalloc: counter lives in ecx here, original keeps it in edx; tail test is strength-reduced accordingly
+101d2f60  open  other: not attempted yet
+101d2fa0  open  other: not attempted yet
+101d3160  open  other: not attempted yet
+101d31a0  open  other: not attempted yet
+101d3220  open  other: not attempted yet
+101d3270  open  other: not attempted yet
+101d3370  open  frame: original saves ecx across the call with an extra push/pop pair
+101d33a0  open  other: not attempted yet
+101d3480  open  other: not attempted yet
+101d3980  open  other: not attempted yet
+101d3a20  open  other: not attempted yet
+101d3f30  open  other: not attempted yet
+101d4180  open  other: not attempted yet
+101d4210  open  other: not attempted yet

@@ -1,0 +1,20 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+msil/rva.cpp  ?MSILBranch@@YIXPAVTuple@@0IPAUtagLABELOFFSETLIST@@@Z  101fa400
+msil/helpers.cpp  ?MSILFinish@@YIXPAUtagMOD@@@Z  101fd1e0  ltcg
+msil/argloc.cpp  ?MSILGenArgNum0@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd480
+msil/argloc.cpp  ?MSILGenArgNum1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd490
+msil/argloc.cpp  ?MSILGenArgNum2@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd4a0
+msil/argloc.cpp  ?MSILGenArgNum3@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd4b0
+msil/argloc.cpp  ?MSILGenLocNum0@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd940
+msil/argloc.cpp  ?MSILGenLocNum1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd950
+msil/argloc.cpp  ?MSILGenLocNum2@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd960
+msil/argloc.cpp  ?MSILGenLocNum3@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd970
+msil/helpers.cpp  ?MSILJmpI@@YIPAVTuple@@PAV1@0@Z  101fe5f0  ltcg
+msil/helpers.cpp  ?MSILLoadElemA@@YIPAVTuple@@PAV1@00@Z  101fe8d0  ltcg
+msil/helpers.cpp  ?MSILReadAnnPhi@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffa20  ltcg
+msil/helpers.cpp  ?MSILReadArgNum@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffa50  ltcg
+msil/helpers.cpp  ?MSILReadArgNum_S@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffa70  ltcg
+msil/helpers.cpp  ?MSILReadLocNum@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffb80  ltcg
+msil/helpers.cpp  ?MSILReadLocNum_S@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffba0  ltcg
+msil/helpers.cpp  ?MSILSetCorMethodType@@YIXPAVTuple@@H@Z  102009e0  ltcg
+msil/helpers.cpp  ?MSIL_itoa_Hex@@YIHQADE@Z  102014d0  ltcg
