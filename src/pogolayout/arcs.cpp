@@ -1,0 +1,53 @@
+// The arc pool and the arc/component graph of the profile-guided layout pass.
+#include <string.h>
+#pragma intrinsic(memset)
+#include "pogolayout.h"
+#include "pool.h"
+
+extern tagCOMPARC *g_103fa224;                      // head of the free-arc list
+
+// Take an arc from the free list, or allocate one and clear it.
+// @ 0x10212060 open frame: the original pushes edi at the top and keeps it across the tail; the build pushes later
+template <class T>
+T *__fastcall MscListNew(int, T **freeList)
+{
+    T *p = 0;
+    if (freeList)
+        p = *freeList;
+    if (p) {
+        *freeList = p->next[0];
+        memset(p, 0, sizeof(T));
+    } else {
+        p = (T *)getmem(0x14, 0x20);
+    }
+    return p;
+}
+
+template tagCOMPARC *__fastcall MscListNew<tagCOMPARC>(int, tagCOMPARC **);
+
+// @ 0x10212250 exact
+tagCOMPARC *__fastcall PogoLayoutAllocArc(tagPOGOCOMP *a, tagPOGOCOMP *b, __int64 weight)
+{
+    tagCOMPARC *arc = MscListNew<tagCOMPARC>((int)a, &g_103fa224);
+    arc->comp[0] = a;
+    arc->comp[1] = b;
+    *(int *)&arc->weight_lo = *(int *)&weight;
+    arc->weight_hi = *((int *)&weight + 1);
+    return arc;
+}
+
+// The component of a call-graph node, created on demand.
+// @ 0x10212630 open
+tagPOGOCOMP *__fastcall PogoLayoutGetComponent(tagCALLGRAPHNODE *node)
+{
+    if ((node->flags & 1) || (node->info->field_68 == -1))
+        return 0;
+    tagPOGOCOMP *comp = node->info->comp;
+    if (comp)
+        return comp;
+    comp = (tagPOGOCOMP *)getmem(5, 0x1c);
+    comp->field_0 = (tagPOGOCOMP *)node;
+    node->info->comp = comp;
+    return comp;
+}
+
