@@ -12,7 +12,7 @@ tagNCOLTRANSFERSPILL *NColGetTransferSpillCode(tagNCOLTRANSFERSPILL *list, unsig
 }
 
 // Is the value used anywhere in [first, last]?
-// @ 0x100c6910 layout
+// @ 0x100c6910 forced 0,1,2,3,4,6,5,7
 int NColUsesInWindow(tagNCOLREGION *region, unsigned first, unsigned last)
 {
     for (NCOLUSE *u = region->uses; u; u = u->next) {
@@ -68,7 +68,7 @@ int NColMdGetRegClassIndexFromType(TupleType type)
 extern __declspec(thread) NCOLDDS tls_f6bc;           // the end of the list
 extern __declspec(thread) NCOLDDS *tls_f6cc;          // its first element
 
-// @ 0x1017af60 layout
+// @ 0x1017af60 forced 0,3,4,6,7,1,5,2
 int NColDdsRemaining()
 {
     for (NCOLDDS *d = tls_f6cc; d != &tls_f6bc; d = d->next) {

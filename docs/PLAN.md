@@ -49,7 +49,8 @@ That is why open functions with a good note stay in the tree.
 ## First milestones
 
 1. 100 functions, and the fields of `Tuple`, `tagSYM`, `tagBLOCK`, `tagFUNC` that they use.
-2. The forcing tool for block placement, and the first layout functions proven with it (acceptance.md).
+2. Done: the forcing tool for block placement, and the first nine functions proven with it (acceptance.md). Next: the
+   comparison of functions whose rare blocks are in the cold area.
 3. One large split function (over 500 bytes) proven that way. That tells whether the rule carries to large code.
 4. `NColor`'s main path read from top to bottom: in what order values get registers, and by what priority.
 5. The scheduler's rule for picking the next instruction.

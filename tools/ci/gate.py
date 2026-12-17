@@ -6,8 +6,10 @@
                                                  nothing matched may be lost, and something has to be gained
   python3 tools/ci/gate.py --list FILE           only write the markers of this tree
 
-Passes when every `exact` and `layout` marker is true, no function that was exact or layout on main has fallen back,
-and at least one function is new or has gone from layout to exact. A change that only touches comments (notes on open
+Passes when every `exact` and `layout` marker is true, no function that had a match on main has fallen back, and at least
+one function is new or has moved up (layout, forced, exact). A `forced` marker says that the function is byte-exact with
+the block order it gives forced inside c2. This program has no patched c2: it checks that the function is `layout`, and
+lists every new or changed claim for a maintainer, who runs c2scope's tools/prove_layout.py (docs/acceptance.md). A change that only touches comments (notes on open
 functions) needs no new match. --notes-only says that the caller has seen that; --cleanup that a maintainer allowed it.
 """
 import argparse, json, os, sys
@@ -17,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "lib"), os.path.join(HERE, "..")]
 import build, check, markers, target
 
-ORDER = {"open": 0, "layout": 1, "exact": 2}
+ORDER = {"open": 0, "layout": 1, "forced": 2, "exact": 3}
 
 
 def main():
@@ -32,7 +34,7 @@ def main():
     marks, bad = markers.read()
     if a.list:
         with open(a.list, "w") as f:
-            json.dump({"%08x" % va: m[0] for va, m in marks.items()}, f)
+            json.dump({"%08x" % va: m[0] + (" " + m[1] if m[0] == "forced" else "") for va, m in marks.items()}, f)
         return 0
     image = target.Image()
     files = sorted({m[2] for m in marks.values()})
@@ -61,30 +63,38 @@ def main():
             bad.append("%s: nothing in the build is 0x%08x %s" % (p, va, f.name))
             continue
         verdict, why = check.judge(image, f, code)
-        true[va] = "open" if verdict == "differs" else verdict
+        true[va] = "open" if verdict == "differs" else "forced" if (verdict, state) == ("layout", "forced") else verdict
         if ORDER[true[va]] < ORDER[state]:
             bad.append("%s: 0x%08x %s is marked %s but is not:\n    %s" % (p, va, check.short(f.name), state, "\n    ".join(why[:3])))
         elif ORDER[true[va]] > ORDER[state]:
             print("%s: 0x%08x %s is %s, its marker says %s: run tools/check.py --record" % (p, va, check.short(f.name), true[va], state))
-    new = better = []
+    new = better = claims = []
     if a.base:
-        base = {int(k, 16): v for k, v in json.load(open(a.base)).items()}
+        full = {int(k, 16): v for k, v in json.load(open(a.base)).items()}
+        base = {va: v.split()[0] for va, v in full.items()}
+        claims = [va for va, m in sorted(marks.items()) if m[0] == "forced" and full.get(va) != "forced " + m[1]]
         for va, was in sorted(base.items()):
             now = marks.get(va, ("open",))[0]
             if ORDER[now] < ORDER[was]:
                 bad.append("0x%08x was %s on main and is %s here" % (va, was, now if va in marks else "gone"))
         new = [va for va, m in marks.items() if ORDER[m[0]] and not ORDER[base.get(va, "open")] and ORDER[true.get(va, "open")] >= ORDER[m[0]]]
-        better = [va for va, m in marks.items() if m[0] == "exact" == true.get(va) and base.get(va) == "layout"]
+        better = [va for va, m in marks.items() if m[0] == true.get(va) and ORDER[base.get(va, "open")] and ORDER[m[0]] > ORDER[base[va]]]
         if not (new or better or a.notes_only or a.cleanup):
             bad.append("no function is new here: a pull request needs at least one new match, or has to change only comments")
     n = lambda s: sum(1 for m in marks.values() if m[0] == s)
-    print("%d exact, %d layout, %d open; new here: %d, layout made exact: %d" % (n("exact"), n("layout"), n("open"), len(new), len(better)))
+    print("%d exact, %d forced, %d layout, %d open; new here: %d, moved up: %d" % (
+        n("exact"), n("forced"), n("layout"), n("open"), len(new), len(better)))
+    if claims:
+        print("not checked here, for a maintainer: prove_layout.py " + " ".join("0x%08x" % va for va in claims))
     if a.summary:
         with open(a.summary, "a") as s:
             s.write("## %s\n\n" % ("Not yet" if bad else "Passed"))
             for va in sorted(new + better):
                 f = image.by_va[va]
                 s.write("- `0x%08x` `%s`: %s, %d bytes\n" % (va, check.short(f.name), marks[va][0], f.total))
+            if claims:
+                s.write("\n**Forced block orders, not checked here.** A maintainer runs c2scope's `tools/prove_layout.py %s`\n"
+                        % " ".join("0x%08x" % va for va in claims))
             for b in bad:
                 s.write("\n```\n%s\n```\n" % b.replace("```", "'''")[:2000])
     for b in bad:

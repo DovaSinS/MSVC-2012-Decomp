@@ -1,5 +1,7 @@
 # MSVC-2012-Decomp
 
+[Progress](https://noahbpeterson.github.io/MSVC-2012-Decomp/) | [How to contribute](AGENTS.md) | [Forcing the compiler's choices](AGENTS.md#forcing-c2force)
+
 Rebuilding the back end of Visual C++ 2012 as readable C++ that compiles to the same machine code.
 
 The target is `c2.dll` 17.00.61030, the x64 version (`VC/bin/x86_amd64/c2.dll`): the program that turns what the C++
@@ -44,11 +46,15 @@ python3 tools/check.py 0x10160c40      # EXACT, LAYOUT, or the first difference 
 * **exact**: every byte is the original's, and every call, global and thread-local variable is the right one.
 * **layout, not proven** (does not count yet): the same instructions with the same operands and the same branches, but
   the blocks stand in another order. Microsoft built this DLL with a recorded profile, which decided that order for the functions the profile ran.
-  Nobody outside has the profile. It counts once it is proven: with the original's block placement forced inside the
-  compiler, and nothing else changed, the build has to come out byte for byte. The tool for that is not written yet.
+  Nobody outside has the profile.
+* **forced** (counts, shown apart): such a function, proven. With the original's block placement forced inside the
+  compiler, and nothing else changed, the build comes out byte for byte. The tool is c2scope's `c2force`;
+  [`AGENTS.md`](AGENTS.md) says how to use it.
   [`docs/acceptance.md`](docs/acceptance.md) gives the exact rule and the numbers.
 
 ## Licence
 
 The source and tools here are under the GNU General Public License, version 2 ([`LICENSE`](LICENSE)). Visual C++ is
 Microsoft's; nothing of it is included, and this project has no connection with Microsoft.
+
+Most of the tools and documents here were written by Claude (an AI model) under a person's direction.

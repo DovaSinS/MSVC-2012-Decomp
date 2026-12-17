@@ -52,14 +52,15 @@ that large functions reach it. The split functions, over half of the code, canno
 
 ## The rule
 
-Only **exact** counts today. **layout** is recorded and shown next to it, as not proven.
+**exact** and **forced** count. **layout** is recorded and shown next to them, as not proven.
 
 A layout function counts once it is **proven by forcing**: the same source is compiled with the original's block placement
 forced at the point where the compiler decides it, and the result has to be byte-exact. That shows two things the layout
 check alone does not: the compiler really can produce the original from this source, and block placement is the only thing
 that stood in the way. Such a function is shown as a kind of its own, never as plain `exact`, and the forced choices are
-kept with the source so that anybody can repeat it. The 2005 project's `c2force` works this way. The tool for this
-compiler is not written yet (docs/PLAN.md), so the marker for it does not exist yet either.
+kept with the source so that anybody can repeat it. The tool is
+`tools/prove_layout.py` in c2scope (AGENTS.md, *Forcing*), and the marker is `forced` with the block order. The first nine
+were proven on 2026-12-17: 9 of the 10 layout functions of that day.
 
 A pull request may still add layout functions: they are the candidates for the proof.
 

@@ -26,7 +26,7 @@ void Tuple::ClearLinenumbers(Tuple *first, Tuple *end)
 }
 
 // The operand in front of `leaf` in a list of operands.
-// @ 0x1004cd00 layout
+// @ 0x1004cd00 forced 0,3,1,4,2
 Tuple *Tuple::FindLeafPrev(Tuple *list, Tuple *leaf)
 {
     Tuple *prev = 0;
@@ -58,7 +58,7 @@ Tuple *Tuple::FindPrevLabelOrInstr(Tuple *t)
 }
 
 // The next tuple of the given kind, if the block does not end first.
-// @ 0x10047160 layout
+// @ 0x10047160 forced 0,4,1,2,6,5,3
 Tuple *Tuple::FindNextBB(Tuple *t, unsigned char kind)
 {
     for (t = t->next; t; t = t->next) {

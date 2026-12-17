@@ -1,7 +1,7 @@
 #include "dag.h"
 
 // The edge that makes `node` wait for `on`, if there is one.
-// @ 0x100e4df0 layout
+// @ 0x100e4df0 forced 0,3,1,2,4
 tagDAGEDGE *DagBackwardDep(tagDAGNODE *on, tagDAGNODE *node)
 {
     tagDAGEDGE *e;

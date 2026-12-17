@@ -26,11 +26,102 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
    the original on the left. Look up the difference in [`docs/codegen.md`](docs/codegen.md). Experiments can stay
    outside `src/`: `--file work/scratch/a.cpp`. `--try` runs the other ways to compile.
 6. **Record.** `--record` writes the result into the marker (`exact` or `layout`).
+   A `layout` function can be proven and then counts: see *Forcing* below.
 7. **Before the pull request is marked ready:** `python3 tools/ci/gate.py` must say `PASSED`.
 
-**Stuck?** After six to eight honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
+**Stuck?** Force the choice that differs (*Forcing* below): it tells you whether that choice is all that is wrong.
+After six to eight honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
 word for the cause: `regalloc:`, `schedule:`, `frame:`, `inline:`, `layout:`, `type:` or `other:`. A pull request that
 only adds or improves notes is welcome. A pull request that changes code needs at least one new match.
+
+## Forcing: c2force
+
+The same source can come out differently because the compiler chose another register, stack slot, instruction order or
+block order. `c2force` makes those choices for it: it runs the real 17.00.61030 compiler with a small DLL loaded into
+it, and overrides one decision at the point where `c2.dll` takes it. It never edits the output. Use it
+
+* to **prove a `layout` function**, so that it counts as done;
+* to **find out what is wrong** with an open one: if forcing one register makes it match, the source is right but for
+  whatever decides that register. If forcing does not help, the source itself is wrong. Either is worth a note.
+
+A forced build is evidence, not a match: what you commit is plain source, and `exact` always means the ordinary compiler.
+
+### Where it is
+
+In [c2scope](https://github.com/NoahBPeterson/c2scope), a repository of its own: `tools/c2force.py` (any source file),
+`tools/prove_layout.py` (functions of this project), and the manual,
+[`docs/c2/c2force.md`](https://github.com/NoahBPeterson/c2scope/blob/main/docs/c2/c2force.md), section "cl 17.00 (Visual
+C++ 2012)". Put it next to this repository:
+
+```sh
+git clone https://github.com/NoahBPeterson/c2scope ../c2scope && cd ../c2scope
+uv sync && uv run python setup.py --vs2005 /path/to/vs2005
+uv run tools/c2stage_vs2012.py --x86 ../MSVC-2012-Decomp/work/vc11
+uv run tools/c2build.py setup --c2 17.00-x86
+```
+
+It needs [uv](https://docs.astral.sh/uv/), wine (not on Windows), and **your own Visual Studio 2005 SP1**, whose compiler
+builds the DLL. Without one you can do everything else here: leave the function as `layout` and say so in the pull
+request, and somebody who has it runs the proof. `c2.dll` is a 32-bit program, so `17.00-x86` is the compiler to force
+for this project. (`--c2 17.00` is the one that makes x64 code, for programs built with the DLL we are decompiling.)
+
+### Prove a layout function
+
+```sh
+uv run tools/prove_layout.py                       # every layout and forced function
+uv run tools/prove_layout.py 0x1004cd00 --record   # one; writes `forced 0,3,1,4,2` into its marker when proven
+```
+
+It reads the block order off the original, forces it, and asks this project's own check whether the result is
+byte-exact. The numbers in the marker are our blocks in the original's order; after a slash, the ones in the cold area.
+The pull-request check cannot repeat this (it has no patched compiler). It lists new `forced` markers, and a maintainer runs
+the command on them before merging. Not possible yet: functions with rare blocks moved away, because the comparison cannot
+join the two pieces, and functions that only match with `// build: ltcg`.
+
+### Force anything in one function
+
+```sh
+uv run tools/prove_layout.py 0x100c8770 --force 'reg:*=esi'          # lists every value's name and register
+uv run tools/prove_layout.py 0x100c8770 --force reg:r=eax --force reg:root=ecx
+```
+
+It builds the function with this project's options, says what the compiler did with each line, and compares with the original
+before and after. `--force` can be repeated. Each line ends in one of:
+
+* `applied`; `same`: the compiler had chosen that already;
+* `refused`, with the reason: the choice would give wrong code, or the name does not exist;
+* `not reached`: the compiler never came to that decision, often a wrong name or number.
+
+| what | `--force` | finding names and numbers |
+|---|---|---|
+| block order; cold blocks after `/` | `layout:0,3,1,4,2`, `layout:*/4,7` (`*`: the rest) | `blocks:` |
+| the function for speed or for size | `speed:on`, `speed:off` | |
+| a call inlined or not | `inline:?f@@YAHH@Z=yes`, `...#2=no` (second call) | `inlinelog:` (decorated names) |
+| register of a variable or temporary | `reg:VAR=esi`, `reg:t164=eax` | `reg:*=esi` |
+| spilled, or kept in a register | `spill:VAR`, `unspill:VAR` | `reg:*=esi` |
+| which value gets its register first | `prio:VAR=first`, `last`, or a place | `reg:*=esi` |
+| x87 value on the stack or in memory | `fpreg:VAR=st`, `fpreg:VAR=mem` | |
+| stack slot; two swapped | `slot:VAR=-8`, `sswap:A=B` | a wrong name lists them, if the function has any |
+| order, width of stack slots | `corder:A<B`, `cwidth:VAR=8` | the same |
+| two variables in one slot, or not | `cjoin:A=B`, `csplit:VAR` | the same |
+| instruction order | `order:0:5<3`, `hold:0:5<3` (region 0: node 5 before 3) | no list: count from 0 |
+| operands of an expression swapped | `swap:0` (the first sort) | no list: count from 0 |
+| shared values, copies, merged or moved code | `cse:SITE=off`, `copyprop:`, `ftail:`, `tailmerge:`, `headmerge:`, `crossjump:`, `codemotion:`, `blockmove:` | `flowlog:` prints the sites, such as `L3#2`; `call 0` there means the compiler declined it anyway |
+| an argument nobody reads dropped from the calls | `conv:CALLEE=dead=1` (counted from 0) | |
+| float arguments of the calls in xmm registers | `conv:CALLEE=sse` | |
+
+The first three, with the registers, are what a recorded profile changes. The manual has the rules of each kind.
+
+### With a file of your own
+
+```sh
+uv run tools/c2force.py --c2 17.00-x86 test.cpp --func f --force blocks: -- /O1 /Oy- /GS- /arch:IA32
+uv run tools/c2force.py --c2 17.00-x86 test.cpp --func f --force spill:x --run driver.cpp -- /O1
+```
+
+`--run` links the plain and the forced version with a driver and compares what they print (`-`: the file has its own
+`main`). `--asm-vs FILE` compares with a disassembly, `--write-directives FILE` saves the lines that applied, and
+`--directives FILE` reads them back.
 
 ## How names are checked
 
@@ -72,5 +163,6 @@ does better when its callees are in the same file.
 ## What the check does
 
 `.github/workflows/match.yml` runs main's tools on the source files of the pull request: no forbidden constructs,
-everything compiles, every `exact` and `layout` marker is true, nothing that matched is lost, and something is new. A `layout` function
-can be merged but does not count as done until its block placement is proven (`docs/acceptance.md`). The code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.
+everything compiles, every `exact` and `layout` marker is true, nothing that matched is lost, and something is new. A
+`layout` function can be merged but does not count as done until its block placement is proven, which makes it `forced`
+(`docs/acceptance.md`); new `forced` markers are listed for a maintainer to prove. The code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.
