@@ -51,4 +51,16 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static void Remove(Tuple *t, int flags);
+    static Tuple *MakeSymSimple(tagSYM *sym);
+    static Tuple *MakeTmpUnary(unsigned long opcode, TupleType type, Tuple *leaf,
+                               void(__fastcall *insert)(Tuple *, Tuple *), Tuple *t);
+    static Tuple *UseLeaf(Tuple *t);
+    static Tuple *MakeIntConst(TupleType type, __int64 value);
+    static void InsertAfter(Tuple *where, Tuple *t);
+};
+
+// OpenMP symbol: the first word is the type used when making a temporary.
+struct tagSYM {
+    TupleType type;
 };
