@@ -30,7 +30,7 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
 7. **Before the pull request is marked ready:** `python3 tools/ci/gate.py` must say `PASSED`.
 
 **Stuck?** Force the choice that differs (*Forcing* below): it tells you whether that choice is all that is wrong.
-After six to eight honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
+After 10 honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
 word for the cause: `regalloc:`, `schedule:`, `frame:`, `inline:`, `layout:`, `type:` or `other:`. A pull request that
 only adds or improves notes is welcome. A pull request that changes code needs at least one new match.
 
