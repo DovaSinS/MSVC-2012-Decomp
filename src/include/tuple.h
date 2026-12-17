@@ -5,6 +5,7 @@ struct tagSYM;
 struct tagSYMBOL;
 struct tagBLOCK;
 struct tagFUNC;
+struct tagPROBEINFO;
 
 // Tuple::kind
 enum {
@@ -21,6 +22,8 @@ class TupleType {
 public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
+    TupleType() : bits(0) {}
+    TupleType(const TupleType &other) : bits(other.bits) {}
 };
 
 class Tuple {
@@ -51,4 +54,12 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static Tuple *InsertSrc1(Tuple *instr, Tuple *leaf);
+    static int IsBeforeTup(Tuple *a, Tuple *b);
+    static Tuple *FindAnAdjacentLabel(Tuple *t);
+    static Tuple *FindPrevBB(Tuple *t, unsigned char kind);
+    static Tuple *FindPrevPragmaEBB(Tuple *t);
+    static Tuple *MakeProbeWithInfo(tagPROBEINFO *info);
+    static Tuple *MakeExcept(unsigned long opcode, TupleType type);
+    static unsigned char SkipPas(Tuple **p);
 };
