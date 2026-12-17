@@ -110,7 +110,72 @@ class Code:
                 elif not va <= t < va + len(raw):
                     s, add = im._symbol(t)
                     rel[o] = (20, s); struct.pack_into("<i", b, o, add)
+        main = len(b)
+        lo, hi = self._cold(raw)
+        self.pieces = [(w[2], va - w[0], 0, main)]
+        if lo:
+            craw = im.mem[lo - im.base:hi - im.base]
+            b += craw
+            self.pieces.append((w[2], lo - w[0], main, hi - lo))
+            for r in im.rel[bisect.bisect_left(im.rel, lo):bisect.bisect_left(im.rel, hi)]:
+                t = struct.unpack_from("<I", craw, r - lo)[0]
+                s, add = im._symbol(t)
+                rel[main + r - lo] = (6, s)
+                struct.pack_into("<i", b, main + r - lo, add)
+        # jumps and calls between the two pieces, and from the cold piece out: references to this function's offsets
+        # (the cold piece counted after the main one), or to the symbol they reach, as in an object file
+        for base, at, code in ((0, va, bytes(raw)), (main, lo, bytes(b[main:])) if lo else (0, 0, b"")):
+            for i in MD.disasm(code, at):
+                if i.size < 5 or not (i.bytes[0] in (0xE8, 0xE9) or (i.bytes[0] == 0x0F and 0x80 <= i.bytes[1] <= 0x8F)):
+                    continue
+                t, o = int(i.op_str, 16), base + i.address + i.size - 4 - at
+                if base == 0 and va <= t < va + main:
+                    continue                                 # inside the main piece: a plain displacement
+                if va <= t < va + main or (lo and lo <= t < hi):
+                    rel[o] = (20, self.sym)
+                    struct.pack_into("<i", b, o, t - va if t < va + main else main + t - lo)
+                elif base:
+                    s, add = im._symbol(t)
+                    rel[o] = (20, s); struct.pack_into("<i", b, o, add)
         self._bytes, self._rel = bytes(b), rel
+
+    def _cold(self, raw):
+        """(first, end) of this function's cold piece: code its jumps reach that starts no function of the map, read
+        from there until no path goes on (a jump back, a ret, a call that does not return). (0, 0) without one."""
+        im, va = self.obj, self.va
+        todo = []
+        for i in MD.disasm(raw, va):
+            if i.size >= 5 and (i.bytes[0] == 0xE9 or (i.bytes[0] == 0x0F and 0x80 <= i.bytes[1] <= 0x8F)):
+                t = int(i.op_str, 16)
+                if not va <= t < va + len(raw) and t not in im.names:
+                    todo.append(t)
+        if not todo:
+            return 0, 0
+        seen, lo, hi = set(), min(todo), min(todo)
+        while todo:
+            a = todo.pop()
+            while a not in seen and im._where(a):
+                seen.add(a)
+                i = next(MD.disasm(im.mem[a - im.base:a - im.base + 16], a, 1), None)
+                if not i:
+                    break
+                lo, hi = min(lo, a), max(hi, a + i.size)
+                if i.mnemonic == "ret" or i.mnemonic == "int3":
+                    break
+                if i.mnemonic == "jmp" or i.mnemonic.startswith("j"):
+                    try:
+                        t = int(i.op_str, 16)
+                    except ValueError:
+                        break
+                    if not va <= t < va + len(raw) and t not in im.names:
+                        todo.append(t)
+                    if i.mnemonic == "jmp":
+                        break
+                if i.mnemonic == "call" and i.op_str.startswith("0x") and int(i.op_str, 16) in im.names and \
+                        im.mem[a + i.size - im.base] == 0xCC:
+                    break
+                a += i.size
+        return lo, hi
 
     @property
     def bytes(self):

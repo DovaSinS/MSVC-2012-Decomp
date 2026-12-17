@@ -18,7 +18,7 @@ template class std::basic_string<char, std::char_traits<char>, std::allocator<ch
 // @ 0x100f30a0 exact
 // @ 0x100fab80 exact
 // @ 0x101018a0 exact
-// @ 0x101018d0 layout
+// @ 0x101018d0 forced 0,1,4,2/3
 // @ 0x10101a60 exact
 // @ 0x10101a80 forced 0,1,3,4,5,7,8,10,11,2,6,9
 // @ 0x101665e0 forced 0,3,4,1,2

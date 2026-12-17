@@ -80,7 +80,7 @@ The pull-request check cannot repeat this (it has no patched compiler). It lists
 the command on them before merging. Functions with rare blocks moved away work too: the comparison joins the cold piece.
 A marker may carry other c2force lines after the order (`forced 0,3,1,5,7,2/4,6; reg * ecx`): registers, spills,
 instruction order, inlining and the other choices the profile steers count; `fpreg` and `conv` do not
-(`docs/acceptance.md`). Not possible yet: functions that only match with `// build: ltcg`.
+(`docs/acceptance.md`). Files with `// build: ltcg` work the same way: the forcing happens in the traced link.
 
 ### Force anything in one function
 
