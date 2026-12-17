@@ -63,6 +63,8 @@ public:
     TupleType(const TupleType &other) : bits(other.bits) {}
     void __thiscall Init(TyBaseType, unsigned short, TyFEAlign);
     static bool __fastcall EquivType(const TupleType &a, const TupleType &b);
+    TupleType() {}
+    TupleType(const TupleType &o) : bits(o.bits) {}
 };
 
 extern TupleType *g_103f9834;                       // the empty-class type
@@ -274,6 +276,7 @@ public:
     static Tuple *UnlinkSrc(Tuple *instr, Tuple *leaf);
     static Tuple *InsertAfterLeaf(Tuple *instr, Tuple *after, Tuple *leaf);
     static void Free(Tuple *t);
+    static Tuple *__fastcall MakeTmpVar(TupleType t);
 };
 
 // OpenMP symbol: the first word is the type used when making a temporary.

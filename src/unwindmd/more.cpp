@@ -1,0 +1,97 @@
+// More unwind metadata (unwindmd.obj).
+#include "tuple.h"
+
+struct initil { int x; };
+struct tagFUNC { int x; };
+struct tagFUNCLOC { int field_0; int field_4; int field_8; int field_c; };
+struct tagWRAPRGN { char pad[0x3c]; Tuple *ops[4]; unsigned char count; };
+struct tagSEGDSCR { tagSEGDSCR *field_0; tagSEGDSCR *field_4; char pad[0x40]; unsigned char flags_47; };
+struct Block2 { char pad[0x18]; int field_18; };
+struct Src2 { char pad[0x18]; int field_18; };
+enum INIT_TYPE { IT_0 = 0, IT_12 = 0x12 };
+tagFUNCLOC *__fastcall UWGetFuncLoc(Tuple *t);
+tagSEGDSCR *__fastcall UWGetSegDesc(int seg);
+int __fastcall UWIsSepSeg(tagSEGDSCR *s);
+initil **__fastcall UWEmitLocBeforeFL(initil **out, tagFUNCLOC *loc);
+initil **__fastcall InitCreateSymbolicSubrec(initil **out, tagSEGDSCR *sym, long off, int n, INIT_TYPE type);
+char *__fastcall getmem(unsigned pool, unsigned size);
+int __fastcall UWInsertUnwindOpcode(tagFUNC *func, Tuple *t, tagWRAPRGN *wrap, int a, int b);
+
+// @ 0x102543e0 open
+// schedule: the original stores func to [ebp-4] after setting up edi/esi and
+// tests wrap->count with `cmp byte,0 / jbe`; ours stores it first and tests al.
+void __fastcall UWEmitEarlyUnwind(tagFUNC *func, tagWRAPRGN *wrap, int arg)
+{
+    if (wrap->count > 0) {
+        for (int i = 0; i < (int)wrap->count; i++)
+            UWInsertUnwindOpcode(func, wrap->ops[i], wrap, arg, 1);
+    }
+    wrap->count = 0;
+}
+
+// @ 0x10254430 open
+// regalloc: the original uses push ecx/pop ecx for out and keeps seg in ecx;
+// ours uses ebx/edi and tail-calls UWEmitLocBeforeFL.
+initil **__fastcall UWEmitLocBeforeTuple(initil **out, Tuple *t)
+{
+    initil **result;
+    if (t->flags & 1) {
+        result = UWEmitLocBeforeFL(out, UWGetFuncLoc(t));
+    } else {
+        tagSEGDSCR *seg = UWGetSegDesc(((Block2 *)t->block)->field_18);
+        if (UWIsSepSeg(seg))
+            result = InitCreateSymbolicSubrec(out, seg->field_4, 0, 4, IT_12);
+        else
+            result = InitCreateSymbolicSubrec(out, seg->field_4,
+                ((Src2 *)t->src)->field_18 - ((Src2 *)seg->field_0)->field_18, 4, IT_12);
+    }
+    return result;
+}
+
+// @ 0x10254520 open
+// schedule: the final compare in the original uses `cmp ecx,edx / jne / xor eax,eax / inc eax`;
+// ours uses `sete al`, two bytes shorter.
+int __fastcall UWIsInitialPopRCXTuple(Tuple *a, Tuple *b)
+{
+    if (!(b->flags & 1) ||
+        b->opcode != 0x1d4 ||
+        b->dst->kind != 1 ||
+        !((Tuple *)b->dst->field_28) ||
+        *(unsigned char *)&((Tuple *)b->dst->field_28)->opcode != 1 ||
+        *(int *)((char *)((Tuple *)b->dst->field_28) + 0x20) != 2)
+        return 0;
+    while (!(a->flags & 1))
+        a = a->next;
+    while (a != b)
+        return 0;
+    return 1;
+}
+
+struct tagUWLIST { int field_0; unsigned char field_4; unsigned char field_5; char pad[6]; tagUWLIST *field_c; };
+
+// @ 0x10254240 open
+// other: 413 bytes; builds the epilogue unwind-op list by walking tuples and
+// calling UWGetNextEpilogStart, UWIsInitialPopRCXTuple and UWMakeEpilogUnwindOp.
+// Matching the full control flow needs the tuple/segment layouts and is beyond
+// the tries budget; this stub only sets the three output parameters.
+tagUWLIST *__fastcall UWBuildEpilogUnwindOpList(tagFUNC *f, tagWRAPRGN *w,
+                                                unsigned int &a, int &b, int &c)
+{
+    a = 0x7fffffff;
+    b = 0;
+    c = 1;
+    return 0;
+}
+
+// @ 0x10254570 open
+// frame: the original has an empty push ecx/pop ecx frame (no [ebp-4] access).
+// Any local we add either disappears or emits a store and a `leave`.
+tagUWLIST *__fastcall UWMakeEpilogUnwindOp(tagUWLIST *prev, unsigned char b, unsigned char a)
+{
+    tagUWLIST *op = (tagUWLIST *)getmem(0, 16);
+    op->field_0 = 1;
+    op->field_4 = b;
+    op->field_5 = (unsigned char)((a << 4) | 6);
+    op->field_c = prev;
+    return op;
+}
