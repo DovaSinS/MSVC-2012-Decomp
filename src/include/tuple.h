@@ -5,6 +5,8 @@ struct tagSYM;
 struct tagSYMBOL;
 struct tagBLOCK;
 struct tagFUNC;
+struct tagBV;
+struct tagMEMPOOL;
 
 // Tuple::kind
 enum {
@@ -51,4 +53,42 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+
+    // Declaration helpers (used by the C++ intrinsics lowering code).
+    static Tuple *__fastcall MakeUnary(const TupleType ty, Tuple *a, Tuple *b,
+        void (__fastcall *cb)(Tuple*, Tuple*), Tuple *c);
+    static Tuple *__fastcall MakeUnaryNoDst(const TupleType ty, Tuple *a, Tuple *b,
+        void (__fastcall *cb)(Tuple*, Tuple*), Tuple *c);
+    static Tuple *__fastcall MakeTmpUnary(const TupleType ty, Tuple *a,
+        void (__fastcall *cb)(Tuple*, Tuple*), Tuple *c);
+    static Tuple *__fastcall MakeBinary(const TupleType ty, Tuple *a, Tuple *b,
+        Tuple *c, void (__fastcall *cb)(Tuple*, Tuple*), Tuple *d);
+    static Tuple *__fastcall MakeTernary(const TupleType ty, Tuple *a, Tuple *b,
+        Tuple *c, void (__fastcall *cb)(Tuple*, Tuple*), Tuple *d);
+    static Tuple *__fastcall MakeMultiSrc(const TupleType ty, Tuple *a, Tuple *b,
+        Tuple *c, Tuple *d, void (__fastcall *cb)(Tuple*, Tuple*), Tuple *e);
+    static Tuple *__fastcall MakeInstr(const TupleType ty,
+        void (__fastcall *cb)(Tuple*, Tuple*), Tuple *c);
+    static Tuple *__fastcall MakeIndir(const TupleType ty, tagSYM *sym, long a,
+        Tuple *b, Tuple *c, unsigned d);
+    static Tuple *__fastcall MakeReg(const TupleType ty, tagSYM *sym, Tuple *c);
+    static Tuple *__fastcall MakeEa(const TupleType ty, tagSYM *sym, Tuple *c);
+    static Tuple *__fastcall MakePhysReg(const TupleType ty);
+    static Tuple *__fastcall MakeDataAddr(const tagSYM *sym);
+    static Tuple *__fastcall MakeIntConst(TupleType ty, __int64 value);
+    static Tuple *__fastcall MakeSymSet(unsigned n);
+    static Tuple *__fastcall MakeExcept(const TupleType ty);
+    static Tuple *__fastcall MakeTmpVar(TupleType ty);
+    static Tuple *__fastcall MakeRegSet(tagBV *bv);
+    static Tuple *__fastcall AppendSrc(Tuple *a, Tuple *b);
+    static Tuple *__fastcall AppendDst(Tuple *a, Tuple *b);
+    static Tuple *__fastcall ReplaceSrc(Tuple *a, Tuple *b, Tuple *c);
+    static Tuple *__fastcall ReplaceDst(Tuple *a, Tuple *b, Tuple *c);
+    static void __fastcall InsertAfter(Tuple *where, Tuple *t);
+    static void __fastcall Remove(Tuple *t, int n);
+    static Tuple *__fastcall Volatilize(Tuple *t, int n);
+    static void __fastcall UseLeaf(Tuple *t);
+    static Tuple *__fastcall FindUse(Tuple *t, Tuple **out);
+    static Tuple *__fastcall Copy(Tuple *t);
 };
+
