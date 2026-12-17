@@ -116,6 +116,7 @@ public:
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindNextInstr(Tuple *t);
     static void InsertListAfter(Tuple *where, Tuple *list, Tuple *extra);
+    static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
