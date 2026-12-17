@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Build a function and compare it with the original.
+
+  python3 tools/check.py 0x101d6c70            the function with that marker in src/ (a name works too)
+  python3 tools/check.py src/misc/swap.cpp     every function marked in that file
+  python3 tools/check.py 0x101d6c70 --record   also write the result into the marker
+  python3 tools/check.py 0x101d6c70 --try      if it is not exact, try the other ways to build it
+  python3 tools/check.py 0x101d6c70 --file work/scratch/a.cpp      build that file instead (it needs no marker)
+
+EXACT   every byte is the original's, and every address, call and thread-local offset means the same thing
+LAYOUT  the same instructions, operands and branches; only where the blocks stand differs (docs/acceptance.md)
+DIFFERS the first difference, then both listings side by side (yours on the right)
+"""
+import argparse, difflib, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import build, compare, markers, target
+from target import ROOT
+
+
+def pick(image, objs, f):
+    """The compiled function that stands for f: by its public name, or by a name that states the address."""
+    for n in f.names:
+        if n in objs.functions:
+            return objs.functions[n]
+    for n, c in objs.functions.items():
+        if target.address_in_name(n) == f.va:
+            return c
+    return None
+
+
+def judge(image, f, code):
+    """('exact'|'layout'|'differs', problems)"""
+    e = compare.exact(image, f, code)
+    if not e:
+        return "exact", []
+    l = compare.layout(image, f, code)
+    return ("layout", e) if not l else ("differs", e[:1] + l if e else l)
+
+
+def lines(image, raw, va, rel=None):
+    out = []
+    for i in compare.MD.disasm(raw, va):
+        ops, o = i.op_str, i.address - va
+        if rel is None:
+            for k in range(i.size - 3):
+                if i.address + k in image.rel:
+                    t = image.dword(i.address + k)
+                    ops = ops.replace(hex(t), short(compare.Names(image).at(t)))
+            if i.bytes[0] in (0xE8, 0xE9) and image.by_va.get(int(i.op_str, 16)):
+                ops = short(image.by_va[int(i.op_str, 16)].name)
+        else:
+            s = [rel[k][1].name for k in range(o, o + i.size) if k in rel]
+            if s and i.bytes[0] in (0xE8, 0xE9):
+                ops = short(s[0])
+            elif s:
+                ops += "  ; " + ", ".join(short(x) for x in s)
+        out.append("%-6s %s" % (i.mnemonic, ops))
+    return out
+
+
+def short(n):
+    return target.base_name(n) if not n.startswith("??") and "@std@@" not in n else n[:60]
+
+
+def show(image, f, code, limit=400):
+    a = lines(image, image.bytes(f.va, f.size), f.va)
+    for va, n in f.cold:
+        a += ["-- cold piece at %08x" % va] + lines(image, image.bytes(va, n), va)
+    b = lines(image, code.bytes, f.va, code.rel)
+    key = lambda l: [re.sub(r"0x1[0-9a-f]{7}|  ;.*", "", x) for x in l]
+    n = 0
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, key(a), key(b), autojunk=False).get_opcodes():
+        for k in range(max(i2 - i1, j2 - j1)):
+            x = a[i1 + k] if i1 + k < i2 else ""
+            y = b[j1 + k] if j1 + k < j2 else ""
+            print("%s %-52s %s" % (" " if tag == "equal" else "|", x[:52], y[:70]))
+            n += 1
+            if n >= limit:
+                print("  ... (%d instructions against %d)" % (len(a), len(b)))
+                return
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("what", nargs="+", help="addresses, names or source files")
+    ap.add_argument("--record", action="store_true")
+    ap.add_argument("--try", dest="other", action="store_true")
+    ap.add_argument("--file", help="an experiment outside src/ that defines the function")
+    ap.add_argument("--quiet", action="store_true", help="no listings")
+    a = ap.parse_args()
+    image = target.Image()
+    marks, problems = markers.read()
+    for p in problems:
+        print(p)
+    todo = []
+    for w in a.what:
+        p = os.path.relpath(os.path.abspath(w), ROOT).replace(os.sep, "/")
+        if os.path.isfile(w):
+            mine = [va for va, m in marks.items() if m[2] == p]
+            if not mine:
+                sys.exit("%s has no marker line (`// @ 0x1018b490 open`)" % p)
+            todo += sorted(mine)
+        else:
+            f = image.find(w)
+            if a.file:
+                marks[f.va] = ("open", "", os.path.relpath(os.path.abspath(a.file), ROOT).replace(os.sep, "/"))
+                a.record = False
+            if f.va not in marks:
+                sys.exit("no file in src/ has a marker for 0x%08x: run `python3 tools/task.py 0x%08x`" % (f.va, f.va))
+            todo.append(f.va)
+    bad = 0
+    for va in todo:
+        f, (state, note, path) = image.by_va.get(va), marks[va]
+        if not f:
+            print("0x%08x: no function starts there" % va); bad += 1
+            continue
+        try:
+            objs = build.build(path)
+        except build.BuildError as e:
+            print("%s does not build:\n%s" % (path, e)); bad += 1
+            continue
+        code = pick(image, objs, f)
+        if not code:
+            print("0x%08x %s: %s compiles no function of that name. It has: %s"
+                  % (va, f.name, path, ", ".join(sorted(objs.functions)[:12]))); bad += 1
+            continue
+        verdict, why = judge(image, f, code)
+        print("%-7s 0x%08x %s (%d bytes, %s)" % (verdict.upper(), va, short(f.name), f.total, path))
+        if verdict != "exact" and a.other:
+            for ltcg in (False, True):
+                for extra in ([], ["/O2"], ["/Ob1"]):
+                    try:
+                        c = pick(image, build.build(path, ltcg, extra), f)
+                    except build.BuildError:
+                        continue
+                    v, _w = judge(image, f, c) if c else ("missing", [])
+                    print("        %-8s with %s" % (v, " ".join((["ltcg"] if ltcg else ["no ltcg"]) + extra)))
+        if verdict != "exact":
+            for w in why[:6]:
+                print("        " + w)
+        if verdict == "differs":
+            bad += 1
+            if not a.quiet:
+                show(image, f, code)
+        elif a.record:
+            markers.set_state(os.path.join(ROOT, path), va, verdict)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

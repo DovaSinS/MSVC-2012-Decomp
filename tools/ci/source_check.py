@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""What source in src/ may not contain. Run on the changed files: source_check.py FILE...
+
+  inline assembly (__asm, _emit, naked), raw bytes placed in code, goto     a match has to be C or C++
+  #pragma comment, #import, #using                                          they make the tools load or write files
+  #include of anything but src/ and the compiler's own headers
+
+Each file is read twice: as written, and as the compiler sees it after macros and includes (cl /E), so that a word put
+together by a macro, or hidden in a header, is found as well.
+
+  source_check.py --only-comments REF FILE...     exit 0 when the files differ from REF in comments and spacing alone
+"""
+import os, re, subprocess, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import build, markers
+from target import ROOT
+
+WORDS = [(re.compile(r"\b(__?asm|__?emit)\b|\b__declspec\s*\(\s*naked\s*\)|\bnaked\b"), "inline assembly"),
+         (re.compile(r"\bgoto\b"), "goto"),
+         (re.compile(r"(#\s*pragma|__pragma\s*\()\s*(code_seg|section|alloc_text)\b|\b__declspec\s*\(\s*(allocate|code_seg)\b"),
+          "placing data or code in a section by hand")]
+DIRECTIVES = re.compile(r"^\s*#\s*(import|using)\b|^\s*#\s*pragma\s+comment\b|__pragma\s*\(\s*comment\b", re.M)
+INCLUDE = re.compile(r'^\s*#\s*include\s*["<]([^">]+)[">]', re.M)
+
+
+def strip(text):
+    """Without comments and literals; line numbers stay right."""
+    keep = lambda m: "\n" * m.group(0).count("\n") if m.group(0)[0] == "/" else '""'
+    text = re.sub(r"\\\r?\n", " ", text)
+    return re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', keep, text, flags=re.S)
+
+
+def check(path):
+    out = []
+    raw = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
+    for m in INCLUDE.finditer(raw):
+        p = m.group(1).replace("\\", "/")
+        if p.startswith("/") or ":" in p or ".." in p.split("/"):
+            out.append("%s: #include of %s" % (path, p))
+    code = strip(raw)
+    for rx, what in WORDS + [(DIRECTIVES, "a directive that makes the tools load or write files")]:
+        for m in rx.finditer(code):
+            out.append("%s:%d: %s: %s" % (path, code.count("\n", 0, m.start()) + 1, what, m.group(0).strip()))
+    if out or not path.endswith((".cpp", ".c")):
+        return out
+    here = None
+    part = {}
+    for l in build.preprocess(path).split("\n"):
+        m = re.match(r'#line \d+ "((?:[^"\\]|\\.)*)"', l)
+        if m:
+            here = m.group(1).replace("\\\\", "/").replace("\\", "/").lower()
+            if not (here.startswith("src/") or "/src/" in here or "work/vc11/include/" in here):
+                out.append("%s: includes %s" % (path, here))
+        elif here and "vc11/include" not in here:
+            part.setdefault(here, []).append(l)
+    for f, ls in part.items():
+        code = strip("\n".join(ls))
+        for rx, what in WORDS + [(DIRECTIVES, "a directive that makes the tools load or write files")]:
+            for m in rx.finditer(code):
+                out.append("%s: %s after macros, in %s: %s" % (path, what, f, m.group(0).strip()))
+    return out
+
+
+def only_comments(ref, paths):
+    for p in paths:
+        old = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (ref, p)], capture_output=True)
+        if old.returncode or not os.path.exists(os.path.join(ROOT, p)):
+            return False
+        text = open(os.path.join(ROOT, p), encoding="utf-8", errors="replace").read()
+        was = old.stdout.decode("utf-8", "replace")
+        marks = lambda t: sorted((va, state) for va, state, _n in markers.parse(t)[0])
+        if strip(was).split() != strip(text).split() or build.settings(was) != build.settings(text) or marks(was) != marks(text):
+            return False
+    return bool(paths)
+
+
+def main():
+    if sys.argv[1:2] == ["--only-comments"]:
+        return 0 if only_comments(sys.argv[2], sys.argv[3:]) else 1
+    bad = []
+    for p in sys.argv[1:]:
+        if os.path.exists(os.path.join(ROOT, p)):
+            try:
+                bad += check(p)
+            except build.BuildError as e:
+                bad.append("%s does not compile:\n%s" % (p, e))
+    print("\n".join(sorted(set(bad))) or "sources are fine")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,79 @@
+# What counts as done, and why
+
+## How the original was built
+
+* 194 of the DLL's objects carry product id 0xd8 in its Rich header. Linking with this compiler's `/LTCG` gives 0xd3
+  for whole-program C++; 0xd8 is, by the published list of these ids, C++ optimised with a profile (tool build 50929).
+* The rarely run blocks of 2,064 functions are in one separate area at the end of `.text` (0x10255e60 and up). The
+  functions that own such blocks all lie below 0x101b4560. Above that address there is not one. So the linker put the
+  functions that ran while the compiler was being profiled first, and the ones that never ran after them.
+
+Leaving out library templates (1,226 more functions) and imported code, that gives three kinds:
+
+| kind | functions | bytes |
+|---|---|---|
+| never run while profiled | 2,370 (32%) | 546,226 (24%) |
+| run, in one piece | 3,182 (43%) | 386,548 (17%) |
+| run, rare blocks moved away ("split") | 1,903 (26%) | 1,303,952 (58%) |
+
+## Measured
+
+1. **C written for the 2005 compiler**, compiled with the 2012 one (`/O1 /Oy- /arch:IA32`) and compared by name. 3,275
+   functions could be compared. 53 were byte-exact as they stood and 20 more differed only in the placement of blocks:
+
+   | kind | exact | layout only |
+   |---|---|---|
+   | never run | 34 | 0 |
+   | run, in one piece | 19 | 19 |
+   | split | 0 | 1 |
+
+   Most of the rest differ because the source changed in seven years, so this says little about the limit. It says a lot
+   about the *kind* of difference: where the code is right, a function that never ran comes out exact.
+   An equivalence prover confirmed 16 of the 19 layout functions it was given (it could not decide the other three, and
+   refuted none), and proved 32 others equivalent that differ in registers or instruction choice.
+2. **Library templates** (`std::vector` and so on), whose source is in the compiler's headers. A first attempt with a
+   guessed allocator, on the 903 that compiled: never run 153 exact and 5 layout of 493; run in one piece 85 exact and
+   31 layout of 315; split 0 exact and 5 layout of 95. Whole-program linking (`// build: ltcg`) gave more than plain
+   compiling. The misses that were looked at came from inlining decisions, arguments the whole-program compiler dropped,
+   and details of the guessed allocator.
+3. **Sixteen small functions written by hand** from the disassembly, none with a namesake in the 2005 or 2008 compiler:
+   6 were exact on the first or second attempt, 5 layout, and 5 still differ.
+4. **The compiler version is not the problem.** The first release (17.00.50727) and Update 5 (17.00.61030) lie on both
+   sides of the build that made the DLL (50929). They give the same results on the 3,275 functions but for one.
+
+For functions that ran and stayed in one piece, the chance that right code is also byte-exact falls quickly with size:
+about 9 in 10 up to 32 bytes, 1 in 2 up to 64, 1 in 8 up to 128 (2 of 17), and none seen above.
+
+## What can be byte-exact without the profile
+
+Put together: at most about **47% of the functions and 26% of the bytes**. That takes every function that never ran as
+reachable and scales the others by the figures above. It is a ceiling, estimated from small samples; nobody has shown
+that large functions reach it. The split functions, over half of the code, cannot be byte-exact with an ordinary build.
+
+## The rule
+
+**exact** and **layout** both count. They are shown separately. A function that can be exact should be: making a layout
+function exact is a contribution of its own.
+
+`layout` is strict, and a program decides it (`layout()` in `tools/lib/compare.py`). It walks both versions from the
+entry together. At every step the two instructions must be the same bytes: same registers, same stack slots, same
+constants, same order, and the same thing referred to. At every branch both must go on to the same places. Only this may
+differ:
+
+* the order in which blocks stand, and the jumps that order needs;
+* which way round a condition is tested (`je` over the block or `jne` to it), and long or short jump forms;
+* whether two identical block endings share one copy;
+* padding in front of a loop.
+
+Two functions that pass do the same thing on every input, because they run the same instructions in the same order. So
+this needs no judgement and no prover.
+
+**Not accepted for now: "proven equivalent" in other ways** (other registers, another instruction order). The profile
+does influence those too, through the weights the register allocator gives to blocks, so some functions may never get
+past it. But a prover is a large program to trust, and code in other registers may also simply be the wrong source.
+Such a function stays `open` with a note that says what differs. The question can be reopened when there are enough of
+them to look at.
+
+What is judgement here and not measurement: that the share of exact functions does not depend on who wrote the source;
+that block placement is most of what the profile changed for small functions and inlining most of it for large ones; and
+that readers will accept `layout` as a match.

@@ -1,0 +1,43 @@
+# Publish claims.txt (the functions open pull requests work on) on the `claims` branch, which tools/task.py reads to
+# hide functions somebody has. Runs main's code only; what it reads from a pull request is its title and text.
+name: Claims
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, closed, ready_for_review, converted_to_draft]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write          # to push the claims branch; nothing from a pull request is checked out or run here
+  pull-requests: read
+
+concurrency:
+  group: claims
+  cancel-in-progress: true
+
+jobs:
+  claims:
+    if: ${{ !github.event.repository.fork }}
+    name: Publish claims.txt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: List the functions in open pull requests
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json number,title,body > "$RUNNER_TEMP/pulls.json"
+          python3 tools/ci/claims.py "$RUNNER_TEMP/pulls.json" "$RUNNER_TEMP/claims.txt"
+      - name: Publish to the claims branch
+        run: |
+          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          git init -q -b claims && cp ../claims.txt . && git add claims.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "claims.txt: functions in open pull requests"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" claims

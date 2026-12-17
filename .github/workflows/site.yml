@@ -1,0 +1,53 @@
+# Build the progress page (tools/site/build.py) after every change to main and publish it with GitHub Pages. The
+# repository settings need Pages set to "Source: GitHub Actions". Nothing is compiled here: the check did that.
+name: Progress site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.fork }}
+    name: Build the page
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # the history chart is read from git
+          persist-credentials: false
+      - name: List merged pull requests (for credit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --repo "$GITHUB_REPOSITORY" --state merged --limit 2000 --json number,author,mergeCommit > "$RUNNER_TEMP/pulls.json"
+      - run: python3 tools/site/build.py --out _site --pulls "$RUNNER_TEMP/pulls.json"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: ${{ !github.event.repository.fork }}
+    name: Publish
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

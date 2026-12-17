@@ -1,0 +1,17 @@
+# everything from Microsoft (compiler, headers, c2.dll) and every build product lives here
+work/
+_site/
+__pycache__/
+.venv/
+.DS_Store
+# never commit a binary, a symbol file or a listing
+*.dll
+*.exe
+*.pdb
+*.obj
+*.lib
+*.iso
+*.cab
+*.msi
+*.cod
+*.asm

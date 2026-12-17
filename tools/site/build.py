@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Build the progress page from the markers in src/ and the history in git.
+
+  python3 tools/site/build.py --out _site [--pulls PULLS.json]
+
+PULLS.json is `gh pr list --state merged --json number,author,mergeCommit`; each merged pull request's author is
+credited with the functions it added. The page holds counts and Microsoft's public function names, no code.
+"""
+import argparse, collections, csv, html, io, json, os, re, subprocess, sys, tarfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import markers, target
+from target import ROOT
+
+CSS = """
+:root{color-scheme:light;--page:#f7f7f6;--card:#fff;--ink:#191919;--soft:#666;--line:#e3e3e1;--rest:#ececea;--exact:#257de0;--layout:#f47230}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#333;--rest:#2c2c2c;--exact:#338ced;--layout:#e76624}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+p{max-width:70ch;margin:8px 0}.soft{color:var(--soft)}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}.tiles b{display:block;font-size:28px;font-weight:600}
+table{border-collapse:collapse;width:100%}th,td{padding:5px 10px 5px 0;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.bar{width:34%;min-width:140px}
+.track{display:flex;gap:2px;height:10px;background:var(--rest);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;min-width:2px}
+.e{background:var(--exact)}.l{background:var(--layout)}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:4px 0 10px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+svg text{fill:var(--soft);font-size:12px}a{color:inherit}details summary{cursor:pointer;margin:8px 0}
+"""
+KEY = ('<div class="key"><span style="--c:var(--exact)">byte-exact</span><span style="--c:var(--layout)">exact but for '
+       'block placement</span><span style="--c:var(--rest)">not yet</span></div>')
+
+
+def git(*a, raw=False):
+    r = subprocess.run(["git", "-C", ROOT, *a], capture_output=True)
+    return r.stdout if raw else r.stdout.decode("utf-8", "replace")
+
+
+def states(commit, cache={}):
+    """{va: state} of src/ at a commit."""
+    tree = git("rev-parse", "-q", "--verify", commit + ":src").strip()
+    if not tree:
+        return {}
+    if tree not in cache:
+        out = {}
+        with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "src", raw=True))) as t:
+            for m in t:
+                if m.isfile() and m.name.endswith(markers.SOURCES):
+                    for va, s, _n in markers.parse(t.extractfile(m).read().decode("utf-8", "replace"))[0]:
+                        out[va] = s
+        cache[tree] = out
+    return cache[tree]
+
+
+def track(e, l, total):
+    if not total:
+        return ""
+    part = lambda n, c: '<i class="%s" style="width:%.3f%%"></i>' % (c, 100 * n / total) if n else ""
+    return '<div class="track" title="%d byte-exact, %d exact but for block placement, of %d">%s%s</div>' % (
+        e, l, total, part(e, "e"), part(l, "l"))
+
+
+def table(rows, first):
+    out = '<table><tr><th>%s</th><th class="n">functions</th><th class="n">exact</th><th class="n">layout</th><th></th><th class="n">bytes done</th></tr>' % first
+    for name, fs, done in rows:
+        e, l = (sum(1 for f in fs if done.get(f.va) == s) for s in ("exact", "layout"))
+        b, t = sum(f.total for f in fs if f.va in done), sum(f.total for f in fs)
+        out += '<tr><td>%s</td><td class="n">%d</td><td class="n">%d</td><td class="n">%d</td><td class="bar">%s</td><td class="n">%.2f%%</td></tr>' % (
+            html.escape(name), len(fs), e, l, track(e, l, len(fs)), 100 * b / t if t else 0)
+    return out + "</table>"
+
+
+def chart(points):
+    """Functions done over time: two lines that end in their own labels, a tooltip on every day."""
+    if len(points) < 2:
+        return '<p class="soft">The chart starts with the second day of work.</p>'
+    W, H, L, R, T, B = 900, 220, 44, 130, 12, 24
+    top = max(e + l for _d, e, l in points) or 1
+    x = lambda i: L + (W - L - R) * i / (len(points) - 1)
+    y = lambda v: T + (H - T - B) * (1 - v / top)
+    s = '<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="Functions done over time">' % (W, H)
+    for v in sorted({0, top // 2, top}):
+        s += '<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="var(--line)"/><text x="%d" y="%.1f" text-anchor="end">%d</text>' % (L, W - R, y(v), y(v), L - 6, y(v) + 4, v)
+    for name, color, f in (("all done", "var(--ink)", lambda p: p[1] + p[2]), ("byte-exact", "var(--exact)", lambda p: p[1])):
+        s += '<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (color, " ".join("%.1f,%.1f" % (x(i), y(f(p))) for i, p in enumerate(points)))
+        s += '<text x="%.1f" y="%.1f">%s %d</text>' % (W - R + 8, y(f(points[-1])) + 4, name, f(points[-1]))
+    w = (W - L - R) / (len(points) - 1)
+    for i, (d, e, l) in enumerate(points):
+        s += '<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="transparent"><title>%s: %d byte-exact, %d layout</title></rect>' % (x(i) - w / 2, T, w, H - T - B, d, e, l)
+    for i, a in ((0, "start"), (len(points) - 1, "end")):
+        s += '<text x="%.1f" y="%d" text-anchor="%s">%s</text>' % (x(i), H - 6, a, points[i][0])
+    return s + "</svg>"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default="_site")
+    ap.add_argument("--pulls")
+    a = ap.parse_args()
+    marks, problems = markers.read()
+    if problems:
+        sys.exit("\n".join(problems))
+    done = {va: m[0] for va, m in marks.items() if m[0] != "open"}
+    every = [f for f in target.functions() if f.names and ":" not in f.object]
+    own, lib = [f for f in every if not f.library], [f for f in every if f.library]
+    by_obj = collections.defaultdict(list)
+    for f in own:
+        by_obj[f.object].append(f)
+    with open(os.path.join(ROOT, "data", "priority.csv"), newline="") as f:
+        groups = [(r["group"], [g for o in r["objects"].split() for g in by_obj.get(o + ".obj", [])], done) for r in csv.DictReader(f)]
+    days = {}
+    for l in git("log", "--first-parent", "--format=%H %cs", "HEAD").splitlines():
+        c, d = l.split()
+        days.setdefault(d, c)                                # newest first: the day's last commit
+    points = []
+    for d in sorted(days):
+        s = collections.Counter(states(days[d]).values())
+        points.append((d, s["exact"], s["layout"]))
+    credit = collections.Counter()
+    for p in json.load(open(a.pulls)) if a.pulls else []:
+        c = (p.get("mergeCommit") or {}).get("oid", "")
+        if re.fullmatch(r"[0-9a-f]{40}", c) and git("cat-file", "-t", c).strip() == "commit":
+            now, was = states(c), states(c + "^")
+            credit[(p.get("author") or {}).get("login") or "unknown"] += sum(
+                1 for va, s in now.items() if s != "open" and was.get(va, "open") == "open")
+    e, l = (sum(1 for f in own if done.get(f.va) == s) for s in ("exact", "layout"))
+    total, bytes_all = len(own), sum(f.total for f in own)
+    bytes_done = sum(f.total for f in own if f.va in done)
+    le = sum(1 for f in lib if f.va in done)
+    kinds = [("never run while profiled", [f for f in own if not f.trained], done),
+             ("run, in one piece", [f for f in own if f.trained and not f.cold], done),
+             ("run, rare blocks moved away", [f for f in own if f.cold], done)]
+    page = ['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            "<title>Visual C++ 2012 back end: decompilation progress</title><style>%s</style><main>" % CSS,
+            "<h1>Visual C++ 2012 back end</h1><p class=\"soft\">c2.dll 17.00.61030, the part of the compiler that turns a "
+            "program into x64 code, rebuilt function by function from source that compiles to the same machine code.</p>",
+            '<div class="tiles"><div class="card"><b>%d</b>of %s functions done</div><div class="card"><b>%d</b>of those byte-exact</div>'
+            '<div class="card"><b>%.2f%%</b>of %s bytes</div><div class="card"><b>%d</b>of %s library templates, counted apart</div></div>'
+            % (e + l, f"{total:,}", e, 100 * bytes_done / bytes_all, f"{bytes_all:,}", le, f"{len(lib):,}"),
+            "<h2>Over time</h2><div class=\"card\">%s<p class=\"soft\">Library templates are included here.</p></div>" % chart(points),
+            "<h2>The code that decides what compiled code looks like</h2><div class=\"card\">%s%s</div>" % (KEY, table(groups, "group")),
+            "<h2>By what the profile did</h2><p class=\"soft\">The original was built with a recorded profile that we do not have. "
+            "Functions it never ran can match byte for byte; the others may only match apart from the order of their blocks.</p>"
+            "<div class=\"card\">%s%s</div>" % (KEY, table(kinds, "kind"))]
+    if credit:
+        page.append("<h2>Contributors</h2><div class=\"card\"><table><tr><th>name</th><th class=\"n\">functions</th></tr>%s</table></div>" % "".join(
+            "<tr><td>%s</td><td class=\"n\">%d</td></tr>" % (html.escape(n), k) for n, k in credit.most_common() if k))
+    rows = sorted(((o, fs, done) for o, fs in by_obj.items()), key=lambda r: (-sum(1 for f in r[1] if f.va in done), -len(r[1])))
+    page.append("<h2>Object files</h2><details><summary>All %d</summary><div class=\"card\">%s</div></details></main></html>" % (len(rows), table(rows, "object file")))
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "index.html"), "w", encoding="utf-8") as f:
+        f.write("\n".join(page))
+    with open(os.path.join(a.out, "progress.json"), "w") as f:
+        json.dump({"functions": total, "exact": e, "layout": l, "bytes": bytes_all, "bytes_done": bytes_done,
+                   "library_functions": len(lib), "library_done": le}, f, indent=1)
+    print("%s/index.html: %d of %d functions, %d of %d library templates" % (a.out, e + l, total, le, len(lib)))
+
+
+if __name__ == "__main__":
+    main()

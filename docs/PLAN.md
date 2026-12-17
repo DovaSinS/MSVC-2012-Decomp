@@ -1,0 +1,51 @@
+# Plan
+
+## Why
+
+A program built with a compiler can be matched function by function until what is left depends on choices the compiler
+makes inside: which register, which order, which expression is kept. Guessing at those from outside gets slow. The
+answers are in `c2.dll`. Readable source for the parts that decide says which change in a program's source moves which
+choice.
+
+So the order of work is by what a part explains, not by what is easy.
+
+## Order
+
+| | part | object files | what it answers |
+|---|---|---|---|
+| 1 | register allocation | ncolor, ncolormd, globregs, interf | why a value is in this register, why it is spilled |
+| 2 | scheduling | sched, schedmd, dag | why these two instructions are in this order |
+| 3 | global optimisation | globopt, lglobopt, opeq, globdf, hash | why an expression is computed once or twice, why a copy stays |
+| 4 | lowering | lower, finlower, switch, mdmisc, lur | why this instruction, this addressing mode, this loop form |
+| 5 | peepholes | ssapeeps, ssa_core, peeps, sizeopt | the late rewrites |
+| 6 | inlining and layout | inline, fgopt, stack | what was inlined, where blocks and stack slots are |
+
+`data/priority.csv` is the list `tools/task.py` goes by. Types and small helpers that all of these use (`tuple`, `sym`,
+`list`, `bitvect`) come along the way: nearly every function needs `class Tuple` right.
+
+Within a part, functions that the 2005 or 2008 compiler also has come first. 3,716 functions here have a namesake in
+the 2005 one. The same source fits several compilers then, at least in part: in a comparison by instructions the code of
+functions with the same name is about a quarter alike.
+
+## How far it can go
+
+[`acceptance.md`](acceptance.md) has the measurements. In short: without Microsoft's profile about 47% of the functions
+(26% of the bytes) can be byte-exact at best. Counting functions that differ only in where their blocks stand is what
+makes the large functions reachable at all, and nobody has yet matched a large one. **A function that is
+understood and compiles to nearly the same code is already worth having here**: it explains what the compiler does.
+That is why open functions with a good note stay in the tree.
+
+## First milestones
+
+1. 100 functions, and the fields of `Tuple`, `tagSYM`, `tagBLOCK`, `tagFUNC` that they use.
+2. One large split function (over 500 bytes) at `layout`. That tells whether the rule carries to large code.
+3. `NColor`'s main path read from top to bottom: in what order values get registers, and by what priority.
+4. The scheduler's rule for picking the next instruction.
+
+## Open questions
+
+* Can a profile be made up? The linker looks for `pgodb110.dll`, which is in the paid editions only. With it, invented
+  counts might put the blocks where Microsoft's did.
+* Should "proven equivalent" count, once there are enough such functions? (acceptance.md)
+* Functions that are never run in training: does every one come out exact from the right source? All that were right so
+  far did, but none of those was longer than 284 bytes.

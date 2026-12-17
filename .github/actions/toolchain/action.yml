@@ -1,0 +1,26 @@
+name: Toolchain
+description: Wine, the Visual C++ 2012 compiler and c2.dll, all from their publishers' own servers, hash-checked
+runs:
+  using: composite
+  steps:
+    - name: Install wine, msitools and a virtual display
+      shell: bash
+      run: |
+        timeout 15m sh tools/ci/install_wine.sh
+        Xvfb :99 -screen 0 1024x768x16 >/dev/null 2>&1 &
+        echo "DISPLAY=:99" >> "$GITHUB_ENV"
+    # read only: the toolchain workflow on main fills this cache. setup.py checks every file's SHA-256 either way, and
+    # downloads from Microsoft (about 100 MB) when the cache is empty.
+    - name: Restore the unpacked toolchain
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          work/vc11
+          work/target
+        key: toolchain-${{ hashFiles('data/toolchain.sha256') }}
+    - name: Python packages
+      shell: bash
+      run: python3 -m pip install --quiet --break-system-packages -r requirements.txt
+    - name: Unpack and check the compiler and c2.dll, prepare wine
+      shell: bash
+      run: timeout 20m python3 tools/setup.py

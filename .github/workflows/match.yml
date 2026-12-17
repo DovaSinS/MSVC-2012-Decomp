@@ -1,0 +1,76 @@
+# Does the contributed source compile to the code in Microsoft's c2.dll?
+#
+# The workflow and every tool come from main (pull_request_target), so a pull request cannot change what checks it.
+# tools/ci/pr_files.py takes only source files under src/ from the pull request and fails on anything else. That
+# source is compiled and compared, never run. The token can only read, and the job has no secrets. The compiler and
+# c2.dll come from Microsoft's own download and are checked against data/toolchain.sha256.
+name: Match check
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: pull request number to check
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: match-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  match:
+    if: ${{ !github.event.repository.fork }}
+    name: Compile and compare with c2.dll
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PR: ${{ github.event.pull_request.number || inputs.pr }}
+    steps:
+      # main's current tip, not pull_request.base.sha, which stays where main was when the pull request was opened
+      - name: Check out main (tools and workflow come from here)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the pull request's commits
+        run: |
+          case "$PR" in ''|*[!0-9]*) echo "not a pull request number"; exit 1;; esac
+          git fetch -q origin "+refs/pull/$PR/head:refs/remotes/pr/head"
+          echo "BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: What matches on main
+        run: python3 -m pip install --quiet --break-system-packages -r requirements.txt && python3 tools/ci/gate.py --list "$RUNNER_TEMP/base.json"
+
+      # `maintainer-change`: a label only maintainers can set, for a pull request that also changes other files. Those
+      # are listed and left out; a maintainer reads them.
+      - name: Take the pull request's sources
+        env:
+          MAINTAINER: ${{ contains(github.event.pull_request.labels.*.name, 'maintainer-change') }}
+        run: |
+          flag=""; [ "$MAINTAINER" = true ] && flag="--maintainer"
+          python3 tools/ci/pr_files.py "$BASE" refs/remotes/pr/head --changed-out "$RUNNER_TEMP/changed.txt" $flag
+
+      - name: Wine, the compiler and c2.dll
+        uses: ./.github/actions/toolchain
+
+      - name: No assembly, goto or file-loading directives
+        run: xargs -r -d '\n' python3 tools/ci/source_check.py < "$RUNNER_TEMP/changed.txt"
+
+      - name: Compile and compare every function
+        env:
+          CLEANUP: ${{ contains(github.event.pull_request.labels.*.name, 'cleanup-approved') }}
+          MAINTAINER: ${{ contains(github.event.pull_request.labels.*.name, 'maintainer-change') }}
+        run: |
+          flags=""
+          if [ "$CLEANUP" = true ] || [ "$MAINTAINER" = true ]; then flags="--cleanup"; fi
+          if xargs -r -d '\n' python3 tools/ci/source_check.py --only-comments "$BASE" < "$RUNNER_TEMP/changed.txt"; then
+            flags="$flags --notes-only"
+          fi
+          python3 tools/ci/gate.py --base "$RUNNER_TEMP/base.json" --summary "$GITHUB_STEP_SUMMARY" $flags
