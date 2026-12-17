@@ -14,10 +14,11 @@
 In the list: the functions of data/first.csv before all others, by tier: the coloring the 2005 and 2008 compilers use, the
 new coloring, then scheduling, shared values, addresses, loops and inlining. After them the groups of data/priority.csv,
 each with functions the 2005 or 2008 compiler has too (marked 05, 08) first, then size band, then those a byte-exact match
-is most likely for (never run, then run without a cold piece, then split). Among equals the order is your own, so people starting together pick different ones. Functions claimed in an open pull
+is most likely for (never run, then run without a cold piece, then split). Among equals the order is new on every run (--seed S repeats one), so people and agents starting together, even
+under one name on one machine, pick different ones. Functions claimed in an open pull
 request are hidden (they are on the `claims` branch).
 """
-import argparse, csv, hashlib, os, random, subprocess, sys
+import argparse, csv, os, random, subprocess, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 import markers, target
@@ -59,8 +60,7 @@ def kind(f):
 
 
 def seed():
-    r = subprocess.run(["git", "-C", ROOT, "config", "user.email"], capture_output=True, text=True).stdout.strip()
-    return hashlib.sha256(r.encode()).hexdigest()
+    return os.urandom(16).hex()
 
 
 def band(n):
@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--library", action="store_true")
     ap.add_argument("--all", action="store_true", help="include objects in no group")
     ap.add_argument("--limit", type=int, default=40)
+    ap.add_argument("--seed", help="repeat the order of an earlier run (it prints its seed)")
     a = ap.parse_args()
     rows, by_obj = groups()
     if a.groups:
@@ -145,10 +146,11 @@ def main():
         if not d and not g and not (a.all or a.object or a.library or a.open):
             continue
         out.append((d[0] if d else 100 + int(g["rank"]) if g else 999, 0 if d or f.older else 1, 0 if d else band(f.total), 0 if not f.trained else 1 if not f.cold else 2, f, d, g, m))
-    r = random.Random(seed())
+    s = a.seed or seed()
+    r = random.Random(s)
     r.shuffle(out)
     out.sort(key=lambda x: x[:4])
-    print("%d functions%s" % (len(out), "" if len(out) <= a.limit else ", the first %d" % a.limit))
+    print("%d functions%s (--seed %s)" % (len(out), "" if len(out) <= a.limit else ", the first %d" % a.limit, s))
     for _r, _o, _k, _b, f, d, g, m in out[:a.limit]:
         older = " ".join(x[2:] for x in f.older)
         print("0x%08x %6d  %-9s %-5s %-15s %-37s %s%s" % (f.va, f.total, kind(f), older, f.object, d[1] if d else g["group"] if g else "",
