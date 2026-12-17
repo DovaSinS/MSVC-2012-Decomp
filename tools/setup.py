@@ -10,6 +10,7 @@ downloads just those files. Nothing is installed and no installer runs; msiextra
 file its name. Everything goes to work/, which git ignores:
 
   work/vc11/bin, work/vc11/include   the x86 compiler, cl 17.00.61030, and its headers
+  work/vc11/lib                      the static x86 C and C++ runtime (only c2force needs it)
   work/target/c2.dll                 the program being decompiled (VC/bin/x86_amd64/c2.dll)
 
 An image you already have can be given with --iso FILE.
@@ -161,6 +162,10 @@ def unpack(img, tmp):
     for f in ("mspdb110.dll", "mspdbcore.dll", "mspdbsrv.exe", "msobj110.dll"):
         cp("Common7/IDE/" + f, "vc11/bin/" + f)
     shutil.copytree(os.path.join(vs, "VC", "include"), os.path.join(out, "vc11", "include"))
+    lib = os.path.join(vs, "VC", "lib")        # the x86 C runtime (c2force links its tracing DLL with it)
+    os.makedirs(os.path.join(out, "vc11", "lib"))
+    for f in ("libcmt.lib", "libcpmt.lib", "oldnames.lib"):
+        shutil.copyfile(os.path.join(lib, f), os.path.join(out, "vc11", "lib", f))
     cp("VC/bin/x86_amd64/c2.dll", "target/c2.dll")
     for top in ("vc11", "target"):
         shutil.rmtree(os.path.join(WORK, top), ignore_errors=True)

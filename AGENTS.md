@@ -55,14 +55,14 @@ C++ 2012)". Put it next to this repository:
 
 ```sh
 git clone https://github.com/NoahBPeterson/c2scope ../c2scope && cd ../c2scope
-uv sync && uv run python setup.py --vs2005 /path/to/vs2005
+uv sync
 uv run tools/c2stage_vs2012.py --x86 ../MSVC-2012-Decomp/work/vc11
 uv run tools/c2build.py setup --c2 17.00-x86
 ```
 
-It needs [uv](https://docs.astral.sh/uv/), wine (not on Windows), and **your own Visual Studio 2005 SP1**, whose compiler
-builds the DLL. Without one you can do everything else here: leave the function as `layout` and say so in the pull
-request, and somebody who has it runs the proof. `c2.dll` is a 32-bit program, so `17.00-x86` is the compiler to force
+It needs [uv](https://docs.astral.sh/uv/), wine (not on Windows), and this project's `python3 tools/setup.py` first: the
+compiler it downloads from Microsoft is all c2force needs, with no other Visual Studio and no Windows SDK (if
+`work/vc11/lib` is missing, run that setup again). `c2.dll` is a 32-bit program, so `17.00-x86` is the compiler to force
 for this project. (`--c2 17.00` is the one that makes x64 code, for programs built with the DLL we are decompiling.)
 
 ### Prove a layout function
