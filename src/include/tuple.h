@@ -51,4 +51,9 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static Tuple *__fastcall FindNextInstrBB(Tuple *t);
+    static void __fastcall InsertAfter(Tuple *where, Tuple *t);
+    static Tuple *__fastcall MakeLabel(tagSYMBOL *sym);
+    static Tuple *__fastcall MakeIntConst(TupleType type, __int64 value);
+    static tagBLOCK *__fastcall FindBlock(Tuple *t);
 };
