@@ -5,6 +5,7 @@ struct tagSYM;
 struct tagSYMBOL;
 struct tagBLOCK;
 struct tagFUNC;
+struct tagPROBEINFO;
 
 // Tuple::kind
 enum {
@@ -44,6 +45,8 @@ public:
     Tuple *src;
     Tuple *dst;
 
+    static unsigned __fastcall IsOpcodeBinary(unsigned op);
+    static Tuple *MakeProbeWithInfo(tagPROBEINFO *info);
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
