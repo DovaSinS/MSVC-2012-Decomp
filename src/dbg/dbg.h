@@ -30,6 +30,9 @@ public:
 
     virtual void db_inlineSiteEnd();
     virtual void db_inlineSite(tagLOCBLK *, CodeViewInfo::BinaryAnnotation *);
+    void db_buildinfo(unsigned long);
+protected:
+    virtual void db_funcend();
 private:
     void db_cconst(tagSYMBOL *);
     void db_regsym(tagSYMBOL *);
@@ -48,7 +51,9 @@ char *__fastcall sub_101193c0(tagSYMBOL *, int, int);   // und_name_aux
 struct IdScopeManager {
     void SetFuncSourceFileLine(tagSYMBOL *, unsigned long, unsigned long);
 
-    unsigned char pad[0x34];
+    bool IsIdCrossScope(tagMOD *, unsigned long);
+    tagMOD *module;
+    unsigned char pad[0x30];
     struct Map {
         struct Result { unsigned char field[8]; };
         Result sub_101be5b0(const void *pair);   // std::_Tree::insert
