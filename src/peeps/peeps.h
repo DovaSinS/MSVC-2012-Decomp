@@ -2,7 +2,7 @@
 // The helpers are the other back-end entry points; only their public names are known.  The declarations
 // below are the ones the reconstructions call with, and are kept local to this directory.
 #pragma once
-#include "../include/tuple.h"
+#include "tuple.h"
 
 struct tagSYM {
     int field_0;

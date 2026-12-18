@@ -108,7 +108,7 @@ Tuple *__fastcall FgGetNextScopeExit(Tuple **out, long *count, tagARC **arcOut, 
     return t;
 }
 
-// @ 0x100470c0 open layout: the original moves the transfer-target, new-label and goto blocks into the cold area; the build keeps them inline
+// @ 0x100470c0 open layout: the original moves the transfer-target, new-label and jump blocks into the cold area; the build keeps them inline
 void __fastcall FgRedirectTransfer(tagFUNC *func, tagARC *arc, tagBLOCK *block)
 {
     tagBLOCK *from = arc->source;

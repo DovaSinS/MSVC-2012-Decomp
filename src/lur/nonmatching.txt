@@ -1,6 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10049c70  open  layout: the profiled compiler reordered the invariant tests and the prologue differs
-10049d40  open  other: the tuple walk and the hoist tests are reconstructed
 1004a170  open  layout: the profiled compiler moved the opcode-range and zero-trip blocks to a cold area
 1004a470  open  other: the build keeps the loop in esi and the tuple in edi but lets the recursive helper spill the
 1004a570  open  other: the kind dispatch and both helper calls are reproduced; the rare-block layout differs

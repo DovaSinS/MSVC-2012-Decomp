@@ -1,7 +1,7 @@
 // Common-tail merging of flow-graph blocks (fgopt.obj).
 #include "decls.h"
 
-// @ 0x100b4e10 open other: full 1418-byte body present (state machine, no goto); instruction selection, register
+// @ 0x100b4e10 open other: full 1418-byte body present (a state machine); instruction selection, register
 // allocation and the profile's block order differ byte for byte
 int __fastcall FgDoCommonTailMerge(tagFUNC *f, Tuple *a, Tuple *b, unsigned long flags, int *out)
 {

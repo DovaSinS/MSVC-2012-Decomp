@@ -47,7 +47,7 @@ void __fastcall FgRemoveDeadRelocatedLabels();
 void __fastcall PogoFgFixMerge(Tuple *a, Tuple *b, Tuple *c, Tuple *d, Tuple *e);
 int __fastcall PogoOptExtendCodesegAfterTuple(Tuple *t);
 
-// @ 0x100b6d60 open other: full 782-byte body present (state machine, no goto); the compiler's register allocation
+// @ 0x100b6d60 open other: full 782-byte body present (a state machine); the compiler's register allocation
 // and the profile's block order differ byte for byte, and the tagSYM/tagDAGNODE field names are inferred
 int __fastcall FgTryTailMerge(Tuple *t, tagFGDAGGRAPH *g1, tagFGDAGGRAPH *g2, int *out)
 {

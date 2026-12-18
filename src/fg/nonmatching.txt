@@ -1,7 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10045790  open  frame: every instruction matches except the original's dead push ecx / pop ecx pair
 10045860  open  frame: the build omits the saved ecx slot and sinks the marker store past the number stores
-100470c0  open  layout: the original moves the transfer-target, new-label and goto blocks into the cold area; the build keeps them inline
+100470c0  open  layout: the original moves the transfer-target, new-label and jump blocks into the cold area; the build keeps them inline
 100471f0  open  other: the build merges the two cold PogoFgAirlockCount paths and keeps the arc weights in registers; the original's [ebp-8]/[ebp-0xc] weights, InsertBefore/FgInsertBlock pair and the FgMakeGoto tail are present
 10048440  open  frame: every instruction matches except the original's dead push ecx / pop ecx pair around the call
 100485d0  open  schedule: the build combines the two decrements into add eax,-2 and merges the two null-return tails
