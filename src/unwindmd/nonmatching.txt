@@ -1,4 +1,11 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10114ea0  open  frame: with inlining disabled the loop matches but the original additionally aligns esp to eight bytes
+10198520  open  schedule: the build reads the register encoding before computing the bank offset and keeps the TLS base in edi
+10198630  open  regalloc: forcing t into ecx and layout 0,1,2,3,5,6,4 leaves a memory comparison instead of loading kind into al
+1019d310  open  frame: the instructions match except for the stack word reserved and released around the call
+1019d350  open  frame: LTCG drops the unused name argument contents but omits the original extra stack word
+1019d380  open  schedule: the build loads the previous head early and stores the code fields after linking the new head
+101a93c0  open  frame: the original reserves a stack word and calls the list overload; the build tail-jumps
 10254240  open  -
 102543e0  open  -
 10254430  open  -
