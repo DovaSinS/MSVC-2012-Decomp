@@ -120,6 +120,7 @@ public:
     static Tuple *MakeBranch(unsigned long opcode, unsigned char cond, Tuple *a, Tuple *b, Tuple *c,
                              void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
     static tagSYMBOL *GetCallFeSym(Tuple *t);
+    static int CallReferenceTooBigPasIndex(Tuple *t);
     static Tuple *MakeTmpUnary(unsigned long opcode, TupleType type, Tuple *t,
                                void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
     static Tuple *MakeUnaryNoDst(unsigned long opcode, TupleType type, Tuple *t,
