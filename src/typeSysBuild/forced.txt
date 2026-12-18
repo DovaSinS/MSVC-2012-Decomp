@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+typeSysBuild/records.cpp  ?GetTypeRecord@ILTRP@TypeSystem@@UAEPBUlfEasy@@IPAH@Z  10131d90  reg t135 esi

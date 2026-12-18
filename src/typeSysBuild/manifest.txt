@@ -1,4 +1,10 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+typeSysBuild/records.cpp  ?GetVftableRecord@PdbTRP@TypeSystem@@UAEPBUlfVftable@@I@Z  1012fd50
+typeSysBuild/records.cpp  ?IsAtEndOfFile@TRReader@TypeSystem@@QAEHXZ  10130660
+typeSysBuild/records.cpp  ?SkipString@TRReader@TypeSystem@@QAEXXZ  10131fb0
+typeSysBuild/records.cpp  ?GetTypeRecord@MergedTRP@TypeSystem@@UAEPBUlfEasy@@IPAH@Z  101331c0
+typeSysBuild/records.cpp  ?GetString@Builder@TypeSystem@@QAEPBDAAPBD@Z  10190c50
+typeSysBuild/records.cpp  ?SkipVirtualBaseClassLeaf@TypeSystem@@YIXPAVTRReader@1@@Z  101acbd0
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfClassRecord@UlfClass@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfClass@@AAVTIMappingVisitor@0@@Z  101e6c00
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfFunctionArgumentList@UlfArgList@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfArgList@@AAVTIMappingVisitor@0@@Z  101e6c70
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfMemberFunctionRecord@UlfMFunc@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfMFunc@@AAVTIMappingVisitor@0@@Z  101e6ce0
