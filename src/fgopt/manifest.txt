@@ -1,2 +1,3 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+fgopt/equivtype.cpp  ?EquivType@TupleType@@SI_NABV1@0@Z  100cce90
 fgopt/dontmerge.cpp  ?FgMdDontEarlyMerge@@YIHPAVTuple@@@Z  101c23f0

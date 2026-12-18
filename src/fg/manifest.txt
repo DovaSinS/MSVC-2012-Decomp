@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+fg/arccount.cpp  ?FgOutArcCount@@YIHPAUtagBLOCK@@@Z  10106a60
+fg/arccount.cpp  ?FgInArcCount@@YIHPAUtagBLOCK@@@Z  10106aa0

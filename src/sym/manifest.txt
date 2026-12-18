@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sym/visited.cpp  ?SymMarkVisited@@YIXPAUtagSYMWALKDATA@@@Z  100909f0
 sym/printf.cpp  ??$_snprintf_s@$0BADH@@@YAHAAY0BADH@DIPBDZZ  101e6700
 sym/symtab.cpp  ?SymReset@@YIXXZ  101e6b30
 sym/symtab.cpp  ?SymSwapSymtab@@YIPAUtagBESYMTAB@@PAU1@@Z  101e6b80
