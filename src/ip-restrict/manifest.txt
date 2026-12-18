@@ -1,9 +1,18 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 ip-restrict/properties.cpp  ?get_ipIsRestrict@BottomUpInformation@@QAE_NXZ  101036d0
+ip-restrict/dependencies.cpp  ?IsEnabled@InterProceduralRestrictAnalysis@@YI_NXZ  10136c20
+ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VSymbolRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@@@YIPAVSymbolRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@@Z  10137170
+ip-restrict/dependencies.cpp  ??0SymbolRestrictnessNode@InterProceduralRestrictAnalysis@@QAE@PAUtagSYMBOL@@@Z  10137240
+ip-restrict/dependencies.cpp  ?UpdateRestrictness@GlobalSideEffectNode@InterProceduralRestrictAnalysis@@QAE_NXZ  101377d0
 ip-restrict/nodes.cpp  ?IsRestrict@ParameterRestrictnessNode@InterProceduralRestrictAnalysis@@UAE_NXZ  10137a10
+ip-restrict/dependencies.cpp  ?UpdateRestrictness@RestrictToRestrictDependencyEdge@InterProceduralRestrictAnalysis@@QAE_NXZ  10137a30
 ip-restrict/nodes.cpp  ?IsRestrict@SymbolRestrictnessNode@InterProceduralRestrictAnalysis@@UAE_NXZ  10137a60
 ip-restrict/nodes.cpp  ?IsRestrict@ParameterPreservesRestrictnessNode@InterProceduralRestrictAnalysis@@UAE_NXZ  10137a70
 ip-restrict/nodes.cpp  ?FinalizeNode@RestrictSolver@InterProceduralRestrictAnalysis@@UAEXPAUtagCALLGRAPHNODE@@@Z  10138440
 ip-restrict/nodes.cpp  ?InitializeTopDown@RestrictSolver@InterProceduralRestrictAnalysis@@UAE_NPAUtagCALLGRAPHNODE@@_N@Z  10138460
+ip-restrict/dependencies.cpp  ?GetParameterRestrictnessNode@InterProceduralRestrictAnalysis@@YIPAVRestrictnessNode@1@PAUtagSYMBOL@@H@Z  101ad3e0
+ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VParameterRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@AAH@@YIPAVParameterRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@AAH@Z  101ad400
 ip-restrict/nodes.cpp  ?SetRestrictness@FunctionRestrictnessNode@InterProceduralRestrictAnalysis@@UAEX_N@Z  101afc00
 ip-restrict/properties.cpp  ?set_ipIsRestrict@BottomUpInformation@@QAEX_N@Z  101afc20
+ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VFunctionRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@@@YIPAVFunctionRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@@Z  101b0fc0
+ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VRestrictSolver@InterProceduralRestrictAnalysis@@@@YIPAVRestrictSolver@InterProceduralRestrictAnalysis@@XZ  101b2fb0

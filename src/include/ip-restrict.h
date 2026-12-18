@@ -23,10 +23,27 @@ EdgeIterator __fastcall beginRealCalleeEdge(tagCALLGRAPHNODE *node);
 EdgeIterator __fastcall endRealCalleeEdge(tagCALLGRAPHNODE *node);
 bool __fastcall IsValidNode(void *graph, tagCALLGRAPHNODE *node);
 
-namespace InterProceduralRestrictAnalysis {
-struct RestrictSolver {
+namespace InterProceduralSolver {
+class CallGraphSolver {
+protected:
+    const char *name;
     void *field_8;
+    bool field_c;
+    unsigned field_10;
+    CallGraphSolver(const char *solverName) : name(solverName) {}
+    virtual bool PropagateToCaller(tagCALLGRAPHNODE *, tagCALLGRAPHEDGE *, bool, bool) = 0;
+};
+}
+
+namespace InterProceduralRestrictAnalysis {
+class RestrictSolver : public InterProceduralSolver::CallGraphSolver {
     unsigned char restricted;                       // +0x14
+public:
+    RestrictSolver() : CallGraphSolver("RestrictSolver")
+    {
+        field_10 = 100;
+        field_c = true;
+    }
     virtual bool PropagateToCaller(tagCALLGRAPHNODE *node, tagCALLGRAPHEDGE *edge, bool a, bool b);
     virtual bool InitializeTopDown(tagCALLGRAPHNODE *node, bool);
     virtual void FinalizeNode(tagCALLGRAPHNODE *node);

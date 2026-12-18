@@ -1,4 +1,4 @@
-#include "ip-restrict.h"
+#include "nodes.h"
 
 class BottomUpInformation {
 public:
@@ -13,47 +13,11 @@ struct tagCALLGRAPHNODE {
     BottomUpInformation summary;
 };
 
-struct tagSYMBOL {
-    char field_0[0x58];
-    tagCALLGRAPHNODE *entry;
-};
-
 int WpaEntryParamIsAlmostRestrict(tagSYMBOL *entry, int number);
 int WpaWpaParamIsRestrict(tagSYMBOL *entry, unsigned char number);
 void WpaFinalizeRestrictParamInfo(tagSYMBOL *entry);
 
 namespace InterProceduralRestrictAnalysis {
-
-class RestrictnessNode {
-protected:
-    tagSYMBOL *symbol;
-public:
-    virtual bool IsRestrict() = 0;
-};
-
-class FunctionRestrictnessNode : public RestrictnessNode {
-public:
-    virtual bool IsRestrict();
-    virtual void SetRestrictness(bool value);
-};
-
-class SymbolRestrictnessNode : public RestrictnessNode {
-    bool restricted;
-public:
-    virtual bool IsRestrict();
-};
-
-class ParameterRestrictnessNode : public RestrictnessNode {
-    int number;
-public:
-    virtual bool IsRestrict();
-};
-
-class ParameterPreservesRestrictnessNode : public RestrictnessNode {
-    int number;
-public:
-    virtual bool IsRestrict();
-};
 
 // @ 0x101379e0 open regalloc: the original forms the summary address with lea ecx from eax; forcing the entry into eax still produces add followed by mov
 bool FunctionRestrictnessNode::IsRestrict()
