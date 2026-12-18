@@ -13,7 +13,15 @@ struct tagSYM {
     unsigned long field_20;
     tagSYM *field_24;
     long field_28;
-    char field_2c[0x14];
+    char field_2c[8];
+    unsigned char kind;
+    char field_35[2];
+#pragma pack(push, 1)
+    struct LabelData {
+        Tuple *target;
+    } label;
+#pragma pack(pop)
+    char field_3b[5];
     tagSYM *field_40;
 };
 
