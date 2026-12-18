@@ -28,6 +28,8 @@ struct RestrictSolver {
     void *field_8;
     unsigned char restricted;                       // +0x14
     virtual bool PropagateToCaller(tagCALLGRAPHNODE *node, tagCALLGRAPHEDGE *edge, bool a, bool b);
+    virtual bool InitializeTopDown(tagCALLGRAPHNODE *node, bool);
+    virtual void FinalizeNode(tagCALLGRAPHNODE *node);
 };
 }
 
