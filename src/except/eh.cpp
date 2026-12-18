@@ -21,15 +21,7 @@ Tuple *__fastcall EhgMakeEHRetVar(Tuple *t)
     return v;
 }
 
-struct tagSEHINFO {
-    tagSEHINFO *next;                       // +0
-    char pad4[4];                           // +4
-    int opcode;                             // +8
-    char pad_c[8];                          // +c..+13
-    int field_14;                           // +14
-    char pad[0x24];                         // +18..+3b
-    sehSymFilterDefTab *filters;            // +3c
-};
+#include "try_info.h"
 tagSEHINFO *__fastcall current_try();
 tagSEHINFO *__fastcall find_ti(tagSEHINFO *info, int key);
 extern "C" void * __cdecl memset(void *, int, unsigned);
