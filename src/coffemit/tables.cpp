@@ -1,0 +1,108 @@
+// Section, symbol and string indices used by the COFF emitter.
+#include "coffemit.h"
+
+class rwlock {
+public:
+    void AcquireShared();
+    void AcquireExclusive();
+    void Release();
+};
+extern rwlock *global_symtab_lock;
+
+class AutoReadLock {
+    rwlock *lock;
+    bool locked;
+public:
+    AutoReadLock(rwlock *, char *, int);
+};
+
+class AutoWriteLock {
+    rwlock *lock;
+    bool locked;
+public:
+    AutoWriteLock(rwlock *, char *, int);
+};
+
+// @ 0x100f5240 exact
+AutoReadLock::AutoReadLock(rwlock *l, char *, int) : lock(l), locked(true)
+{
+    lock->AcquireShared();
+}
+
+// @ 0x100f5260 exact
+AutoWriteLock::AutoWriteLock(rwlock *l, char *, int) : lock(l), locked(true)
+{
+    lock->AcquireExclusive();
+}
+
+template<int Pool, class T>
+unsigned BTree<Pool, T>::Append(T *item)
+{
+    unsigned index = count++;
+    Add(index, item);
+    return index;
+}
+
+template<int Pool, class T>
+T *BTree<Pool, T>::Find(unsigned index)
+{
+    rwlock *lock = global_symtab_lock;
+    lock->AcquireShared();
+    T **slot = FindCore(index);
+    lock->Release();
+    return *slot;
+}
+
+struct tagCOFF_SYM;
+
+// @ 0x100f4c00 exact
+template unsigned BTree<10, tagCOFF_SYM>::Append(tagCOFF_SYM *);
+// @ 0x101a3760 exact
+template unsigned BTree<10, tagCOFF_VIRTSECT>::Append(tagCOFF_VIRTSECT *);
+// @ 0x101197a0 exact
+template tagCOFF_PHYSSECT *BTree<10, tagCOFF_PHYSSECT>::Find(unsigned);
+// @ 0x1011af60 exact
+template tagCOFF_VIRTSECT *BTree<10, tagCOFF_VIRTSECT>::Find(unsigned);
+
+extern BTree<10, tagCOFF_PHYSSECT> *g_103e6fe0;
+
+// @ 0x100f7390 open type: the build zero-extends the bool before pushing it; the original pushes eax directly after setne al
+void *CoffGetNextSection(int restart)
+{
+    return g_103e6fe0->Foreach(bool(restart));
+}
+
+// @ 0x101aefe0 exact
+void CoffUpdateSectionAlignment(long section, unsigned long alignment)
+{
+    g_103e6fdc->Find(section)->flags |= alignment;
+}
+
+struct tagSTRINGTABLEITEM {
+    char *text;
+    unsigned short size;
+    unsigned char emitted : 1;
+};
+tagSTRINGTABLEITEM *CoffAllocSTI(unsigned long *index);
+extern BTree<10, tagSTRINGTABLEITEM> *g_103e6fcc;
+extern unsigned long g_103e6fd0; // next string table offset
+
+// @ 0x100f7240 exact
+unsigned long CoffAddString(char *text, int length)
+{
+    unsigned long index;
+    tagSTRINGTABLEITEM *item = CoffAllocSTI(&index);
+    item->text = text;
+    item->size = (unsigned short)(length + 1);
+    return index;
+}
+
+// @ 0x100f7210 forced reg t138 edx
+unsigned long CoffEmitString(int index)
+{
+    tagSTRINGTABLEITEM *item = g_103e6fcc->Find(index);
+    item->emitted = 1;
+    unsigned long offset = g_103e6fd0;
+    g_103e6fd0 += item->size;
+    return offset;
+}

@@ -1,4 +1,16 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+coffemit/tables.cpp  ?Append@?$BTree@$09UtagCOFF_SYM@@@@QAEIPAUtagCOFF_SYM@@@Z  100f4c00
+coffemit/tables.cpp  ??0AutoReadLock@@QAE@PAVrwlock@@PADH@Z  100f5240
+coffemit/tables.cpp  ??0AutoWriteLock@@QAE@PAVrwlock@@PADH@Z  100f5260
+coffemit/buffers.cpp  ?CoffDeleteSection@@YIXPAUtagCOFF_VIRTSECT@@@Z  100f6590  /Ob1
+coffemit/buffers.cpp  ?IfileDeleteBuffers@@YIXPAUtagIFILE@@@Z  100f65b0  /Ob1
+coffemit/tables.cpp  ?CoffAddString@@YIKPADH@Z  100f7240
+coffemit/buffers.cpp  ?CoffWriteMbyte@@YIXPBDI@Z  10100a80  /Ob1
+coffemit/tables.cpp  ?Find@?$BTree@$09UtagCOFF_PHYSSECT@@@@QAEPAUtagCOFF_PHYSSECT@@I@Z  101197a0
+coffemit/coffemit.cpp  ?CoffGetNextReloc@DATABUF@@QAEPAU_IMAGE_RELOCATION@@XZ  1011a5d0
+coffemit/tables.cpp  ?Find@?$BTree@$09UtagCOFF_VIRTSECT@@@@QAEPAUtagCOFF_VIRTSECT@@I@Z  1011af60
+coffemit/tables.cpp  ?Append@?$BTree@$09UtagCOFF_VIRTSECT@@@@QAEIPAUtagCOFF_VIRTSECT@@@Z  101a3760
+coffemit/tables.cpp  ?CoffUpdateSectionAlignment@@YIXJK@Z  101aefe0
 coffemit/coffemit.cpp  ?CoffAppendSymbolToDataBuf@@YIXPAUDATABUF@@PAUtagSYMBOL@@@Z  101b6540
 coffemit/comdat.cpp  ?CoffCreateComdatSection@@YIJPADKEJH@Z  101b6570
 coffemit/name.cpp  ?CoffGetFileName@@YIXPAXPADI@Z  101b65c0  ltcg
