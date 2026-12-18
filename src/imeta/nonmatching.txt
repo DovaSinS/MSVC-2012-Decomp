@@ -57,8 +57,6 @@
 101f1c30  open  schedule: the original emits a jmp to the shared store block
 101f1c70  open  other: the function-name global differs (g_1003a7dc)
 101f1cb0  open  other: the function-name global differs (g_1003a7f4)
-101f1cf0  open  other: the function-name global differs (g_1003a80c)
-101f1d20  open  other: the function-name global differs (g_1003a7f4)
 101f1da0  open  layout: the original places the -1 and +1 epilogue blocks in the other order
 101f20c0  open  -
 101f2160  open  -

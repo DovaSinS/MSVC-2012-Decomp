@@ -22,6 +22,8 @@ class TupleType {
 public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
+    TupleType() : bits(0) {}
+    TupleType(const TupleType &other) : bits(other.bits) {}
 };
 
 class Tuple {
