@@ -13,6 +13,7 @@ interf/bottomupinfo.cpp  ?ItfBlockHasBeenClosed@@YIHPAVTuple@@PAUtagTUPLIST@@@Z 
 interf/bottomupinfo.cpp  ?get_ipKilledSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10181550
 interf/bottomupinfo.cpp  ?ItfIntrinArgInterf@@YIIPAVTuple@@PAUtagBV@@IPAUtagBLOCK@@@Z  101a0730
 interf/bottomupinfo.cpp  ?get_ipRefdSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  101a0c20
+interf/restrictdef.cpp  ?CreateRestrictUserVarDef@@YIXPAUtagSYM@@PAVTuple@@@Z  101a2570
 interf/pas.cpp  ?GetSymWithOffset@@YIPAUtagSYM@@PAU1@J@Z  101cc610
 interf/checkmbarg.cpp  ?ItfCheckForMBarg@@YIPAUtagSYM@@PAVTuple@@@Z  101cc9c0
 interf/pas.cpp  ?ItfFindPasBvPairByPas@@YIPAUtagPASBVPAIR@@PAU1@I@Z  101cca10
