@@ -2,6 +2,8 @@
 utccom/release.cpp  ?ExternalRelease@CC2@@QAEKXZ  100f2080  0,1,4,2,3
 utccom/com_interfaces.cpp  ?GetDataPointer@XLinkDataRO@CLinkData@@UAGJPAPAEPAH@Z  10192d20  0,1,3,2
 utccom/release.cpp  ?ExternalRelease@CEnumExternalFilenames@@QAEKXZ  101946b0  0,1,4,2,3
+utccom/notify.cpp  ??B?$SingletonPtr@PAUILinkNotify2@@$E?ErrorReportingLock@@3PAVrwlock@@AVInitLinkNotify@@@@QAEPAUILinkNotify2@@XZ  10194ae0  0,5,1,2,3,4
+utccom/notify.cpp  ?create_new_value@InitLinkNotify@@SIPAUILinkNotify2@@XZ  10194b30  0,1,3,2; prio linker first; reg linker eax
 utccom/com_interfaces.cpp  ?Release@XEnumAuxSym@CCOFFSym@@UAGKXZ  10194f20  0,1,2,4,3
 utccom/com_interfaces.cpp  ?CRelocs@XObjectContrib@CObjectContrib@@UAGJPAK@Z  10197660  0,2,1
 utccom/com_interfaces.cpp  ?ExternalRelease@CCOFF@@QAEKXZ  10198030  0,1,4,2,3
