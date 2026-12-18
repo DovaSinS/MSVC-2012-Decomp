@@ -31,6 +31,9 @@ struct tagNCOLLIFETIME {
     int field_0;
     int field_4;
     tagNCOLREGION *regions;                         // 0x8
+    tagNCOLREGION *tree;
+    char field_10[0x3c];
+    unsigned flags;
 };
 
 // The range of region that tup lies in, and nothing when there is none: the ranges stand in order, so the
@@ -59,4 +62,33 @@ void NColRemoveRegionUse(tagNCOLLIFETIME *life, unsigned position)
     for (r = (LifeRegion *)life->regions; r && !NColTupInRegion((tagNCOLREGION *)r, position); r = r->next)
         ;
     NColRemoveFromTupList((tagNCOLTUPNUMLIST **)&r->uses, position);
+}
+
+// The outer bounds can contain gaps. The middle subtree holds overlapping regions.
+// @ 0x100c79f0 forced 0,7,8,1,3,5,9,10,11,4,2,6
+tagNCOLREGION *NColFindRegionInTree(tagNCOLREGION *region, unsigned position)
+{
+    while (region) {
+        if (position < region->start)
+            region = region->shorter;
+        else if (position > region->end)
+            region = region->longer;
+        else if (NColTupInRegion(region, position))
+            return region;
+        else
+            region = (tagNCOLREGION *)region->field_8;
+    }
+    return 0;
+}
+
+void NColRewriteAsTree(tagNCOLLIFETIME *life);
+
+// @ 0x100c79c0 forced 0,2,1
+tagNCOLREGION *NColFindRegion(tagNCOLLIFETIME *life, unsigned position)
+{
+    if (life->flags & 0x100) {
+        NColRewriteAsTree(life);
+        life->flags &= ~0x100;
+    }
+    return NColFindRegionInTree(life->tree, position);
 }
