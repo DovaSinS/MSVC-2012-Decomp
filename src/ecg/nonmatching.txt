@@ -1,3 +1,9 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10053420  open  frame: the original reserves a stack word and places type synthesis after the return
+10054180  open  regalloc: the build keeps begin in eax across the bounds check; the original reloads it after the check
+10071500  open  frame: the original reserves a stack word and calls SbvSetBit; the build tail-jumps
+100fcc40  open  frame: the original reserves a stack word and saves edi before testing the virtual call flag
+1019fb10  open  layout: the build branches directly to ECGIsVftableSymbol instead of sharing the earlier false return
+101ac5c0  open  frame: the original reserves a stack word and has separate early and post-call returns
 101c1160  open  other: 1758-byte SDSU rewrite; far too large to reconstruct from the disassembly
 101c1840  open  regalloc: needs the same shared return register and TLS accessor as the original
