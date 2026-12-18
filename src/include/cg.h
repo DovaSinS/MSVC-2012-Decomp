@@ -2,15 +2,22 @@
 // call sites (one for each place in the caller that calls the callee).
 #pragma once
 
+struct tagCALLGRAPHNODE;
 struct tagSYMBOL {
-    char field_0[0x58];
+    char field_0[0x20];
+    unsigned char flags;
+    char field_21[0x37];
     // The descriptor at +0x58 holds the flags for inlining estimates.
 #pragma pack(push, 1)
     struct Descriptor {
         char field_0[0xcf];
         int field_cf;
-    } *descriptor;
+    };
 #pragma pack(pop)
+    union {
+        Descriptor *descriptor;
+        tagCALLGRAPHNODE *node;
+    };
 };
 
 struct tagCALLGRAPHEDGE;
@@ -22,10 +29,18 @@ struct tagCALLGRAPHNODE {
     char field_8[4];
     tagCALLGRAPHEDGE *callees;                      // +0xc: edges to called functions
     tagCALLGRAPHEDGE *callers;                      // +0x10: edges from calling functions
-    char field_14[0x34];
+    int field_14;
+    tagCALLGRAPHNODE *orderNext;
+    tagCALLGRAPHNODE **orderLink;
+    char field_20[0x28];
     tagCALLGRAPHEDGE *virtualCallees;               // +0x48
-    char field_4c[0xc];
+    char field_4c[0x40];
+    unsigned index : 31;
+    unsigned : 1;
 };
+
+class ValidateNoWorkerWrite;
+template<class T, class V> class AccessControlled { public: T value; };
 
 struct tagCALLGRAPHEDGE {
     tagCALLGRAPHEDGE *calleeNext;                   // +0: next in the callee's list of callers
