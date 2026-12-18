@@ -17,7 +17,9 @@ struct tagBLOCK {
     char field_10[12];
     Tuple *marker;
     Tuple *last;
-    char field_24[0x8c];
+    char field_24[0x4c];
+    int ehState;
+    char field_74[0x3c];
     tagNATURALLOOP *loop;
     int field_b4;
     int number;
@@ -29,6 +31,9 @@ struct tagFLOWGRAPH {
 };
 
 struct tagFUNC {
-    char field_0[8];
+    tagSYMBOL *symbol;
+    int field_4;
     tagFLOWGRAPH *graph;
+    char field_c[0xd8];
+    unsigned flags;
 };
