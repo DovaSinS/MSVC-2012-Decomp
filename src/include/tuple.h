@@ -89,6 +89,8 @@ public:
     static Tuple *FindNextInstrBB(Tuple *t);
     static Tuple *MakeLabel(tagSYMBOL *sym);
     static tagBLOCK *FindBlock(Tuple *t);
+    static void SetInstrBlock(tagFUNC *func);
+    static void SetInstrBlockInRange(Tuple *first, Tuple *last);
     static Tuple *MakeBranch(unsigned long opcode, unsigned char cond, Tuple *a, Tuple *b, Tuple *c,
                              void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
     static tagSYMBOL *GetCallFeSym(Tuple *t);

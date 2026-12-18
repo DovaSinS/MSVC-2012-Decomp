@@ -1,5 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 tuple/list.cpp  ?InsertBefore@Tuple@@SIXPAV1@0@Z  10111510
+tuple/instrblock.cpp  ?FindBlock@Tuple@@SIPAUtagBLOCK@@PAV1@@Z  1015f850
+tuple/instrblock.cpp  ?SetInstrBlock@Tuple@@SIXPAUtagFUNC@@@Z  1017c9a0
 tuple/list.cpp  ?InsertSrc2@Tuple@@SIPAV1@PAV1@0@Z  1019ef00
 tuple/list.cpp  ?ClearLinenumbers@Tuple@@SIXPAV1@0@Z  101a0160
 tuple/hash.cpp  ?RefTIHashTabFunc@@YIKK@Z  101e7310
