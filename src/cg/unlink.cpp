@@ -1,0 +1,66 @@
+// build: ltcg /Ob1
+#include "cg.h"
+#include "pool_items.h"
+
+extern AccessControlled<tagCALLGRAPHNODE *, ValidateNoWorkerWrite> CGnodes;
+// The standalone LTCG link places this part of the thread block at +0x40.
+struct CallGraphTls {
+    char field_40[0x68c - 0x40];
+    tagCALLGRAPHNODE *freeNodes;
+};
+extern __declspec(thread) CallGraphTls tls_40;
+void CgRemoveOneCallee(tagCALLGRAPHEDGE *);
+template<class T> void MscListUnlink(T *, T **);
+
+// @ 0x100ee630 exact
+tagCALLGRAPHNODE *CgAllocNode()
+{
+    return MscListNew(30, &tls_40.freeNodes);
+}
+
+// The build.cpp and order.cpp helpers preserve ecx for the following unlink.
+void CgRemoveCallerEdge(tagCALLGRAPHEDGE *edge, tagCALLGRAPHNODE *node)
+{
+    tagCALLGRAPHEDGE **link = &node->callers;
+    while (*link) {
+        if (*link == edge) {
+            *link = edge->callerNext;
+            return;
+        }
+        link = &(*link)->callerNext;
+    }
+}
+
+void CgRemoveFromOrderList(tagCALLGRAPHNODE *node)
+{
+    if (node->orderLink) {
+        *node->orderLink = node->orderNext;
+        if (node->orderNext)
+            node->orderNext->orderLink = node->orderLink;
+    }
+    node->orderNext = 0;
+    node->orderLink = 0;
+}
+
+// @ 0x101b1cd0 forced 0,4,1/2,3
+void CgRemoveCallees(tagCALLGRAPHNODE *node)
+{
+    for (tagCALLGRAPHEDGE *edge = node->callees; edge; ) {
+        tagCALLGRAPHEDGE *next = edge->calleeNext;
+        CgRemoveCallerEdge(edge, (tagCALLGRAPHNODE *)edge->callee);
+        CgRemoveOneCallee(edge);
+        edge = next;
+    }
+    node->callees = 0;
+}
+
+// @ 0x101b1c90 exact
+void CgRemoveNode(tagCALLGRAPHNODE *node)
+{
+    CgRemoveCallees(node);
+    CgRemoveFromOrderList(node);
+    MscListUnlink(node, &CGnodes.value);
+    tagCALLGRAPHNODE **freeList = &tls_40.freeNodes;
+    node->next = *freeList;
+    *freeList = node;
+}
