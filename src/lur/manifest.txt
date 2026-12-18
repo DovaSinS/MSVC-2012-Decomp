@@ -1,6 +1,20 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lur/find.cpp  ?LurFindVar@@YIHPAVTuple@@PAPAV1@H@Z  1004ac20
 lur/small.cpp  ?LurLinearTest@@YIHPAUtagLOOP@@PAVTuple@@PA_J@Z  10088850
+lur/correspond.cpp  ?LurCorrespondingInstructionInBaseline@@YIPAVTuple@@PAV1@0@Z  1008a6c0
+lur/freelist.cpp  ?LurFreeModifiedList@@YIXPAUtagLOOP@@@Z  1015b390
 lur/unrollnests.cpp  ?LurUnrollNests@@YIHPAUtagFUNC@@PAUtagLOOP@@@Z  1015b8c0
+lur/renaming.cpp  ?LurRenameResetReductionRenaming@@YIXXZ  1016ff60
+lur/interf.cpp  ?LurIntermediateInterfInfo@@YIXPAUtagLOOP@@@Z  10179090
+lur/tree.cpp  ?LurInsertTree@@YIXPAVTuple@@@Z  1019c600
+lur/negate.cpp  ?LurNegate@@YIPAVTuple@@PAV1@@Z  101ab710
+lur/push.cpp  ?LurListPush@@YIXPAVTuple@@0PAPAUtagCONS_CELL@@@Z  101ac260
+lur/candidates.cpp  ?LurPushBMoveCandidate@@YIXPAVTuple@@PAUtagBLOCK@@PAPAUtagCONS_CELL@@@Z  101acb10
+lur/loops_t109.cpp  ?LurBlockOutside@@YIPAUtagBLOCK@@PAUtagLOOP@@PAU1@@Z  101d1f60
 lur/loops.cpp  ?LurContainedInNests@@YIHPAUtagLOOP@@0@Z  101d2070
 lur/simple.cpp  ?LurFindTuple@@YIHPAVTuple@@PAPAV1@H@Z  101d2620
 lur/loops.cpp  ?LurIsExitBlock@@YIHPAUtagLOOP@@PAUtagBLOCK@@@Z  101d2e50
+lur/loops2_t110.cpp  ?LurLoopWithOneBackEdge@@YIHPAUtagLOOP@@@Z  101d2f30
+lur/multiexit.cpp  ?LurMultiExitSingleTarget@@YIPAUtagBLOCK@@PAUtagLOOP@@@Z  101d2f60
+lur/peel.cpp  ?LurPeelLoop@@YIXPAUtagFUNC@@PAUtagLOOP@@H@Z  101d3160
+lur/stubs_t114.cpp  ?LurWorthMoving@@YIHPAVTuple@@@Z  101d4180

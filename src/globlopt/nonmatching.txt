@@ -1,3 +1,72 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1008b4c0  open  other: the original keeps the sorted-node list in esi and the result in ebx with profile-driven block order; the build differs in frame and register allocation.
+100cd090  open  layout: the original moves an 80-byte cold block away and keeps the tuple in edi; the build differs in register allocation and frame.
 100e82f0  open  schedule: same instructions; the original pushes esi/edi before the early-return test (no shrink-wrapping), uses and eax,6 where we use test al,6, and puts the loop-next block at the end
+100e8380  open  layout: the original has a profile-split switch on the tuple kind and a 64-bit bounds check in the kind-7 case; the build's block placement and registers differ.
+101014c0  open  regalloc: the original keeps the out pointer in ebx, the setter list in edi and the condition in eax; this build rotates them through edi/edx/eax and is seven bytes shorter
+10102030  open  layout: the original moves a 145-byte cold block away and uses a different register allocation and frame.
+10106240  open  regalloc: the original hoists the thread-local base into ebx/edi in the prologue and keeps `inner` in esi; this build recomputes the TLS base at each store and places the cold blocks in the other order
+1010ff40  open  regalloc: the original keeps the symbol index in esi and the table node in edx and has three separate return blocks; this build rotates them through edx/eax and merges the returns into `setne al`
+1010ffa0  open  regalloc: the original computes the key in edx, the node in ecx and the mask words in esi/eax; the build keeps the symbol in edi and rotates the loop.
+10111530  open  regalloc: the original keeps the kind mask in edx, the sym in edx and the sparse-bit-vector node in ecx, with no ebx save; this build needs a seventh live value and spills tls_index into ebx
+10157b50  open  layout: the original moves the type-tag fixup and the existing-count scan into a cold piece; the build keeps them in line with a different loop rotation
+10157e20  open  schedule: the original loads fs:[0x2c] before __tls_index and keeps the thread base in ecx; the build reverses the loads, keeps it in ebx and picks different callee-saved registers.
+10158100  open  frame: the original reserves a 0x10-byte frame and saves ebx/esi/edi; this build needs no frame and drops most of the reconstruction
+10158230  open  regalloc: the original moves the first argument into edi and keeps the two bit-vector heads in esi/ebx; this build starts with mov esi,ecx
+10158a40  open  regalloc: the original saves edi later and keeps the found tuple in a different register; this build emits an early push edi and a different cold-block order and is six bytes longer
+10158e20  open  regalloc: the original keeps fs:[0x2c] in eax and tls_index in esi, loads loop->block between the two, and pops esi after the two byte writes; the build swaps eax and esi, pops esi early and loads the block last. Using __declspec(thread) makes the fs read a relocation to tls_array, which is worse. No source order or /O or ltcg setting changed the allocation.
+10158e50  open  frame: the original reserves four bytes with push ecx at entry, restores ecx before ret, and calls LoptGetInitValue before that epilogue; the build saves only esi/edi and tail-jumps. No source shape or /O or ltcg setting kept the frame.
+101595a0  layout  -
+101596a0  open  regalloc: the original keeps the region in ebp-4 and the candidate tuple in esi and uses a top-tested loop; this build recomputes the type from the tuple and the compiler emitted a bottom-tested loop in different registers
+101597f0  open  regalloc: the original computes the TLS pointer in ecx with add ecx,8 and reloads loop->info into eax; the build keeps it in esi and uses edx as the TLS pointer.
+10159a80  open  other: the original keeps func in edx across the first helper call (whole-program knowledge that the callee preserves edx); plain source reloads both ecx and edx
+10159ab0  open  regalloc: the build keeps the two operands in edi/esi with a different spill set; the original rereads the combine data and the candidate through its frame slots
+10159d70  open  schedule: the original computes the two condition flags with sete and pushes them in the opposite order, and moves the candidate search into a cold block.
+1015a080  open  layout: the original swaps the two operands in a late block and uses a different block order
+1015a9c0  open  layout: the original moves the rare FindUse/region-constant path into a cold piece; the build keeps it in line with a different loop rotation
+1015af40  open  schedule: the original routes the direction and step through al/bl with a signed 64-bit adc/neg comparison and keeps the result in edi; the build picks other registers.
+1015b320  open  schedule: the original passes the incoming symbol as the induct predecessor in ebx and writes the chain link into the previous node; this build passes zero on the first call and keeps the link in a different register, so the call setup and block order differ
+1015b3d0  open  schedule: the original starts with push ebp / mov ebp,esp / push ecx (a frame with a saved argument), uses `and eax,6` (not `test al,6`), moves the result through esi, and ends in leave/ret; this compiler strips the frame, uses test al,6, returns t->next straight into eax, and adds a second return block. No /O or ltcg setting changed it (same pattern as 0x101e73a0).
+1015b400  open  schedule: the original places its early-return blocks at the end and top-tests the dependency chain; this build's blocks are ordered with the tests inline and the loop bottom-tested
+1015b9e0  open  regalloc: the build keeps the candidate in esi and the increment in ebx with a different spill order; the original reloads the loop and function pointers from the frame between calls
+1015bb20  open  schedule: the original pushes both stack arguments early and reserves a stack slot at the prologue
+1015be10  open  schedule: the compiler hoists the load of tls_ddec above the store to tls_ddf0; volatile adds reloads
+1015be50  open  schedule: the compiler hoists the load of tls_dde4 above the store to tls_dde8; volatile adds reloads
+1015bed0  open  schedule: same calls and bit vectors; the compiled build rotates the two SbvNextEx loops differently and orders the trailing Free/CalcTerm/ScratchTerm blocks unlike the original
+1015c0a0  open  regalloc: the original keeps the loop's symbol set in ecx and the bit position in a stack local; this build keeps the block in esi and hoists the null test and bit-vector walk into different registers
+1015d8c0  open  layout: the original has a cold DPLoopHasBarriers branch and a jmp into the middle of the cleaned-up path; the build orders the 27 phase calls differently
+1015da70  open  regalloc: every source shape and compile option matches all 98 bytes except the final type write in the cold block: the original uses mov eax,[ebp+8]/mov [esi+0x10],eax, the build uses ecx. With early returns that store uses eax but the preceding FixIval argument setup switches to ecx/edx instead of eax/ecx. No declaration or /O or ltcg variant keeps both in eax at once.
+1015daa0  open  layout: a 659-byte rewrite with rare blocks moved to the cold area; the source below is the walk the disassembly describes but the build's block placement and register choices differ
+1015dd10  open  schedule: the original starts the scan at the first tuple and iterates until the list tail; this build starts one tuple later and the compiler emitted a different prologue and loop test
+1015e210  open  layout: the original has a late test on the base type of the bound and moves the region-constant path into a cold block; the build folds both into the main line
+1015e3c0  open  layout: the original decides the opcode with a subtraction chain and places the default blocks in a different order; this build uses a nested switch, so the instructions and block placement differ
+1015ec80  open  layout: the original's recursion and the LoptHasMoreUses check live in separate cold blocks; the build folds them into the loop. The called functions agree.
+1015ed10  open  layout: the original keeps the two deletion queues in separate cold blocks and links a field_18 back pointer in a third; the build merges them.
+1015edb0  open  schedule: the build hoists the GoptOptimizeBlock call and merges the two inner overload tests; the original keeps a redundant loop-boundary comparison on each path
+1015eef0  open  regalloc: the build keeps the current block in esi and the last block in eax with a different spill set; the original tests the 0xde60 flag again after the nested-init path
+1015f0b0  open  regalloc: the original routes the result through al and a stack temp, keeps the key in ecx and tests it at the top of the loop; the build uses bl/eax and rotates the loop.
+1015f4e0  layout  -
+10160be0  open  schedule: the original keeps the node in edx across the call to GoptIsOnList and places the zero-return block in the cold area
+10160e20  open  layout: the original moves the seven SbvTestBit/SbvSetBit cases into a cold piece; the build keeps them in line with a different loop rotation
+101887e0  open  frame: the original reserves a dead word with push ecx/pop ecx around the body (no source form keeps it); its inner-loop test block is also rotated
+101935a0  open  schedule: the original walks the two instruction chains with edi/esi and keeps the bit-vector state in stack slots; the build differs in register allocation.
+10193a60  open  regalloc: the original keeps t in edx, one in ebx and src in esi; the build uses esi, edx and edi and merges the second kind test into a block.
+10193ae0  open  schedule: only push esi differs - the original saves it at entry, the build shrink-wraps it into the loop block. for/while/do-while, hoisting next, and /O/ltcg variants did not move it.
+10199ec0  layout  -
+10199ef0  open  regalloc: the original reads sym->field_20 into edx first, then fs:[0x2c] into eax and __tls_index into ecx, adds 8 to the module base and reads the bitvector at +0xdd98. The build loads the index into edx, keeps fs:[0x2c] in ecx, saves esi, and folds 8+0xdd98 into one displacement. __declspec(thread) changes neither the folding nor the register order.
+1019ca10  open  schedule: the build rotates the work-list loop and merges the two ConsistencyType tests; the original keeps a separate delayed-add path
+1019cfc0  open  regalloc: right instructions and stack frame, but the compiler puts the use pointer in esi and the tuple in edi (the original has them the other way), and places the 0x510 block last
+1019fe80  open  frame: the original reserves a second unused stack slot with push ecx and places the MakeDataAddr block in the cold area; no source form reproduces both
+101a4b80  open  regalloc: the original keeps t in ebx and the return slot in edi, does add eax,8 and puts the 0xad test in a cold block; the build swaps the registers and folds the offset.
+101a5530  open  regalloc: the original keeps the masked size as a 16-bit value in dx and saves esi at the start of the second block; this build zero-extends size into edx (extra movzx) and saves esi after the null test
+101a6260  open  regalloc: the original keeps the loop block in edi and computes its range with lea edx+0x1c; this build reloads the block into a different register and orders the stores differently
+101a62d0  open  regalloc: the original keeps the loop block in ebx and the use/def range in esi/edi and pushes ebx as a call argument; this build recomputes the range from ecx and rotates the registers
+101a6330  open  schedule: the original keeps the symbol in edx across both Find calls and tests the loop condition at the top
+101a6480  open  regalloc: the build spills the regenerated tuples in a different order; the original keeps the candidate in ebx and reuses [ebp-0x10] as the return value
+101a65e0  open  schedule: the original keeps the TLS base in edi, the start in esi and the end in ebx; the build reloads the base and rotates the loop into a bottom test.
+101a69a0  open  regalloc: the compiler swaps edx and ecx for the second symbol's record and its tuple; the rest agrees.
+101a8560  open  layout: the original moves the rare range-overlap blocks to a cold area at 0x102a054f
+101a9ce0  open  layout: the original places the opcode-0x514 comparison block at the end
+101abb40  open  layout: the original moves the small-constant call sequence into a cold piece; the build keeps the four MakeTmpBinary calls in line with a different stack-argument order
+101b2bf0  open  schedule: the original rotates the outer loop so the null test follows the three pushes; this build hoists it into the prologue and adds a separate loop-exit test
 101c2e60  open  other: the build orders the stack arguments of MakeIntConst and MakeHshBinary differently

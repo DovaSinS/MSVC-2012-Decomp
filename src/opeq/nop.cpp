@@ -1,0 +1,30 @@
+// The value a no-op operator folds to, and the constant it builds.
+#include "tuple.h"
+
+struct s_realt { float value; };
+extern s_realt Flzero, Flone;
+
+// @ 0x1004cf50 open regalloc: the -1 case materialises edx first here; the original uses eax and shares its epilogue with the 0 case.
+__int64 __fastcall nop_val(Tuple *t)
+{
+    unsigned op = t->opcode;
+    if (op <= 0x52d) return 0;
+    if (op == 0x52e) return 1;
+    if (op == 0x531) return -1;
+    if (op <= 0x533) return 0;
+    if (op == 0x530) return 0;
+    if (op == 0x534) return 1;
+    return 0;
+}
+
+// @ 0x1004cef0 forced 0,1,5,2,3,4
+Tuple *__fastcall nop_const(Tuple *t)
+{
+    TupleType ty;
+    ty = t->type;
+    unsigned mask = (1 << ty.BaseType()) & 0x1e;
+    if (mask)
+        return Tuple::MakeIntConst(ty, nop_val(t));
+    __int64 v = nop_val(t);
+    return Tuple::MakeFloatConst(ty, v == 0 ? &Flzero : &Flone);
+}

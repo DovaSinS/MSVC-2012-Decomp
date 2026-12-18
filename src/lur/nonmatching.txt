@@ -1,12 +1,21 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1004a8c0  open  other: the list/array walks, the hash-table calls and the
+100866b0  open  schedule: prologue and the 64-bit trip-count clamp match exactly; c2 merges the two memset stack cleanups into one `add esp,0x18` and reschedules the last call block
+10086ac0  open  other: the heuristic tree is reconstructed but its many
 10087150  open  other: same code, but after the loop the original sets eax to 0 again although the loop just found it 0 (the open item in docs/codegen.md); a while loop, a flag and a break did not keep it
+10087f90  open  other: the nested walks, opcode tables and the twelve
+1015b780  open  other: case bodies and registers match, but c2 checks case 1 first with `dec` here while the original compares with 7 first and decrements; the profile chose the reverse comparison order
+101728a0  open  other: the guard/peel helper-call sequence and its cold blocks are not reproduced
+10172c90  open  regalloc: the branches, calls and TLS counters match; c2 keeps lur in esi and the complete-unroll count in edi, the original does the reverse, and the profile moves the peel block to a cold piece
+10172e90  open  other: the copy chain, SSA list walks and frame shape are
 10173130  layout  -
+10173320  open  other: the tuple-construction sequence and its cold blocks
+1019b930  open  other: the SSA temporaries, Make* call sequence and cold
 101d1c90  open  other: not attempted yet
 101d1d30  open  other: not attempted yet
 101d1dd0  open  other: not attempted yet
 101d1e80  open  other: not attempted yet
 101d1f20  open  layout: empty-exit test placed in a cold block instead of inline
-101d1f60  open  layout: loop rotated with duplicated head check
 101d1f80  open  other: not attempted yet
 101d2030  open  layout: loop rotated, loop argument kept in esi
 101d20a0  open  other: not attempted yet
@@ -23,10 +32,7 @@
 101d2d10  open  layout: compiler places the return-0 blocks out of source order and saves edi
 101d2d50  open  other: not attempted yet
 101d2e70  open  other: not attempted yet
-101d2f30  open  regalloc: counter lives in ecx here, original keeps it in edx; tail test is strength-reduced accordingly
-101d2f60  open  other: not attempted yet
 101d2fa0  open  other: not attempted yet
-101d3160  open  other: not attempted yet
 101d31a0  open  other: not attempted yet
 101d3220  open  other: not attempted yet
 101d3270  open  other: not attempted yet
@@ -38,5 +44,4 @@
 101d3a20  open  other: not attempted yet
 101d3b10  open  other: the helper-call sequence for peeling/renaming is not reproduced
 101d3f30  open  other: not attempted yet
-101d4180  open  other: not attempted yet
 101d4210  open  other: not attempted yet

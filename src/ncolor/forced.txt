@@ -5,16 +5,30 @@ ncolor/walks.cpp  ?NColRemoveFromTupList@@YIXPAPAUtagNCOLTUPNUMLIST@@I@Z  1009ad
 ncolor/uses.cpp  ?NColFindAppearOnList@@YIPAVTuple@@PAV1@PAUtagSYM@@@Z  1009b0b0  0,5,1,2,3,6,4
 ncolor/removeuse.cpp  ?NColRemoveRegionUse@@YIXPAUtagNCOLLIFETIME@@I@Z  100c66e0  0,3,1,4,2
 ncolor/region.cpp  ?NColUsesInWindow@@YIHPAUtagNCOLREGION@@II@Z  100c6910  0,1,2,3,4,6,5,7
+ncolor/canmake.cpp  ?NColCanMakeAvail@@YIHIIPAUtagSYM@@@Z  100c7210  0,8,9,1,2,3,4,5,6,7,11,12,10
 ncolor/removeuse.cpp  ?NColFindRegion@@YIPAUtagNCOLREGION@@PAUtagNCOLLIFETIME@@I@Z  100c79c0  0,2,1
 ncolor/removeuse.cpp  ?NColFindRegionInTree@@YIPAUtagNCOLREGION@@PAU1@I@Z  100c79f0  0,7,8,1,3,5,9,10,11,4,2,6
 ncolor/removeuse.cpp  ?NColTupInRegion@@YIPAUtagNCOLTUPRGN@@PAUtagNCOLREGION@@I@Z  100c7b90  0,4,1,2,3,5,6
+ncolor/spillrange.cpp  ?NColInSpillRange@@YIHPAUtagSYM@@I@Z  100c8a30  0,10,19,20,11/1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,18
+ncolor/prior.cpp  ?NColRegionPrior@@YIPAUtagNCOLREGION@@PAUtagNCOLLIFETIME@@IPAI@Z  100c8b90  0,7,8,9,1,6,2,3,4,5
+ncolor/addload.cpp  ?NColAddLoad@@YIXPAUtagNCOLREGION@@IIII@Z  100c9960  0,1,3,2
 ncolor/compare.cpp  ?NColTupInOtherRegion@@YIHPAUtagNCOLREGION@@I@Z  100c9b40  0,7,8,10,11,1,5,2,3,4,6,9
+ncolor/tupregion.cpp  ?NColInsertTupRegion@@YIXPAUtagNCOLREGION@@II@Z  100c9b70  0,2,3,4,5,6,1
+ncolor/pointreaches.cpp  ?NColPointReachesPoint@@YIHII@Z  100c9ff0  0,1,2,3,5,4
+ncolor/check.cpp  ?NColCheckForUncolored@@YIHIH@Z  100ca350  0,7,8,1,6,10,11,2,3,4,5,9
 ncolor/uses.cpp  ?NColDdsDeleteCand@@YIXPAUtagSYM@@@Z  1017ad50  0,2,1
 ncolor/region.cpp  ?NColDdsRemaining@@YIHXZ  1017af60  0,3,4,6,7,1,5,2
+ncolor/ddsliveness.cpp  ?NColDdsPropagateLiveness@@YIXPAUtagFUNC@@@Z  1017af90  0,1,2,3,4,5,6,7,8,10,11,12,9
+ncolor/dds_t041.cpp  ?NColDdsStillLegal@@YIHPAUtagSYM@@@Z  1017b0e0  0,3,4,1,2,6,7,5
 ncolor/queries.cpp  ?NColUsesOnlyConsts@@YIHPAVTuple@@@Z  10185080  0,4,1,2,6,8,5,7,3
+ncolor/mergeregions.cpp  ?NColMergeAdjacentRanges@@YIXPAUtagNCOLTUPRGN@@@Z  10186af0  0,1,2,3,6,7,8,9,4,5
 ncolor/walks.cpp  ?NColBlIsSucc@@YIHPAUtagBLOCK@@0@Z  10187420  0,3,4,1,2,6,7,5; blockmove L0#2 off
 ncolor/walks.cpp  ?NColFindNearestRange@@YIPAUtagNCOLTUPRGN@@PAU1@I@Z  10187480  0,3,1,2,4
 ncolor/compare.cpp  ?NColColPriorityCompare@@YAHPBX0@Z  1018e350  0,2,1
 ncolor/blocks.cpp  ?NColGetBlockLoadPosition@@YIPAVTuple@@PAUtagBLOCK@@@Z  1019dbb0  0,3,1,4,2
+ncolor/recalc_t042.cpp  ?NColEasyRecalc@@YIHI@Z  101a1300  0,4,5,1,6,2,3,7,8
+ncolor/hotenter.cpp  ?NColEnterHotZone@@YIPAUtagHOTZONE@@PAU1@PAUtagBLOCK@@J@Z  101a4120  0,2,3,1
+ncolor/recalc_t042.cpp  ?NColHasRecalc@@YIHI@Z  101a7140  0,1,4,5,6,9,2,3,7,8
 ncolor/walks.cpp  ?NColOnlySingletonTupRgns@@YIHPAUtagNCOLREGION@@@Z  101a7e50  0,3,4,1,5,2,6,7
 ncolor/uses.cpp  ?NColDefContainsNoMem@@YIHPAVTuple@@@Z  101a9d60  0,4,5,1,2,3,7,8,6; blockmove L0#2 off
+ncolor/appear.cpp  ?NColUpdateRegionFirstAppear@@YIXPAUtagNCOLREGION@@I@Z  101b44d0  0,1,2,8,3/4,5,7,6

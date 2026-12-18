@@ -1,4 +1,19 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+globlopt/loop_count.cpp  ?LoptConvertLoopCount@@YIPAVTuple@@PAUtagLOOP@@VTupleType@@PAUtagFUNC@@@Z  10157670
+globlopt/append_init_type.cpp  ?LoptAppendBlockMoveInitType@@YIXPAVTuple@@VTupleType@@E@Z  10157dd0
+globlopt/loops.cpp  ?LoptHasContinue@@YIEPAUtagLOOP@@@Z  1015b890
+globlopt/scratch.cpp  ?LoptScratchTerm@@YIXXZ  1015bb70
+globlopt/calc.cpp  ?LoptCalcTerm@@YIXXZ  1015be90
+globlopt/livein.cpp  ?LoptCanWidenInductionVariable@@YIEPAVTuple@@@Z  1015d880
+globlopt/getlists.cpp  ?LoptGetDeleteList@@YIPAVTuple@@XZ  1015f160
+globlopt/getlists.cpp  ?LoptGetScratch@@YIPAVTuple@@XZ  1015f190
+globlopt/getlists.cpp  ?LoptGetCandidate@@YIPAVTuple@@XZ  1015f3f0
+globlopt/ivctor.cpp  ??0IVCombineData@@QAE@PAVTuple@@@Z  1015f460  ltcg
 globlopt/lists.cpp  ?LoptAddCandidate@@YIXPAVTuple@@@Z  10160f60
 globlopt/lists.cpp  ?LoptAddScratch@@YIXPAVTuple@@@Z  10160fd0
+globlopt/loptstate.cpp  ?LoptTermFunc@@YIXPAUtagFUNC@@@Z  1019a750
+globlopt/livein.cpp  ?LoptIsLoopLiveIn@@YIEPAVTuple@@@Z  1019dc20
 globlopt/addrmode.cpp  ?LoptUpdateUseInAddressMode@@YIXPAVTuple@@00@Z  1019fe30
+globlopt/getinduc.cpp  ?LoptGetInduc@@YIPAU_induct@@PAUtagSYM@@PAVTuple@@K0@Z  101af120
+globlopt/init_type.cpp  ?LoptGetBlockMoveInitType@@YI?AVTupleType@@PAVTuple@@PAE@Z  101af820
+globlopt/hash.cpp  ?LoptAddToScalarReplaceHash@@YIXPAUtagSYM@@PAUtagHASHENTRY@@@Z  101b0ba0

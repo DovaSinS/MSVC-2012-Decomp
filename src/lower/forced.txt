@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+lower/branches.cpp  ?LoInvertCBranch@@YIXPAVTuple@@@Z  10048380  0,3,1,2

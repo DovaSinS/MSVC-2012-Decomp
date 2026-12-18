@@ -26,6 +26,7 @@ public:
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
     TupleType() : bits(0) {}
     TupleType(const TupleType &other) : bits(other.bits) {}
+    int IsCompatibleWith(TupleType other) const;    // ?IsCompatibleWith@TupleType@@QBEHV1@@Z
 };
 
 class Tuple {
@@ -167,5 +168,39 @@ public:
 
     // The address of a symbol's data as an operand (interf.obj's CreateRestrictUserVarDef). Declaration only.
     static Tuple *MakeDataAddr(unsigned long op, tagSYM *sym);
+
+    // Fleet wave 4a: what the functions of that wave call. Declarations only; no change to the layout above.
+    static Tuple *MakeHshBinary(unsigned long opcode, TupleType type, Tuple *a, Tuple *b,
+                                void (__fastcall *insert)(Tuple *, Tuple *), Tuple *c);
+    static Tuple *ReplaceSrc(Tuple *t, Tuple *old, Tuple *nw);
+    static Tuple *FindSrcSym(Tuple *t, tagSYM *sym);
+    static void InsertListAfter(Tuple *where, Tuple *list, int flags);
+    static Tuple *MakePragma(unsigned code);
+    static Tuple *MakeIndir(unsigned long op, TupleType type, tagSYM *sym, long off, Tuple *a, Tuple *b,
+                            unsigned int n, unsigned char cc);
+    static void RemoveSrc(Tuple *t, Tuple *src);
+    static Tuple *MakeBlock();
+    static Tuple *MakeEa(unsigned long opcode, TupleType type, tagSYM *sym, long offset, Tuple *a, Tuple *b);
+    static void ChangeSDSUtoSDMU(Tuple *t);
+    static void FreeList(Tuple *t);
+    static Tuple *MakeFloatConst(TupleType type, struct s_realt *r);
+    static Tuple *CopyUniqueList(Tuple *t, Tuple **p);
+    static Tuple *MakeInstr(unsigned long op, TupleType type,
+                            void (__fastcall *insert)(Tuple *, Tuple *), Tuple *t);
+    static Tuple *MakeIntrinsic(unsigned short op, TupleType type, Tuple *a,
+                                void (__fastcall *insert)(Tuple *, Tuple *, Tuple *), Tuple *t);
+    static Tuple *AppendSrc(Tuple *a, Tuple *b);
+    static Tuple *AppendDst(Tuple *a, Tuple *b);
+    static Tuple *FindUse(Tuple *t, Tuple **out);
+    static void RemoveFromBranchList(Tuple *list, Tuple *t);
+    static Tuple *AddToBranchList(Tuple *a, Tuple *b);
+    static Tuple *MakeTmpBinary(unsigned long opcode, TupleType type, Tuple *a, Tuple *b,
+                                void (__fastcall *insert)(Tuple *, Tuple *), Tuple *where);
+    static Tuple *MakeIntrinsic(unsigned long opcode, TupleType type, Tuple *a, Tuple *b,
+                                Tuple *c, Tuple *d, Tuple *e, Tuple *f, unsigned short n);
+    static Tuple *MakeTmpReg(TupleType type);
+    static Tuple *MakeTmpVar(TupleType type);
+    static Tuple *MakeTmpCompare(TupleType type, Tuple *a, Tuple *b,
+                                 void (__fastcall *fn)(Tuple *, Tuple *), Tuple *where);
 
 };
