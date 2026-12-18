@@ -1,0 +1,48 @@
+#include "tuple.h"
+
+class ValidateNoWorkerWrite;
+template<class T, class V> class AccessControlled { public: T value; };
+extern AccessControlled<int, ValidateNoWorkerWrite> GenFiber;
+int MscOpcodeFaultsIfNot16ByteAligned(unsigned long);
+int MscOpcodeFaultsIfNot32ByteAligned(unsigned long);
+
+// @ 0x101a77b0 exact
+int MscOpcodeFaultsIfNotAligned(unsigned long opcode, int alignment)
+{
+    if (alignment >= 16) {
+        if (alignment != 16)
+            return MscOpcodeFaultsIfNot32ByteAligned(opcode);
+        return MscOpcodeFaultsIfNot16ByteAligned(opcode);
+    }
+    return 0;
+}
+
+// @ 0x1013c4e0 open other: the compiler folds both signed bounds into one unsigned range test
+int MscCorObjectAccessIntrin(unsigned short op)
+{
+    int number = op;
+    if (number < 0xba5 || number > 0xba6)
+        return 0;
+    return 1;
+}
+
+// @ 0x101a6110 exact
+int MscCanCSEIntrin(unsigned short op, Tuple *)
+{
+    switch (op) {
+    case 0x140:
+        return !GenFiber.value;
+    case 0x17b: // The original still subtracts the second case even though it returns the default.
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+// @ 0x1014df30 forced 0,1,2,4,3
+__int64 our_abs64(__int64 value)
+{
+    if (value >= 0)
+        return value;
+    return -value;
+}
