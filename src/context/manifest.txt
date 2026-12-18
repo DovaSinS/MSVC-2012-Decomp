@@ -1,0 +1,4 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+context/lifetime.cpp  ?FreeContext@@YIXXZ  100fa110
+context/lifetime.cpp  ?AllocateContext@@YIXXZ  100fa7e0
+context/lifetime.cpp  ?InitNoResetContextMembers@@YIXPAUCContext@@@Z  100fa810

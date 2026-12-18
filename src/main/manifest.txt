@@ -2,7 +2,9 @@
 main/workers.cpp  ?ProcessFunction@@YIXPAUtagFUNC@@@Z  10095cf0  /EHs-c-
 main/timing.cpp  ?EndTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e60
 main/timing.cpp  ?StartTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e80
+main/parallel.cpp  ?DestroyThreadPool@@YIXXZ  100f2370  ltcg /Ob1 /EHs-c-
 main/startup.cpp  ?CompileTargetsClr@@YI_NXZ  100f2d80  /Ob1
+main/parallel.cpp  ??0WorkQueue@@QAE@XZ  100f2eb0  ltcg /Ob1 /EHs-c-
 main/startup.cpp  ?nextword@@YAPAGXZ  100f9700  /Ob1
 main/startup.cpp  ?CheckAndSet@InterlockedBoolean@@QAE_NXZ  100fb560  /Ob1
 main/destroylocks.cpp  ?destroy_locks@@YIXXZ  100fb580
