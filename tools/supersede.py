@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Delete the older, worse attempts at functions that a better match has replaced.
+
+  python3 tools/supersede.py            delete them, then bring the bookkeeping files up to date (tools/manifests.py)
+  python3 tools/supersede.py --dry-run  only say what would go
+
+When two files mark one function, the better marker counts (exact > forced > layout > open; tools/lib/markers.py) and
+CI lets the better one merge beside the old one. This removes the old one: its marker, the comment lines right above
+it, and its body down to the first `}` at the start of a line. It leaves a copy in place, and says so, when the rest
+of its file still names the function (a caller), or when it cannot find where the body ends. A file left with no
+marker at all is deleted. The superseded workflow runs this after every merge into main.
+"""
+import argparse, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import markers, target
+from target import ROOT
+
+
+def cut(text, va):
+    """text without the function marked as va, or None when its extent is unclear."""
+    lines = text.split("\n")
+    at = [i for i, l in enumerate(lines) if re.match(r"\s*//\s*@\s*0x%08x\b" % va, l, re.I)]
+    if len(at) != 1:
+        return None
+    i = at[0]
+    start = i
+    while start > 0 and lines[start - 1].lstrip().startswith("//"):
+        start -= 1
+    end = next((j for j in range(i + 1, len(lines)) if lines[j] in ("}", "};")), None)
+    if end is None or any(markers.LINE.match(l) for l in lines[i + 1:end]):
+        return None
+    if start > 0 and end + 1 < len(lines) and not lines[start - 1].strip() and not lines[end + 1].strip():
+        end += 1                                          # one of the two blank lines around it goes too
+    return "\n".join(lines[:start] + lines[end + 1:])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    marks, problems = markers.read()
+    if problems:
+        sys.exit("\n".join(problems))
+    names = {f.va: f.name for f in target.functions()}
+    changed = 0
+    for va, (state, path) in sorted(markers.SUPERSEDED.items()):
+        full = os.path.join(ROOT, path)
+        text = open(full, encoding="utf-8").read()
+        new = cut(text, va)
+        name = (names.get(va) or "").split("::")[-1]
+        why = ("cannot tell where its body ends" if new is None else
+               "the rest of the file still names %s" % name if name and re.search(r"\b%s\b" % re.escape(name), new) else "")
+        if why:
+            print("kept    0x%08x %s in %s: %s" % (va, state, path, why))
+            continue
+        left = markers.parse(new)[0]
+        print("%s 0x%08x %s in %s (now %s in %s)%s" % ("would remove" if a.dry_run else "removed", va, state, path,
+              marks[va][0], marks[va][2], "" if left else "; the file is left with no marker and goes"))
+        changed += 1
+        if not a.dry_run:
+            if left:
+                open(full, "w", encoding="utf-8").write(new)
+            else:
+                os.remove(full)
+    if changed and not a.dry_run:
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "manifests.py")], check=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
