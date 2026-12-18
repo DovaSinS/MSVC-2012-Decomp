@@ -35,6 +35,8 @@ struct tagSYM {
     unsigned token_4d;
 };
 
+unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *p);   // corsig_next.cpp
+
 // @ 0x101f2f60 open frame: the original has two ECX home slots and EBP locals; plain source differs in stack layout
 tagCORSIG *__fastcall WvmGetAddrOfSig(tagCORSIG *sig, int flag)
 {
