@@ -1,5 +1,5 @@
 // Inserting casts for the arguments of an outlined function.
-#include "tuple.h"
+#include "fleet/tuple_s062.h"
 
 struct tagFUNC {
     char pad_0[8];

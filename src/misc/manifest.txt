@@ -1,0 +1,11 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+misc/strings.cpp  ??$GetStringByteCount@G@@YIIPBEI@Z  101d4bb0
+misc/strings.cpp  ??$wcsncpy_s@$0EAA@@@YAHAAY0EAA@GPBGI@Z  101d5300
+misc/symbols.cpp  ?MscCompareSymPriority@@YIHPAUtagSYMLIST@@0@Z  101d5ef0
+misc/symbols.cpp  ?MscIsAsmOnly@@YIHPAUtagFUNC@@@Z  101d5fb0
+misc/opcodes.cpp  ?MscOpcodeFaultsIfNot32ByteAligned@@YIHK@Z  101d6170
+misc/ssrtree.cpp  ?SsrTreeFindTreeInTree@@YIHPAUtagSSRTREE@@0@Z  101d6cd0
+misc/hashtab.cpp  ?get_hashtab@@YIKPAUhashtab@@KPAH@Z  101d6f90
+misc/hashtab.cpp  ?init_hashtab@@YIPAUhashtab@@HHP6IKK@Z@Z  101d6fe0
+misc/hashtab.cpp  ?put_hashtab@@YIXPAUhashtab@@KK@Z  101d7070
+misc/strings.cpp  sub_101d70e0  101d70e0

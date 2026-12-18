@@ -1,6 +1,6 @@
 // _tag_NSYMLIST, tagSYMLIST and tagTUPLIST helpers.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
 void InsertSymbol(_tag_NSYMLIST *list, tagSYMLIST *node);
 void InsertSymbol(_tag_NSYMLIST *list, tagSYMBOL *sym);

@@ -1,6 +1,6 @@
 // Pooled Allocate helpers (optdbg.obj).
 // build: /EHs-c-
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 template <int Pool, class T, class A, class B>
 T *Allocate(A &&func, B &&syms)

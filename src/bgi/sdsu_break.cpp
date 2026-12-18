@@ -1,5 +1,5 @@
 // Breaking SDSU chains and computing local-symbol addresses.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c56b0 open regalloc: the original saves t with push ecx/pop ecx and uses edi for it, then branches on al with an extra mov ecx,esi before each call; the build keeps t in edi without the push and folds the ecx setup
 void __fastcall BreakSDSUList(Tuple *t)

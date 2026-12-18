@@ -1,5 +1,5 @@
 // UseArray and UseDwordType of the DPC code emitter.
-#include "tuple.h"
+#include "fleet/tuple_s015.h"
 
 struct tagSYM {
     unsigned int field_0;
@@ -14,7 +14,7 @@ protected:
     static int __fastcall UseDwordType(TupleType type);
 };
 
-// @ 0x10237920 open other: the original passes the type through a stack slot, this compiler pushes it directly
+// (also written as 0x10237920 in src/p2dpc/tupletype.cpp, exact there; that one counts) other: the original passes the type through a stack slot, this compiler pushes it directly
 int __fastcall DPCCodeEmitter::UseDwordType(Tuple *t)
 {
     return UseDwordType(*(TupleType *)((char *)t + 0x10));

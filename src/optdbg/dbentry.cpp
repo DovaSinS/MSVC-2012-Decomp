@@ -1,5 +1,5 @@
 // DebugSOptimizedCodeSymbols::db_entry (optdbg.obj).
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 void __fastcall freemem(tagMEMPOOL pool);
 

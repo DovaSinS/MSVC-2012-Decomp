@@ -1,5 +1,5 @@
 // The name substituted for a failing function in a bounds-check message.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c97f0 exact
 const char *__fastcall WriteCheckFailFunctionName(unsigned __int64 which)

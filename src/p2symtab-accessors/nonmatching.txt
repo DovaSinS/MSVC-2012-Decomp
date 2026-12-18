@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e0b30  open  regalloc: the original keeps the TLS base in esi and recomputes the buffer address for the return;

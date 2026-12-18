@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e0ba0  open  regalloc: the original keeps the search key in edi and the entry pointer in ecx, the build swaps them

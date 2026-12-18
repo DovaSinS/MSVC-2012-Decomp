@@ -1,6 +1,6 @@
 // Singleton SSE constants in misc.obj.
 // build: ltcg /EHs-c-
-#include "tuple.h"
+#include "fleet/tuple_s057.h"
 
 class rwlock {
 public:

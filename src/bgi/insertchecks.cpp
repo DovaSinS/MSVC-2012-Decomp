@@ -1,6 +1,6 @@
 // Top-level check insertion and wrapper calls.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 // @ 0x101c4a60 open other: needs the vulnerable appearance walk
 void __fastcall BGIReplaceVulnerableAppearances(tagFUNC *fn, Tuple *t, Tuple *t2)

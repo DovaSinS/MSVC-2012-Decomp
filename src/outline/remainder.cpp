@@ -1,5 +1,5 @@
 // Remaining outline.obj functions, recorded as open pending a byte-exact source.
-#include "tuple.h"
+#include "fleet/tuple_s062.h"
 
 struct tagFUNC;
 struct tagSYM;

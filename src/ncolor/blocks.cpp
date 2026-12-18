@@ -1,5 +1,5 @@
 // Block-level helpers of the new register allocator.
-#include "tuple.h"
+#include "fleet/tuple_s003.h"
 
 // A basic block. The block-start tuple sits in `first`; its `next` is the first tuple of the block.
 struct tagBLOCK {

@@ -1,5 +1,5 @@
 // The name of the storage directive that goes with a symbol's storage class.
-#include "mdlistw.h"
+#include "fleet/mdlistw_s058.h"
 
 // @ 0x101f47d0 exact
 char *__fastcall WvmMdGetSymStorageSz(int storage)

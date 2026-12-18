@@ -1,5 +1,5 @@
 // Walk callback that marks symbols when rebuilding the split symbol table.
-#include "tuple.h"
+#include "fleet/tuple_s062.h"
 
 #pragma pack(push, 1)
 struct NewSym {

@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+cgintrin/pas.cpp  ?CgiIntrinProducesFlow@@YIHG@Z  1024b120
+cgintrin/pas.cpp  ?CgiReverseArgs@@YIXQAPAVTuple@@H@Z  1024ec00

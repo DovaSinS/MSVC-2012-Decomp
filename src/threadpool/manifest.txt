@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+threadpool/filter.cpp  ?ExceptionFilter@ThreadPool@@AAEHABUThread@1@PAU_EXCEPTION_POINTERS@@@Z  101e72a0

@@ -1,6 +1,6 @@
 // Opcode heuristic for branch prediction.
 
-#include "tuple.h"
+#include "fleet/tuple_s080.h"
 
 extern unsigned char __fastcall BpGetCondCode(Tuple *);
 extern int __fastcall IsLeafPointer(Tuple *);

@@ -1,5 +1,5 @@
 // CodeViewInfo::CVCompressData (optdbg.obj).
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 // @ 0x101db1a0 exact
 unsigned CodeViewInfo::CVCompressData(unsigned value, void *out)

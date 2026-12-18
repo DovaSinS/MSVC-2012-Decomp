@@ -1,5 +1,5 @@
 // MSIL switch: make a label and a switch tuple, then fill in the case list.
-#include "tuple.h"
+#include "fleet/tuple_s026.h"
 
 // @ 0x10201190 open regalloc: the original reserves and fills the TupleType argument slot and keeps `where` in ecx across InsertBefore; this build reloads it and CSEs the duplicate push
 Tuple * __fastcall MSILSwitch(Tuple *first, Tuple *second, Tuple *where,

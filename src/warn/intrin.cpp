@@ -1,5 +1,5 @@
 // Intrinsic recognition used by the uninitialised-variable warnings.
-#include "warn.h"
+#include "fleet/warn_s075.h"
 
 // @ 0x101eca20 open regalloc: the original keeps the constant 1 in edx and bits in ecx; this compiler uses eax for both
 int __fastcall WrnIsEmptyClass(tagSYM *sym, TupleType type)

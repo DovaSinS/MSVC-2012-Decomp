@@ -1,6 +1,6 @@
 // Instructions that record a failed guard check.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 // @ 0x101c7010 open other: the call sequence needs the exact LTCG-dropped arguments of MakeCall and Copy
 Tuple *__fastcall IndirectCallCheckFailInstruction(Tuple *instr, Tuple *b)

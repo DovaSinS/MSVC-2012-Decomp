@@ -1,5 +1,5 @@
 // Constructing a new outline function from a range of tuples.
-#include "tuple.h"
+#include "fleet/tuple_s062.h"
 
 struct tagFUNC {
     char pad_0[0x10];

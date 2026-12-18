@@ -1,6 +1,6 @@
 // Vector code generation, x64 machine description.
 // The helpers below are the Tuple static methods that build the replacement instruction list.
-#include "tuple.h"
+#include "fleet/tuple_s077.h"
 
 struct s_realt { float value; };
 enum ISA_AVAILABILITY { ISA_ANY = 0x1c1 };

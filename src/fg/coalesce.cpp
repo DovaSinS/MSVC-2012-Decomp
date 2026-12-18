@@ -1,5 +1,5 @@
 // Coalescing non-volatile memory references.
-#include "tuple.h"
+#include "fleet/tuple_s012.h"
 
 // @ 0x101c1f00 open regalloc: the build needs an extra mov ecx to pass the list tail to GetListTail
 void __fastcall FgCoalesceNBRefs(Tuple *a, Tuple *b)

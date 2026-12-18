@@ -1,6 +1,6 @@
 // Declarations of the helpers, named by their public symbols or by address where none exists.
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s032.h"
 
 extern int FWvmSafe;
 extern __declspec(thread) int tls_dcfc;

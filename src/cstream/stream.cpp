@@ -98,7 +98,7 @@ unsigned long __stdcall CStream::AddRef(void) {
     return ++refcount;
 }
 
-// @ 0x10223b00 layout
+// @ 0x10223b00 forced 0,1,3,2,4
 long __stdcall CStream::QueryInterface(_GUID const &iid, void **ppv) {
     if (memcmp(&iid, &IID_IStream, 16) == 0 || memcmp(&iid, &IID_IUnknown, 16) == 0) {
         *ppv = this;

@@ -1,5 +1,5 @@
 // Comparing instructions, including the rename case.
-#include "tuple.h"
+#include "fleet/tuple_s045.h"
 
 struct InstrSym {
     int f0, f1, f2;

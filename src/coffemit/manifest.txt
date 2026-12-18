@@ -1,0 +1,6 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+coffemit/coffemit.cpp  ?CoffAppendSymbolToDataBuf@@YIXPAUDATABUF@@PAUtagSYMBOL@@@Z  101b6540
+coffemit/comdat.cpp  ?CoffCreateComdatSection@@YIJPADKEJH@Z  101b6570
+coffemit/name.cpp  ?CoffGetFileName@@YIXPAXPADI@Z  101b65c0  ltcg
+coffemit/coffemit.cpp  ?CoffGetFileNameLength@@YIHPAX@Z  101b65e0
+coffemit/write.cpp  ?CoffWriteLong@@YAXK@Z  101b6880  /O2

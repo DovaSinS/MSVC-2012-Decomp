@@ -1,5 +1,5 @@
 // Switch lowering and operand-to-temporary lowering in lowerw.obj.
-#include "lowerw.h"
+#include "fleet/lowerw_s007.h"
 
 extern "C" void __fastcall WvmLoSwitch(tagFUNC *func, Tuple *t, unsigned char flag);
 extern "C" void __fastcall WvmLowerSrcIndir(Tuple *t, int flag);

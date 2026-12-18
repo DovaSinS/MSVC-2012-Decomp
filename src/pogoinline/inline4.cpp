@@ -1,5 +1,5 @@
 // PGO inlining analysis (continued).
-#include "pogoinline.h"
+#include "fleet/pogoinline_s056.h"
 
 // @ 0x10210a80 open    regalloc: /O1 omits the dead push/pop ecx that the 2005/2008 compiler emitted, and keeps the first pgd load in ecx rather than edx
 void __fastcall PogoInlineMarkDataAddrParam(tagCALLGRAPHNODE *node, unsigned long index, unsigned long bit)

@@ -1,5 +1,5 @@
 // Splitting and folding of global registers.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101b6ad0 open other: two bit-vector set differences feed a block walk with several symbol-type conditional branches and split-point creation; source shape not yet found
 void __fastcall BlockSplits(tagBLOCK *block, tagSYM *sym, tagBV *bv)

@@ -1,8 +1,8 @@
-#include "optdbg.h"
+#include "fleet/optdbg_s039.h"
 
 namespace OptDbg {
 
-// @ 0x101dccc0 open
+// (also written as 0x101dccc0 in src/optdbg/generator.cpp, open there; that one counts)
 tagSYM *__fastcall CDbgInfoGenerator::GetNormalizedSym(Tuple *tuple)
 {
     unsigned int mask = 2u << tuple->kind;

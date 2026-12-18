@@ -1,5 +1,5 @@
 // Helper functions of the DPC emitter.
-#include "tuple.h"
+#include "fleet/tuple_s015.h"
 #include <map>
 
 struct GroupSharedSymMap {
@@ -24,7 +24,7 @@ struct EncodedFileInfo {
 };
 }
 
-// @ 0x10234160 exact
+// (also written as 0x10234160 in src/p2dpc/fileinfo.cpp, exact there; that one counts)
 const char *folder_encoder_details::EncodedFileInfo::GetFileName()
 {
     if (((EncodedData *)this)->Decode())

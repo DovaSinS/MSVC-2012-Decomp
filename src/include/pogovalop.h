@@ -1,6 +1,6 @@
 // Pogo value-profile optimisation (pogovalop.obj).
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s059.h"
 
 struct tagPOGOVALUEPROBE;
 struct tagPROBEINFO;

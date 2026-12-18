@@ -1,6 +1,6 @@
 // SDSU breaking and safety analysis.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 struct tagSYM;
 extern tagSYM *__fastcall FindDefSym(Tuple *t, tagSYM *sym, Tuple **out);

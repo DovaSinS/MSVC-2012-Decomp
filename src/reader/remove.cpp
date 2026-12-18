@@ -1,5 +1,5 @@
 // Removing the base component from a tuple.
-#include "reader.h"
+#include "fleet/reader_s073.h"
 
 // @ 0x101e2300 open other: the disassembly's masked-kind loop and constant-building sequence do not follow from a straightforward source yet
 void RdrRemoveBaseComp(Tuple *t)

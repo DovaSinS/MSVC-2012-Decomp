@@ -1,5 +1,5 @@
 // OpenMP lowering: helpers that walk and rewrite the instruction list.
-#include "omp.h"
+#include "fleet/omp_s060.h"
 
 // @ 0x101d9660 exact
 Tuple *__fastcall OmpFindNextInstr(Tuple *t)

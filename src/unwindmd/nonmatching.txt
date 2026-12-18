@@ -1,0 +1,6 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10254240  open  -
+102543e0  open  -
+10254430  open  -
+10254520  open  -
+10254570  open  -

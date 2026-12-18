@@ -1,6 +1,6 @@
 // The SEH/SSA passes: detecting try regions and write-through scalars.
 #include "ssa_seh.h"
-#include "warn.h"
+#include "fleet/warn_s075.h"
 
 // @ 0x101e4ea0 exact
 int __fastcall SsaDefIsTryWithExcept(tagREGION *r, tagREGION **out)

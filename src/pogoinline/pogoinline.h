@@ -1,7 +1,7 @@
 // PGO-driven inlining decisions (pogoinline.obj).
 // Structures reconstructed from field offsets; packed so offsets are exact.
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s056.h"
 
 #pragma pack(push, 1)
 

@@ -1,0 +1,7 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+dbg/buffer.cpp  ?AllocBuffer@?$GrowableBuffer@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI_N0@Z  101be7a0
+dbg/freelist.cpp  ?GetFreeListInstance@?$PooledMemoryAllocator@$03@CPPCollectionClasses@@SIPAUPooledMemoryAllocatorFreelist@@W4tagMEMPOOL@@@Z  101be910
+dbg/buffer.cpp  ?Grow@?$GrowableBuffer@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI@Z  101be980
+dbg/symbols.cpp  ?MergeComequIntoSymbol@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@00@Z  101be9b0
+dbg/idscope.cpp  ?SetFuncSourceFileLine@IdScopeManager@@QAEXPAUtagSYMBOL@@KK@Z  101beb00
+dbg/symbols.cpp  ?db_inlineSiteEnd@DebugSSymbols@DebugInfoClasses@@UAEXXZ  101bee90

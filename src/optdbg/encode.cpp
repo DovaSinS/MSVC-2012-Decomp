@@ -1,8 +1,8 @@
-#include "optdbg.h"
+#include "fleet/optdbg_s039.h"
 
 namespace CodeViewInfo {
 
-// @ 0x101dbd30 layout
+// (also written as 0x101dbd30 in src/optdbg/codeview.cpp, exact there; that one counts)
 unsigned int __fastcall EncodeSignedInt32(int value)
 {
     unsigned int u;

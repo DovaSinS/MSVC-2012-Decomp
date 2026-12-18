@@ -1,0 +1,24 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+optdbg/collections.cpp  ??0?$Buffer@$0BAA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  101dab90
+optdbg/collections.cpp  ??0?$Buffer@$0CAA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  101dabb0
+optdbg/collections.cpp  ??0?$Buffer@$0HAA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  101dabd0
+optdbg/binary.cpp  ??0BinaryAnnotation@CodeViewInfo@@QAE@XZ  101dac60
+optdbg/emitter.cpp  ??0BinaryAnnotationEmitter@OptDbg@@QAE@PAUtagFUNC@@HPAUInlinedFrame@@@Z  101dac80
+optdbg/ranges.cpp  ??8ReachingNameRange@OptDbg@@QBE_NABU01@@Z  101dad90
+optdbg/symdefrange.cpp  ?AddReachingNameRanges@SymDefRangeInfo@OptDbg@@QAEXW4SYM_ENUM_e@@IIPAUtagSYMBOL@@IIW4RangeAttrib@2@@Z  101daf70
+optdbg/growable.cpp  ?AllocBuffer@?$GrowableBuffer@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI_N0@Z  101dafc0  ltcg
+optdbg/arrays.cpp  ?Append@?$Array@D$0BAA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABD@Z  101db070
+optdbg/arrays.cpp  ?Append@?$Array@UCV_LVAR_ADDR_GAP@@$0EA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABUCV_LVAR_ADDR_GAP@@@Z  101db090
+optdbg/arrays.cpp  ?Append@?$Array@UCV_LVAR_ADDR_RANGE@@$0EA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABUCV_LVAR_ADDR_RANGE@@@Z  101db0b0
+optdbg/arrays.cpp  ?Append@?$Array@UReachingNameRange@OptDbg@@$0EA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABUReachingNameRange@OptDbg@@@Z  101db0d0
+optdbg/compress.cpp  ?CVCompressData@CodeViewInfo@@YIIIPAX@Z  101db1a0
+optdbg/compare.cpp  ?Compare@?$SortedArray@UReachingNameRange@OptDbg@@$0EA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@KAHPBX0@Z  101db680
+optdbg/binary.cpp  ?Encode@BinaryAnnotation@CodeViewInfo@@AAEXK@Z  101dbc60
+optdbg/codeview.cpp  ?EncodeSignedInt32@CodeViewInfo@@YIIH@Z  101dbd30
+optdbg/binary.cpp  ?Finish@BinaryAnnotation@CodeViewInfo@@QAEX_N@Z  101dbee0
+optdbg/collections.cpp  ?GetFreeListInstance@?$PooledMemoryAllocator@$07@CPPCollectionClasses@@SIPAUPooledMemoryAllocatorFreelist@@W4tagMEMPOOL@@@Z  101dcc50
+optdbg/growable.cpp  ?Grow@?$GrowableBuffer@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI@Z  101dcd40  ltcg
+optdbg/repair.cpp  ?RepairIsParam@CDbgInfoGenerator@OptDbg@@IAEXXZ  101dcdf0
+optdbg/sort.cpp  ?Sort@?$SortedArray@UReachingNameRange@OptDbg@@$0EA@V?$PooledMemoryAllocator@$07@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXXZ  101dceb0
+optdbg/emitter.cpp  ?VisitingStart@BinaryAnnotationEmitter@OptDbg@@QAEXXZ  101dcf70
+optdbg/dbentry.cpp  ?db_entry@DebugSOptimizedCodeSymbols@DebugInfoClasses@@QAEXPAUtagFUNC@@@Z  101dd490

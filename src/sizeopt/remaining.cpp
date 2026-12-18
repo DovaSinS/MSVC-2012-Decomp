@@ -1,5 +1,5 @@
 // Other sizeopt.obj routines.
-#include "tuple.h"
+#include "fleet/tuple_s012.h"
 
 struct casenode_st;
 

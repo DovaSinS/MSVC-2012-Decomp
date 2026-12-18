@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1021ee50  open  other: a 490-byte interference rewrite with many branches; not reproduced

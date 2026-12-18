@@ -1,7 +1,7 @@
 // C++ intrinsics lowering. Each function is derived from the disassembly of
 // cgintrin.obj; the ones still open differ from the original in register
 // allocation, stack layout, or an unresolved helper signature.
-#include "cgintrin.h"
+#include "fleet/cgintrin_s033.h"
 
 // @ 0x1024d7d0 open regalloc: the build keeps `out` in esi and the result in edi; the original has the result in esi and `ty` in ebx. Needs c2force to pin the registers.
 Tuple *sub_1024d7d0(TupleType ty, Tuple **args, Tuple **out)

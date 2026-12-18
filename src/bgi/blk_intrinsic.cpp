@@ -1,5 +1,5 @@
 // BLK intrinsic safety test.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c4f60 open other: the word operand is at offset 0x40, not 0x48 as in IntrinsicWriteType; and the build uses setle where the original uses xor/inc before a shared return
 int __fastcall BLKIntrinsicIsSafe(tagFUNC *fn, Tuple *t)

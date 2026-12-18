@@ -1,0 +1,11 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+pogopdb/format.cpp  ??$swprintf_s@$0HN@@@YAHAAY0HN@GPBGZZ  10216490
+pogopdb/errors.cpp  ?PogoDbFatal@@YIXXZ  10216580
+pogopdb/symbols.cpp  ?PogoGetVCallSymbol@@YIPAUtagSYMBOL@@I@Z  10216f10
+pogopdb/dataset.cpp  ?PogoLocateDataSet@@YIHK@Z  10216f40
+pogopdb/state.cpp  ?PogoQueryInlineDataSet@@YIHXZ  10217290
+pogopdb/state.cpp  ?PogoQueryMDSProbes@@YIHXZ  10217340
+pogopdb/state.cpp  ?PogoReadBranchData@@YIPAUtagPGDBRANCHRECORD@@PAU1@@Z  10217360
+pogopdb/probes.cpp  ?PogoReadSimpleProbe@@YIPAUtagPGDSIMPLEPROBERECORD@@PAU1@PAPAUtagPGDSIMPLECOUNTRECORD@@@Z  10217380
+pogopdb/probes.cpp  ?PogoReadValueProbe@@YIPAUtagPGDVALUEPROBERECORD@@PAU1@PAPATtagPGDVALUECOUNTRECORD@@@Z  102173d0
+pogopdb/state.cpp  ?PogoSetPogoInstMemoryReservationMode@@YIXH@Z  10217420

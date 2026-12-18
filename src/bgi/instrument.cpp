@@ -1,6 +1,6 @@
 // Instrumentation and check insertion.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 // @ 0x101c70e0 open other: needs the alloca symbol walk
 void __fastcall InitializeAllocaSymbols(tagFUNC *fn, Tuple **a, Tuple **b) { (void)fn; (void)a; (void)b; }
@@ -37,23 +37,3 @@ enum MemoryType { MT_UNKNOWN };
 // @ 0x101c6010 open other: needs the memory colouring walk
 void __fastcall ColorMemory(tagFUNC *fn, Tuple *t, Tuple *t2, int a, unsigned long long b, Tuple *t3, MemoryType type)
 { (void)fn; (void)t; (void)t2; (void)a; (void)b; (void)t3; (void)type; }
-// Which functions are left uninstrumented by the buffer-overflow checker.
-#include "bgi.h"
-
-// @ 0x101c8e30 open regalloc: the original keeps the flags word in edx across the call to HasEmptyBody and joins the common return; the build spills it to a callee-saved register and duplicates the return
-int __fastcall ShouldNotInstrument(tagFUNC *fn)
-{
-    unsigned flags = *(unsigned *)((char *)fn + 0xe4);
-    if (flags & 0x10000)
-        return 1;
-    if (HasEmptyBody(fn))
-        return 1;
-    tagSYMBOL *sym = *(tagSYMBOL **)fn;
-    if (sym->flags_20 & 0x40000000)
-        return 1;
-    if (*(unsigned *)((char *)sym + 0x5c) & 0x2000000)
-        return 1;
-    if (sym->flags_20 & 0x400)
-        return 1;
-    return (flags >> 6) & 1;
-}

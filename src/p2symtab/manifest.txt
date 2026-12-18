@@ -1,0 +1,11 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+p2symtab/init.cpp  ?BinHeaderGetIl@@YIXPAUtagILMAP@@PAD@Z  101e05f0
+p2symtab/init.cpp  ?RemoveEntry@FESYMMAP@@QAEHPAUtagSYMBOL@@@Z  101e0780
+p2symtab/init.cpp  ?SetIsLocalWpaNoConst@FESYMMAP@@QAEXPAUtagSYMBOL@@H@Z  101e07a0
+p2symtab/init.cpp  ?cxx_undnamew@@YIPAGPADH@Z  101e0830
+p2symtab/init.cpp  ?find_initil@@YIPAUinitil@@KPAUtagMOD@@@Z  101e0870
+p2symtab/init.cpp  ?get_import_helper@@YIPAUtagSYMBOL@@PAU1@H@Z  101e08a0
+p2symtab/nonimport.cpp  ?get_nonimport@@YIPAUtagSYMBOL@@PAU1@@Z  101e08c0  ltcg
+p2symtab/init.cpp  ?get_nonimport_helper@@YIPAUtagSYMBOL@@PAU1@H@Z  101e0910
+p2symtab/init.cpp  ?symcopy@@YIXPAUtagSYMBOL@@PAUtagSYMTAB@@@Z  101e0aa0
+p2symtab/init.cpp  ?symmove@@YIXPAUtagSYMBOL@@PAUtagSYMTAB@@1@Z  101e0ac0

@@ -1,5 +1,5 @@
 // Printing the machine description of instructions.
-#include "mdlist.h"
+#include "fleet/mdlist_s065.h"
 
 // The 2nd argument of MdPrintInstr is dead at every call site; c2.dll was linked with whole-program optimisation,
 // which removed it.  A cast to a one-argument function pointer reproduces that without changing the symbol.

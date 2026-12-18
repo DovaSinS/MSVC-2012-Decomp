@@ -1,6 +1,6 @@
 // The reader's stack of tuples while it walks the front end's tree (reader.obj).
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s073.h"
 
 struct tagTUPSTACK;
 

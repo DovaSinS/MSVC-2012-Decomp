@@ -1,6 +1,6 @@
 // GrowableBuffer<PooledMemoryAllocator<8> > methods (optdbg.obj).
 // build: ltcg
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 namespace CPPCollectionClasses {
 

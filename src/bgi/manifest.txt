@@ -1,0 +1,27 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+bgi/misc.cpp  ??B?$AccessControlledBase@U_tag_NSYMLIST@@VValidateNoWorkerWrite@@@@QBE?BU_tag_NSYMLIST@@XZ  101c3ab0
+bgi/globals.cpp  ?AnalyzeGlobal@@YIXPAUtagSYMBOL@@@Z  101c3c10
+bgi/globals.cpp  ?CeilDiv@@YIIII@Z  101c5c30
+bgi/globals.cpp  ?ChangeSymDef@@YIXPAUtagSYM@@PAVTuple@@@Z  101c5c40
+bgi/analysis.cpp  ?CollectCatchObjects@@YIXPAUtagSYMBOL@@@Z  101c5f00
+bgi/predicates.cpp  ?ColorMemoryFunctionName@@YIPBDHW4PadType@@@Z  101c63f0
+bgi/lists.cpp  ?Contains@@YIHPAU_tag_NSYMLIST@@PAUtagSYMBOL@@@Z  101c6810  ltcg
+bgi/functions.cpp  ?HasEmptyBody@@YIHPAUtagFUNC@@@Z  101c6dd0
+bgi/lists.cpp  ?InsertSymbol@@YIXPAU_tag_NSYMLIST@@PAUtagSYMLIST@@@Z  101c78b0  ltcg
+bgi/lists.cpp  ?InsertSymbolTail@@YIXPAU_tag_NSYMLIST@@PAUtagSYMBOL@@@Z  101c78d0  ltcg
+bgi/functions.cpp  ?IsBlockBoundary@@YIHPAVTuple@@@Z  101c8700
+bgi/lists.cpp  ?IsInList@@YIHPAUtagTUPLIST@@PAVTuple@@@Z  101c8720  ltcg
+bgi/globals.cpp  ?IsObjectParam@@YIHPAUtagSYM@@@Z  101c8780
+bgi/globals.cpp  ?IsTemp@@YIHPAUtagSYM@@@Z  101c8820
+bgi/globals.cpp  ?IsUnsafeGlobal@@YIHPAUtagSYM@@@Z  101c8840
+bgi/globals.cpp  ?IsUnsafeLocal@@YIHPAUtagSYM@@@Z  101c8860
+bgi/analysis.cpp  ?MaxAlignment@@YIHPAU_tag_NSYMLIST@@@Z  101c8940
+bgi/lists.cpp  ?MergeLists@@YIXPAU_tag_NSYMLIST@@0@Z  101c8980  ltcg
+bgi/move_intrinsic.cpp  ?MoveLgMbargIntrinsic@@YIPAVTuple@@PAV1@0@Z  101c89c0
+bgi/stubs.cpp  ?RemoveArgTuple@@YIXPAVTuple@@@Z  101c8be0
+bgi/analysis.cpp  ?SetProtected@@YIXU_tag_NSYMLIST@@@Z  101c8d40
+bgi/stubs.cpp  ?SetStackAlignment@@YIXPAUtagFUNC@@@Z  101c8d80
+bgi/color_global.cpp  ?ShouldColorGlobal@@YIHPAUtagSYMBOL@@@Z  101c8db0
+bgi/analysis.cpp  ?ShouldInsertGuard@@YIHPAUtagSYMBOL@@@Z  101c8df0
+bgi/string_hash.cpp  ?StringHashPut@@YIXPAU_tag_StringHashTable@@PBDPAX@Z  101c8f90
+bgi/write_check.cpp  ?WriteCheckFailFunctionName@@YIPBD_K@Z  101c97f0

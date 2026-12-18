@@ -1,5 +1,5 @@
 // Whether two tuples have matching pragmas.
-#include "tuple.h"
+#include "fleet/tuple_s012.h"
 
 extern "C" __declspec(noreturn) void __fastcall assert(const char *msg, int line);
 extern const char g_10027b48[];

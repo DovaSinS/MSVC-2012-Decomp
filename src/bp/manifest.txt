@@ -1,0 +1,5 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+bp/bp.cpp  ?BpGetCondCode@@YIEPAVTuple@@@Z  10222d70
+bp/bp.cpp  ?BpIsIntConst@@YIHPAVTuple@@@Z  10222d90
+bp/bp.cpp  ?BpPointerHeuristicHelper@@YIHPAVTuple@@@Z  10223010
+bp/bp.cpp  ?IsLeafPointer@@YIHPAVTuple@@@Z  10223090

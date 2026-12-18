@@ -1,0 +1,9 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+pogomd/probe.cpp  ?PogoMdFunctionInit@@YIXPAUtagFUNC@@@Z  1021db60
+pogomd/probe.cpp  ?PogoMdIntrinIsCall@@YIHG@Z  1021dee0
+pogomd/probe.cpp  ?PogoMdIsXmmCmpEq@@YIHPAVTuple@@@Z  1021df20
+pogomd/probe.cpp  ?PogoMdMergeBranches@@YIXPAVTuple@@0H@Z  1021e450
+pogomd/probe.cpp  ?PogoMdProbeFinallyCall@@YIXPAVTuple@@0@Z  1021e570
+pogomd/probe.cpp  ?PogoMdShouldOptimizeValueProbe@@YIHPAVTuple@@_J@Z  1021e640
+pogomd/probe.cpp  ?PogoMdTupIsProbe@@YIHPAVTuple@@@Z  1021e680
+pogomd/probe.cpp  ?PogoMdValueProfileOpcode@@YIHPAVTuple@@@Z  1021e6c0

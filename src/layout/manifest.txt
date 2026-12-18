@@ -1,0 +1,8 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+layout/graph.cpp  ?LayoutCreateGraph@@YIPAUtagLOGGRAPH@@XZ  10212df0
+layout/graph.cpp  ?LayoutEdgeCompare@@YAHPBX0@Z  10212e40
+layout/graph.cpp  ?LayoutNodeCompare@@YAHPBX0@Z  10213090
+layout/counts.cpp  ?LayoutRecordInvocationCounts@@YIXXZ  102130c0
+layout/component.cpp  ?LogGetComponent@@YIPAUtagLOGNODE@@PAUtagCALLGRAPHNODE@@@Z  10213460
+layout/component.cpp  ?LogMakeEdge@@YIPAUtagLOGEDGE@@PAUtagLOGNODE@@0_J@Z  10213490
+layout/component.cpp  ?LogSubComponentEdge@@YIXPAUtagLOGNODE@@0_J@Z  102134c0

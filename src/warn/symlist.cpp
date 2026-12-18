@@ -1,5 +1,5 @@
 // The warning passes' symbol lists.
-#include "warn.h"
+#include "fleet/warn_s075.h"
 
 extern __declspec(thread) WRNSYMLIST *tls_1155c;    // the list of free nodes
 

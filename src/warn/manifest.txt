@@ -1,0 +1,6 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+warn/intrin.cpp  ?WrnIsMMIntrinProvidesDefOfArg@@YIHPAVTuple@@0@Z  101eca70
+warn/intrin.cpp  ?WrnIsPackedBitfieldIntrin@@YIHPAVTuple@@@Z  101ecab0
+warn/symlist.cpp  ?WrnRemoveFromSymList@@YIXPAPAUWRNSYMLIST@@PAUtagSYM@@@Z  101ecaf0
+warn/symlist.cpp  ?WrnSymListNodeAlloc@@YIPAUWRNSYMLIST@@XZ  101ecb20
+warn/symlist.cpp  ?WrnSymListNodeFree@@YIXPAUWRNSYMLIST@@@Z  101ecb60

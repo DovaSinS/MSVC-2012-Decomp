@@ -1,5 +1,5 @@
 // SSA peepholes: late pattern rewrites.
-#include "tuple.h"
+#include "fleet/tuple_s011.h"
 
 // @ 0x101e5610 exact
 Tuple *SsaDeriveInstrDef(Tuple *t)

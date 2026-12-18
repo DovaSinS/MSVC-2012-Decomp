@@ -1,5 +1,5 @@
 // build: ltcg
-#include "pogo.h"
+#include "fleet/pogo_s021.h"
 
 // Drop the tuples the profiler could not use from the function's list.
 // @ 0x10207140 open frame: the original saves ecx, esi, edi in that order (stack alignment), the build saves only edi and esi

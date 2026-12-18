@@ -1,5 +1,5 @@
 // Warning-pass functions still being worked on.
-#include "warn.h"
+#include "fleet/warn_s075.h"
 
 struct tagFUNC;
 struct tagBLOCK;

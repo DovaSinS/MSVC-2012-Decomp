@@ -1,5 +1,5 @@
 // HLSL emitter helpers from p2dpc.obj.
-#include "p2dpc.h"
+#include "fleet/p2dpc_s018.h"
 
 // @ 0x102323e0 open regalloc: the original saves ecx in the prologue; no local formulation under /O1 reproduces it
 void DPCCodeEmitter::GenReadDouble(Tuple *a, Tuple *b)

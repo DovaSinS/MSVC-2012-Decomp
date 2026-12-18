@@ -1,5 +1,5 @@
 // Default primitive type emission from p2dpc.obj.
-#include "p2dpc.h"
+#include "fleet/p2dpc_s018.h"
 
 extern char g_10022030[];
 extern char g_100176cc[];

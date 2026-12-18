@@ -1,5 +1,5 @@
 // Transformations of tuples (intrinsics, switches, field/type checks) in lowerw.obj.
-#include "lowerw.h"
+#include "fleet/lowerw_s007.h"
 #include <string.h>
 
 extern "C" tagCORSIG *__fastcall ModGetCorSig(tagSYMBOL *);

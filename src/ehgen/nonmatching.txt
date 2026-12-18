@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10251040  open  regalloc: the original spills the second argument to a stack slot; this build keeps it in esi

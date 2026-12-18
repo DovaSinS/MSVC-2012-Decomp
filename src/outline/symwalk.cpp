@@ -1,5 +1,5 @@
 // Symbol-table walk callback used when splitting the symbol table for outlining.
-#include "tuple.h"
+#include "fleet/tuple_s062.h"
 
 #pragma pack(push, 1)
 struct tagSYMBOL {

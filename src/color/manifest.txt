@@ -1,0 +1,24 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+color/tupletype.cpp  ??0TupleType@@QAE@ABV0@@Z  101b6a40
+color/globregs.cpp  ?AddPref@@YIXPAUtagSYM@@0@Z  101b6a50
+color/misc.cpp  ?BetterToDefer@@YIHPAUtagSYM@@@Z  101b6aa0
+color/misc.cpp  ?BlockIsPred@@YIHPAUtagBLOCK@@0@Z  101b6ab0
+color/pools.cpp  ?ColFreeDefLists@@YIXPAUtagDEFLIST@@@Z  101b7430
+color/misc.cpp  ?ColGetInstrBlock@@YIPAUtagBLOCK@@PAVTuple@@@Z  101b74a0
+color/pools.cpp  ?ColGetNewBlockList@@YIPAUtagCOBLOCKLIST@@XZ  101b74c0
+color/pools.cpp  ?ColGetNewDefList@@YIPAUtagDEFLIST@@XZ  101b74f0
+color/lists.cpp  ?ColOprIsPhysreg@@YIHPAVTuple@@PAUtagSYM@@@Z  101b7610
+color/blocks.cpp  ?CreateBlockBvs@@YIXPAUtagFUNC@@@Z  101b85b0
+color/pools.cpp  ?FreeGlobList@@YIXPAUtagGLOBLIST@@@Z  101b8f70
+color/pools.cpp  ?GetGlobListNode@@YIPAUtagGLOBLIST@@XZ  101b8fa0
+color/pools.cpp  ?GetNewComponent@@YIPAUtagCOMPONENT@@XZ  101b8fd0
+color/advanced.cpp  ?HandleCurrUncolorable@@YIPAUtagBV@@PAUtagSYM@@W4GLOBREGLASS_ENUM@@@Z  101b9010
+color/lists.cpp  ?LiveAtLoopEdges@@YIHPAUtagLOOP@@I@Z  101baa60
+color/misc.cpp  ?MakeComponentsEquivalent@@YIXPAUtagCOMPONENT@@0@Z  101baa90
+color/liveranges.cpp  ?NoOverlappingEnregisterableSyms@@YIHPAUtagSYM@@@Z  101bad10
+color/misc.cpp  ?ProcessFoldableDefs@@YIPAUtagBV@@PAUtagDEFLIST@@PAUtagSYM@@@Z  101bae30
+color/pools.cpp  ?RemoveFromList@@YIPAUtagSYM@@PAU1@0@Z  101bae50
+color/globregs.cpp  ?RemoveSplitGlobregs@@YIPAUtagSYM@@PAU1@@Z  101bae80
+color/lists.cpp  ?UnlinkFromList@@YIPAUtagSYM@@PAU1@0@Z  101bcf40
+color/lists.cpp  ?UsedAgain@@YIHPAVTuple@@@Z  101bd0f0
+color/lists.cpp  ?UsesNonGlobregRegs@@YIHPAVTuple@@@Z  101bd160

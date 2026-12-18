@@ -1,5 +1,5 @@
 // Jump table targets.
-#include "tuple.h"
+#include "fleet/tuple_s045.h"
 
 // @ 0x101e78e0 open regalloc: the original keeps `this` in edi, the label tuple in esi and the branch list in ebx across calls with a saved slot at [ebp-4]; this compiler allocates them differently. No /O or ltcg setting changed it.
 void __fastcall Tuple::ReplaceJumpTableTarget(Tuple *t, Tuple *a, Tuple *b)

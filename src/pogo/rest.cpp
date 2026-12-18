@@ -1,4 +1,4 @@
-#include "pogo.h"
+#include "fleet/pogo_s021.h"
 
 // @ 0x10201500 open other: not yet reconstructed
 void __fastcall PogoAddBranchStatus(tagPOGOCALLSITE *site, unsigned a, unsigned b, POGOBRANCHTYPE type, POGOBRANCHSTATUS status, int flag)

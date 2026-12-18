@@ -1,5 +1,5 @@
 // Bit-pattern computation for memory types.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c4fb0 open other: the 64-bit shifts of the stack-passed value are done in place with shrd/sar and [ebp+0xc] as scratch; the build uses two extra callee-saved registers and a wider epilogue
 unsigned __int64 __fastcall BitPattern(__int64 value, MemoryType mt, int n)

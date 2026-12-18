@@ -1,7 +1,7 @@
 // The x64 register allocator (ncolor.obj, ncolormd.obj). New in this compiler: the 2005 and 2008 back ends colour
 // registers with other code.
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s003.h"
 
 struct tagNCOLTRANSFERSPILL {
     tagNCOLTRANSFERSPILL *next;

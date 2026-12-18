@@ -18,7 +18,7 @@ int ModIsNativeAndManagedPointersToMembers(tagSYMBOL *a, tagSYMBOL *b)
 
 // Visual C++'s built-in vector symbols: the second symbol's TypeInfo selects
 // the vector width, which must match the first symbol's type.
-// @ 0x101d7720 layout
+// @ 0x101d7720 forced 0,2,3,4,5,6,7,8,9,10,11,14,15,12,13,1
 int ModIsBuildtinVectorSymbol(tagSYMBOL *a, tagSYMBOL *b)
 {
     unsigned ai = a->typeInfo & 0x1f;

@@ -1,6 +1,6 @@
 // build: ltcg
 // The debug checker's temporary expression list, indexed by the source symbol.
-#include "tuple.h"
+#include "fleet/tuple_s082.h"
 
 struct SymInfo {
     unsigned char pad[0x20];

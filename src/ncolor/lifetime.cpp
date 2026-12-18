@@ -1,5 +1,5 @@
 // Lifetime ranges: the def/use positions of a value.
-#include "ncolor.h"
+#include "fleet/ncolor_s003.h"
 
 struct tagNCOLLIFETIME {
     int field_0;

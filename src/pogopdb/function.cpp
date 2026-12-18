@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall PogoDbLookupId(unsigned 
 extern "C" __declspec(dllimport) int __stdcall PogoDbLocateFunctionRecord(unsigned id, void **rec);
 extern "C" __declspec(dllimport) void __stdcall PogoDbOpenFunction(void *rec);
 
-// @ 0x10216f90 layout
+// @ 0x10216f90 forced 0,1,2,3,4,5,6,7,8,9,10,12,13,14,11,15,16
 tagPGDFUNCRECORD * __fastcall PogoLocateFunction(tagSYMBOL *sym, int param, tagMOD *mod)
 {
     volatile int savedParam = param;

@@ -1,5 +1,5 @@
 // Probe recording and the profile's decisions, from pogo.obj.
-#include "pogo.h"
+#include "fleet/pogo_s020.h"
 
 // The two branch statuses that mean the edge is still live.
 // @ 0x10202e50 exact

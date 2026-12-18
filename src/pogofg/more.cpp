@@ -1,5 +1,5 @@
 // More profile-guided flow-graph passes (pogofg.obj).
-#include "pogofg.h"
+#include "fleet/pogofg_s048.h"
 
 // @ 0x1020e950 exact
 // other: small tuple-kind loop; source outline only.

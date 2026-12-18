@@ -1,5 +1,5 @@
 // PGO inlining analysis (continued).
-#include "pogoinline.h"
+#include "fleet/pogoinline_s056.h"
 
 // @ 0x10210a00 open    regalloc: /O1 puts the count in edx and index in ecx, the original has them swapped    regalloc: /O1 keeps the index in ecx and the count in edx, opposite of the original
 unsigned __fastcall PogoInlineFoldableNum(tagCALLGRAPHNODE *node, short a, short b)

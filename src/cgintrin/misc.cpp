@@ -1,5 +1,5 @@
 // More intrinsic expansions: control-register access, segment limits, and masks.
-#include "decls.h"
+#include "fleet/decls_s032.h"
 
 extern unsigned g_103fa5bc, g_103fa5d8, g_103fa5dc, g_103fa5e4;
 

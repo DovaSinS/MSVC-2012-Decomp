@@ -1,5 +1,5 @@
 // Assigning hot blocks to clusters.
-#include "ncolor_internal.h"
+#include "fleet/ncolor_internal_s003.h"
 
 struct HotBlock {
     unsigned first;                                 // 0x0

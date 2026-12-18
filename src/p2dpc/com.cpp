@@ -1,6 +1,6 @@
 // build: /O2
 // COM reference counting for the DPC include handlers, from p2dpc.obj.
-#include "p2dpc.h"
+#include "fleet/p2dpc_s018.h"
 
 struct IntrinsicsIncludeHandler {
     virtual unsigned long __stdcall AddRef();

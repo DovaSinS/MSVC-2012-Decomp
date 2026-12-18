@@ -1,5 +1,5 @@
 // BinaryAnnotationEmitter and CDbgInfoGenerator helpers (optdbg.obj).
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 namespace OptDbg {
 

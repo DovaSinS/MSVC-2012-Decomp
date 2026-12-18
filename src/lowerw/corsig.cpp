@@ -1,5 +1,5 @@
 // CORSIG (CLR signature) helpers in lowerw.obj.
-#include "lowerw.h"
+#include "fleet/lowerw_s007.h"
 #include <string.h>
 
 extern "C" void *__fastcall WvmCorsigSkipCMod(unsigned char *);

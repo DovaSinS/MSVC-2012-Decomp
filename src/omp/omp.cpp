@@ -1,6 +1,6 @@
 // OpenMP lowering. Functions whose source is still being worked out are kept here
 // as open stubs; each is named by its address until its signature is settled.
-#include "omp.h"
+#include "fleet/omp_s060.h"
 
 // @ 0x101d9a00 open other: builds a nested user/temporary variable expression; the field chain is not settled
 void sub_101d9a00() {}

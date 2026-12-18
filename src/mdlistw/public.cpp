@@ -1,5 +1,5 @@
 // Printing public symbols in the emitted listing.
-#include "mdlistw.h"
+#include "fleet/mdlistw_s058.h"
 
 // @ 0x101f5a90 open other: the original reserves one unused stack slot with push ecx / pop ecx; no plain source form produces it
 void __fastcall WvmMdPrintPublicEntry(tagSYMBOL *symbol)

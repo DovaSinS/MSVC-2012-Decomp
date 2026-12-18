@@ -1,5 +1,5 @@
 // Creating the bitmap references used by the buffer-overflow checker.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 struct NameEntry { char name[8]; };
 

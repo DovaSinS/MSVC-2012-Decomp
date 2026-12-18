@@ -1,6 +1,6 @@
 // Encoder: mainstream assembly pass over the instruction stream.
 #include "encode.h"
-#include "tuple.h"
+#include "fleet/tuple_s085.h"
 
 unsigned __fastcall MapOpcode(unsigned op);
 

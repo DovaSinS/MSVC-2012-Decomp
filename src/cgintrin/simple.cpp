@@ -1,5 +1,5 @@
 // Simple intrinsic expansions that build one instruction and return it.
-#include "decls.h"
+#include "fleet/decls_s032.h"
 
 // @ 0x1024c3b0 open schedule: the compiler schedules `xor edx,edx` after the epilogue instead of before MscMoveFMA3Src3
 void CgiMMIntrinFMA3Reorder(Tuple *instr)

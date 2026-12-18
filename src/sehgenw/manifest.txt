@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sehgenw/sehinfo.cpp  ?TCFenclosingSEHTryOrHandler@@YIPAUtagSEHINFO@@XZ  101f9750
+sehgenw/sehinfo.cpp  ?TCFpushSEH@@YIXPAUtagSEHINFO@@@Z  101f97b0

@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "pogo.h"
+#include "fleet/pogo_s021.h"
 
 // Finish a module's profile processing.
 // @ 0x10205600 open schedule: the original pops esi in the final epilogue, the build pops it after reading PogoLogFile

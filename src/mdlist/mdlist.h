@@ -1,6 +1,6 @@
 // Shared declarations for the mdlist.obj functions.
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s065.h"
 
 struct tagFUNC;
 

@@ -2,8 +2,10 @@
 // build: ltcg /Ob0
 #include "tuple.h"
 
-// @ 0x101d20f0 layout
+// @ 0x101d20f0 forced 0,2,1,3
 tagBLOCK *__fastcall LurDeriveBlock(Tuple *t)
 {
-    return t->kind != KIND_BLOCK ? LurDeriveBlock(t->prev) : (tagBLOCK *)t->field_28;
+    while (t->kind != KIND_BLOCK)
+        t = t->prev;
+    return (tagBLOCK *)t->field_28;
 }

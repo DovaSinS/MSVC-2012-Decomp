@@ -1,7 +1,7 @@
 // DPCCodeEmitter: methods that write declarations and expressions into the HLSL text buffer.
 // The bodies are placeholders. Each one needs the exact helper calls, string constants and
 // register allocation of cl 17.00.61030 before it can match; see the note on each marker.
-#include "p2dpc.h"
+#include "fleet/p2dpc_main.h"
 
 // @ 0x10229e90 open other: constructor copies fields from tagFUNC; helper layout not reconstructed
 DPCCodeEmitter::DPCCodeEmitter(tagFUNC *) {}

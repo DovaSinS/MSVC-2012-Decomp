@@ -1,6 +1,6 @@
 // String helpers.
 // build: /Oi- ltcg
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
 extern "C" int __cdecl memcmp(const void *a, const void *b, unsigned n);
 

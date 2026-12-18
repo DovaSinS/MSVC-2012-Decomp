@@ -1,5 +1,5 @@
 // SDSU source checks.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c6d80 open frame: the original sets up a full ebp frame with [ebp-4] for the end argument and keeps the source list in ebx/esi; the build uses a leaner prologue with edi holding the end and cannot reproduce the register shuffle
 int __fastcall HasBrokenSDSUSrc(Tuple *t, Tuple *end)

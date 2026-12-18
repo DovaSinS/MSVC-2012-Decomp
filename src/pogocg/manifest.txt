@@ -1,0 +1,10 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+pogocg/order.cpp  ?PogoCgAddToOrderList@@YIXPAUtagSYMBOL@@I@Z  10207f70
+pogocg/order.cpp  ?PogoCgDontProbe@@YIXPAUtagSYMBOL@@@Z  10208300
+pogocg/callgraph.cpp  ?PogoCgFindCallGraphCallSite@@YIPAUtagCALLGRAPHCALLSITE@@PAUtagCALLGRAPHEDGE@@I@Z  10208ed0
+pogocg/callgraph.cpp  ?PogoCgFindCallGraphCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  10208ef0
+pogocg/callgraph.cpp  ?PogoCgInitCallGraphPaths@@YIXXZ  102092e0
+pogocg/order.cpp  ?PogoCgMapPogoSymIdToSsr@@YIPAUtagSYMBOL@@K@Z  102096c0
+pogocg/callgraph.cpp  ?PogoCgMarkRecursiveCallee@@YIXPAUtagCALLGRAPHEDGE@@@Z  102096e0
+pogocg/misc.cpp  ?PogoCgPrePassNoLTCG@@YIXPAUtagSYMBOL@@@Z  10209900
+pogocg/order.cpp  ?PogoCgTrackImportEntry@@YIXPAUtagSYMBOL@@@Z  10209c10

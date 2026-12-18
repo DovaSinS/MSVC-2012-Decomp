@@ -1,5 +1,5 @@
 // Copying the PAS sets of the sources and destinations of a call.
-#include "decls.h"
+#include "fleet/decls_s032.h"
 
 // @ 0x1024f1c0 open regalloc: the original keeps the list pointer in esi across the Copy/AppendDst pair
 void CgiTransferDestinationPAS(Tuple *to, Tuple *from)

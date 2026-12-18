@@ -23,10 +23,10 @@ struct IntrinsicsIncludeHandler {
     bool Init();
 };
 
-// @ 0x1022acb0 exact
+// (also written as 0x1022acb0 in src/p2dpc/com.cpp, exact there; that one counts)
 unsigned long __stdcall IntrinsicsIncludeHandler::AddRef() { return 2; }
 
-// @ 0x102365f0 exact
+// (also written as 0x102365f0 in src/p2dpc/com.cpp, exact there; that one counts)
 unsigned long __stdcall IntrinsicsIncludeHandler::Release() { return 1; }
 
 // @ 0x10234400 open other: the original uses a different field layout for the include handler and calls the callback through a vtable pointer, this build calls a plain function pointer

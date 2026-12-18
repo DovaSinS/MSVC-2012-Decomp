@@ -1,5 +1,5 @@
 // Constructors and small methods of the collection templates (optdbg.obj).
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 extern __declspec(thread) PooledMemoryAllocatorFreelist tls_6a0;  // the allocator's per-thread free list
 

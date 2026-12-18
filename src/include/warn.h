@@ -1,6 +1,6 @@
 // Structures used by the warning passes (warn.obj).
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s075.h"
 
 struct tagSYM {
     int field_0;

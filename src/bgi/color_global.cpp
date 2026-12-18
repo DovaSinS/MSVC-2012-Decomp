@@ -1,5 +1,5 @@
 // Deciding which global symbols are coloured by the buffer-overflow checker.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c8db0 exact
 int __fastcall ShouldColorGlobal(tagSYMBOL *sym)

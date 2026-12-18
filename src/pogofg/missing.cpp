@@ -1,5 +1,5 @@
 // Remaining profile-guided flow-graph passes (pogofg.obj).
-#include "pogofg.h"
+#include "fleet/pogofg_s048.h"
 
 // Choose a compact scale factor for a 64-bit count.
 // @ 0x1020e260 open

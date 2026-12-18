@@ -1,0 +1,10 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101b6600  open  frame: the original has an 8-byte-aligned frame (push ebp / and esp,-8) around the loop
+101b6640  open  frame: the original has a /GS cookie and an alloca probe frame
+101b66b0  open  regalloc: the compiler takes the length base from esi, the original from edx
+101b6700  open  other: fwrite and a global pool account; not byte-exact yet
+101b67b0  open  other: closes or reopens the temporary file for every Ifile; not byte-exact yet
+101b68a0  open  other: two linked-list walks with a shared offset; not byte-exact yet
+101b6930  open  other: walks the data buffer and patches each segment; not byte-exact yet
+101b69e0  open  other: the original saves and restores ecx around the body; the build keeps it only in ecx
+101b6a10  open  regalloc: the original reuses ecx and edx across the CoffUpdateChecksum call

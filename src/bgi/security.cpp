@@ -1,5 +1,5 @@
 // Inserting security side effects and wrapping calls.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c7840 open frame: the original reserves the stack argument with push ecx and writes through ecx=esp to form the TupleType argument to MakeExcept; the build pushes the value directly and has a two-byte shorter prologue
 void __fastcall InsertSecuritySideEffect(tagFUNC *fn, Tuple *t)

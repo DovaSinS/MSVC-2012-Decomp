@@ -1,5 +1,5 @@
 // Remaining lowerw.obj functions. Best-effort source with notes where codegen still differs.
-#include "lowerw.h"
+#include "fleet/lowerw_s007.h"
 #include <string.h>
 
 extern "C" void __fastcall WvmLoStatement(tagFUNC *, Tuple *);

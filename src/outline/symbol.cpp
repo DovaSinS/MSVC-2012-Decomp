@@ -1,5 +1,5 @@
 // Symbol-table helpers used during outlining.
-#include "tuple.h"
+#include "fleet/tuple_s062.h"
 
 struct tagSYMBOL {
     char field_0[0x20];

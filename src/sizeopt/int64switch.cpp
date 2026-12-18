@@ -1,5 +1,5 @@
 // Switching on a 64-bit value: when the pattern is worth rewriting.
-#include "tuple.h"
+#include "fleet/tuple_s012.h"
 
 struct casenode_st {
     casenode_st *next;

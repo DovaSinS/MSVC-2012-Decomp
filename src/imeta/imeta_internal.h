@@ -1,6 +1,6 @@
 // Internal interface declarations for the decompiled imeta.obj functions.
 #pragma once
-#include "../include/tuple.h"
+#include "fleet/tuple_s035.h"
 #include "pool.h"
 
 struct tagCILMETASCOPE;

@@ -1,0 +1,46 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101daa00  open  frame: the original saves ecx on entry and jumps over an xor eax,eax on the return path, this build drops both
+101daa40  open  frame: the compiler drops the push ecx/pop ecx pair and the jmp-over-xor block that the original has
+101dacb0  open  inline: the original calls the list allocator's constructor out of line with the list itself as the allocator, this build inlines it
+101dad00  open  frame: the original pushes two uninitialized words as the hash/alloc args and pops them explicitly, this build zeroes the hasher temp and uses leave
+101dad30  open  -
+101dadd0  open  -
+101dae80  open  -
+101daf00  open  -
+101db010  open  -
+101db0f0  open  regalloc: cb is kept in ebx in the original, in edi in this build; the loop is rotated as a result
+101db140  open  -
+101db1f0  open  inline: vector::clear is inlined here, but the original calls it out of line
+101db230  open  -
+101db430  open  -
+101db6b0  open  -
+101db980  open  -
+101dba70  open  -
+101dbbc0  open  -
+101dbca0  open  -
+101dbd50  open  -
+101dbeb0  open  regalloc: this is kept in edi across the recursive call in this build, left in ecx in the original
+101dbf10  open  -
+101dbfa0  open  -
+101dc180  open  -
+101dc2c0  open  -
+101dc5d0  open  -
+101dc660  open  -
+101dc6f0  open  frame: the original reserves the frame with sub esp,0xc, this build uses two push ecx instead
+101dc730  open  -
+101dc8b0  open  -
+101dcab0  open  -
+101dcb20  open  -
+101dcb40  open  -
+101dcbf0  open  -
+101dcc70  open  -
+101dccc0  open  regalloc: the compiler uses esi instead of a stack frame, and test al instead of and eax
+101dcce0  open  regalloc: one load uses [esi+0xc] instead of [edx+0xc] where both hold the same value
+101dcd10  open  schedule: the original keeps the byte pointer in eax and checks it through [eax], this build loads it into al and rotates the loop checks
+101dcd70  open  regalloc: the original keeps blk in edx, s2 in edi and list in esi and uses a single compare-and-save loop; this build spills this into ebx and turns the loop into a test against zero with a rotated pair of checks
+101dcdc0  open  layout: the two identical return blocks were merged; the original's first je targets a duplicate block one byte later
+101dce40  open  -
+101dced0  open  frame: the original reserves a 4-byte stack slot (push ecx/pop ecx) that the compiler optimizes away here
+101dcf00  open  schedule: the compiler hoists the load of field_6 ahead of the shifts and combines (v>>17)<<4 into (v>>13)&0xfff0
+101dcf30  open  schedule: the compiler hoists the argument loads ahead of the and-mem instructions
+101dcf90  open  -

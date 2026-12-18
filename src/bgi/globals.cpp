@@ -1,5 +1,5 @@
 // Deciding which globals and locals the /GS instrumentation protects.
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
 void CollectUnsafeGlobal(tagSYMBOL *sym);
 

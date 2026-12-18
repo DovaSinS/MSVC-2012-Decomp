@@ -1,5 +1,5 @@
 // Opcode classification.
-#include "tuple.h"
+#include "fleet/tuple_s045.h"
 
 // @ 0x101e7630 exact
 unsigned char __fastcall Tuple::IsOpcodeBinary(unsigned long opcode)

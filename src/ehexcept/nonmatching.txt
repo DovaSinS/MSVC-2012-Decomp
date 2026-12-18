@@ -1,0 +1,5 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10224f50  open  other: the loop over the nested try regions is not reconstructed; this is a body with the right name
+10224fc0  open  schedule: the original saves edi before the early-out branch and schedules the block copy and
+10225010  open  regalloc: the original keeps the TLS index in ebx and reloads the TLS base after the call
+10225080  open  other: 2220 bytes of C++ EH graph post-processing (region discovery, handler wiring,

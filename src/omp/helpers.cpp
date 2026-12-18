@@ -1,5 +1,5 @@
 // OpenMP library-helper lookup and call construction.
-#include "omp.h"
+#include "fleet/omp_s060.h"
 #include <intrin.h>
 
 #pragma pack(push, 1)

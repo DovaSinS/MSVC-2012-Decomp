@@ -1,5 +1,5 @@
 // Analysis helpers from bgi.obj.
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
 // @ 0x101c8d40 exact
 void SetProtected(_tag_NSYMLIST list)

@@ -1,5 +1,5 @@
 // Intrinsics that expand into instructions carrying a set of memory locations (PAS).
-#include "decls.h"
+#include "fleet/decls_s032.h"
 
 // @ 0x1024dfa0 open other: the original uses a TLS block offset with an extra +8 that an extern thread variable cannot express
 Tuple *CgiReadBarrier(Tuple *instr)

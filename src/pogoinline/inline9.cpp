@@ -1,5 +1,5 @@
 // PGO inlining analysis (continued).
-#include "pogoinline.h"
+#include "fleet/pogoinline_s056.h"
 
 // @ 0x10210360 open    schedule: /O1 coalesces the 64-bit count accumulation differently and caches the entry list pointer
 void __fastcall PogoInlineDecodeAllEntries(tagFUNC *f, tagBLOCKLIST **out, unsigned long *p)

@@ -1,5 +1,5 @@
 // Copying tuple lists.
-#include "tuple.h"
+#include "fleet/tuple_s045.h"
 
 __declspec(noinline) Tuple * __fastcall Tuple::Copy(Tuple *t, tagMEMPOOL pool) { (void)t; (void)pool; return 0; }
 

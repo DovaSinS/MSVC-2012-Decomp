@@ -1,5 +1,5 @@
 // CDbgInfoGenerator static helpers (optdbg.obj).
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 namespace OptDbg {
 
@@ -43,7 +43,7 @@ tagSYM *CDbgInfoGenerator::GetNormalizedSym(Tuple *t)
     return result;
 }
 
-// @ 0x101dcb20 open schedule: only the jump displacement differs (jne to +0x1c vs +0xc)
+// (also written as 0x101dcb20 in src/optdbg/basereg.cpp, open there; that one counts) schedule: only the jump displacement differs (jne to +0x1c vs +0xc)
 tagSYM *CDbgInfoGenerator::GetBaseRegister(tagFUNC *func, tagSYM *sym)
 {
     tagFUNC *f = (tagFUNC *)sym->field_4;

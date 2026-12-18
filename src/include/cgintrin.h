@@ -1,7 +1,7 @@
 // Declarations for the C++ intrinsics lowering code in cgintrin.obj.
 #pragma once
 
-#include "tuple.h"
+#include "fleet/tuple_s033.h"
 
 extern __declspec(thread) int tls_index;
 extern __declspec(thread) int tls_dcf4;

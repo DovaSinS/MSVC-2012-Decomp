@@ -1,5 +1,5 @@
 // Instrumenting indirect calls through library helpers.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c7700 open frame: the original pushes the TupleType stack argument through ecx=esp and passes InsertBefore as the callback; the build pushes it directly and drops the callback to zero because of a calling-convention mismatch
 Tuple *__fastcall InsertIndirectCallCheckLib(tagFUNC *fn, Tuple *t, Tuple *src)

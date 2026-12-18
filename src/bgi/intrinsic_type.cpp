@@ -1,5 +1,5 @@
 // Intrinsic write types and argument bit patterns.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c8690 open regalloc: the original uses ecx as the return-value pointer throughout and reads the tuple from edx, folding the result stores into the shared epilogue; the build swaps the arguments (ecx=tuple, edx=result) and emits separate returns
 TupleType __fastcall IntrinsicWriteType(Tuple *t)

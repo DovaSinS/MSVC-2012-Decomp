@@ -1,40 +1,105 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10226760  open  other: the original inlines the constant pool/size into registers and writes back the zero for its readback, this build uses a stack frame
+102267a0  open  other: the original stores the handler's vftable pointer, this build writes zero and uses a different push/pop order for the pool and size
+102267c0  open  other: the original copies the 20-byte record with rep movsd, this build copies each field separately
+102268d0  open  frame: the original calls a nested map allocator while this build only zeroes the field
+10226900  open  frame: the original constructs the map in place with no exception handler, this build sets up an SEH frame and calls the constructor
+10226920  open  other: the original uses an overflow-checking multiply (or 0x80000000 into the size), this build just shifts n
+102269c0  open  other: the original uses an overflow-checking multiply (or 0x80000000 into the size), this build just shifts n
+102269e0  open  other: the original uses an overflow-checking multiply (or 0x80000000 into the size), this build just scales n
+10226a00  open  regalloc: frame 0x30 vs 0x34; otherwise identical structure.
+10226a70  open  regalloc: frame and register choices differ; logic and offsets match.
+10226ad0  open  regalloc: stack alignment and slot offsets differ; logic matches.
+10226b40  open  regalloc: delta in ecx vs eax; otherwise identical structure.
 10226be0  open  other: needs the memory-op helper calls and exact operand order
 10226e90  open  other: needs the memory-op helper calls and exact operand order
+102270f0  open  other: the original dispatches the write through a vtable slot, this build calls the GenReadWrite template directly
 10227120  open  other: needs the memory-op helper calls and exact operand order
 102273f0  open  other: needs the memory-op helper calls and exact operand order
 10227710  open  other: needs the memory-op helper calls and exact operand order
 102279f0  open  other: needs the memory-op helper calls and exact operand order
+10227d20  open  regalloc: zero constant kept in edi and block order differ; offsets and logic match.
+10227d80  open  schedule: original keeps the result in esi and uses sete/imul for the size test.
+10227e10  open  schedule: original keeps result in esi and uses sete/imul for the size test; this build uses different registers.
+10227f50  open  regalloc: original keeps this in edi and caches pointers in ebx/esi; this build uses different registers.
+10227fd0  open  frame: the original reserves 12 bytes of locals (sub esp,0xc), ours only 8 (two push ecx)
+10228070  open  regalloc: same shared body, register/frame difference
+10228110  open  regalloc: same shared body, register/frame difference
+102281b0  open  regalloc: same shared body, register/frame difference
+10228260  open  regalloc: same shared body, register/frame difference
 10229e90  open  other: constructor copies fields from tagFUNC; helper layout not reconstructed
+1022a080  open  frame: original reserves 4 more stack bytes and uses push ecx twice; otherwise matches
+1022ac80  open  schedule: the compiler moves the load of the tree pointer past the pair stores, the original loads it first
 1022acc0  open  other: needs the array allocations and the AddressOfPhase1 calls
 1022afd0  open  other: needs the thread-local state and symbol-table walk
 1022b360  open  other: very large pass, needs the whole symbol analysis
+1022c160  open  regalloc: original keeps this in edx and uses a memory copy for the map value; this build uses different registers.
+1022c1c0  layout  -
 1022c3b0  open  other: needs CFInfo layout and the dominance/tree helper calls
+1022c8c0  open  regalloc: original keeps this in ebx and reuses the argument slot as a loop counter; this build uses different registers.
+1022c9b0  open  regalloc: original keeps this in edi and uses inline TLS access; this build uses different registers.
 1022cb00  open  other: needs the tagFUNC field layout and context error checks
+1022cc90  open  regalloc: original keeps the source pointer in edx and seed in ecx; this build uses different registers and a larger frame.
+1022d130  open  regalloc: original aligns the stack and keeps this in esi; this build uses a different frame layout.
+1022d2a0  open  regalloc: the original keeps the symbol index in esi, this build folds it into the pointer offset
+1022d340  open  regalloc: original keeps this in edi and sym in esi; this build uses different registers.
+1022d3c0  open  other: the multiple stack arguments and the recursive call differ in ordering from the original
 1022d4b0  open  other: large block emitter, needs every statement helper
 1022e290  open  other: needs the buffer-list walk and exact TextBuffer appends
 1022e420  open  other: needs the ptrInfo map and interface-class emission
 1022e820  open  other: needs the interface declarations and string globals
 1022ea50  open  other: long macro-emitting sequence with string globals
+1022f130  open  regalloc: original keeps this on the stack and uses edi for the buffer; this build uses different registers.
 1022f1b0  open  other: needs the array-declaration helper calls and thread-local state
 1022f3e0  open  other: needs UseArray/GenPrimType/GenSymName calls and string globals
 1022f540  open  other: iterates every symbol and calls the declaration helpers
+1022f890  open  schedule: original shares the Append call site and keeps this in edi; this build emits separate calls.
+102301d0  open  regalloc: original keeps this in edi and uses several stack saves; this build uses different registers.
+10230250  open  schedule: original tails with a jmp to NewLine and keeps this in ebx; this build uses a call.
+102303e0  open  regalloc: original keeps this in ebx and walks a TLS list; this build uses different registers.
 10230460  open  other: opcode switch with string globals; exact method table not rebuilt
 102306f0  open  other: needs GenInterlockedMethodForInterface and the operand helpers
+10230c40  open  regalloc: original keeps this on the stack and uses edi for the buffer; this build uses different registers.
 10230f40  open  other: needs the math-memory prolog helper calls and opcode tests
+10231380  open  regalloc: original keeps this in edi and tuple in ebx; this build uses different registers.
 10231730  open  other: large opcode switch with many helper calls
 10231e10  open  other: comparison lowering needs IsTuplePtr and GenVarDecl
+10232350  open  schedule: original uses a jump table with sub-immediate comparisons; this build uses a different branch order.
+102323e0  open  regalloc: the original saves ecx in the prologue; no local formulation under /O1 reproduces it
+102326d0  open  schedule: original uses a chain of subtract-and-compare with three shared Append targets; this build emits a jump table.
 10232850  open  other: walks the symbol table and needs exact callback signatures
 10232a60  open  other: array-use loop needs GenArrayUse and the flag-bit test
+10232bd0  open  schedule: original pushes registers in a different order and keeps this in ebx; logic and offsets match.
 10232c70  open  other: needs the text-buffer appends and operator helpers in order
 10232f80  open  other: needs texture-index helpers and exact Format calls
 10233250  open  other: needs texture-index helpers and exact Format calls
 10233640  open  other: switch on operand kind and format; needs exact Format/Append signatures
+102337c0  open  regalloc: the original saves ecx in the prologue and passes it as the third argument, this build passes esi and omits the save
+102337f0  open  regalloc: original keeps a flag in ebx and this in esi; this build uses different registers.
 10233860  open  other: needs the double-use helper and the exact format string
+10233c10  open  regalloc: the original keeps the return buffer in ecx and esi across both branches, this build spills it to a saved register and tail-duplicates the epilogue
+10234110  open  regalloc: the original uses esi/edi for the kind and result, this build uses esi/edx
+10234180  open  regalloc: the original keeps a result in edx across the loop, this build uses eax
+102341a0  open  regalloc: the original keeps the opcode in edx, this build spills it to esi across both calls
+102341d0  open  regalloc: original uses ecx/edx for the inline strlen loop; this build uses edx/eax. 90 bytes both, all else matches.
+10234330  open  other: the original keeps idiv for the divide by 4, this compiler always strength-reduces it to shifts
+10234340  open  other: the compiler tail-calls GetSymHLSLArraySize instead of the original's call/jmp
+10234400  open  other: the original uses a different field layout for the include handler and calls the callback through a vtable pointer, this build calls a plain function pointer
+10234b10  open  regalloc: the original keeps the mask in edx and the tuple in esi, this build uses the reverse
 10234c90  open  other: large intrinsic switch with exact opcode constants
+10235350  open  other: the original passes the endl manipulator through a global function pointer and calls operator<< by name, this build uses the DLL-imported std::endl
+10235380  open  regalloc: original keeps index in esi and byte offset in ebx; this build uses different registers.
+10235510  open  schedule: original keeps this in edi and uses fs:[0x2c] TLS access inline; this build uses different registers.
 102356d0  open  other: needs the thread-local list walk and symbol flag updates
 10235be0  open  type: the nested TAddrOf* parameter's tag cannot be reproduced by a C++ declaration
 102368b0  open  other: needs FindDefSym and the exact opcode constants
+10236ca0  layout  -
 10236d50  open  other: needs the ID3D10Blob reflection calls and string globals
+10236ef0  open  schedule: TLS reads are ordered fs:[0x2c] then __tls_index in the original, reversed here; the limit compare also uses a register constant.
+10237160  open  regalloc: original keeps curTuple in ecx with push/pop save; this build uses eax. 91 vs 95 bytes, logic and offsets match.
+102371c0  open  regalloc: original keeps the result in esi with ebx saved; this build uses eax directly and shares return points differently.
+102372d0  open  other: the original passes the type through a stack slot and returns via a register, this build pushes directly
 10237300  open  other: needs the thread-local symbol flags and their exact offsets
+10237930  open  regalloc: the original keeps the result in edx and the type bits in ecx; this build swaps them
 10237ac0  open  other: needs SymWalkFunction/GetSymHLSLArraySize and exact helpers
+1023af70  open  regalloc: original caches the library name in ebx and reuses eax for GetProcAddress; this build reloads globals and uses different registers.

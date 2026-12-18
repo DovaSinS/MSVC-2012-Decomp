@@ -1,5 +1,5 @@
 // Loop hoisting and block-splitting helpers.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101b9090 open other: loop membership test and bit-vector checks with a conditional hoist into the preheader; source shape not yet found
 int __fastcall HoistOutOfLoop(tagLOOP *loop, Tuple *t, tagSYM *sym, tagFUNC *func)

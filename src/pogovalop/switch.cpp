@@ -1,5 +1,5 @@
 // Pogo switch optimisation: the case tree and its profile data.
-#include "pogovalop.h"
+#include "fleet/pogovalop_s059.h"
 
 void __fastcall PogoSwUnlinkCase(casenode_st *node);
 char *getmem(unsigned pool, unsigned size);
@@ -148,7 +148,7 @@ Tuple *__fastcall PogoSwDeadSwitch(Tuple *t)
     return probe;
 }
 
-// @ 0x1021c790 layout
+// @ 0x1021c790 forced 0,2,1,3
 tagPOGOVALUEPROBE *__fastcall PogoSwLookupSwitch(unsigned value)
 {
     tagPOGOVALUEPROBE *p = tls_107f0;

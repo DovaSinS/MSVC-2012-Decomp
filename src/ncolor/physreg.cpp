@@ -1,6 +1,6 @@
 // Making a physical register available.
-#include "ncolor_internal.h"
-#include "ncolor.h"
+#include "fleet/ncolor_internal_s003.h"
+#include "fleet/ncolor_s003.h"
 
 struct tagSYM {
     unsigned bits;

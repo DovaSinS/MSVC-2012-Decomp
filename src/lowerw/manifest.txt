@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lowerw/wvm.cpp  ?WvmGetNativeIntSig@@YIPAUtagCORSIG@@H@Z  101f3100

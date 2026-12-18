@@ -1,5 +1,5 @@
 // Further lowerw.obj helpers. Best-effort source with notes where codegen differs.
-#include "lowerw.h"
+#include "fleet/lowerw_s007.h"
 #include <string.h>
 #include <malloc.h>
 

@@ -1,6 +1,6 @@
 // Recognising non-zero results.
 
-#include "tuple.h"
+#include "fleet/tuple_s080.h"
 
 extern Tuple *__fastcall FindProperDefSymBBLimited(Tuple *, Tuple *);
 extern int __fastcall BpIsNot0Result(Tuple *);

@@ -1,7 +1,7 @@
 // Keeping the lists of symbols and tuples in order.
 #include "color.h"
 
-// @ 0x101b8840 layout
+// @ 0x101b8840 forced 0,9,10,1,2,3,4,5,6,7,8,11,12
 void __fastcall FlagAsNotReallyLastUseEasy(tagSYM *sym, Tuple *t)
 {
     Tuple *dst = t->dst;

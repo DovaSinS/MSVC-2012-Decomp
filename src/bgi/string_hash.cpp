@@ -1,5 +1,5 @@
 // String hash table lookup and insertion.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 struct _tag_StringHashTable { unsigned buckets; void **table; };
 

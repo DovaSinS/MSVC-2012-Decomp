@@ -1,7 +1,7 @@
 // Miscellaneous bgi.obj helpers.
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
-// @ 0x101c6c30 layout
+// @ 0x101c6c30 forced 0,2,1,3
 Tuple *FirstInstruction(tagFUNC *func)
 {
     Tuple *t = func->field_8->blocks->first;

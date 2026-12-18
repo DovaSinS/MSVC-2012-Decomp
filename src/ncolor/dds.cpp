@@ -1,5 +1,5 @@
 // The scatter-gather list of register/stack copies.
-#include "ncolor.h"
+#include "fleet/ncolor_s003.h"
 
 struct tagNCOLDDSSYM {
     NCOLDDS header;                                 // the list node

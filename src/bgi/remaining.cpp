@@ -1,5 +1,5 @@
 // Remaining buffer-overflow instrumentation helpers.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c9780 open frame: the original stores the line at tls+0xdcbc and tls+0xdcb0 with 4-byte-displaced TLS accesses; the build uses tls_dcb0[0] and tls_dcb0[3] with shorter offsets, giving a one-byte difference in the TLS access encoding
 void __fastcall WrapFunctionCall(tagFUNC *fn, Tuple *t, Tuple *src, char *name)

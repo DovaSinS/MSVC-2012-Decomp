@@ -1,5 +1,5 @@
 // Stubs, TLS helpers and small predicates from bgi.obj.
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
 // @ 0x101c8d80 exact
 void SetStackAlignment(tagFUNC *func)

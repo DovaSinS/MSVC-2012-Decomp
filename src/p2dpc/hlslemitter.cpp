@@ -1,5 +1,5 @@
 // HLSLEmitter helpers from p2dpc.obj.
-#include "p2dpc.h"
+#include "fleet/p2dpc_s018.h"
 
 extern char g_10021e68[];
 
@@ -11,5 +11,5 @@ private:
     virtual void GenGroupVarStorageClass();
 };
 
-// @ 0x102303d0 exact
+// (also written as 0x102303d0 in src/p2dpc/emit.cpp, exact there; that one counts)
 void HLSLEmitter::GenGroupVarStorageClass() { text.Append(g_10021e68); }

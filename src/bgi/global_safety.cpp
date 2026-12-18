@@ -1,5 +1,5 @@
 // Global symbol safety candidate test.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c6d00 open other: the original calls strncmp through the import thunk (needs // build: ltcg) which the plain build does not; and it uses xor/inc for the success return instead of neg/sbb/neg
 int __fastcall GlobalIsUnsafeCandidate(tagSYMBOL *sym)

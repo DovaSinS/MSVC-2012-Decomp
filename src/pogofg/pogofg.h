@@ -1,6 +1,6 @@
 // Types shared by the profile-guided flow-graph passes in pogofg.obj.
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s048.h"
 
 struct tagFUNC;
 struct tagBLOCK;

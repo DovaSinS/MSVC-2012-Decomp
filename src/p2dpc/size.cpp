@@ -1,6 +1,6 @@
 // build: ltcg
 // HLSL size queries of the DPC code emitter.
-#include "tuple.h"
+#include "fleet/tuple_s015.h"
 
 struct tagSYM {
     char field_0[0x24];

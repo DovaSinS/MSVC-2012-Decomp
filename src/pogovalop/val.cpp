@@ -1,5 +1,5 @@
 // Pogo value probes: walking tuple lists and copying switch data.
-#include "pogovalop.h"
+#include "fleet/pogovalop_s059.h"
 
 void __fastcall PogoValCopySwitch(Tuple *a, Tuple *b);
 

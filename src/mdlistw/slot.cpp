@@ -1,5 +1,5 @@
 // Printing a local-slot symbol in the emitted listing.
-#include "mdlistw.h"
+#include "fleet/mdlistw_s058.h"
 
 // @ 0x101f5eb0 open regalloc: the build reloads the current symbol and type bits; the original keeps them in registers
 void __fastcall WvmMdPrintSlotLocal(tagSYMBOL *symbol)

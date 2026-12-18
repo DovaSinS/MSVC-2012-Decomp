@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+dag/refs.cpp  ?DagGetNoFuncUnit@@YIHPAVTuple@@@Z  101bdcd0

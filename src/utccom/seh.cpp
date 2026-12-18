@@ -20,4 +20,3 @@ long __stdcall CCOFFSym::XCOFFSymRW::FCOMSymbol(int *)
     SEH_epilog4();
     return r;
 }
-// The SEH wrappers now live in seh_wrappers.cpp.

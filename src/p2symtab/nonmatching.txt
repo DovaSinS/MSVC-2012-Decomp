@@ -1,0 +1,7 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e0630  open  other: 326-byte name-shortener; the build's loop and register allocation differ from the original
+101e07d0  open  frame: the original reserves a word with push ecx and makes a real call; the build tail-jumps
+101e07e0  open  regalloc: the original keeps 'this' in ebx and the comparison in [ebp+0xc]; the build uses other registers
+101e0930  open  regalloc: the original uses ebx=0, esi=TLS block, edi=size; the build allocates other registers
+101e09c0  open  regalloc: the original keeps the TLS block in esi, zero in ebx and the size in edi; the build differs
+101e0a40  open  regalloc: the build keeps 'sym' in ecx and the TLS base in ecx; the original uses esi and eax

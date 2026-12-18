@@ -1,5 +1,5 @@
 // Size check helpers from p2dpc.obj.  All five instantiations share one body.
-#include "p2dpc.h"
+#include "fleet/p2dpc_s018.h"
 
 #include "pool.h"
 #include <map>

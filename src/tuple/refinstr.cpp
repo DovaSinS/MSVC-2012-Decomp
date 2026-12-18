@@ -1,5 +1,5 @@
 // Replacing a leaf in a reference instruction.
-#include "tuple.h"
+#include "fleet/tuple_s045.h"
 
 // @ 0x101e7950 open regalloc: the original keeps the tuple in eax/edi across calls and saves src and the argument in stack slots [ebp-8] and [ebp-4]; this compiler picks different registers and slots. No /O or ltcg setting changed it.
 Tuple * __fastcall Tuple::ReplaceRefInstrLeaf(Tuple *t, Tuple *a, Tuple *b)

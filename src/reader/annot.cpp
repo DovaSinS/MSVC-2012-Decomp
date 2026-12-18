@@ -1,6 +1,6 @@
 // build: ltcg
 // Unlinking the arguments of an IV_ANNOTATION tuple.
-#include "reader.h"
+#include "fleet/reader_s073.h"
 
 // The real Remove never reads its second argument; keep that fact local so the
 // whole-program build may leave the register alone across the call.

@@ -1,5 +1,5 @@
 // CodeViewInfo::BinaryAnnotation: the byte stream of debug annotations (optdbg.obj).
-#include "optdbg.h"
+#include "fleet/optdbg_s038.h"
 
 // @ 0x101dac60 exact
 CodeViewInfo::BinaryAnnotation::BinaryAnnotation()

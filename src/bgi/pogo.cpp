@@ -1,6 +1,6 @@
 // HandlePogo needs LTCG: the call passes t on the stack because the callee does not read ECX.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_s028.h"
 
 extern int external_unknown();
 __declspec(noinline) void PogoHandleLateIntrinsicBranch(Tuple *t, int kind)

@@ -1,5 +1,5 @@
 // Virtual-machine instrinsics and the small helpers that build their tuples.
-#include "decls.h"
+#include "fleet/decls_s032.h"
 
 // @ 0x1024fb00 open schedule: the original loads the global into eax before the argument pushes and sets ecx after the pops
 Tuple *CgiVmInstrWithDst(Tuple *instr, unsigned long opcode)

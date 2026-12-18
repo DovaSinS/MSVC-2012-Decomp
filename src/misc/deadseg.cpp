@@ -1,5 +1,5 @@
 // Dead-segment remapping in misc.obj.
-#include "tuple.h"
+#include "fleet/tuple_s057.h"
 
 extern int g_103fa230;                              // PogoDataLayout
 extern tagSYMBOL *Data;                             // ?Data@@3V?$AccessControlled@PAUtagSYMBOL@@VValidateNoWorkerWrite@@@@A

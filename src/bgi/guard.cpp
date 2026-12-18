@@ -1,5 +1,5 @@
 // Creating guard symbols for the buffer-overflow checks.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c6b60 open regalloc: the original loads g_10027f28 with a plain mov after pushing the alignment and swaps edx/ecx around the calls; the build loads it as a dword out of a zeroed base and keeps the pointer in edi across both calls
 void __fastcall CreateGuardSymbols(tagFUNC *fn, struct _tag_NSYMLIST *list)

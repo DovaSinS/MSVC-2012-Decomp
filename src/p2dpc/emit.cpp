@@ -86,7 +86,7 @@ void DPCCodeEmitter::GenVarDecl(Tuple *t, int n)
     buffer.Append(g_1003afdc);
 }
 
-// @ 0x1022f710 exact
+// (also written as 0x1022f710 in src/p2dpc/defaulttype.cpp, exact there; that one counts)
 void DPCCodeEmitter::GenDefaultPrimType()
 {
     buffer.Append(g_10022030);

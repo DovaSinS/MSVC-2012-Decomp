@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+color/ordering.cpp  ?FlagAsNotReallyLastUseEasy@@YIXPAUtagSYM@@PAVTuple@@@Z  101b8840  0,9,10,1,2,3,4,5,6,7,8,11,12

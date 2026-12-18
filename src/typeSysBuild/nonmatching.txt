@@ -1,0 +1,7 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e6bb0  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+101e6bd0  open  regalloc: the original keeps 0x110b in eax and pushes the flag before the branch; the build takes esi
+101e6bf0  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+101e6c30  open  regalloc: the original saves edi in the prologue; the build saves it after the loop's early-out
+101e6cb0  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+101e6d10  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits

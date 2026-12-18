@@ -1,5 +1,5 @@
 // Building address tuples.
-#include "tuple.h"
+#include "fleet/tuple_s087.h"
 
 void __fastcall BuildAddr(Tuple *, Tuple *, Tuple *, __int64, Tuple *(__fastcall *)(Tuple *, Tuple *, Tuple *));
 

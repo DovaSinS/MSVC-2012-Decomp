@@ -1,5 +1,5 @@
 // The type-information dependency visitor: it puts a type index on the transitive-closure work list.
-#include "tuple.h"
+#include "fleet/tuple_s077.h"
 
 #pragma pack(push, 1)
 struct lfClass { char field_0[6]; unsigned long field_6; unsigned long field_a; unsigned long field_e; };

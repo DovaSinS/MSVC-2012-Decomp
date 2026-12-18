@@ -1,5 +1,5 @@
 // build: ltcg
-#include "pogo.h"
+#include "fleet/pogo_s021.h"
 
 // Preserved across the call in the caller: this body touches ecx and eax only.
 __declspec(noinline) int __fastcall PogoIsProbeableLoopBranch(Tuple *t)

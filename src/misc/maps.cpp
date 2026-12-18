@@ -1,5 +1,5 @@
 // Process-map helpers in misc.obj.
-#include "tuple.h"
+#include "fleet/tuple_s057.h"
 
 extern void *PchMap;                                // ?PchMap@@3PAUtagMAPENTRY@@A
 extern void *PdbMap;

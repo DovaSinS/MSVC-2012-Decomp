@@ -1,6 +1,6 @@
 // Types and external declarations used by lowerw.obj (lowering).
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s007.h"
 
 struct tagCORSIG;
 struct tagFUNC;

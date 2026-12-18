@@ -1,5 +1,5 @@
 // Merging and inheriting traces.
-#include "ncolor_internal.h"
+#include "fleet/ncolor_internal_s003.h"
 
 extern __declspec(thread) tagNCOLBLOCKDATA *tls_f648;
 

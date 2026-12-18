@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+code/code.cpp  ?sign_extend@@YIHJ@Z  10250fb0

@@ -47,7 +47,7 @@ void ModRemoveFromSsrList(tagSYMBOL *sym)
 }
 
 // Replace the SSR symbol stored under `old`'s name by `replacement`.
-// @ 0x101d7860 layout
+// @ 0x101d7860 forced 0,2,1,3
 void ModReplaceSsrInNameSymtab(tagSYMBOL *old, tagSYMBOL *replacement)
 {
     unsigned long hash = ModHashName(replacement->name);

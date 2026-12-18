@@ -1,5 +1,5 @@
 // Reference counting for instruction trees.
-#include "tuple.h"
+#include "fleet/tuple_s087.h"
 
 class RefCounting {
     static void __fastcall CompleteRefInstrFromCall(Tuple *, Tuple *);

@@ -1,0 +1,6 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101f9720  open  regalloc: the original keeps the walk in ecx and the candidate in eax; the build swaps them
+101f9780  open  schedule: the original tests the null pointer at the head and tail of the loop; the build moves it
+101f97e0  open  regalloc: the original loads the stack argument into eax first, the build uses ecx directly
+101f9800  open  other: this function has many inlined STL/vector operations; source shape not recovered
+101f9890  open  other: large instruction-dispatch function; source shape not recovered

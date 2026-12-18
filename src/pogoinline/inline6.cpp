@@ -1,5 +1,5 @@
 // PGO inlining analysis (continued).
-#include "pogoinline.h"
+#include "fleet/pogoinline_s056.h"
 
 // @ 0x10211480 open    frame: /O1 rounds the FBVNEXTPOS local to a 0x10 or 0x18 frame, never 0x14; register order differs
 int __fastcall PogoInlineRmdrPathTooShort(tagFLOWGRAPH *fg, tagBLOCK *b, int n)

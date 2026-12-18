@@ -1,13 +1,40 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10217440  open  other: the original's tail is `push 0x58 / pop edx / push 0x14 / pop ecx / jmp getmem` with no epilogue; the build materialises the size into esi and calls getmem with a normal ret
+102174b0  open  other: the original's three-way comparisons use `sbb eax,eax / neg eax` for the field_6c tie-break; the build uses `setle al / dec eax` and orders its early returns differently
+10217520  open  regalloc: the original loads PogoPrepNodeCount into eax and the array into edx, then `and [edx+eax*4]`; the build takes the opposite registers and emits one extra instruction
+10217580  open  other: not yet examined
 10217710  open  -
+102179b0  open  other: not yet examined
 10217a30  open  -
+10217d80  open  other: not yet examined
 10217eb0  open  -
+10218260  open  regalloc: the original's symbol lives in esi and its record in edi with no third callee-saved register; the build takes ebx, esi and edi and re-reads the pointer for the second store
+10218290  open  other: not yet examined
+10218300  open  other: not yet examined
 10218450  open  -
 10218630  open  -
+102187d0  open  other: not yet examined
+10218870  open  other: not yet examined
+10218920  open  other: not yet examined
 102189b0  open  -
+10218b90  open  other: the original reuses esi as the single loop pointer throughout, with the loop test at the bottom jumping back to `mov ecx, esi`; the build carries a second pointer in edi and duplicates the unlink/free calls
+10218bc0  open  other: not yet examined
 10218ce0  open  -
+10218ea0  open  other: not yet examined
+10218f30  open  frame: the original reserves a 4-byte stack slot (push ecx / pop ecx) around the calls and does not tail-call PogoPrepAllocNodeArray; the build drops both
+10218f70  open  regalloc: the original loads the imports into ebx/esi-cached pointers through the symbol's pgd at +0x9e; the build dereferences a local copy and keeps the lastFG pointer in esi, changing the register and address math
+10218fe0  open  other: not yet examined
+102190e0  open  other: not yet examined
+10219190  open  other: not yet examined
 10219290  open  -
+10219440  open  other: not yet examined
+10219530  open  other: not yet examined
+10219600  open  regalloc: the original uses one base register for both TLS variables and its Combine result via `neg eax / sbb eax,eax / neg eax`; the build spills fg into edi and duplicates the combine block
 10219670  open  -
 10219be0  open  -
+1021a000  open  other: not yet examined
 1021a0f0  open  -
+1021a320  open  other: not yet examined
 1021a3b0  open  -
+1021ac30  open  other: the original keeps the list pointer in esi and the count in a word, with the loop bottom `movzx eax, word [esi] / test ax,ax / jne`; the build uses edi as a zero register and re-tests the word twice
+1021ac90  open  other: not yet examined

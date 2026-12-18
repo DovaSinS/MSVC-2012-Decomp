@@ -1,5 +1,5 @@
 // Traces: sets of blocks that share a register allocation.
-#include "ncolor_internal.h"
+#include "fleet/ncolor_internal_s003.h"
 #include "pool.h"
 
 extern __declspec(thread) tagNCOLTRACE * volatile tls_f6b4;   // free trace list

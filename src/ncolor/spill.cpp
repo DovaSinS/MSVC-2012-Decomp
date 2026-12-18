@@ -1,5 +1,5 @@
 // The spill list.
-#include "ncolor_internal.h"
+#include "fleet/ncolor_internal_s003.h"
 #include "pool.h"
 
 struct tagSYM {

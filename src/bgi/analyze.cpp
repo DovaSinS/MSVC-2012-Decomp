@@ -1,6 +1,6 @@
 // Analysis passes.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 struct tagSYMBOL;
 struct tagTUPLIST;

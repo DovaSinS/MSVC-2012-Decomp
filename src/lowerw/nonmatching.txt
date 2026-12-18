@@ -1,0 +1,35 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101f2340  open  layout: this is a static table initializer emitted as a constructor
+101f2390  open  frame: the original is a large liveness pass over a basic-vector (tagBV)
+101f2760  open  regalloc: the original reads TLS directly and uses tail calls; plain source uses a frame
+101f27f0  open  frame: the original uses TLS, a struct temporary and several globals
+101f2930  open  frame: the original homes ECX/EDX and uses stack arguments to choose a type
+101f2a30  open  regalloc: the original returns STATETYPE and has a large switch over opcodes
+101f2bd0  open  regalloc: the original uses EDX as the live pointer and never saves ESI; plain source uses ESI
+101f2c10  open  frame: the original uses an EBP frame and compares signature bytes directly
+101f2c50  open  regalloc: the original uses a table lookup for opcode classes and several EBP locals
+101f2cf0  open  frame: the original keeps a 4-byte home slot for ECX (push ecx / pop ecx); plain source has no frame
+101f2d10  open  frame: the original aligns the stack and calls assert() with a global
+101f2f60  open  frame: the original has two ECX home slots and EBP locals; plain source differs in stack layout
+101f2fe0  open  frame: the original has an EBP frame with four callee-saved registers; plain source uses fewer
+101f3070  open  frame: the original has an EBP frame with a flag byte in it; plain source keeps the flag in a register
+101f3130  open  frame: the original aligns the stack and homes ECX; plain source has no frame
+101f31f0  open  frame: the original keeps a 4-byte home slot for ECX (push ecx / pop ecx); plain source has none
+101f3220  open  regalloc: the original passes the condition on the stack (EDX is held live at 0x628)
+101f3270  open  frame: the original uses TLS and several globals to look up a function descriptor symbol
+101f3320  open  frame: the original aligns the stack and has a large switch over opcode classes
+101f33f0  open  frame: the original uses EBP locals and two global tables indexed by GetIndex()
+101f3430  open  frame: the original has a 0x14-byte frame and uses FindUse/RemoveSrc/RemoveDst
+101f3590  open  frame: the original has a 743-byte body with a large switch over opcodes
+101f39c0  open  frame: the original uses push/pop to home ECX and has 104 bytes of straight-line code
+101f3a30  open  frame: the original aligns the stack and homes ECX
+101f3b10  open  frame: the original has an EBP frame with two ECX home slots; plain source has no frame
+101f3b50  open  layout: the original uses a jump table and a cold area; plain source uses branches
+101f3bd0  open  regalloc: the original keeps the loop pointer in EDX and lives without ESI until the loop body
+101f3c10  open  frame: the original aligns the stack and stores arguments in EBP locals
+101f3cd0  open  frame: the original has an extra ECX home slot and keeps temporaries in EBP locals
+101f3d80  open  regalloc: the original returns STATETYPE and uses many EBP locals
+101f3f00  open  frame: the original aligns the stack and reads a metadata module from thread-local state
+101f3f90  open  frame: the original uses two EBP locals and calls WvmGetTypeSigSrc
+101f3ff0  open  frame: the original has a 647-byte body with an EBP frame and a call to FgBuildFlowGraphMinimal
+101f4280  open  regalloc: the original uses EAX for the stack argument and EDX for the pointer; register order differs

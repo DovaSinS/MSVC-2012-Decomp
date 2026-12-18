@@ -1,5 +1,5 @@
 // Other inline.obj routines.
-#include "tuple.h"
+#include "fleet/tuple_s012.h"
 
 struct tagFUNC;
 struct tagTUPLELIST;

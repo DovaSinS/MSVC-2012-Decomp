@@ -1,6 +1,6 @@
 // Types and declarations for pogo.obj (the profile-guided optimisation support).
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s021.h"
 
 struct tagFUNC;
 struct BuiNoReturn {

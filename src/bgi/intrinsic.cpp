@@ -1,5 +1,5 @@
 // Safety tests for memory intrinsics and BLK intrinsics.
-#include "bgi.h"
+#include "fleet/bgi_s029.h"
 
 // @ 0x101c88f0 open regalloc: the original computes the size in eax with ecx holding the sym and emits xor/eax/inc for the success return; the build computes it in ecx and uses setle al
 int __fastcall MEMIntrinsicIsSafe(tagFUNC *fn, Tuple *t)

@@ -1,6 +1,6 @@
 // Declarations for the machine-probe (PGO) lowering object. Nothing here changes the layout of a shared type.
 #pragma once
-#include "tuple.h"
+#include "fleet/tuple_s063.h"
 
 struct tagBV { int field_0; unsigned char field_4; };
 struct tagFUNCBody { char pad[0x1c]; Tuple *first; };

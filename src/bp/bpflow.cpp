@@ -1,6 +1,6 @@
 // Pogo flowgraph probability computation.
 
-#include "tuple.h"
+#include "fleet/tuple_s080.h"
 
 extern "C" long __cdecl allmul(long, long, long, long);
 extern "C" long __cdecl alldiv(long, long, long, long);

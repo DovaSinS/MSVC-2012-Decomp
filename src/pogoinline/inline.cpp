@@ -1,5 +1,5 @@
 // PGO inlining analysis.
-#include "pogoinline.h"
+#include "fleet/pogoinline_s056.h"
 
 // @ 0x10210a40 exact
 int PogoInlineGetParamNumber(Tuple *a, Tuple *b, tagSYM *s)

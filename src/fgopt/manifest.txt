@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+fgopt/dontmerge.cpp  ?FgMdDontEarlyMerge@@YIHPAVTuple@@@Z  101c23f0
