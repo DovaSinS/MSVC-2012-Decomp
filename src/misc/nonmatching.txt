@@ -1,6 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10050e90  open  frame: the original aligns esp to eight before saving esi and edi
+10085000  layout  -
 100caad0  open  schedule: the build restores edi and esi after the copy instead of in the cookie check
+10107080  layout  -
 10139c30  open  regalloc: the high half of the 64-bit mask is folded into or ecx,0 instead of xor eax,eax and or eax,ecx
 1013c4e0  open  other: the compiler folds both signed bounds into one unsigned range test
 1014f220  layout  -

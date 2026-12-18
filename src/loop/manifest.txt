@@ -1,2 +1,4 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+loop/initialize.cpp  ?LpInitializeLoop@@YIXPAUtagNATURALLOOP@@PAUtagBLOCK@@1@Z  10188090
 loop/parent.cpp  ?LpBlockInLoop@@YIHPAUtagNATURALLOOP@@PAUtagBLOCK@@@Z  10188140
+loop/addblockhead.cpp  ?LpAddBlockToBlockListHead@@YIXPAUtagNATURALLOOP@@PAUtagBLOCK@@@Z  101882f0

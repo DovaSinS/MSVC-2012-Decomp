@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100e90c0  layout  -
 10160330  open  schedule: the build restores esi before testing the old head instead of on both return paths even with layout 0,2,1
 10191350  open  schedule: the build restores edi and esi before testing the old head; forced block order still gives a separate return
 101a11a0  open  schedule: the build restores esi before testing the old head instead of on both return paths even with layout 0,2,1
