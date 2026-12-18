@@ -142,7 +142,7 @@ def vs_root(x):
 
 def unpack(img, tmp):
     for pkg in PACKAGES:
-        d = os.path.join(tmp, pkg)
+        d = os.path.join(tmp, *pkg.split("/"))         # msiexec opens no path with a forward slash in it
         os.makedirs(d)
         entries = img.listdir(img.find(pkg))
         for name, parts in sorted(entries.items()):
