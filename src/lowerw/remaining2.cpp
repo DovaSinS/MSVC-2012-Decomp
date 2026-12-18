@@ -73,21 +73,6 @@ struct CBranchTuple {
     unsigned short cond;    // +0x44
 };
 
-// @ 0x101f3220 open regalloc: the original passes the condition on the stack (EDX is held live at 0x628)
-void __fastcall WvmLoCorrectCBranch(Tuple *t)
-{
-    CBranchTuple *x = (CBranchTuple *)t;
-    int op;
-    if (x->opcode == 0x629 || x->opcode == 0x628) {
-        unsigned char cond = x->flags & 0x1f;
-        op = MapOpcode(0x628 + (cond != 1));
-    } else {
-        unsigned short cc = x->cond;
-        op = WvmMapCondcodeToOpcode(t, cc);
-    }
-    x->opcode = op;
-}
-
 // @ 0x101f3f90 open frame: the original uses two EBP locals and calls WvmGetTypeSigSrc
 void __fastcall WvmReplaceIntrinsic(Tuple *t, Tuple *sym)
 {
