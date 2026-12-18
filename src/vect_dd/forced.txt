@@ -1,0 +1,3 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+vect_dd/loops.cpp  ?DD_IsZIV@DataDependence@@CI_NPAUSubscript@@0@Z  100ecf00  0,3,1,2,4,6,9,7,8,5,10,11
+vect_dd/loops.cpp  ?DD_SetDoLoopLevelsInner@DataDependence@@CIXPAVTuple@@H@Z  101a6960  0,5,1,3,4,2

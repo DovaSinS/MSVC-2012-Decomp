@@ -1,2 +1,9 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+vect_dd/loops.cpp  ?DD_DeriveRequiredVectorSize@DataDependence@@CIHHQAD@Z  100e90a0  /Ob1
+vect_dd/loops.cpp  ?DD_SubscriptsFromCommonLoops@DataDependence@@CI_NHQADHQAPAVTuple@@@Z  100ece60  /Ob1
+vect_dd/loops.cpp  ?DD_DeriveDoLoopLevelFromIv@DataDependence@@SIHPAVTuple@@@Z  100ed130  /Ob1
+vect_dd/loops.cpp  ?DD_DeriveDoLoopStrideFromIv@DataDependence@@CIPAVTuple@@PAV2@@Z  100ed850  /Ob1
+vect_dd/loops.cpp  ?DD_AllocateReference@DataDependence@@CIPAUtagDDReference@@XZ  10160af0  /Ob1
+vect_dd/loops.cpp  ?DD_MarkNestWithBadDD@DataDependence@@CIXPAVTuple@@@Z  10160b20  /Ob1
+vect_dd/loops.cpp  ?DD_ReferenceInLoop@@YI_NPAVTuple@@PAUtagDDReference@@@Z  10167e60  /Ob1
 vect_dd/dep.cpp  ?DD_SeperableAdjacentLoopForBounds@DataDependence@@CIPAVTuple@@PAUSubscript@@0@Z  101eb400
