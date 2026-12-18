@@ -2,6 +2,7 @@
 #include "fleet/lowerw_s007.h"
 #include <string.h>
 
+unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *);
 extern "C" void *__fastcall WvmCorsigSkipCMod(unsigned char *);
 extern "C" void __fastcall WvmWriteCEEType(char *sig, void *data);
 extern "C" tagCORSIG *__fastcall ModGetCorSig(void *mod);

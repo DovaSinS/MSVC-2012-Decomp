@@ -43,10 +43,10 @@ public:
     union { Tuple *prev; Tuple *ud_link; };
     union { tagBLOCK *block; unsigned operandFlags; };
     unsigned short line;
-    unsigned short field_22;
+    union { unsigned short field_22; unsigned short symbolTag; };
     union { int field_24; tagSYM *sym; };
     union { int field_28; tagSYM *reg; };
-    int field_2c;
+    union { int field_2c; tagSYM *indirectSym; };
     Tuple *src;
     Tuple *dst;
     // 0x38..0x57: what the code of several objects reads there (globopt, vect, pogoopt). Where two pull requests
@@ -75,6 +75,20 @@ public:
     void set_ssa_DefNo(unsigned value);
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
+    static void SetKind(Tuple *, unsigned char);
+    static void ChangeToExtract(Tuple *);
+    static void ChangeToAddress(Tuple *);
+    static Tuple *ChangeToReg(Tuple *, tagSYM *);
+    static void SetSymbolTag(Tuple *, tagSYM *);
+    static tagSYM *GetSymbolTag(Tuple *);
+    static tagSYM *GetSymRef(Tuple *);
+    static void AppendSdsuDst(Tuple *, Tuple *);
+    static unsigned char QueryDefsLeaf(Tuple *, Tuple *);
+    static int HasVolatile(Tuple *);
+    static int HasVolatileSrc(Tuple *);
+    static int HasVolatileDst(Tuple *);
+    static int HasVolatilePASSrc(Tuple *);
+    static int HasVolatilePASDst(Tuple *);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
     static Tuple *FindPrevLabelOrInstrBB(Tuple *t);
