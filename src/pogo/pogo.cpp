@@ -56,16 +56,6 @@ void __fastcall PogoEarlyBailout(tagFUNC *func)
     PogoRemoveIllegalTuples(func);
 }
 
-// @ 0x102054d0 open other: MakeTmpVar argument materialised with push eax rather than push ecx/mov ecx,esp/mov [ecx],eax
-Tuple *__fastcall PogoMakeProbeTmpVar(TupleType param)
-{
-    TupleType local;
-    local.bits = g_103fa1f4.bits;
-    Tuple *t = Tuple::MakeTmpVar(local);
-    ((tagPogoTmpSymbol *)t->field_24)->flags_a |= 4;
-    return t;
-}
-
 // @ 0x10206360 open schedule: compiler sinks the probeInfo load past the flags branch instead of hoisting it before it
 POGO_PROBE_FLAVORS __fastcall PogoProbeFlavorEntry(tagSYMBOL *symbol)
 {
