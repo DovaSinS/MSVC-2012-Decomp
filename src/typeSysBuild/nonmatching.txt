@@ -1,4 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101302c0  open  frame: the original reserves a stack word with push ecx and releases it after AddToWorkList
+101308c0  open  frame: the original reserves an extra stack word before saving esi and edi
+10134c60  open  regalloc: the build keeps next in eax and copies it to edx at the loop head; the original keeps tail in eax and advances it after the null test
+101acac0  open  frame: the build omits the push/pop ecx pair around the work list call
 101e6bb0  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
 101e6bd0  open  regalloc: the original keeps 0x110b in eax and pushes the flag before the branch; the build takes esi
 101e6bf0  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
