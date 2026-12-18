@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+warn/properties.cpp  ?set_ipRecursive@BottomUpInformation@@QAEX_N@Z  101af800  0,2,1

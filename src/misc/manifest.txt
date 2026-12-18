@@ -1,5 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 misc/log2.cpp  ?log2@@YIJK@Z  1013bd40
+misc/properties.cpp  ?get_ipKilledRegsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  1016d5d0
+misc/properties.cpp  ?set_ipIsNoReturn@BottomUpInformation@@QAEX_N@Z  101afc90
 misc/strings.cpp  ??$GetStringByteCount@G@@YIIPBEI@Z  101d4bb0
 misc/strings.cpp  ??$wcsncpy_s@$0EAA@@@YAHAAY0EAA@GPBGI@Z  101d5300
 misc/symbols.cpp  ?MscCompareSymPriority@@YIHPAUtagSYMLIST@@0@Z  101d5ef0
