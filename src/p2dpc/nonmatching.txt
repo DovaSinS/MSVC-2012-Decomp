@@ -51,7 +51,6 @@
 1022cb00  open  other: needs the tagFUNC field layout and context error checks
 1022cc90  open  regalloc: original keeps the source pointer in edx and seed in ecx; this build uses different registers and a larger frame.
 1022d130  open  regalloc: original aligns the stack and keeps this in esi; this build uses a different frame layout.
-1022d2a0  open  regalloc: the original keeps the symbol index in esi, this build folds it into the pointer offset
 1022d340  open  regalloc: original keeps this in edi and sym in esi; this build uses different registers.
 1022d3c0  open  other: the multiple stack arguments and the recursive call differ in ordering from the original
 1022d3e0  open  regalloc: the original saves `this` with push ecx / pop ecx around the body; the build keeps it in esi and edi only
@@ -100,18 +99,12 @@
 10233860  open  other: needs the double-use helper and the exact format string
 10233c10  open  regalloc: the original keeps the return buffer in ecx and esi across both branches, this build spills it to a saved register and tail-duplicates the epilogue
 10233c70  open  regalloc: the build uses a different stack frame and spills; the original keeps the string at ebp-0x1c
-10234110  open  regalloc: the original uses esi/edi for the kind and result, this build uses esi/edx
-10234180  open  regalloc: the original keeps a result in edx across the loop, this build uses eax
 102341a0  open  regalloc: the original keeps the opcode in edx, this build spills it to esi across both calls
 102341d0  open  regalloc: original uses ecx/edx for the inline strlen loop; this build uses edx/eax. 90 bytes both, all else matches.
 10234330  open  other: the original keeps idiv for the divide by 4, this compiler always strength-reduces it to shifts
-10234340  open  other: the compiler tail-calls GetSymHLSLArraySize instead of the original's call/jmp
-10234400  open  other: the original uses a different field layout for the include handler and calls the callback through a vtable pointer, this build calls a plain function pointer
 10234420  open  regalloc: the original loads the COM-style vtable into edx; the build picks ecx for the same two bytes
-10234830  open  schedule: the original tests the flags word directly with test [eax+0x394],0x1000; the build uses mov/shr/and
 10234920  open  regalloc: the build picks different registers for the result and the operand of the wrapped-intrinsic test
 10234ac0  open  regalloc: the original keeps this in edi, a in edx, b in ecx, i in esi and factors a-b; the build assigns other registers
-10234b10  open  regalloc: the original keeps the mask in edx and the tuple in esi, this build uses the reverse
 10234c90  open  other: large intrinsic switch with exact opcode constants
 10235350  open  other: the original passes the endl manipulator through a global function pointer and calls operator<< by name, this build uses the DLL-imported std::endl
 10235380  open  regalloc: original keeps index in esi and byte offset in ebx; this build uses different registers.

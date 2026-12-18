@@ -67,14 +67,10 @@ PointsToAnalysis::AddrOf::AddrOf() : field_0(0), field_4(0)
 {
 }
 
-// @ 0x1022d2a0 open regalloc: the original keeps the symbol index in esi, this build folds it into the pointer offset
+// @ 0x1022d2a0 exact
 PointsToAnalysis::AddrOf __fastcall PointsToAnalysis::FindSymToAddrOf(AddrOf const *list, tagSYM *sym)
 {
-    unsigned index = sym->field_3c;
-    PointsToAnalysis::AddrOf result;
-    result.field_0 = ((int *)list)[index * 2 - 2];
-    result.field_4 = ((int *)list)[index * 2 - 1];
-    return result;
+    return list[sym->field_3c - 1];
 }
 
 // @ 0x10233c10 open regalloc: the original keeps the return buffer in ecx and esi across both branches, this build spills it to a saved register and tail-duplicates the epilogue

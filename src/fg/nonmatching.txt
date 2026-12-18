@@ -4,7 +4,5 @@
 101c1f00  open  regalloc: the build needs an extra mov ecx to pass the list tail to GetListTail
 101c1f30  open  other: not attempted; needs the TLS pass flag at 0xdd28
 101c1f80  open  other: the build rotates the label-skipping loop to a bottom test; the original has a top test
-101c1fe0  open  regalloc: the build uses eax/esi for the arc chain; the original uses esi/edi
 101c2000  open  other: the build omits the dead push/pop ecx and places the first failure inline
-101c2050  open  layout: the build places the return-1 block after the common return-0
 101c20a0  open  other: not attempted; 418-byte function with ten distinct helpers

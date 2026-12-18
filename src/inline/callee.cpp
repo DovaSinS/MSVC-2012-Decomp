@@ -3,27 +3,27 @@
 
 struct tagSYMBOL;
 
-struct TlsState {
-    char pad_dcf4[0xdcf4];
-    int flag;
-    char pad_eb68[0xeb68 - 0xdcf4 - 4];
-    unsigned char byte_eb68;
-};
-extern __declspec(thread) TlsState tls_dcf4;
+extern __declspec(thread) int tls_dcf4;
+extern __declspec(thread) unsigned char tls_eb68;
 
-extern int NoCodeGenPass;
+class ValidateNoWorkerWrite;
+template<class T, class V> class AccessControlled { public: T value; };
+extern AccessControlled<int, ValidateNoWorkerWrite> NoCodeGenPass;
 extern tagSYMBOL *__fastcall GetCandidateEntry(Tuple *t);
-extern bool __fastcall IsReadDeterministic(tagSYMBOL *s);
+class BottomUpInformation {
+public:
+    static bool __fastcall IsReadDeterministic(tagSYMBOL *s);
+};
 extern int __fastcall SSGetIsExpanding(tagSYMBOL *s);
 
-// @ 0x101c9e20 open regalloc: the original loads the TLS base after the call into ebx; the build loads it before into edi
+// @ 0x101c9e20 exact
 unsigned char __fastcall InlGetCalleeRegPres(Tuple *t)
 {
-    tagSYMBOL *s = GetCandidateEntry(t);
-    TlsState *p = &tls_dcf4;
-    if (!s || !p->flag || !*(int *)((char *)s + 0x58))
-        return p->byte_eb68;
-    if (!IsReadDeterministic(s) && NoCodeGenPass && !SSGetIsExpanding(s))
-        return *(unsigned char *)((char *)*(void **)((char *)s + 0x58) + 0xf1);
-    return p->byte_eb68;
+    tagSYMBOL *sym = GetCandidateEntry(t);
+    if (sym && tls_dcf4 != 0 && *(int *)((char *)sym + 0x58) != 0) {
+        if ((BottomUpInformation::IsReadDeterministic(sym) || NoCodeGenPass.value != 0) &&
+            !SSGetIsExpanding(sym))
+            return *(unsigned char *)((char *)*(void **)((char *)sym + 0x58) + 0xf1);
+    }
+    return tls_eb68;
 }

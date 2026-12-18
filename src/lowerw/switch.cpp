@@ -1,11 +1,11 @@
 // Switch lowering and operand-to-temporary lowering in lowerw.obj.
 #include "fleet/lowerw_s007.h"
 
-extern "C" void __fastcall WvmLoSwitch(tagFUNC *func, Tuple *t, unsigned char flag);
+void __fastcall WvmLoSwitch(tagFUNC *func, Tuple *t, unsigned char flag);
 extern "C" void __fastcall WvmLowerSrcIndir(Tuple *t, int flag);
 extern "C" void __fastcall WvmLowerSymToTmp(Tuple *t, void *sym);
 
-// @ 0x101f3bd0 open regalloc: the original keeps the loop pointer in EDX and lives without ESI until the loop body
+// @ 0x101f3bd0 exact
 void __fastcall WvmLowerSwitches(tagFUNC *func)
 {
     void *cfg = *(void **)((char *)func + 8);
@@ -15,9 +15,10 @@ void __fastcall WvmLowerSwitches(tagFUNC *func)
     void *block = *(void **)((char *)first + 0x1c);
     Tuple *t = *(Tuple **)((char *)block + 4);
     while (t != end) {
-        if (*(int *)((char *)t + 8) == 0x550)
+        Tuple *next = t->next;
+        if (t->opcode == 0x550)
             WvmLoSwitch(func, t, 1);
-        t = *(Tuple **)((char *)t + 4);
+        t = next;
     }
 }
 

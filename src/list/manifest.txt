@@ -11,6 +11,7 @@ list/comdat.cpp  ?LiComdatAttrib@@YIPADE@Z  101ce560
 list/lifsetnewfile_101ce730.cpp  ?LiFSetNewFile@@YIEXZ  101ce730  /Zc:wchar_t-
 list/tls_test.cpp  ?LiMarkSymListed@@YIXPAUtagSYMBOL@@@Z  101cec20
 list/comment.cpp  ?LiMdMasmListSymbols@@YIXXZ  101cec50
+list/comment.cpp  ?LiNextComment@@YIHH@Z  101cedd0
 list/free.cpp  ?LiPrintEnd@@YIXXZ  101cf130
 list/liprintinitsym_101cf950.cpp  ?LiPrintInitSym@@YIXPAUinitil@@@Z  101cf950
 list/liprintinitsymname_101cfa40.cpp  ?LiPrintInitSymName@@YIXPAUtagSYMBOL@@J0@Z  101cfa40

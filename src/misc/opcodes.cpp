@@ -8,11 +8,16 @@ int __fastcall MscOpcodeFaultsIfNot32ByteAligned(unsigned long op)
     return 1;
 }
 
-// @ 0x101d5f30 open layout: the jle for 0xba4 goes to the continuation of the test instead of the shared return-0 block
+// @ 0x101d5f30 exact
 int __fastcall MscCorManagedMemAccessIntrin(unsigned short op)
 {
-    int o = op;
-    if (o < 0x21a || (o > 0x21e && o != 0x608 && (o <= 0xba4 || o > 0xba7) && o != 0xbad))
+    switch (op) {
+    case 0x21a: case 0x21b: case 0x21c: case 0x21d: case 0x21e:
+    case 0x608:
+    case 0xba5: case 0xba6: case 0xba7:
+    case 0xbad:
+        return 1;
+    default:
         return 0;
-    return 1;
+    }
 }

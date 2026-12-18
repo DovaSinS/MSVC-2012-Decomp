@@ -6,35 +6,34 @@ union tagYMMVALTYPE { unsigned long long v; };
 
 extern tagSYMBOL *g_103e8014;
 
-// @ 0x101d6340 open other: the segment flags and list walk do not reproduce the exact branch order
+// @ 0x101d6340 exact
 void __fastcall MscRemoveSsrFromToBeAllocated(tagSYMBOL *sym)
 {
-    if (!sym)
-        return;
     if (*(unsigned char *)((char *)sym + 0x34) != 1)
         return;
     if (!(*(unsigned *)((char *)sym + 0x20) & 0x800))
         return;
     unsigned kind = (*(unsigned *)((char *)sym + 0x3b) >> 5) & 0xf;
-    if (kind != 1 && kind != 2 && (kind < 3 || kind > 4))
+    if (kind != 1 && (kind <= 2 || kind > 4))
         return;
-    tagSYMBOL *head = *(tagSYMBOL **)((char *)sym + 0xc);
-    if (!head)
+    void *hdr = *(void **)((char *)sym + 0xc);
+    if (!hdr)
         return;
-    tagSYMBOL *cur = *(tagSYMBOL **)((char *)head + 0x47);
-    if (!cur)
+    void *prev = *(void **)((char *)hdr + 0x47);
+    if (!prev)
         return;
-    if (*(tagSYMBOL **)((char *)cur + 4) == sym) {
-        *(tagSYMBOL **)((char *)head + 0x47) = *(tagSYMBOL **)cur;
+    void *cur = *(void **)prev;
+    if (*(tagSYMBOL **)((char *)prev + 4) == sym) {
+        *(void **)((char *)hdr + 0x47) = cur;
         return;
     }
-    while (*(tagSYMBOL **)cur) {
-        tagSYMBOL *next = *(tagSYMBOL **)cur;
-        if (*(tagSYMBOL **)((char *)next + 4) == sym) {
-            *(tagSYMBOL **)cur = *(tagSYMBOL **)next;
+    while (cur) {
+        if (*(tagSYMBOL **)((char *)cur + 4) == sym) {
+            *(void **)prev = *(void **)cur;
             return;
         }
-        cur = next;
+        prev = cur;
+        cur = *(void **)cur;
     }
 }
 

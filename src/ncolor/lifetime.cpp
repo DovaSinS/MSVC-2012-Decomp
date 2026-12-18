@@ -12,14 +12,10 @@ struct tagNCOLLIFETIME {
 };
 
 // Does the single use immediately follow the single def?
-// @ 0x10222550 open schedule: the original subtracts the use position from the def position, then adds 1
+// @ 0x10222550 exact
 int NColSDSULife(tagNCOLLIFETIME *life)
 {
-    NCOLUSE *use = life->lastUse;
-    if (!use || use->next)
-        return 0;
-    NCOLUSE *def = life->defUse;
-    if (!def || def->next)
-        return 0;
-    return def->position - use->position + 1 == 0;
+    if (life->lastUse && life->lastUse->next == 0 && life->defUse && life->defUse->next == 0)
+        return life->defUse->position + 1 == life->lastUse->position;
+    return 0;
 }

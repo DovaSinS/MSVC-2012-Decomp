@@ -90,7 +90,7 @@ struct tagSYM {
     tagPref *prefs;                                     // 0x3c
     tagBV *bv40;                                        // 0x40
     int benefit;                                        // 0x44
-    int order;                                          // 0x48  sort key (second)
+    unsigned order;                                     // 0x48  sort key (second), compared unsigned
     int field_4c;                                       // 0x4c
     int field_50;                                       // 0x50
 };

@@ -1,3 +1,2 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 1016beb0  open  frame: the original reserves a stack word with push ecx and releases it with pop ecx; all other instructions match
-101b5ea0  open  regalloc: the original assigns ebx=a->bits and edi=loop counter; the build assigns ebx=counter and edi=a->bits, with otherwise identical instructions

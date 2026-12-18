@@ -32,17 +32,18 @@ int __fastcall DPCCodeEmitter::InLoopNest(tagLOOP *loop, tagBLOCK *block)
     return 0;
 }
 
-// @ 0x10234180 open regalloc: the original keeps a result in edx across the loop, this build uses eax
+// @ 0x10234180 exact
 Tuple *__fastcall DPCCodeEmitter::GetLastInstrTup(tagBLOCK *block)
 {
     Tuple *t = *(Tuple **)((char *)block + 0x20);
-    Tuple *end = *(Tuple **)((char *)block + 0x1c);
-    while (t != end) {
-        if (*(unsigned char *)((char *)t + 0xd) & 1)
-            return t;
-        t = *(Tuple **)((char *)t + 0x18);
+    Tuple *result = 0;
+    while ((t = t->prev) != *(Tuple **)((char *)block + 0x1c)) {
+        if (t->flags & TUPLE_IS_INSTR) {
+            result = t;
+            break;
+        }
     }
-    return 0;
+    return result;
 }
 
 // @ 0x102341a0 open regalloc: the original keeps the opcode in edx, this build spills it to esi across both calls
@@ -56,16 +57,18 @@ unsigned int __fastcall DPCCodeEmitter::GetMathOpPtrToSize(Tuple *t)
     return 4;
 }
 
-// @ 0x10234b10 open regalloc: the original keeps the mask in edx and the tuple in esi, this build uses the reverse
+struct tagOpInfo {
+    char pad[0x50];
+    unsigned char field_50;
+};
+
+// @ 0x10234b10 exact
 int __fastcall DPCCodeEmitter::IsTuplePtr(Tuple *t)
 {
-    unsigned char kind = *(unsigned char *)((char *)t + 0xc);
-    if (((2 << kind) & 6) != 0) {
-        Tuple *other = (Tuple *)t->field_24;
-        if (*(unsigned char *)((char *)other + 0x50) & 1)
-            return 1;
-        if (kind == 3)
-            return 1;
+    int result = 1;
+    if (((1 << t->kind) & 6) == 0 || (((tagOpInfo *)t->field_24)->field_50 & 1) == 0) {
+        if (t->kind != 3)
+            result = 0;
     }
-    return 0;
+    return result;
 }

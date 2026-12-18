@@ -7,9 +7,13 @@ ncolor/queries.cpp  ?NColRegAvailAtExit@@YIHPAUtagSYM@@I@Z  100c8ec0
 ncolor/queries.cpp  ?NColBlReachesBl@@YIHII@Z  100ca040
 ncolor/queries.cpp  ?NColDdsDeleteListItem@@YIXPAUtagNCOLDDSSYM@@@Z  1017aec0
 ncolor/hot.cpp  ?NColAddingHotTraceToCluster@@YIHPAUtagBLOCK@@I@Z  10220f60
+ncolor/store.cpp  ?NColCombineStoreRegion@@YIXPAUtagNCOLLIFETIME@@PAUtagNCOLREGION@@I@Z  10221590
 ncolor/dds.cpp  ?NColDdsDeleteListTail@@YIXPAUtagNCOLDDSSYM@@@Z  10221610
 ncolor/traces.cpp  ?NColFreeTrace@@YIXPATtagNCOLTRACE@@@Z  102221d0
 ncolor/blocks.cpp  ?NColGetBlockLoadPositionStart@@YIPAVTuple@@PAUtagBLOCK@@@Z  10222200
 ncolor/region.cpp  ?NColGetTransferSpillCode@@YIPAUtagNCOLTRANSFERSPILL@@PAU1@I@Z  10222210
+ncolor/instr.cpp  ?NColInstrContainsImmed@@YIPAVTuple@@PAV1@0@Z  102222b0
 ncolor/traces.cpp  ?NColNewTrace@@YIPATtagNCOLTRACE@@XZ  10222450
+ncolor/lifetime.cpp  ?NColSDSULife@@YIHPAUtagNCOLLIFETIME@@@Z  10222550
 ncolor/traces.cpp  ?NColSetBlockTrace@@YIXPATtagNCOLTRACE@@H@Z  102227f0
+ncolor/availability.cpp  ?NColTerminateAvailability@@YIXPAUtagBV@@I@Z  10222a20

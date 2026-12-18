@@ -1,3 +1,4 @@
+// build: ltcg
 // Adding and removing call graph edges and their call sites.
 #include "cg.h"
 
@@ -12,7 +13,8 @@ tagCALLGRAPHEDGE *CgAllocCallee(tagCALLGRAPHNODE *callee)
 }
 
 // @ 0x101b61b0 exact
-void CgRemoveOneCallSite(tagCALLGRAPHCALLSITE *site)
+// noinline keeps the call in CgRemoveCallSites out of line, as in the original.
+__declspec(noinline) void CgRemoveOneCallSite(tagCALLGRAPHCALLSITE *site)
 {
     site->next = g_103e5f4c;
     g_103e5f4c = site;
@@ -49,15 +51,15 @@ tagCALLGRAPHEDGE *CgAddCallerEdge(tagCALLGRAPHEDGE *edge, tagCALLGRAPHNODE *node
     return edge;
 }
 
-// @ 0x101b6130 open schedule: the original tests the call-site head before pushing esi and keeps the loop test at the bottom
+// @ 0x101b6130 exact
 void CgRemoveCallSites(tagCALLGRAPHEDGE *edge)
 {
     tagCALLGRAPHCALLSITE *site = edge->callSites;
-    while (site) {
+    do {
         tagCALLGRAPHCALLSITE *next = site->next;
         CgRemoveOneCallSite(site);
         site = next;
-    }
+    } while (site);
     edge->callSites = 0;
 }
 

@@ -20,46 +20,53 @@ int __fastcall NoOverlappingEnregisterableSyms(tagSYM *sym)
 }
 
 // Is the physical register defined by this use used again later?
-// @ 0x101bd110 open regalloc: regno in edx vs esi; push esi placement.
+// @ 0x101bd110 exact
 int __fastcall UsedAgainPhysreg(Tuple *t)
 {
-    tagSYM *sym = t->sym;
-    if (sym->kind == 2) {
-        unsigned reg = sym->phys->regno;
-        for (t = t->next; t; t = t->next) {
-            if (t->kind == 1) {
-                tagSYM *s = t->sym;
-                if (s->kind == 2) {
-                    tagSYM *p = s->phys;
-                    if (p) {
-                        if (reg == p->regno) return 1;
-                    } else {
-                        if (reg == s->regno) return 1;
-                    }
-                }
+    tagSYM *s = t->sym;
+    if (s->kind == 2)
+        s = s->phys;
+    void *cls = s->interf;
+    for (Tuple *p = t->next; p; p = p->next) {
+        if (p->kind != 1)
+            continue;
+        tagSYM *u = p->sym;
+        if (u->kind == 2) {
+            tagSYM *bound = u->phys;
+            if (bound) {
+                if (cls == bound->interf)
+                    return 1;
+            } else if (cls == u->interf) {
+                return 1;
             }
+        } else if (cls == u->interf) {
+            return 1;
         }
     }
     return 0;
 }
 
-// @ 0x101b70b0 open layout: separate early-return epilogue merged by compiler.
+// @ 0x101b70b0 exact
 int __fastcall CanRecalc(Tuple *t)
 {
     if (t->opcode == 0x518)
         return 0;
-    Tuple *dst = t->dst;
-    if (dst->next == 0 && !Tuple::QuerySideEffectDst(dst)) {
-        for (Tuple *p = t->src; p; p = p->next) {
-            if (Tuple::QuerySideEffectHelper(p, 1))
-                break;
-            if (p->kind == 1) {
-                tagSYM *sym = p->sym;
-                if (sym->kind != 2 || (p->flags2 & 0x4000) || (sym->flags & 0x10))
-                    break;
-            }
+    if (t->dst->next)
+        return 0;
+    if (Tuple::QuerySideEffectDst(t->dst))
+        return 0;
+    for (Tuple *s = t->src; s; s = s->next) {
+        if (Tuple::QuerySideEffectHelper(s, 1))
+            return 0;
+        if (s->kind == 1) {
+            tagSYM *sym = s->sym;
+            if (sym->kind != 2)
+                return 0;
+            if ((unsigned long)s->flags2 & 0x4000)
+                return 0;
+            if (sym->flags & 0x10)
+                return 0;
         }
-        return 1;
     }
-    return 0;
+    return 1;
 }

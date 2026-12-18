@@ -3,6 +3,4 @@
 101c9b00  open  regalloc: the build uses edi for the outer loop, the original uses edx
 101c9b50  open  regalloc: the build keeps the import list in esi and the depth flag in edi; the original does the reverse
 101c9c90  open  other: not attempted; 282-byte function with many helpers
-101c9db0  open  regalloc: the build computes the TLS base before the call; the original after
-101c9e20  open  regalloc: the original loads the TLS base after the call into ebx; the build loads it before into edi
 101c9eb0  open  other: not attempted; large function with nested calls and a 145-byte frame
