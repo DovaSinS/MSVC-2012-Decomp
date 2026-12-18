@@ -1,5 +1,5 @@
 // Unwind metadata (unwindmd.obj).
-#include "fleet/unwind_s078.h"
+#include "unwind.h"
 
 // @ 0x10254490 exact
 tagWRAPRGN *__fastcall UWFindEmittedParent(tagWRAPRGN *r)
@@ -27,8 +27,8 @@ template <class T> T *__fastcall MscRevList(T *list)
         return 0;
     T *prev = 0;
     do {
-        T *next = (T *)list->field_c;
-        list->field_c = (tagUWLIST *)prev;
+        T *next = list->next;
+        list->next = prev;
         prev = list;
         list = next;
     } while (list);
@@ -39,7 +39,7 @@ template tagUWLIST *__fastcall MscRevList<tagUWLIST>(tagUWLIST *);
 // @ 0x102544e0 exact
 int __fastcall UWGetSegNum(tagSEGDSCR *s)
 {
-    return (int)((char *)s - tls_119f8) / 12;
+    return s - tls_119f8;
 }
 
 // @ 0x102544b0 exact

@@ -1,0 +1,5 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+unwindmd/locations.cpp  ?UWGetFuncLoc@@YIPAUtagFUNCLOC@@PAVTuple@@@Z  10116480  0,2,3,1
+unwindmd/locations.cpp  ?UWIsSepSeg@@YIHPAUtagSEGDSCR@@@Z  10117050  0,2,3,1
+unwindmd/locations.cpp  ?UWGetNextNormalTuple@@YIPAVTuple@@PAV1@@Z  101985f0  reg t ecx
+unwindmd/regions.cpp  ?UWFindWrapParentRegion@@YIPAUtagWRAPRGN@@PAU1@J@Z  10198610  0,2,3,1
