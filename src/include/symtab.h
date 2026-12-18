@@ -2,6 +2,7 @@
 #pragma once
 
 struct tagSYMBOL;
+struct tagSYM;
 struct tagSYMTAB;
 struct tagMOD;
 struct tagSYMLIST;
@@ -25,18 +26,33 @@ struct FESYMMAP {
     // An entry of the front-end map: a symbol plus its flags byte.
     struct MapEntry {
         tagSYMBOL *sym;
-        char field_4[0xc];
+        unsigned field_4;
+        tagSYM *beSym;
+        union {
+            unsigned pasIndex;
+            struct {
+                unsigned char isExpanding : 1;
+                unsigned char isBottomUpSafe : 1;
+            };
+        };
         unsigned char field_10_0 : 1;          // bit 0 of 0x10
         unsigned char isLocalWpaNoConst : 1;   // bit 1 of 0x10
         unsigned char field_10_2_7 : 6;
-        char field_11[7];
+        char field_11[3];
+        unsigned isVisited : 1;
     };
 
     MapEntry **buckets;  // 0x00: hash table of 0x400 pointers to entries
     // MapEntry::flags is at offset 0x10 of an entry.
 private:
     MapEntry *GetEntry(tagSYMBOL *sym, bool insert, bool expanding);
+    friend unsigned SSSetPASIndex(tagSYMBOL *sym, unsigned index);
 public:
+    void SetBeSym(tagSYMBOL *sym, tagSYM *beSym);
+    int GetIsExpanding(tagSYMBOL *sym);
+    int GetIsBottomUpSafe(tagSYMBOL *sym);
+    void SetIsBottomUpSafe(tagSYMBOL *sym, int value);
+    void SetIsVisited(tagSYMBOL *sym, int value);
     int RemoveEntry(tagSYMBOL *sym);
     void SetIsLocalWpaNoConst(tagSYMBOL *sym, int set);
     int TransferEntry(tagSYMBOL *sym, unsigned long flags);

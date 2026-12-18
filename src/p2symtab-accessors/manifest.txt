@@ -1,4 +1,13 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+p2symtab-accessors/map.cpp  ?SSSetPASIndex@@YIIPAUtagSYMBOL@@I@Z  1005e880
+p2symtab-accessors/map.cpp  ?SSGetIsExpanding@@YIHPAUtagSYMBOL@@@Z  10084f00
+p2symtab-accessors/symtab.cpp  ?SSMarkIsInstantiate@@YIHPAUtagSYMBOL@@@Z  100f1930
+p2symtab-accessors/symtab.cpp  ?SSMarkWasUsed@@YIKPAUtagSYMBOL@@@Z  100f1970
+p2symtab-accessors/map.cpp  ?SSSetBESym@@YIXPAUtagSYMBOL@@PAUtagSYM@@@Z  10101b20
+p2symtab-accessors/wpa.cpp  ?SSGetWpaAnalysis@@YIPAU_WPAANALYSIS@@PAUtagSYMBOL@@@Z  10114f40  ltcg
+p2symtab-accessors/map.cpp  ?SSGetIsBottomUpSafe@@YIHPAUtagSYMBOL@@@Z  10197eb0
+p2symtab-accessors/map.cpp  ?SSSetIsVisited@@YIHPAUtagSYMBOL@@H@Z  1019b210
+p2symtab-accessors/symtab.cpp  ?SSGetFunctionAssignedID@@YIKPAUtagSYMBOL@@@Z  101b2400
 p2symtab-accessors/symtab.cpp  ?SSGetClosedListerBuffer@@YIPAVLISTER_BUFFER@@PAUtagSYMBOL@@@Z  101e0b10
 p2symtab-accessors/symtab.cpp  ?SSMarkIsPogoLive@@YI_NPAUtagSYMBOL@@@Z  101e0b70
 p2symtab-accessors/wpa.cpp  ?SSSetWpaAnalysis@@YIPAU_WPAANALYSIS@@PAUtagSYMBOL@@PAU1@@Z  101e0b80  ltcg
