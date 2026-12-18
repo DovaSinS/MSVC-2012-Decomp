@@ -19,10 +19,7 @@
 10249f00  open  regalloc: the build uses different registers across the MMPrefetch helper calls.
 1024a040  open  regalloc: the original keeps the callback in ebx and the result in edi; the build swaps these. Needs c2force.
 1024a0e0  open  other: the compiler computes the TLS offset with a different instruction sequence
-1024a170  open  regalloc: the original loads the global into eax before the argument pushes; the build pushes the global directly
 1024a1e0  open  regalloc: the build assigns the two Tuple operands differently across MakePhysReg and MakeUnary.
-1024a2e0  open  regalloc: the original loads the global into eax before the argument pushes; the build pushes the global directly
-1024a350  open  other: the compiler schedules the global load and stack setup in a different order
 1024a3c0  open  other: 599-byte expansion; temporary lifetime and register allocation differ
 1024a620  open  regalloc: the build keeps self in a different register than the original's `esi`.
 1024a6f0  open  other: 431-byte expansion; switch lowering and temporaries differ
@@ -67,11 +64,9 @@
 1024e660  open  other: 409-byte expansion; TLS base computation and temporaries differ
 1024e800  open  other: 770-byte expansion; requires the original's register allocation
 1024eb10  open  regalloc: the build keeps the result in a different register across the helper calls.
-1024ec20  open  other: the compiler keeps the temporary in a different register across the calls
 1024eca0  open  regalloc: the build picks different registers for the unsigned count and the Tuple pointer array.
 1024ed60  open  other: the compiler uses a different sequence for the double-precision shift
 1024edf0  open  regalloc: `this` lives in ecx in the original, but the build keeps it in a callee-saved register; the two shifts use a different temporary.
-1024ee90  open  schedule: the compiler pushes the global directly instead of loading it into eax first
 1024ef00  open  regalloc: the build saves self in esi, the original in edi and ecx; stack layout of CgiLoadPrecolored also differs.
 1024efa0  open  other: the compiler keeps the temporary in a different register
 1024f030  open  regalloc: the build keeps `self` in a different register across the StoreRel helper calls.
@@ -85,11 +80,7 @@
 1024f7e0  open  regalloc: the build uses different callee-saved registers across the VaEnd helper calls.
 1024f8c0  open  regalloc: the original keeps the two constants in ebx and edi
 1024f950  open  other: 430-byte expansion; the build's register assignment differs
-1024fb00  open  schedule: the original loads the global into eax before the argument pushes and sets ecx after the pops
-1024fb30  open  regalloc: the original keeps the argument array and the instruction in ebx/edi across the two helper calls
 1024fb80  open  schedule: the original interleaves the global loads with the argument pushes
-1024fbf0  open  regalloc: the original keeps the argument array and instruction in ebx/edi across the calls
-1024fc60  open  schedule: the original loads the global into eax before the pushes and sets ecx before the pops
 1024fcb0  open  other: the original uses a TLS block offset with an extra +8 that an extern thread variable cannot express
 1024fd10  open  type: the first Tuple* is `const`, which changes the mangled name; address-based name used.
 1024fdd0  open  regalloc: the original keeps the argument array in edi across the loop

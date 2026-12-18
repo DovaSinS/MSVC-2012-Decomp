@@ -1,4 +1,13 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100f5b70  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d26fc
+1011e380  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d1eaf
+10187cc0  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d2699
+10188750  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d2255
+10189db0  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d27d3
+1018a230  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d2878
+1018a470  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d1e10
+1018a550  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d2836
+1018f4d0  open  layout: the SEH table points to a local filter rather than the cold filter at 0x102d2297
 10224230  open  other: same SEH scope-table mismatch
 10224410  open  other: same SEH scope-table mismatch
 10224460  open  other: SEH scope table has no public counterpart; filter funclet is g_10224470
