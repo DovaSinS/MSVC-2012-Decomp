@@ -1,4 +1,15 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+rgn/rgn.cpp  ?RgnPostOrderTraversal@@YIXPAUtagREGION@@P6IX0@Z@Z  10177ee0
+rgn/rgn.cpp  ?RgnPreOrderTraversal@@YIXPAUtagREGION@@P6IX0@Z@Z  10187890
+rgn/rgn.cpp  ?RgnDeleteDeadRegions@@YIXPAUtagREGION@@@Z  101878d0
+rgn/rgn.cpp  ?RgnSetAsKilled@@YIXPAUtagREGION@@@Z  10187990
+rgn/rgn.cpp  ?RgnDeadTry@@YIXPAUtagREGION@@@Z  101879b0
+rgn/rgn.cpp  ?RgnAddOpOnErrorBefore@@YIXPAVTuple@@PAUtagREGION@@@Z  101a2ee0
+rgn/rgn.cpp  ?RgnTranslateCatch@@YIXPAUtagREGION@@@Z  101a6380
+rgn/rgn.cpp  ?RgnCreateAndPushCatch@@YIXHPAVTuple@@@Z  101a9160
+rgn/rgn.cpp  ?RgnPopTry@@YIXHPAVTuple@@@Z  101a9790
+rgn/rgn.cpp  ?RgnPopCatch@@YIXHPAVTuple@@@Z  101aa320
+rgn/rgn.cpp  ?RgnPopExcept@@YIXPAVTuple@@@Z  101b4440
 rgn/rgn.cpp  ?RgnFindContainingFunclet@@YIPAUtagREGION@@PAU1@@Z  101e4270
 rgn/rgn.cpp  ?RgnFindContainingHandler@@YIPAUtagREGION@@PAU1@@Z  101e42a0
 rgn/rgn.cpp  ?RgnFindParentKind@@YIPAUtagREGION@@PAU1@W4REGIONKIND@@@Z  101e42c0
