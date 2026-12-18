@@ -2,6 +2,10 @@
 // Each wrapper sits at a fixed offset inside its owner; the forwarding methods
 // subtract that offset before calling the owner's helper.
 #include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma intrinsic(memset)
+void *p2malloc(unsigned);
 struct _GUID;
 struct IEnumExternalFilenames;
 struct ICOFFSymTabRW;
@@ -9,6 +13,24 @@ struct tagIFILE;
 unsigned long IfileSize(tagIFILE *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long *);
 extern "C" const _GUID _GUID_6d2c4950_b788_11d1_a71b_0060083e8c78;
+extern "C" const _GUID _GUID_33640ad0_b2c6_11d1_a71b_0060083e8c78;
+extern "C" const _GUID _GUID_01b3c322_b2fc_11d1_a71b_0060083e8c78;
+extern "C" const _GUID _GUID_083de150_b461_11d1_a71b_0060083e8c78;
+extern "C" const _GUID _GUID_3bfa6690_9113_11d1_a712_0060083e8c78;
+
+struct Enumerator {
+    virtual long __stdcall QueryInterface(const _GUID &, void **) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+    virtual long __stdcall Next(unsigned long, void **, unsigned long *) = 0;
+    virtual long __stdcall Skip(unsigned long) = 0;
+    virtual long __stdcall Reset() = 0;
+};
+struct IEnumCOFFSymRO : Enumerator {};
+struct IEnumCOFFSymRW : Enumerator {};
+struct IEnumAuxSym : Enumerator {};
+struct IEnumPublics : Enumerator {};
+enum __MIDL___MIDL_itf_objint_0000_0022_0001;
 
 #define OWNER(type, member) ((type *)((char *)this - offsetof(type, member)))
 struct CCOFF;
@@ -27,6 +49,7 @@ struct CC2 {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
         virtual unsigned long __stdcall AddRef();
         virtual unsigned long __stdcall Release();
+        virtual long __stdcall EnumPublics(IEnumPublics **, unsigned __int64);
     };
     struct XObjHandler6 {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
@@ -88,12 +111,14 @@ struct CCOFF {
         virtual unsigned long __stdcall AddRef();
         virtual unsigned long __stdcall Release();
         virtual long __stdcall CSymbols(unsigned long *);
+        virtual long __stdcall EnumCOFFSymRO(IEnumCOFFSymRO **);
     };
     struct XCOFFSymTabRW {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
         virtual unsigned long __stdcall AddRef();
         virtual unsigned long __stdcall Release();
         virtual long __stdcall CSymbols(unsigned long *);
+        virtual long __stdcall EnumCOFFSymRW(IEnumCOFFSymRW **);
     };
     volatile long references;
     XEnumContrib contributions;
@@ -110,6 +135,7 @@ struct CCOFFSym {
     struct XCOFFSymRW {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
         virtual long __stdcall FCOMSymbol(int *);
+        virtual long __stdcall EnumAuxSym(IEnumAuxSym **);
     };
     char field_0[0x10];
     XEnumAuxSym aux;
@@ -118,19 +144,31 @@ struct CCOFFSym {
 };
 
 struct CLinkData {
+    static void *operator new(unsigned);
+    static void operator delete(void *);
+    void *AllocBuffer(int);
+    ~CLinkData();
     int ExternalQueryInterface(const _GUID *, void **);
-    struct XLinkDataRO { virtual long __stdcall QueryInterface(const _GUID &, void **); };
+    struct XLinkDataRO {
+        virtual long __stdcall QueryInterface(const _GUID &, void **);
+        virtual long __stdcall GetDataPointer(unsigned char **, int *);
+    };
     unsigned long ExternalRelease();
     struct XLinkDataRW {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
         virtual unsigned long __stdcall Release();
+        virtual long __stdcall GetDataPointer(unsigned char **, int *);
     };
-    char field_0[0x14];
+    unsigned char *data;
+    int size;
+    int ownsData;
+    char field_c[8];
     XLinkDataRO dataRO;
     XLinkDataRW dataRW;
 };
 
 struct CLinkError {
+    static void *operator new(unsigned);
     int ExternalQueryInterface(const _GUID *, void **);
     unsigned ExternalRelease();
     struct XLinkError2 {
@@ -139,7 +177,14 @@ struct CLinkError {
         virtual long __stdcall DwInfo(unsigned long *);
         virtual long __stdcall Objtk1(unsigned long long *);
         virtual long __stdcall Objtk2(unsigned long long *);
+        virtual long __stdcall ErrorType(__MIDL___MIDL_itf_objint_0000_0022_0001 *);
     };
+    __MIDL___MIDL_itf_objint_0000_0022_0001 type;
+    char field_4[0x1c];
+    int valid;
+    int field_24;
+    XLinkError2 error;
+    int field_2c;
 };
 
 struct CObjectContrib {
@@ -174,6 +219,9 @@ struct CPublicSym {
 };
 
 struct CEnumExternalFilenames {
+    static void *operator new(unsigned);
+    static void operator delete(void *);
+    void *AllocBuffer(int);
     int ExternalQueryInterface(const _GUID *, void **);
     unsigned long ExternalRelease();
     struct XEnumExternalFilenames {
@@ -189,10 +237,174 @@ struct CEnumExternalFilenames {
         virtual unsigned long __stdcall Release();
         virtual long __stdcall Reset();
     };
-    char field_0[0x14];
+    unsigned short *buffer;
+    int ownsBuffer;
+    int count;
+    char field_c[8];
     XEnumExternalFilenames names;
     XEnumExternalFilenames2 names2;
 };
+
+// QueryInterface returns the owner's enumerator, so restart it before use.
+// @ 0x100f7410 exact
+long __stdcall CCOFF::XCOFFSymTabRO::EnumCOFFSymRO(IEnumCOFFSymRO **out)
+{
+    long status = QueryInterface(_GUID_33640ad0_b2c6_11d1_a71b_0060083e8c78, (void **)out);
+    (*out)->Reset();
+    return status;
+}
+
+// @ 0x101b2680 exact
+long __stdcall CCOFF::XCOFFSymTabRW::EnumCOFFSymRW(IEnumCOFFSymRW **out)
+{
+    long status = QueryInterface(_GUID_01b3c322_b2fc_11d1_a71b_0060083e8c78, (void **)out);
+    (*out)->Reset();
+    return status;
+}
+
+// @ 0x1011e3b0 exact
+long __stdcall CCOFFSym::XCOFFSymRW::EnumAuxSym(IEnumAuxSym **out)
+{
+    long status = QueryInterface(_GUID_083de150_b461_11d1_a71b_0060083e8c78, (void **)out);
+    (*out)->Reset();
+    return status;
+}
+
+// @ 0x100f8180 exact
+long __stdcall CC2::XObjFile2::EnumPublics(IEnumPublics **out, unsigned __int64)
+{
+    long status = QueryInterface(_GUID_3bfa6690_9113_11d1_a712_0060083e8c78, (void **)out);
+    (*out)->Reset();
+    return status;
+}
+
+// @ 0x10192d20 forced 0,1,3,2
+long __stdcall CLinkData::XLinkDataRO::GetDataPointer(unsigned char **out, int *length)
+{
+    CLinkData *owner = OWNER(CLinkData, dataRO);
+    if (owner->data) {
+        *out = owner->data;
+        *length = owner->size;
+        return 0;
+    }
+    return 0x80004005;
+}
+
+// @ 0x101b30d0 forced 0,1,3,2
+long __stdcall CLinkData::XLinkDataRW::GetDataPointer(unsigned char **out, int *length)
+{
+    CLinkData *owner = OWNER(CLinkData, dataRW);
+    if (owner->data) {
+        *out = owner->data;
+        *length = owner->size;
+        return 0;
+    }
+    return 0x80004005;
+}
+
+// @ 0x101b4520 forced 0,1,3,2
+long __stdcall CLinkError::XLinkError2::ErrorType(__MIDL___MIDL_itf_objint_0000_0022_0001 *out)
+{
+    CLinkError *owner = OWNER(CLinkError, error);
+    if (owner->valid) {
+        *out = owner->type;
+        return 0;
+    }
+    return 0x80004005;
+}
+
+// @ 0x100f65f0 exact
+void *CLinkData::AllocBuffer(int bytes)
+{
+    ownsData = 1;
+    size = bytes;
+    return data = (unsigned char *)p2malloc(bytes);
+}
+
+// @ 0x101b1fc0 exact
+CLinkData::~CLinkData()
+{
+    if (ownsData && data)
+        free(data);
+}
+
+// @ 0x10194a60 exact
+void *CEnumExternalFilenames::AllocBuffer(int chars)
+{
+    count = chars;
+    ownsBuffer = 1;
+    return buffer = (unsigned short *)p2malloc(chars * sizeof(*buffer));
+}
+
+// Each object type has a five-entry cache. The allocation size is constant
+// in these specializations, even though operator new takes a size argument.
+extern int g_103e5ed0, g_103e5ee8, g_103e5f00;
+extern void *g_103e5ed4[5], *g_103e5eec[5], *g_103e5f04[5];
+
+// @ 0x100f5b40 exact
+void *CLinkData::operator new(unsigned)
+{
+    if (g_103e5ee8 > 0)
+        return g_103e5eec[--g_103e5ee8];
+    return malloc(sizeof(CLinkData));
+}
+
+// @ 0x101b1f80 exact
+void CLinkData::operator delete(void *p)
+{
+    if (g_103e5ee8 < 5) {
+        memset(p, 0, sizeof(CLinkData));
+        // Keep the index load separate from the in-memory increment.
+        g_103e5eec[g_103e5ee8] = p;
+        ++(volatile int &)g_103e5ee8;
+    } else
+        free(p);
+}
+
+// @ 0x10194a30 exact
+void *CEnumExternalFilenames::operator new(unsigned)
+{
+    if (g_103e5ed0 > 0)
+        return g_103e5ed4[--g_103e5ed0];
+    return malloc(sizeof(CEnumExternalFilenames));
+}
+
+// @ 0x10194700 exact
+void CEnumExternalFilenames::operator delete(void *p)
+{
+    if (g_103e5ed0 < 5) {
+        memset(p, 0, sizeof(CEnumExternalFilenames));
+        // Keep the index load separate from the in-memory increment.
+        g_103e5ed4[g_103e5ed0] = p;
+        ++(volatile int &)g_103e5ed0;
+    } else
+        free(p);
+}
+
+// @ 0x10194bb0 exact
+void *CLinkError::operator new(unsigned)
+{
+    if (g_103e5f00 <= 0)
+        return malloc(sizeof(CLinkError));
+    return g_103e5f04[--g_103e5f00];
+}
+
+struct CilObjHeader {
+    unsigned short signature[2];
+    unsigned short version;
+};
+
+// @ 0x101a96d0 exact
+unsigned long UtcCOMGetCilObjHeaderSize(char *data)
+{
+    if (data) {
+        switch (((CilObjHeader *)data)->version) {
+        case 1:
+            return 0x20;
+        }
+    }
+    return 0x2c;
+}
 
 // @ 0x1019a1a0 exact
 unsigned long __stdcall CC2::XObjFile2::AddRef()
