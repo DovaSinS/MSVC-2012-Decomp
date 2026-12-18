@@ -1,6 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 ehexcept/states.cpp  ?ehstate_pop@@YIPAU_eh_info@@XZ  1007cce0
 ehexcept/states.cpp  ?EhSetEhStates@@YIXPAUtagFUNC@@@Z  10085040
+ehexcept/state_stack.cpp  ?EhPopState@@YIXPAVTuple@@PAUtagBLOCK@@@Z  10085240
 ehexcept/states.cpp  ?EhInitializeBlocks@@YIXPAUtagFUNC@@@Z  10085310
 ehexcept/states.cpp  ?reinit_ehinfo@@YIXXZ  10099720
 ehexcept/states.cpp  ?EhFuncletTuples@@YIPAVTuple@@PAV1@@Z  10099750

@@ -1,4 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+except/scopes.cpp  ?current_try@@YIPAUtagSEHINFO@@XZ  101a2080
+except/scopes.cpp  ?enclosing_try_or_handler@@YIPAUtagSEHINFO@@XZ  101a22e0
 except/finally.cpp  ?SehCopyOPFINALLYCALL@@YIXPAVTuple@@0@Z  10225ad0
 except/finally.cpp  ?SehFreeOPFINALLYCALL@@YIXPAVTuple@@@Z  10225b30
 except/finally.cpp  ?SehFreeOPFINALLYRET@@YIXPAVTuple@@@Z  10225b80

@@ -1,5 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10182ba0  open  other: the compiler replaces signed remainder by 32 with masking and sign correction even with speed forced off; the original uses idiv
+10191530  open  frame: forcing 0,1,2,4,5,6,3 leaves esi saved only inside the nonempty range
 101ae2a0  open  layout: forcing 0,2,3,4,5,1 gives exact bytes, but the layout checker rejects the omitted xor eax,eax on the null return
 10224f50  open  other: the loop over the nested try regions is not reconstructed; this is a body with the right name
 10224fc0  open  schedule: the original saves edi before the early-out branch and schedules the block copy and

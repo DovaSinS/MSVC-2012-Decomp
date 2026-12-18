@@ -26,16 +26,6 @@
 101fd1a0  open  frame: an extra push/pop ecx slot and a push/mov TupleType argument remain around the calls
 101fd200  open  other: 626-byte MSILFixMkRefAny; CIL scope/symbol struct layout and rewrite helpers unknown
 101fd4c0  open  other: the array bounds-check and element-size expression are not fully reconstructed
-101fd5c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd600  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd640  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd680  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd6c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd700  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd740  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd780  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd7c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
-101fd800  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
 101fd840  open  other: the field-offset and metadata-token conversion are not fully reconstructed
 101fd980  open  -
 101fd9e0  open  -

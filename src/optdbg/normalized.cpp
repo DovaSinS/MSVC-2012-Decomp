@@ -3,16 +3,17 @@
 
 namespace OptDbg {
 
-// @ 0x101dcd10 open schedule: the original keeps the byte pointer in eax and checks it through [eax], this build loads it into al and rotates the loop checks
+// @ 0x101dcd10 exact
 tagSYM *CDbgInfoGenerator::GetPreRenameSymbol(tagSYM *sym)
 {
     tagSYM *a = sym->field_c;
     tagSYM *b = (tagSYM *)a->field_4;
     if (!b)
         return sym;
-    unsigned char *p = sym->field_8;
-    for (;;) {
-        if (*p == 8)
+    // Volatile: each kind test re-reads the byte through the pointer.
+    volatile unsigned char *kind = sym->field_8;
+    while (*kind != 7) {
+        if (*kind == 8)
             return sym;
         tagSYM *c = *(tagSYM **)((char *)b + 0x37);
         if (!c)
@@ -20,10 +21,9 @@ tagSYM *CDbgInfoGenerator::GetPreRenameSymbol(tagSYM *sym)
         if (c != c->field_c)
             return c;
         b = (tagSYM *)c->field_4;
-        p = c->field_8;
-        if (*p == 7)
-            return sym;
+        kind = c->field_8;
     }
+    return sym;
 }
 
 // @ 0x101dcce0 open regalloc: one load uses [esi+0xc] instead of [edx+0xc] where both hold the same value

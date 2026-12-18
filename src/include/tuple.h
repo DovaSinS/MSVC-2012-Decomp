@@ -44,15 +44,15 @@ public:
     union { tagBLOCK *block; unsigned operandFlags; };
     unsigned short line;
     union { unsigned short field_22; unsigned short symbolTag; };
-    union { int field_24; tagSYM *sym; };
+    union { int field_24; tagSYM *sym; unsigned short rangeNumber; };
     union { int field_28; tagSYM *reg; };
-    union { int field_2c; tagSYM *indirectSym; };
+    union { int field_2c; tagSYM *indirectSym; Tuple *parameters; };
     Tuple *src;
     Tuple *dst;
     // 0x38..0x57: what the code of several objects reads there (globopt, vect, pogoopt). Where two pull requests
     // disagreed, the type here is the one every user compiles with.
     int field_38;
-    union { int field_3c; Tuple *condSetterList; };  // also a vectoriser record or label number
+    union { int field_3c; Tuple *condSetterList; Tuple *inlineList; };  // also a vectoriser record or label number
     int field_40;
     int field_44;
     union { unsigned short field_48; unsigned short intrinNum; };
@@ -75,6 +75,16 @@ public:
     void set_ssa_DefNo(unsigned value);
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
+    static Tuple *FindNextLoweredInstr(Tuple *);
+    static Tuple *FindPrevLoweredInstr(Tuple *);
+    static Tuple *FindNextOpcode(Tuple *, unsigned long, unsigned long);
+    static tagSYM *GetParameter(Tuple *, int);
+    static int NumberTuplesInRange(Tuple *, Tuple *);
+    static void UnlinkList(Tuple *, Tuple *);
+    static void InsertListBefore(Tuple *, Tuple *, Tuple *);
+    static void Replace(Tuple *, Tuple *);
+    static Tuple *InlineTupList(Tuple *);
+    static void TransferDsts(Tuple *, Tuple *);
     static void SetKind(Tuple *, unsigned char);
     static void ChangeToExtract(Tuple *);
     static void ChangeToAddress(Tuple *);
@@ -110,6 +120,7 @@ public:
     static Tuple *MakeBranch(unsigned long opcode, unsigned char cond, Tuple *a, Tuple *b, Tuple *c,
                              void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
     static tagSYMBOL *GetCallFeSym(Tuple *t);
+    static int CallReferenceTooBigPasIndex(Tuple *t);
     static Tuple *MakeTmpUnary(unsigned long opcode, TupleType type, Tuple *t,
                                void (__fastcall *fn)(Tuple *, Tuple *), Tuple *extra);
     static Tuple *MakeUnaryNoDst(unsigned long opcode, TupleType type, Tuple *t,
@@ -156,7 +167,7 @@ public:
     // More of Tuple's own helpers, used by pogoopt.obj. Declarations only; no change to the layout above.
     static Tuple *FindPrevInstrBB(Tuple *t);
     static Tuple *FindNextLabelOrInstr(Tuple *t);
-    static Tuple *FindNextOpcodeBB(Tuple *t, unsigned, unsigned);
+    static Tuple *FindNextOpcodeBB(Tuple *t, unsigned long, unsigned long);
     static Tuple *FindNextInstr(Tuple *t);
     static void Remove(Tuple *t, int how);
     static Tuple *FindPrevInstr(Tuple *t);
@@ -188,7 +199,7 @@ public:
                                 void (__fastcall *insert)(Tuple *, Tuple *), Tuple *c);
     static Tuple *ReplaceSrc(Tuple *t, Tuple *old, Tuple *nw);
     static Tuple *FindSrcSym(Tuple *t, tagSYM *sym);
-    static void InsertListAfter(Tuple *where, Tuple *list, int flags);
+    static void InsertListAfter(Tuple *where, Tuple *list, Tuple *tail);
     static Tuple *MakePragma(unsigned long code);   // ?MakePragma@Tuple@@SIPAV1@K@Z
     static Tuple *MakeIndir(unsigned long op, TupleType type, tagSYM *sym, long off, Tuple *a, Tuple *b,
                             unsigned int n, unsigned char cc);

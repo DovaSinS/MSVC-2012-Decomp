@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10201500  open  other: not yet reconstructed
 102015f0  open  other: not yet reconstructed byte-exact; the decision tree still differs
 102019c0  open  other: needs the tuple flag/opcode predicates of a zero-trip test; not reconstructed
 10201a60  open  other: the original computes func+0x50 with the 6-byte add ecx,0x50; the build emits lea ecx,[ecx+0x50]
@@ -18,8 +17,6 @@
 10202fa0  open  other: walks branch tuples and calls PogoBranchInverted; not reconstructed
 10203050  open  other: not yet reconstructed byte-exact; the arc walk and switch still differ
 102032d0  open  other: not yet reconstructed byte-exact; allocation and field setup still differ
-102035a0  open  other: not yet reconstructed
-102035f0  open  other: not yet reconstructed
 10203650  open  other: not yet reconstructed byte-exact; the graph walk still differs
 10203970  open  other: needs tagPROBEINFO branch fields; not reconstructed
 102039f0  open  other: needs tagPROBEINFO call-intrinsic fields; not reconstructed
@@ -33,7 +30,6 @@
 10204390  open  schedule: the build places xor eax,eax after the stores, the original places it before
 10204420  open  other: needs tagPROBEINFO late-intrinsic fields; not reconstructed
 102044b0  open  other: needs tagARC struct and arc probe enums; not reconstructed
-102045a0  open  other: not yet reconstructed
 102045f0  open  other: needs tagPROBEINFO call-info pool; not reconstructed
 10204690  open  other: not yet reconstructed byte-exact; the tuple insertion still differs
 102049b0  open  regalloc: instructions match but the compiler keeps t in ecx and lays the blocks out differently
@@ -56,7 +52,6 @@
 10205bd0  open  other: needs probe scale tuple fields; not reconstructed
 10205c70  open  other: not yet reconstructed
 10205cc0  open  other: pre-probes a zero-trip test in a tagBLOCK; not reconstructed
-10205d70  open  other: not yet reconstructed
 10205dd0  open  other: not yet reconstructed byte-exact; call order and register choices still differ
 10205f90  open  other: probes all branches of a function; not reconstructed
 102060b0  open  other: inserts a call probe in a tagBLOCK; not reconstructed
@@ -80,7 +75,6 @@
 102071f0  open  other: needs the tuple-remove predicates and TLS flags; not reconstructed
 10207270  open  schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
 102072a0  open  other: not yet reconstructed
-10207330  open  other: not yet reconstructed
 10207380  open  frame: the original adds a push/pop ecx pair for stack alignment, the build does not
 10207400  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
 10207440  open  other: not yet reconstructed
