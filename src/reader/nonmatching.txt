@@ -3,8 +3,6 @@
 101e1db0  open  other: needs whole-program knowledge that FindDstSym leaves edx alone; plain builds spill sym to edi
 101e1de0  open  other: the exact sequence of Unlink/InsertListAfter calls and temporary slots does not match yet
 101e1e80  open  other: the by-value small-struct argument pushes of MakeUnary/MakeIndir do not match yet
-101e1f10  open  regalloc: the build keeps p->held in ecx for the FreeList argument, the original in eax
-101e1f50  open  regalloc: the build keeps p->held in ecx for the FreeList argument, the original in eax
 101e1f90  open  other: the replicated-definition tree walk and the two InsertListAfter paths do not match yet
 101e20b0  open  frame: the build reserves two stack words and delays pushing esi; the original reserves three and pushes it in the prologue
 101e2100  open  other: the 64-bit overflow arithmetic and FixIval/RdrQuestionOp sequence does not match yet
