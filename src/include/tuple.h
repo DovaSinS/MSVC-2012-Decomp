@@ -76,6 +76,7 @@ public:
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
+    static Tuple *FindPrevLabelOrInstrBB(Tuple *t);
     static Tuple *FindNextInstrSegment(Tuple *t);
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);

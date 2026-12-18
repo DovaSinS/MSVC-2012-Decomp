@@ -1,7 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101878b0  open  layout: forcing 0,1,4,2,3 gives exact bytes, but the layout checker rejects the conditional tail jump to RgnDeadCatch
 101e40f0  open  other: walks back from an instruction to a region tuple
 101e4160  open  other: walks back from a label through tuple and instruction trees
-101e41b0  open  other: the original reads TLS through fs:[0x2c], this build through fs:[0]
+101e41b0  open  frame: the original reserves an extra stack word around the region creation
 101e41f0  open  other: removes a dead catch region from its parent
 101e4300  open  other: builds a return stub for local unwind (large switch on iltype)
 101e4550  open  other: rewrites SEH constraints in a function's region tree

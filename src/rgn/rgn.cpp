@@ -1,9 +1,179 @@
 // Region-tree helpers (rgn.obj).
-struct tagREGION { char pad[4]; int kind; char pad2[8]; tagREGION* parent; char rest[0x40]; };
-enum REGIONKIND { RK_0, RK_1, RK_2, RK_3, RK_5 = 5 };
-extern __declspec(thread) void* tls_11408;
-class Tuple { public: char pad[0x10]; Tuple* next; };
-extern __declspec(thread) Tuple* tls_113fc;
+#include "tuple.h"
+
+enum REGIONKIND { RK_2 = 2, RK_TRY, RK_FINALLY = 5, RK_7 = 7, RK_CATCH };
+
+struct tagREGIONLIST {
+    tagREGION *region;
+    tagREGIONLIST *next;
+};
+
+struct tagREGION {
+    int field_0;
+    int kind;
+    Tuple *start;
+    tagREGIONLIST *children;
+    tagREGION *parent;
+    char field_14[0xc];
+    union { tagREGION *catchParent; void *finallyInfo; };
+    int field_24;
+    int field_28, field_2c, field_30;
+    char field_34[0x10];
+    unsigned flags;
+    char field_48[0x14];
+    unsigned state;
+    tagREGION *replacement;
+};
+
+extern __declspec(thread) tagREGION *tls_11408; // replacement for a dead subtree
+extern __declspec(thread) tagREGION *tls_113fc; // current region
+tagREGION *RgnMakeRegion(REGIONKIND, Tuple *, int, tagREGION *);
+char *getmem(unsigned, unsigned);
+void RgnDeadCatch(tagREGION *);
+typedef void (__fastcall *RegionVisitor)(tagREGION *);
+
+// @ 0x10187890 exact
+void RgnPreOrderTraversal(tagREGION *region, RegionVisitor visit)
+{
+    visit(region);
+    for (tagREGIONLIST *p = region->children; p; p = p->next)
+        RgnPreOrderTraversal(p->region, visit);
+}
+
+// @ 0x10177ee0 exact
+void RgnPostOrderTraversal(tagREGION *region, RegionVisitor visit)
+{
+    for (tagREGIONLIST *p = region->children; p; p = p->next)
+        RgnPostOrderTraversal(p->region, visit);
+    visit(region);
+}
+
+// @ 0x101a4d00 forced 0,5,6,1,3,4,2
+void RgnPushRegionChild(tagREGION *parent, tagREGION *child)
+{
+    // getmem supplies a zeroed next link.
+    tagREGIONLIST *entry = (tagREGIONLIST *)getmem(0, sizeof(tagREGIONLIST));
+    entry->region = child;
+    tagREGIONLIST *tail = parent->children;
+    while (tail && tail->next)
+        tail = tail->next;
+    if (tail)
+        tail->next = entry;
+    else
+        parent->children = entry;
+}
+
+// @ 0x10187990 exact
+void RgnSetAsKilled(tagREGION *region)
+{
+    region->state |= 2;
+    region->replacement = tls_11408;
+}
+
+// @ 0x101879b0 exact
+void RgnDeadTry(tagREGION *region)
+{
+    tls_11408 = region->parent;
+    RgnPreOrderTraversal(region, RgnSetAsKilled);
+}
+
+// @ 0x101878b0 open layout: forcing 0,1,4,2,3 gives exact bytes, but the layout checker rejects the conditional tail jump to RgnDeadCatch
+void RgnDREHandleRegion(tagREGION *region)
+{
+    if (!region->replacement && !(region->state & 3)) {
+        if (region->kind != RK_TRY)
+            RgnDeadCatch(region);
+        else
+            RgnDeadTry(region);
+    }
+}
+
+// @ 0x101878e0 forced 0,1,2,3,5,6,4
+void RgnKillDeadRegionsInList(tagREGIONLIST **link)
+{
+    while (link && *link) {
+        tagREGIONLIST *entry = *link;
+        if (entry->region->state & 1)
+            link = &entry->next;
+        else
+            *link = entry->next;
+    }
+}
+
+// @ 0x101878d0 exact
+void RgnDeleteDeadRegions(tagREGION *region)
+{
+    RgnKillDeadRegionsInList(&region->children);
+}
+
+// @ 0x10104ff0 forced 0,7,1,2,6,8,3,4,5
+tagREGION *RgnFindContainingKind(tagREGION *region, REGIONKIND kind)
+{
+    while (region && region->kind != kind) {
+        if (region->kind == RK_7 || region->kind == RK_TRY || region->kind == RK_2)
+            region = region->parent;
+        else
+            region = region->parent->parent;
+    }
+    return region;
+}
+
+// @ 0x101a2ee0 exact
+void RgnAddOpOnErrorBefore(Tuple *where, tagREGION *region)
+{
+    Tuple *target = Tuple::FindPrevLabelOrInstrBB(region->start);
+    Tuple *branch = Tuple::MakeBranch(0x54d, 0, target, 0, 0, Tuple::InsertBefore, where);
+    branch->set_region((tagREGION *)where->block);
+}
+
+// @ 0x101a9160 exact
+void RgnCreateAndPushCatch(int id, Tuple *start)
+{
+    tls_113fc = RgnMakeRegion(RK_CATCH, start, id, tls_113fc);
+}
+
+struct CatchInfo {
+    int field_0, field_4, field_8, field_c, field_10, field_14;
+};
+
+// @ 0x101a6380 exact
+void RgnTranslateCatch(tagREGION *region)
+{
+    Tuple *start = region->start;
+    region->catchParent = region->parent;
+    region->field_28 = (*(CatchInfo **)start->field_3c)->field_c;
+    region->field_2c = (*(CatchInfo **)start->field_3c)->field_14;
+    region->field_30 = (*(CatchInfo **)start->field_3c)->field_4;
+}
+
+// @ 0x101aa320 exact
+void RgnPopCatch(int, Tuple *)
+{
+    tls_113fc = tls_113fc->parent;
+}
+
+// @ 0x101a9790 exact
+void RgnPopTry(int, Tuple *end)
+{
+    if (end->opcode == 0x57f)
+        tls_113fc = tls_113fc->parent;
+}
+
+// @ 0x101b4440 exact
+void RgnPopExcept(Tuple *)
+{
+    tls_113fc = tls_113fc->parent;
+    if (tls_113fc->flags & 2)
+        tls_113fc = tls_113fc->parent;
+}
+
+// @ 0x101b44f0 forced 0,2,1
+void RgnPopFilter(int)
+{
+    tls_113fc = tls_113fc->parent;
+    if (tls_113fc->flags & 1)
+        tls_113fc = tls_113fc->parent;
+}
 
 // @ 0x101e42a0 exact
 tagREGION* __fastcall RgnFindContainingHandler(tagREGION* r)
@@ -63,16 +233,15 @@ int __fastcall RgnIs1DominatedBy2(tagREGION* a, tagREGION* b)
 // @ 0x101e4500 exact
 void __fastcall RgnMovTupsToParentRegion(tagREGION* r)
 {
-    *(unsigned*)((char*)r + 0x5c) &= ~2u;
-    *(void**)((char*)r + 0x60) = tls_11408;
+    r->state &= ~2u;
+    r->replacement = tls_11408;
 }
 
 // @ 0x101e4520 exact
 void __fastcall RgnPopFinally(Tuple*)
 {
-    Tuple* t = tls_113fc;
-    tls_113fc = t->next;
-    tls_113fc = tls_113fc->next;
+    tls_113fc = tls_113fc->parent;
+    tls_113fc = tls_113fc->parent;
 }
 
 struct RgnNode { char pad[4]; RgnNode* next; char pad2[4]; unsigned char op; unsigned char flags; };
@@ -105,12 +274,9 @@ void __fastcall RgnTranslateFinally(tagREGION* r)
     *flags ^= ((v ^ *flags) & 2);
 }
 
-tagREGION* __fastcall RgnMakeRegion(REGIONKIND, Tuple*, int, Tuple*);
-
-// @ 0x101e41b0 open other: the original reads TLS through fs:[0x2c], this build through fs:[0]
-void __fastcall RgnCreateAndPushFinally(int, Tuple* t)
+// @ 0x101e41b0 open frame: the original reserves an extra stack word around the region creation
+void __fastcall RgnCreateAndPushFinally(int id, Tuple* t)
 {
-    tagREGION* r = RgnMakeRegion(RK_5, tls_113fc, (int)t, t);
-    tls_113fc = (Tuple*)r;
-    *(void**)((char*)r + 0x20) = (void*)*(void**)((char*)t + 0x3c);
+    tls_113fc = RgnMakeRegion(RK_FINALLY, t, id, tls_113fc);
+    tls_113fc->finallyInfo = (void *)t->field_3c;
 }
