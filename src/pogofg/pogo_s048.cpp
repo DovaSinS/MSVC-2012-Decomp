@@ -213,7 +213,7 @@ int __fastcall PogoFgAllowTRE(Tuple *tuple)
 }
 
 // Forget the probability mode: clear the scale word of every label.
-// @ 0x1020af50 open
+// @ 0x1020af50 forced reg _t$1 ecx
 // regalloc: the compiler keeps the tuple walker in eax; the original uses ecx.
 void __fastcall PogoFgDisengageProbabilityMode(tagFUNC *func)
 {

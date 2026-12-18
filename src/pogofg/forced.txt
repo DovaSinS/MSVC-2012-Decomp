@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+pogofg/pogo_s048.cpp  ?PogoFgDisengageProbabilityMode@@YIXPAUtagFUNC@@@Z  1020af50  reg _t$1 ecx
