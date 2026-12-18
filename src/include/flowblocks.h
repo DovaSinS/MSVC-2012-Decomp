@@ -11,13 +11,15 @@ struct tagARC {
 
 struct tagBLOCK {
     tagBLOCK *next;
-    void *field_4;
+    tagBLOCK *prev;
     tagARC *incoming;
     tagARC *outgoing;
     char field_10[12];
     Tuple *marker;
     Tuple *last;
-    char field_24[0x4c];
+    char field_24[0x30];
+    struct tagBV *availOut;
+    char field_58[0x18];
     int ehState;
     char field_74[0x3c];
     tagNATURALLOOP *loop;
