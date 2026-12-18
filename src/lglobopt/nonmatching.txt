@@ -1,3 +1,14 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1006ef20  open  other: the original is a 797-byte fixpoint walk with 56 bytes in the cold area; the compiler here keeps the upper-bit test and the FbvCmp fallbacks in the main path and cannot place the profiled block order
+1007b820  open  layout: the profile moves the three LmdTryDeadExtendOpt call sites into the cold area and inverts the final dispatch je/jne; the switch itself matches byte for byte
+1007bac0  open  schedule: the original stores tls_ed24/tls_dcbc before the SsaOptimize pushes and takes arg4 from tls_ed24 in ecx kept across LmdBegin; this compiler schedules the stores later and uses edi/eax
 1007bb90  open  layout: the original is a profiled 828-byte pass whose cold blocks were moved to 0x102c94f5; plain compilation cannot reproduce its block placement or register allocation
+1007c0f0  open  other: the original's rare branches (the NoCodeGenPass case, the sym-set test and the kind-2 subtest) sit in the cold area; this source follows the same checks in one pass
+1007c520  open  layout: the profile moves the kind-dispatched Remove calls into the cold area, and the compiler keeps the loop condition and the field_24 test apart
+101994b0  open  layout: the profile moves the loop-advance test and the cached-value return into the cold area, with an inverted je/jmp pair that plain source does not produce
+1019ee90  open  regalloc: the mask is in ecx (volatile dst) but the stack-slot base and the reloaded dst are ecx here, eax in the original; a global TupleType pointer is hoisted
+101a7180  open  layout: the profile inverts the four FbvTestBit branches so the convert path falls out of the first test and the all-bits-set return sits in the cold tail; the compiler here keeps the return as the short jump
+101a7da0  open  layout: the profile moves the opcode dispatch and the source-half test into the cold area; the two register pairs and the ReplaceDst/ReplaceSrc pair otherwise follow the source
+101a7e70  open  other: the original aligns the stack to eight bytes and keeps the whole visit walk in one loop with the kind masks tested in separate cold blocks; this compiler spills the list pointer and splits the loop into two paths
+101a7fd0  open  layout: the original keeps the constant one in esi, splits the two mask tests with the second in the cold area, and emits the TLS displacement as add eax,8 / [eax+0xed04]
 1021e6e0  open  other: the original is a 1892-byte switch over tuple opcodes; reproducing its block layout byte-for-byte is impractical

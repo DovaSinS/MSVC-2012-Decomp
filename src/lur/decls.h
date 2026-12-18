@@ -130,6 +130,16 @@ struct tagLUR {
 
 struct tagCONS_CELL;
 
+struct IndirectSym {
+    char field_0[0xc];              // 0
+    int field_c;                    // 0xc
+};
+
+struct LinearCheck {
+    char field_0[0x24];             // 0
+    IndirectSym *field_24;          // 0x24
+};
+
 struct StrideEntry {
     void *field_0;                  // 0
     Tuple *field_4;                 // 4
@@ -167,7 +177,7 @@ int  __fastcall LurTupIsPrimaryOrRenamableSecondary(Tuple *t, tagLOOP *loop);
 int  __fastcall LurTupInModifiedList(tagTUPLIST *list, Tuple *t, int n);
 int  __fastcall LurDetermineWhileUnrollAmount(tagLOOP *loop, __int64 a, int *b, int *c, int *d);
 void __fastcall LurReplaceShiftsByRotates(tagLOOP *loop);
-void __fastcall LurCacheUnrollInfo(tagLOOP *loop, lurClassTag tag, int a, int b, __int64 c, __int64 d, int e, int f, int g);
+void __fastcall LurCacheUnrollInfo(tagLOOP *loop, lurClassTag tag, int a, int b, __int64 c, __int64 d, __int64 e, int f, int g, int h);
 int  __fastcall LurSymsEqual(tagSYM *a, tagSYM *b);
 int  __fastcall ItfPartialInterf(Tuple *a, Tuple *b);
 int  __fastcall LgIsParentLoop(tagLOOP *inner, tagLOOP *outer);

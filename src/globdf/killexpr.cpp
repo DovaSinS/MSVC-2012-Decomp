@@ -1,0 +1,36 @@
+// Global data-flow: kill expressions that may reach a symbol.
+struct tagSYM {
+    char field_0[0xc];
+    tagSYM *field_c;
+    tagSYM *field_10;
+    int field_14, field_18, field_1c, field_20;
+    int field_24;
+    int field_28;
+    char field_2c[0x24];
+    int field_50;
+};
+
+void __fastcall GdfKillExprList(tagSYM *sym);
+
+extern __declspec(thread) unsigned char tls_0[0xdf00];
+#define DE4C (*(int *)(tls_0 + 0xde4c))
+
+// @ 0x10194d50 open frame: the original pushes ebx in the prologue and loads a->field_c after the call; this compiler either shrink-wraps the push after the early exit or hoists the load before the compare
+void __fastcall GdfKillExpr(tagSYM *a, tagSYM *b)
+{
+    tagSYM *head = a->field_c;
+    if (a->field_50 == DE4C)
+        return;
+    GdfKillExprList(a);
+    if (head != b) {
+        for (tagSYM *s = head; s; s = s->field_10) {
+            if (s == a)
+                continue;
+            if (s->field_28 >= a->field_24 + a->field_28)
+                continue;
+            if (a->field_28 >= s->field_24 + s->field_28)
+                continue;
+            GdfKillExpr(s, head);
+        }
+    }
+}
