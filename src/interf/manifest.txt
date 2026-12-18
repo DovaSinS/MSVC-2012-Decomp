@@ -18,6 +18,7 @@ interf/bottomupinfo.cpp  ?ItfIntrinArgInterf@@YIIPAVTuple@@PAUtagBV@@IPAUtagBLOC
 interf/bottomupinfo.cpp  ?get_ipRefdSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  101a0c20
 interf/restrictdef.cpp  ?CreateRestrictUserVarDef@@YIXPAUtagSYM@@PAVTuple@@@Z  101a2570
 interf/userderef.cpp  ?NewDerefSym@@YIPAUtagSYM@@XZ  101a2650
+interf/csekill.cpp  ?ItfGetAggregatePasIndexComponents@@YIPAUtagBV@@I@Z  101aa4a0
 interf/noaliascall.cpp  ?ItfAddRestrictUserVarDerefSideEffectBarrier@@YIXPAVTuple@@PAUtagBV@@IPAUtagBLOCK@@@Z  101ac550
 interf/pas.cpp  ?GetSymWithOffset@@YIPAUtagSYM@@PAU1@J@Z  101cc610
 interf/checkmbarg.cpp  ?ItfCheckForMBarg@@YIPAUtagSYM@@PAVTuple@@@Z  101cc9c0
