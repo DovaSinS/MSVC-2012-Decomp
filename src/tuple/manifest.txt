@@ -9,6 +9,7 @@ tuple/queries.cpp  ?IsOpcodeAssertion@Tuple@@SIEK@Z  10156d90
 tuple/instrblock.cpp  ?FindBlock@Tuple@@SIPAUtagBLOCK@@PAV1@@Z  1015f850
 tuple/splice.cpp  ?GetListTail@Tuple@@SIPAV1@PAV1@@Z  10178970  /Ob1
 tuple/instrblock.cpp  ?SetInstrBlock@Tuple@@SIXPAUtagFUNC@@@Z  1017c9a0
+tuple/navigation.cpp  ?ListUsesReg@Tuple@@SIHPAV1@PAUtagSYM@@@Z  10185ee0
 tuple/splice.cpp  ?SwapSrcs@Tuple@@SIXPAV1@@Z  10186340  /Ob1
 tuple/queries.cpp  ?FindPrevOpcodeBB@Tuple@@SIPAV1@PAV1@K@Z  10190720
 tuple/queries.cpp  ?FindNextOpcodeBB@Tuple@@SIPAV1@PAV1@K@Z  101924f0

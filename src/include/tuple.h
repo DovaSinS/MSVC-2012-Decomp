@@ -109,6 +109,15 @@ public:
     static Tuple *FindPrevBB(Tuple *t, unsigned char kind);
     static Tuple *FindNext(Tuple *t, unsigned char kind);
     static Tuple *FindPrev(Tuple *t, unsigned char kind);
+    static Tuple *FindNextOpcode(Tuple *t, unsigned long opcode);
+    static Tuple *FindPrevOpcode(Tuple *t, unsigned long opcode);
+    static Tuple *FindNextOp(Tuple *t);
+    static Tuple *FindPrevInstrEBB(Tuple *t);
+    static Tuple *FindNextLabelOrInstrBB(Tuple *t);
+    static Tuple *PrevLabelOrBranch(Tuple *t);
+    static int IsInBranchList(Tuple *t, Tuple *label);
+    static Tuple *FindReg(Tuple *list, tagSYM *reg);
+    static int ListUsesRegInternal(Tuple *list, tagSYM *reg);
     static Tuple *FindNextOpcodeBB(Tuple *t, unsigned long opcode);
     static Tuple *FindPrevOpcodeBB(Tuple *t, unsigned long opcode);
     static Tuple *GetListHead(Tuple *t);
