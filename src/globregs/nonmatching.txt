@@ -1,3 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10053cc0  layout  -
+1016bc30  open  layout: same instructions, but the original tests both loops at the top (jmp to the test, back-edge je and jmp) where this build tests at the bottom; no spelling changed it (while, for, continue, flag)
+1016be40  layout  -
+1019c650  layout  -
 101c3a20  open  regalloc: the original keeps the symbol list head in esi and the loop in edi; the build chooses the reverse
 101c3a60  open  regalloc: the build re-zeroes the return and shifts the TLS load past the callee-saved pushes
