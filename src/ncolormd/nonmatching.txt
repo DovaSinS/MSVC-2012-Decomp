@@ -1,2 +1,15 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1004d640  open  frame: the original reserves a dead 4-byte stack slot (push ecx / pop ecx) and keeps the volatile branch in a cold piece; this build has neither, 124 bytes instead of 119
+10066310  open  layout: the opcode test chain has a cold tail (0x326..0x342) and shared return blocks with short jumps; the plain build keeps every return inline and uses setcc, 175 bytes instead of 127
+10069010  open  regalloc: the original uses edi/ebx for the two tuple arguments and keeps the anti-preference result in a pushed scratch slot; the compiler spreads the operands differently and the profile moves the tail blocks away.
+10069170  layout  -
+10069320  open  layout: most of the body lives in a cold piece after the early-out; the plain build keeps the funclet-kind tests and bit clears inline
+100693b0  open  regalloc: same type tree, but the build keeps the TLS base in esi and the result in edi
+100928c0  open  regalloc: the compiler keeps the slot in ebx and spills the register number, while the original keeps the slot in esi and the register number in ebx. It also places the node-search cold blocks differently.
+1009e410  open  layout: the base-type switch has a large cold tail (assert paths and rare classes) that the plain build keeps inline
+100d43d0  open  frame: the original reserves one unused stack slot (push ecx/pop ecx) around the register saves; no plain source form keeps that slot. Everything else, including the TLS offsets and register choices, matches.
+10185150  open  layout: the profile moves the priority-search and list-relink blocks out of line; the plain build keeps them in one flow
+10197f00  open  schedule: the original's je uses the ZF from `add esi,[temp]` with the null-case bv load in a block at the end; this build hoists that load and emits a separate `test esi,esi`, 96 bytes either way
+1019dbe0  open  schedule: the original loads the last tuple's kind first and tests the special opcode in a cold block; the plain build pairs the opcode and kind tests in one block, 51 bytes instead of 95
+101ab7e0  open  frame: the original reserves a dead 4-byte stack slot (push ecx / pop ecx) and keeps the volatile branch in a cold piece; this build has neither, 124 bytes instead of 119
 10222a80  open  frame: reserves a dead 4-byte stack slot (push ecx / pop ecx), as six other open functions do

@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+schedmd/stall.cpp  ?SchmdAdjustRegOutputDepStall@@YIXPAUtagSYM@@PAUtagDAGEDGE@@@Z  100e53a0  0,2,1

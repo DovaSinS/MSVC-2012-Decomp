@@ -1,2 +1,3 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lglobopt/duchains.cpp  ?LgoFreeDUChains@@YIXPAUtagFUNC@@@Z  1007ba90
 lglobopt/visited.cpp  ?LgoClearCodeVisited@@YIXPAUtagFUNC@@@Z  1007c500

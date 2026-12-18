@@ -1,4 +1,14 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+globlopt/cleariv.cpp  ?LoptClearInductionVariable@@YIHPAVTuple@@@Z  101116b0  0,2,3,4,5,6,1
+globlopt/initinfo.cpp  ?LoptGetInitInfo@@YIPAVTuple@@PAV1@PAUtagLOOP@@@Z  10158e70  0,3,4,1,2,6,7,5
+globlopt/nonincuse.cpp  ?LoptHasNonIncUse@@YIHPAUtagSYM@@@Z  10159680  0,3,4,6,7,1,2,5
+globlopt/dependentinduc.cpp  ?LoptIsDependentInduc@@YIHPAUtagSYM@@0@Z  1015b750  0,1,2,5,6,3,4
+globlopt/landingpad1.cpp  ?LoptOptimizeLandingPadPhase1@@YIXPAUtagLOOP@@PAUtagFUNC@@@Z  10163290  0,4,1,2,3,5
+globlopt/clearconverts.cpp  ?LoptClearHoistableConverts@@YIXPAUtagLOOP@@@Z  10194e20  0,5,6,7,1,4,2,3
+globlopt/array.cpp  ?LoptAddToArrayIfNotThere@@YIHPAUtagSYM@@PAPAU1@PAHH@Z  1019cba0  0,1,2,3,5,6,7,4
 globlopt/oplea.cpp  ?LoptUndoOplea@@YIXPAUtagSYM@@@Z  1019fb70  0,3,1,2,4
+globlopt/nonbasicinc.cpp  ?LoptHasNonBasicIncrement@@YIEPAVTuple@@@Z  101a2900  0,3,4,1,2,6,7,5
+globlopt/subsume.cpp  ?LoptGetSubsumeInfo@@YIPAVTuple@@PAV1@PAUtagLOOP@@@Z  101ac100  0,3,4,1,2,5,7,6
 globlopt/lists.cpp  ?LoptGetArg@@YIPAVTuple@@HPAV1@@Z  101ad850  0,5,1,2,3,4
 globlopt/symset.cpp  ?LoptFindSymSet@@YIPAVTuple@@PAV1@@Z  101b0c80  0,3,1,4,2
+globlopt/dominate.cpp  ?LoptHasDominateDef@@YIHPAVTuple@@PAUtagSYM@@@Z  101b1740  0,3,4,6,7/1,2,5

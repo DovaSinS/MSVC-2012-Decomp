@@ -1,2 +1,13 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-101c2c50  open  other: one byte differs in the TLS base/branch encoding; the two flag stores and their order match
+10086230  open  regalloc: the original spills the unused fastcall pool argument with push/pop ecx around the whole body; ours omits that pair (69 of 71 bytes identical)
+1009b9d0  open  other: the original's cold blocks (cleared SDSU flags and the tuple-wide CSE scan) are placed far away; this body performs the same flag clearing, intrinsic CSE marking and final helper call
+1009bfd0  open  frame: the original aligns the stack to 8 with push ebp/mov ebp,esp/and esp,-8 and places the unlink block after the epilogue; ours has neither
+1009c020  open  regalloc: the original keeps the tuple in ecx and next in esi, saves esi before edi, and places the Remove call block after the epilogue; ours saves edi first and keeps the call inline
+1009cb50  open  other: the original saves the incoming ecx with push/pop ecx; ours keeps the list in esi instead; all other instructions match
+100d6bc0  open  other: 828-byte build against the original's 1423 in the hot piece; the original inlines its bit-vector walking, reserves sub esp,0x34 with thirteen stack slots and keeps the region base in ebx, so every register and scheduling choice differs.
+1015d190  open  layout: the original inlines the first return-1 block and places the second FindNextInstrBB probe and the loop test at the top in separate cold blocks; ours tail-merges the returns and rotates the loop test to the bottom
+1017b360  open  layout: the original places the second clear loop in a cold block after the epilogue and jumps into it; ours keeps it inline with an extra entry jmp; all other instructions match
+1018a190  open  other: the original rotates the nested searches into cold blocks and compares nesting depths through a shared best block; this body performs the same two searches and keeps the deepest back-arc destination
+1018dd00  open  other: the original aligns the stack to 8 and shares the two loop epilogues; this body performs the same gen/kill then availability passes over the range
+1018dd60  open  layout: the original shares one epilogue placed between the loop and the final SbvCalcDataFlow block, which jumps back to it; ours falls through to an epilogue at the end (2 branch bytes differ)
+10194dc0  open  regalloc: the original saves ecx and esi in the entry block and shares a cold-body epilogue with a jmp back; ours saves only edi up front and inlines the epilogue (all body instructions match)

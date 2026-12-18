@@ -1,4 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101173d0  layout  -
+101aa340  layout  -
 10252b20  open  schedule: zeroing of edx for the constant 1 hoisted above the save of this
 10252b50  open  other: TLS reads, libname and several tuple constructors not yet reconstructed
 10252be0  open  other: symbol walk not yet reconstructed

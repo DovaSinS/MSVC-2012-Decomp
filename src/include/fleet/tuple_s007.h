@@ -22,6 +22,7 @@ class TupleType {
 public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
+    int GetIndex() const;                           // ?GetIndex@TupleType@@QBEHXZ
 };
 
 class Tuple {
