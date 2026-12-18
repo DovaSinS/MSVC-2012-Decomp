@@ -1,0 +1,31 @@
+class Tuple {
+public:
+    void *vtable;
+    Tuple *next;
+    int opcode;
+    unsigned char kind;
+    unsigned char flags;
+    char field_e[2];
+    unsigned type;
+    char field_14[4];
+    Tuple *prev;
+    unsigned operandFlags;
+    char field_20[4];
+    struct tagSYM *sym;
+    char field_28[8];
+    Tuple *src;
+    Tuple *dst;
+    static Tuple *GetListTailBeforeVolatilePas(Tuple *t);
+};
+
+// The last tuple of a list in front of the first volatile memory reference, or 0.
+// @ 0x100bfeb0 layout
+Tuple *Tuple::GetListTailBeforeVolatilePas(Tuple *t)
+{
+    if (t && t->kind == 11 && (t->operandFlags & 0x100))
+        return 0;
+    for (; t; t = t->next)
+        if (!t->next || (t->next->kind == 11 && (t->next->operandFlags & 0x100)))
+            return t;
+    return 0;
+}
