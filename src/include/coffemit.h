@@ -7,9 +7,14 @@ struct CoffHdr {
 };
 
 struct tagIFILE;
+struct tagCOFF_VIRTSECT;
 struct tagCOFF_PHYSSECT {
-    char field_0[0xc];
+    int field_0;
+    tagCOFF_VIRTSECT *section;
+    int field_8;
     tagIFILE *file;
+    char field_10[0x1c];
+    unsigned long relocations;
 };
 
 struct tagCOFF_VIRTSECT {
