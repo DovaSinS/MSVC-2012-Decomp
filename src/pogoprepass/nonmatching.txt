@@ -1,14 +1,12 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10217440  open  other: the original's tail is `push 0x58 / pop edx / push 0x14 / pop ecx / jmp getmem` with no epilogue; the build materialises the size into esi and calls getmem with a normal ret
 102174b0  open  other: the original's three-way comparisons use `sbb eax,eax / neg eax` for the field_6c tie-break; the build uses `setle al / dec eax` and orders its early returns differently
-10217520  open  regalloc: the original loads PogoPrepNodeCount into eax and the array into edx, then `and [edx+eax*4]`; the build takes the opposite registers and emits one extra instruction
 10217580  open  other: not yet examined
 10217710  open  -
 102179b0  open  other: not yet examined
 10217a30  open  -
 10217d80  open  other: not yet examined
 10217eb0  open  -
-10218260  open  regalloc: the original's symbol lives in esi and its record in edi with no third callee-saved register; the build takes ebx, esi and edi and re-reads the pointer for the second store
 10218290  open  other: not yet examined
 10218300  open  other: not yet examined
 10218450  open  -

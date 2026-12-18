@@ -3,28 +3,30 @@
 
 tagSYM *__fastcall RegFindAssignedReg(tagSYM *);
 Tuple *__fastcall RegFindInDstList(tagSYM *, Tuple *);
-tagSYM *__fastcall RegGetSubReg(tagSYM *, unsigned, unsigned, unsigned);
+tagSYM *__fastcall RegGetSubReg(tagSYM *, int, int);
 
-// @ 0x101e2f20 open type: the symbol's register number is read through its field_c pointer, not at +0x20;
-// the build reads it directly and so allocates registers differently
+// @ 0x101e2f20 exact
 void __fastcall RegAssignSrcs(Tuple *t)
 {
     for (Tuple *u = *(Tuple **)((char *)t + 0x30); u; u = u->next) {
         if (u->kind != KIND_REG)
             continue;
         tagSYM *s = (tagSYM *)u->field_28;
-        if (s->field_8 == 1 && ((tagSYM *)u->field_24)->field_8 != 1) {
-            unsigned rnum = s->field_20;
-            if (rnum < 0x160 && tls_0.regmap[rnum] == s && (*(unsigned *)((char *)u + 0x1c) & 0x4000)) {
-                tls_0.regmap[rnum] = 0;
+        if (s->field_8 == 1) {
+            if (((tagSYM *)u->field_24)->field_8 == 1)
                 continue;
-            }
+            // field_c points at the register-class symbol, whose field_20 is the register number the
+            // regmap slot is indexed by; a class-register source with the flag set frees its slot here.
+            tagSYM *cls = (tagSYM *)s->field_c;
+            unsigned rnum = cls->field_20;
+            if (rnum < 0x160 && tls_0.regmap[rnum] == cls && (*(unsigned *)((char *)u + 0x1c) & 0x4000))
+                tls_0.regmap[rnum] = 0;
+            continue;
         }
         tagSYM *assigned = RegFindAssignedReg(s);
-        tagSYM *reg = (tagSYM *)u->field_24;
-        unsigned wide = reg->field_28 * 8;
-        unsigned narrow = (*(unsigned short *)((char *)u + 0x10) & 0xfff) * 8;
-        u->field_28 = (int)RegGetSubReg(assigned, 0, narrow, wide);
+        u->field_28 = (int)RegGetSubReg(assigned,
+            (*(unsigned short *)((char *)u + 0x10) & 0xfff) * 8,
+            ((tagSYM *)u->field_24)->field_28 * 8);
         if (RegFindInDstList(s, t))
             continue;
         tls_0.regmap[assigned->field_20] = 0;

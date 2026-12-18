@@ -81,14 +81,14 @@ void WalkDependenciesOfFunctionArgumentList(T* p, V& v)
 }
 template void WalkDependenciesOfFunctionArgumentList<lfArgList, TIMappingVisitor>(lfArgList*, TIMappingVisitor&);
 
-// @ 0x101e6bd0 open regalloc: the original keeps 0x110b in eax and pushes the flag before the branch; the build takes esi
+// @ 0x101e6bd0 exact
 template<typename T, typename V>
 void WalkDependenciesOfBaseSymbol(T* p, V& v)
 {
-    unsigned long* ti = &p->field_4;
-    if (p->kind == 0x110b)
-        ti = &p->field_8;
-    v.VisitTI(*ti, FLAG_0);
+    if (p->kind != 0x110b)
+        v.VisitTI(p->field_4, FLAG_0);
+    else
+        v.VisitTI(p->field_8, FLAG_0);
 }
 template void WalkDependenciesOfBaseSymbol<SYMTYPE, TIMappingVisitor>(SYMTYPE*, TIMappingVisitor&);
 
