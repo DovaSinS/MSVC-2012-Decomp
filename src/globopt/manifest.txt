@@ -1,4 +1,9 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+globopt/small.cpp  ?GoptListInit@@YIXXZ  1009c210
+globopt/small.cpp  ?GoptListTerm@@YIXXZ  1009c230
+globopt/list.cpp  ?GoptGetUse@@YIPAVTuple@@PAUtagSYM@@@Z  1015e140
 globopt/cse.cpp  ?GoptListCount@@YIHPAUtagGOPTLIST@@@Z  1015f4d0
+globopt/small.cpp  ?GoptGetCondCode@@YIEPAVTuple@@@Z  101aa750
+globopt/small.cpp  ?GoptSetInstrBlock@@YIEPAVTuple@@PAH@Z  101ac530
 globopt/cse.cpp  ?GoptMarkNodesDontUse4CSE@@YIEPAVTuple@@PAH@Z  101af1c0
 globopt/copyprop.cpp  ?GoptWvmCanCopyProp@@YIEPAVTuple@@0@Z  101c35f0

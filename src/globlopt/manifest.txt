@@ -1,0 +1,4 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+globlopt/lists.cpp  ?LoptAddCandidate@@YIXPAVTuple@@@Z  10160f60
+globlopt/lists.cpp  ?LoptAddScratch@@YIXPAVTuple@@@Z  10160fd0
+globlopt/addrmode.cpp  ?LoptUpdateUseInAddressMode@@YIXPAVTuple@@00@Z  1019fe30
