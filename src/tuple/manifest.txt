@@ -1,9 +1,24 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+tuple/splice.cpp  ?MoveAfter@Tuple@@SIXPAV1@0@Z  10047d40  /Ob1
+tuple/splice.cpp  ?Unlink@Tuple@@SIXPAV1@@Z  100b8a80  /Ob1
+tuple/splice.cpp  ?InsertAfter@Tuple@@SIXPAV1@0@Z  100db600  /Ob1
 tuple/list.cpp  ?InsertBefore@Tuple@@SIXPAV1@0@Z  10111510
+tuple/splice.cpp  ?MoveBefore@Tuple@@SIXPAV1@0@Z  10112700  /Ob1
+tuple/splice.cpp  ?ReverseList@Tuple@@SIPAV1@PAV1@@Z  101516f0  /Ob1
+tuple/queries.cpp  ?IsOpcodeAssertion@Tuple@@SIEK@Z  10156d90
 tuple/instrblock.cpp  ?FindBlock@Tuple@@SIPAUtagBLOCK@@PAV1@@Z  1015f850
+tuple/splice.cpp  ?GetListTail@Tuple@@SIPAV1@PAV1@@Z  10178970  /Ob1
 tuple/instrblock.cpp  ?SetInstrBlock@Tuple@@SIXPAUtagFUNC@@@Z  1017c9a0
+tuple/splice.cpp  ?SwapSrcs@Tuple@@SIXPAV1@@Z  10186340  /Ob1
+tuple/queries.cpp  ?FindPrevOpcodeBB@Tuple@@SIPAV1@PAV1@K@Z  10190720
+tuple/queries.cpp  ?FindNextOpcodeBB@Tuple@@SIPAV1@PAV1@K@Z  101924f0
 tuple/list.cpp  ?InsertSrc2@Tuple@@SIPAV1@PAV1@0@Z  1019ef00
+tuple/queries.cpp  ?FindDef@Tuple@@SIPAV1@PAV1@0PAPAV1@@Z  1019f820
 tuple/list.cpp  ?ClearLinenumbers@Tuple@@SIXPAV1@0@Z  101a0160
+tuple/queries.cpp  ?IsCmov@Tuple@@SIHPAV1@@Z  101a2820
+tuple/queries.cpp  ?GetParameterNumber@Tuple@@SIHPAV1@0@Z  101a7c00
+tuple/queries.cpp  ?QuerySideEffect@Tuple@@SIEPAV1@@Z  101a7e40
+tuple/splice.cpp  ?GetListHead@Tuple@@SIPAV1@PAV1@@Z  101a85e0  /Ob1
 tuple/hash.cpp  ?RefTIHashTabFunc@@YIKK@Z  101e7310
 tuple/copy.cpp  ?CopyList@Tuple@@SIPAV1@PAV1@@Z  101e73e0
 tuple/ops.cpp  ?FindAnAdjacentLabel@Tuple@@SIPAV1@PAV1@@Z  101e7490
