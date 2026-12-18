@@ -60,31 +60,39 @@ public:
 
 // The field of a symbol at +8: its initializer list lives at +0x24 in here.
 struct tagINITINFO {
-    char field_0[0x24];
+    char field_0[0x20];
+    tagSYMLIST *dynamicInit;
     tagSYMLIST *initlist;   // 0x24
 };
 
+#pragma pack(push, 1)
 struct tagSYMBOL {
     tagSYMBOL *next;        // 0x00
     char *name;             // 0x04
-    tagINITINFO *initinfo;  // 0x08
-    char field_c[0x1c];
+    union { tagINITINFO *initinfo; tagMOD *module; };
+    char field_c[0x14];
+    unsigned flags;
+    char field_24[4];
     unsigned hash;          // 0x28
     char field_2c[8];
     unsigned char field_34;
-    char field_35[6];
+    char field_35[2];
+    initil *initializer;
     unsigned long flags_3b; // 0x3b
-    char field_3f[5];
+    unsigned char storageFlags;
+    char field_40[4];
     void *field_44;
 };
+#pragma pack(pop)
 
 struct tagSYMTAB {
     tagSYMBOL *buckets[0x400];
 };
 
 struct initil {
-    char field_0[8];
-    initil *next;           // 0x08
+    int kind;
+    initil *subrecord;
+    union { initil *next; unsigned long symbolKey; };
     char field_c[4];
     unsigned long value;    // 0x10
 };
