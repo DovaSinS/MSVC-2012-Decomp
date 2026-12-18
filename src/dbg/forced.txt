@@ -1,0 +1,4 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+dbg/arrays.cpp  ??0DecoratedItemId@CodeViewInfo@@QAE@_NK@Z  1018bbe0  0,2,1
+dbg/hashed.cpp  ??8Pair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QBE_NABU012@@Z  1018d350  0,1,2,4,3
+dbg/poolzero.cpp  ?AllocBuffer@?$GrowableBuffer@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI_N0@Z  101a5490  0,3,1,2
