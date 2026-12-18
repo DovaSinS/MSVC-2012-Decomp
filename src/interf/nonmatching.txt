@@ -1,4 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10070c00  layout  -
+1016c3c0  layout  -
+101a06d0  open  layout: the original keeps the loop with its test at the top (the next-pointer step sits before the body, jumping back) and pushes esi in the prologue; every source shape tried (for, while with continue, do-while, for(;;), volatile kind read) rotates the loop and pushes esi after the first test. Not provable here: c2scope not set up
 101cc7d0  open  regalloc: identical code and block order, but the build saves ecx where the original saves esi
 101cca50  open  other: the TLS head at offset 0xebec is emitted here as an absolute 0, and the saved-register set differs
 101ccad0  open  other: the TLS head at offset 0xebec is emitted here as an absolute 0; the mangled parse call differs
