@@ -1,3 +1,12 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sehgenw/catch.cpp  ?TCFpushTry@@YIXPAU_eh_try_info@@@Z  10182510
+sehgenw/catch.cpp  ?TCFpushCatch@@YIXPAUtagEXCEPTINFO@@@Z  10182640
+sehgenw/traversal.cpp  ?WvmEhReachable@@YIHHH@Z  10182aa0
+sehgenw/catch.cpp  ?TCFinClause@@YIHXZ  10182cb0
+sehgenw/state.cpp  ?WvmPopTCState@@YIXXZ  10182e60
+sehgenw/state.cpp  ?WvmPopTryNest@@YIXXZ  10182fa0
+sehgenw/catch.cpp  ?TCFinTry@@YIPAU_eh_try_info@@XZ  10183a70
+sehgenw/state.cpp  ?ComEHState@@YIHXZ  10183db0
+sehgenw/catch.cpp  ?TCFpushFinally@@YIXPAU_finally_info@@@Z  10183e50
 sehgenw/sehinfo.cpp  ?TCFenclosingSEHTryOrHandler@@YIPAUtagSEHINFO@@XZ  101f9750
 sehgenw/sehinfo.cpp  ?TCFpushSEH@@YIXPAUtagSEHINFO@@@Z  101f97b0
