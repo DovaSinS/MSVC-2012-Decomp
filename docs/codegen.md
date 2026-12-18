@@ -7,6 +7,8 @@ shows it.
 
 * Code that is compiled for size has `push 8 / pop eax` for a small constant, `and [mem], 0` for zero, `or eax, -1`,
   `leave`. That is `/O1`, the default here, and it is the larger part of the DLL, the profiled functions included.
+* `mov ecx, 9` for a small constant argument where `/O1` gives `push 9 / pop ecx`: the profile had the function
+  compiled for speed. `// build: /O2` (`LgoEvaluateZero`).
 * Functions with stack arguments start with `push ebp / mov ebp, esp` although they hardly need it: `/Oy-`.
 * No SSE: floating point is x87 (`/arch:IA32`).
 
@@ -42,6 +44,16 @@ shows it.
 * `return x < y ? A : B` into an out-parameter, with the table pointer read into a local after both bounds checks,
   turned a register difference into block order only (`ItfPasInterferenceOffset`).
 
+* The last node of a list found with `lea edx, [eax] / mov eax, [eax] / test eax, eax / jne`: walk with a pointer to
+  the link, `do { link = &n->next; n = *link; } while (n); *link = ...;`. `while (n->next) n = n->next;` gives
+  `cmp dword ptr [edx], 0` (`LgoEvaluateZero`).
+* Loops over the 64-bit words of a bit vector, at `/O2`: a zero fill `for (n = words; n; --n) *p++ = 0;` on
+  `unsigned __int64 *` becomes `test ecx, ecx / je`, two dword stores of 0 and `rep movsd` from the vector onto
+  itself 8 bytes on; a copy or an OR written `do { *d++ = *s++; } while (--n);` has no test in front, the AND-NOT
+  written as a `for` has one (`LgoEvaluateZero`).
+* A range test in a profiled function whose hot path does `cmp x, 0x7f / jbe` first and has `cmp x, 0x70` in the cold
+  area is `x >= 0x70 && x <= 0x7f` in the source: the cold piece's copies of the same test have the source order.
+
 * **Two branches that end in one shared epilogue in the original** (`jmp` to a single `pop ebp / ret 8`) where ours
   copies the epilogue into the branch: c2's code motion copies tails of 20 bytes or less. Not a source difference:
   force `codemotion FUNC Ln off` for the copied block (SetAddrOf, CalcOffset in p2dpc).
@@ -74,9 +86,30 @@ The check compares mangled names, so a callee declared with other types is a dif
 * A 64-bit member passed by value: read it as one `__int64` (`push [x+0x2c] / push [x+0x28]`); built from two halves
   it gives `cdq / xor / or`.
 
+* A bit vector made with `movzx esi, byte ptr [eax+4] / or esi, 0x4000 / mov [eax+4], esi`, and later
+  `mov byte ptr [eax+4], 9`: the second word is two bit-fields, `int pool : 8; unsigned size : 24;`. `size = 0x40`
+  gives the `movzx / or`, `pool = 9` the byte store, `tls_5c8[bv->pool]` the `movsx` in the free
+  (`LgoEvaluateZero`).
+* The same register number compared four times in memory (`cmp dword ptr [eax+0x20], 0x70`, then `0x7f`, `0x90`,
+  `0x15f`) where ours loads it once (`mov eax, [eax+0x20] / cmp eax, 0x70 ...`): not a source difference. The
+  temporary that holds the member was not given a register, and c2 reads the member again at each use. Forcing
+  `spill:tN` on that temporary gives the original's four compares (`LgoEvaluateZero`, 41 places). A `volatile` member
+  gives the same bytes, but the original is not volatile: in its hot blocks the profile has put the `<= 0x7f` test
+  before the `>= 0x70` one, which a compiler may not do with volatile reads.
+
 ## The frame
 
 * Two `push ecx` where one local is used: `int slots[2]; int &count = slots[1];` and pass `&count` (`GetUserVars`).
+* `push ebp / mov ebp, esp / and esp, 0xfffffff8` with the locals addressed from `esp`: the double-aligned frame
+  (475 functions of the DLL have it). The compiler only ever makes it when frame pointers may be omitted, so it needs
+  `// build: /Oy`; with the default `/Oy-` no source gives it. What decides it is c2's double-alignment pass, which
+  counts 8-byte floating values on the stack by loop depth: two `double` locals whose addresses are passed to calls
+  inside a loop give the frame at `/O2 /Oy`. `__int64` locals and 64-bit members do not count on this compiler (a
+  12-byte `{ node; unsigned __int64 bits; }` iterator in a loop: no alignment). A function without doubles that
+  has the frame (`LgoEvaluateZero` 0x1006d150, `Tuple::Remove`, `p2malloc`) did not get it from its own code. The 2005
+  compiler's version of the pass also takes a per-function value from the profile and weights from the call graph of
+  the whole link; that is the likely source here, and a build of one file does not reproduce it (not shown: a callee
+  with doubles, called from one place in a loop, did not align its caller in a one-file `ltcg` build).
 * `sub esp, 0xc`: an out-parameter that is the second field of an 8-byte local struct
   (`ItfAddRestrictUserVarDerefSideEffectBarrier`).
 
