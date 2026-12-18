@@ -1,3 +1,9 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 ip-restrict/properties.cpp  ?get_ipIsRestrict@BottomUpInformation@@QAE_NXZ  101036d0
+ip-restrict/nodes.cpp  ?IsRestrict@ParameterRestrictnessNode@InterProceduralRestrictAnalysis@@UAE_NXZ  10137a10
+ip-restrict/nodes.cpp  ?IsRestrict@SymbolRestrictnessNode@InterProceduralRestrictAnalysis@@UAE_NXZ  10137a60
+ip-restrict/nodes.cpp  ?IsRestrict@ParameterPreservesRestrictnessNode@InterProceduralRestrictAnalysis@@UAE_NXZ  10137a70
+ip-restrict/nodes.cpp  ?FinalizeNode@RestrictSolver@InterProceduralRestrictAnalysis@@UAEXPAUtagCALLGRAPHNODE@@@Z  10138440
+ip-restrict/nodes.cpp  ?InitializeTopDown@RestrictSolver@InterProceduralRestrictAnalysis@@UAE_NPAUtagCALLGRAPHNODE@@_N@Z  10138460
+ip-restrict/nodes.cpp  ?SetRestrictness@FunctionRestrictnessNode@InterProceduralRestrictAnalysis@@UAEX_N@Z  101afc00
 ip-restrict/properties.cpp  ?set_ipIsRestrict@BottomUpInformation@@QAEX_N@Z  101afc20
