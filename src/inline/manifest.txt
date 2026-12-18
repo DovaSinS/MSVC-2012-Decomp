@@ -1,4 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+inline/properties.cpp  ?get_ipKillDerefParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  10050f50
+inline/properties.cpp  ?get_ipRefDerefParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  10109430
 inline/checks.cpp  ?InlCheckInlineeAttribs@@YIHPAUtagFUNC@@PAUtagSYMBOL@@HHHH@Z  101c9c40
 inline/checks.cpp  ?InlCollectCallRegPres@@YIXPAUtagBLOCK@@PAVTuple@@E@Z  101c9c70
 inline/checks.cpp  ?InlMemorizeCandidateRegPres@@YIXPAUtagFUNC@@PAUtagCANDIDATES@@@Z  101c9e90

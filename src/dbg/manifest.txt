@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+dbg/properties.cpp  ?get_ipIsNoReturn@BottomUpInformation@@QAE_NXZ  101094d0
 dbg/buffer.cpp  ?AllocBuffer@?$GrowableBuffer@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI_N0@Z  101be7a0
 dbg/freelist.cpp  ?GetFreeListInstance@?$PooledMemoryAllocator@$03@CPPCollectionClasses@@SIPAUPooledMemoryAllocatorFreelist@@W4tagMEMPOOL@@@Z  101be910
 dbg/buffer.cpp  ?Grow@?$GrowableBuffer@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI@Z  101be980

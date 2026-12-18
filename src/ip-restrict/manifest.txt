@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ip-restrict/properties.cpp  ?get_ipIsRestrict@BottomUpInformation@@QAE_NXZ  101036d0
+ip-restrict/properties.cpp  ?set_ipIsRestrict@BottomUpInformation@@QAEX_N@Z  101afc20
