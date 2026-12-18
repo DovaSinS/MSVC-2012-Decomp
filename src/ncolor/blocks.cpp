@@ -11,6 +11,7 @@ struct tagBLOCK {
     int field_14;
     int field_18;
     Tuple *first;
+    Tuple *last;                                  // the block's closing tuple
 };
 
 // @ 0x10222200 exact
@@ -20,4 +21,13 @@ Tuple *NColGetBlockLoadPositionStart(tagBLOCK *block)
     if (t->kind == KIND_LABEL)
         t = t->next;
     return t;
+}
+
+// @ 0x1019dbb0 forced 0,3,1,4,2
+Tuple *NColGetBlockLoadPosition(tagBLOCK *block)
+{
+    Tuple *t = block->last->prev;
+    while (t->kind != 0xf && ((1 << t->kind) & 0xa0000))
+        t = t->prev;
+    return t->next;
 }

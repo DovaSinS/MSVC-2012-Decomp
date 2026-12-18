@@ -8,7 +8,7 @@ class BottomUpInformation {
         struct {
             unsigned char : 6;
             unsigned char ipPogoWillReturn : 1;             // bit 6 of byte 0x39
-            unsigned char : 1;
+            unsigned char ipNoGlobalStateMods : 1;          // bit 7
         };
     };
     unsigned char byte_3a;
@@ -19,6 +19,7 @@ public:
     void set_hasInfiniteLoop(bool value);
     void set_ipIsDeadStoreable(bool value);
     void set_ipPogoWillReturn(bool value);
+    void set_ipNoGlobalStateMods(bool value);
     bool get_ipPogoWillReturn();
 };
 
@@ -49,4 +50,11 @@ bool BottomUpInformation::get_ipPogoWillReturn()
     if (CanReadRealValue())
         return ipPogoWillReturn;
     return 0;
+}
+
+// @ 0x1004f570 exact
+void BottomUpInformation::set_ipNoGlobalStateMods(bool value)
+{
+    if (CanWriteRealValue())
+        ipNoGlobalStateMods = value;
 }
