@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+symbolemission/globalsegments.cpp  ?EmitGlobalSegments@SymbolEmission@@CIXXZ  100f5380  0,4,1,3,5,2

@@ -5,6 +5,7 @@ main/timing.cpp  ?StartTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e80
 main/startup.cpp  ?CompileTargetsClr@@YI_NXZ  100f2d80  /Ob1
 main/startup.cpp  ?nextword@@YAPAGXZ  100f9700  /Ob1
 main/startup.cpp  ?CheckAndSet@InterlockedBoolean@@QAE_NXZ  100fb560  /Ob1
+main/destroylocks.cpp  ?destroy_locks@@YIXXZ  100fb580
 main/workers.cpp  ??$HeapDelete@Vrwlock@@@@YIXPAVrwlock@@@Z  100fb5d0  /EHs-c-
 main/startup.cpp  ?CompileTargetsWinRT@@YI_NXZ  100fbca0  /Ob1
 main/startup.cpp  ?AddFunctionToEnclosingAggregateType@@YIXPAUtagSYMBOL@@PAUtagRICHTYPE@@@Z  100fcda0  /Ob1

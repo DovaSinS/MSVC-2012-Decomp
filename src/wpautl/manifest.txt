@@ -28,5 +28,6 @@ wpautl/symbols.cpp  ?WpaSsrIsCtor@@YIHPAUtagSYMBOL@@@Z  101acc70  /Ob1
 wpautl/params.cpp  ?WpaClearMemRefAlignParamInfo@@YIXEPAUtagMEMREFALIGNPARAMINFO@@@Z  101accb0
 wpautl/params.cpp  ?WpaClearConstParamInfo@@YIXEPAUtagCONSTPARAMINFO@@@Z  101ad610
 wpautl/entries.cpp  ?WpaGenConstGlobAssume@@YIPAVTuple@@PAV1@0VTupleType@@@Z  101b0860  ltcg /Ob1
+wpautl/possymlist.cpp  ?WpaAddSymToPosSymList@@YIPAUtagPOSSYMLIST@@PAU1@PAUtagSYM@@EH@Z  101b2fe0
 wpautl/params.cpp  ?WpaClearEntryConstParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3db0
 wpautl/params.cpp  ?WpaClearEntryMemRefAlignParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3dd0
