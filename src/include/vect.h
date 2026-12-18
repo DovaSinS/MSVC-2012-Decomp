@@ -20,7 +20,8 @@ struct Subscript {
     Tuple *owner;
     char field_14[0x14];
     int field_28;
-    char field_2c[0xc];
+    int number;
+    char field_30[8];
 };
 
 struct QuestionInfo {
@@ -37,7 +38,9 @@ struct QuestionInfo {
 
 // The record behind Tuple::field_3c.
 struct VectInfo {
-    char field_0[0x1c];
+    Tuple *lowerBound;
+    Tuple *upperBound;
+    char field_8[0x14];
     Tuple *stride;
     char field_20[0x14];
     int level;
@@ -48,8 +51,8 @@ struct VectInfo {
     char field_74[0x2c];
     unsigned field_a0;
     unsigned field_a4;
-    VectListNode *field_a8;
-    VectListNode *field_ac;
+    union { VectListNode *field_a8; Coefficient *lowerCoefficients; };
+    union { VectListNode *field_ac; Coefficient *upperCoefficients; };
     char field_b0[3];
     bool badDependence;
 };
