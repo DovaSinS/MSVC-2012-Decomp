@@ -7,7 +7,9 @@ struct tagSYMTAB;
 struct tagMOD;
 struct tagSYMLIST;
 struct tagFUNC {
-    char field_0[0x44];
+    char field_0[0x18];
+    tagSYMTAB *symbols;
+    char field_1c[0x28];
     char *name_short;   // 0x44
 };
 struct tagILPDB;
@@ -55,6 +57,7 @@ public:
     void SetIsVisited(tagSYMBOL *sym, int value);
     int RemoveEntry(tagSYMBOL *sym);
     void SetIsLocalWpaNoConst(tagSYMBOL *sym, int set);
+    int GetIsLocalWpaNoConst(tagSYMBOL *sym);
     int TransferEntry(tagSYMBOL *sym, unsigned long flags);
 };
 
@@ -121,7 +124,9 @@ struct TagSymbolPacked {
 
 // The compiler's global state at thread offset 0x850.
 struct tagGLOBALSTATE {
-    char field_0[0x2e0];
+    char field_0[0x20];
+    tagSYMLIST *dynamicInit;
+    char field_24[0x2bc];
     tagILPDB *pdb;          // 0x2e0
     char field_2e4[0xb0];
     unsigned char charflags; // 0x394

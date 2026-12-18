@@ -24,6 +24,17 @@ struct _eh_try_info {
     tagEXCEPTINFO *firstCatch;
 };
 
+extern __declspec(thread) _eh_try_info *tls_db38;
+
+// @ 0x101a7b50 forced 0,3,4,2,5,1
+_eh_try_info *enumerate_trys(_eh_try_info *prev)
+{
+    _eh_try_info *item = prev ? prev->next : tls_db38;
+    while (item && (item->info->flags & 0x400))
+        item = item->next;
+    return item;
+}
+
 struct Clause {
     tagEXCEPTINFO *handler;
     struct Funclet {

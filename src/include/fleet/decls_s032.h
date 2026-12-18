@@ -3,8 +3,11 @@
 #pragma once
 #include "fleet/tuple_s032.h"
 
-extern int FWvmSafe;
+class ValidateNoWorkerWrite;
+template <class T, class Policy> class AccessControlled { public: T value; operator T() const { return value; } };
+extern AccessControlled<int, ValidateNoWorkerWrite> FWvmSafe;
 extern __declspec(thread) int tls_dcfc;
+extern __declspec(thread) int tls_dcf4;
 extern unsigned g_103fa5c4, g_103fa5c8, g_103fa5cc, g_103fa5e4, g_103fa5e8, g_103fa5ec, g_103fa608;
 
 struct tagSYM;
@@ -15,14 +18,18 @@ typedef void (__fastcall *CgiInsertion)(Tuple *, Tuple *);
 Tuple *sub_10093630(unsigned opcode, TupleType type, Tuple *a, Tuple *b, CgiInsertion fn, Tuple *where);  // MakeBinary
 void CgiTransferPAS(Tuple *to, Tuple *from);
 Tuple *sub_1004d7a0(unsigned opcode, CgiInsertion fn, Tuple *where, TupleType type);  // MakeInstr
+Tuple *sub_1004d7a0(unsigned long opcode, TupleType type, CgiInsertion fn, Tuple *where);  // MakeInstr, in its public argument order
 Tuple *sub_1014df50(unsigned opcode, CgiInsertion fn, Tuple *where, TupleType type);  // MakeInstrNoSrc
+Tuple *sub_1014df50(unsigned opcode, TupleType type, Tuple *a, CgiInsertion fn, Tuple *where);
 Tuple *sub_100da230(unsigned opcode, TupleType type, Tuple *src, Tuple *dst, CgiInsertion fn, Tuple *where);  // MakeUnary
 Tuple *sub_10102860(unsigned opcode, TupleType type, Tuple *src, CgiInsertion fn, Tuple *where);  // MakeUnaryNoDst (opcode in ecx, type in edx, then src/fn/where on stack)
 Tuple *sub_101ac8c0(unsigned opcode, TupleType type, Tuple *a, Tuple *b, Tuple *c, CgiInsertion fn, Tuple *where);  // MakeTernary
 Tuple *sub_10044d70(unsigned opcode, TupleType type, Tuple *a, Tuple *b, Tuple *c, Tuple *d, Tuple *e, CgiInsertion fn, Tuple *where);  // MakeMultiSrc
 Tuple *sub_100b0030(unsigned reg, TupleType type);  // MakePhysReg
 Tuple *sub_10150fa0(unsigned reg, TupleType type);  // MakePhysRegTmpReg
+Tuple *sub_10150fa0(TupleType type);
 Tuple *sub_100bb850(unsigned opcode);  // MakeExcept
+Tuple *sub_100bb850(unsigned long opcode, TupleType type);  // MakeExcept, in its public argument order
 Tuple *sub_10047d60(unsigned mask);  // Tuple::MakeSymSet (actually MakeSymSet is Tuple member)
 Tuple *sub_100ae7a0(TupleType type, __int64 value);  // MakeIntConst
 Tuple *sub_100cec10(TupleType type);  // MakeTmpVar

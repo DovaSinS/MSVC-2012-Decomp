@@ -51,6 +51,7 @@ public:
     unsigned Append(T *item);
     T *Find(unsigned index);
     T *Foreach(bool restart);
+    void Walk(void (*visit)(T *));
 };
 
 extern BTree<10, tagCOFF_VIRTSECT> *g_103e6fdc;
