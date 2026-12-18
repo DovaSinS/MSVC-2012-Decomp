@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+vect_opcode/matchtype.cpp  ?MatchType@VectorOpcodeTable@@CI_NVTupleType@@W4vdtypeinfo_t@1@@Z  10174d80  0,1,5,2,3,4

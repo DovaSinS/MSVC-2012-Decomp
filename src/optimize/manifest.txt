@@ -1,4 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+optimize/log2.cpp  ?OptLog2@@YI_J_K@Z  1016fe10
+optimize/changedsttype.cpp  ?OptChangeDstType@@YIXPAVTuple@@VTupleType@@@Z  10170fe0
 optimize/opt.cpp  ?OptDemotedIntrinsicNum@@YIGPAVTuple@@@Z  101dd5d0
 optimize/convert.cpp  ?OptRemoveCvt@@YIXPAVTuple@@0@Z  101de0e0  ltcg
 optimize/retype.cpp  ?OptRetypeOp@@YIXPAVTuple@@VTupleType@@@Z  101de1a0
