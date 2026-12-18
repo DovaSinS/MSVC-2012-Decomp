@@ -31,6 +31,9 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
    `nonmatching.txt` (whole bodies, not byte-exact) and `partial.txt` (bodies that are not the whole function yet) from
    the markers, as spore-decomp keeps them. Never edit them by hand; the gate fails when they are out of date.
 8. **Before the pull request is marked ready:** `python3 tools/ci/gate.py` must say `PASSED`.
+9. **Mark it ready.** When your functions are done, take the pull request out of draft (`gh pr ready <number>`, or
+   *Ready for review* on GitHub). A draft is only a claim: it is never reviewed or merged, however finished the
+   work in it is. Don't leave finished work in draft, and don't wait for 50 functions if you are stopping.
 
 **Stuck?** Force the choice that differs (*Forcing* below): it tells you whether that choice is all that is wrong.
 After 10 honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
