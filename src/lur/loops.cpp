@@ -23,17 +23,3 @@ int __fastcall LurIsExitBlock(tagLOOP *loop, tagBLOCK *block)
     }
     return 0;
 }
-
-// @ 0x101d1f60 open  layout: loop rotated with duplicated head check
-tagBLOCK *__fastcall LurBlockOutside(tagLOOP *loop, tagBLOCK *block)
-{
-    BlockNest *n = (BlockNest *)block->nests;
-    for (;;) {
-        BlockNest *inner = n->nested;
-        if (inner->owner == loop)
-            return (tagBLOCK *)n;
-        n = n->next;
-        if (!n)
-            return 0;
-    }
-}

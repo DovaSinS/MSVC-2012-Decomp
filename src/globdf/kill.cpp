@@ -17,12 +17,3 @@ void GdfKillSymList(tagSYM *sym)
 }
 
 extern __declspec(thread) unsigned char tls_0[0xdf00];
-
-// @ 0x101c2c50 open other: one byte differs in the TLS base/branch encoding; the two flag stores and their order match
-void GdfNoteDeadStore(Tuple *t)
-{
-    if (!tls_0[0xdd85])
-        return;
-    tls_0[0xde66] = 1;
-    tls_0[0xde64] = 1;
-}

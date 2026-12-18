@@ -1,24 +1,5 @@
 #include "lur.h"
 
-// @ 0x101d2f30 open  regalloc: counter lives in ecx here, original keeps it in edx; tail test is strength-reduced accordingly
-int __fastcall LurLoopWithOneBackEdge(tagLOOP *loop)
-{
-    ChainNode *p = (ChainNode *)*(char **)((char *)loop->latch + 0x20);
-    p = (ChainNode *)*(char **)((char *)p + 0x18);
-    p = (ChainNode *)*(char **)((char *)p + 0x30);
-    p = (ChainNode *)*(char **)((char *)p + 0x24);
-    p = (ChainNode *)*(char **)((char *)p + 0x37);
-    p = (ChainNode *)*(char **)((char *)p + 0x30);
-    int n = 0;
-    while (p) {
-        p = (ChainNode *)*(char **)((char *)p + 4);
-        ++n;
-    }
-    if (n > 1)
-        return 1;
-    return 0;
-}
-
 // @ 0x101d1f20 open  layout: empty-exit test placed in a cold block instead of inline
 int __fastcall LurBlockDominatesAllExits(tagBLOCK *block, tagLOOP *loop)
 {

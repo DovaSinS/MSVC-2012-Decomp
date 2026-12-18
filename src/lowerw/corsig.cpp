@@ -34,24 +34,6 @@ struct tagSYM {
     unsigned token_4d;
 };
 
-// @ 0x101f2bd0 open regalloc: the original uses EDX as the live pointer and never saves ESI; plain source uses ESI
-unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *p)
-{
-    int c = *(unsigned char *)p;
-    if (c <= 0x19) {
-        if ((unsigned)(c - 0x11) > 6)
-            return 0;
-        if (c <= 0x13)
-            return 0;
-        ++p;
-        return p;
-    }
-    if (c <= 0x1c || c > 0x20)
-        return 0;
-    ++p;
-    return p + WvmCorsigCompressedDataSize(p);
-}
-
 // @ 0x101f2f60 open frame: the original has two ECX home slots and EBP locals; plain source differs in stack layout
 tagCORSIG *__fastcall WvmGetAddrOfSig(tagCORSIG *sig, int flag)
 {

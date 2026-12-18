@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+schedmd/prologindex.cpp  ?SchmdProLogListIndex@@YIHPAVTuple@@@Z  100e6490
 schedmd/need.cpp  ?SchmdFuncNeedSchedule@@YIHPAUtagFUNC@@H@Z  101a4330
 schedmd/dag.cpp  ?SchmdAdjustRegTrueDepStall@@YIXPAUtagDAGEDGE@@PAUtagSYM@@1@Z  10253900
 schedmd/schmdblockneedpreschedule_10253980.cpp  ?SchmdBlockNeedPreSchedule@@YIHPAVTuple@@0@Z  10253980

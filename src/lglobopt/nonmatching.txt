@@ -1,2 +1,3 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1007bb90  open  layout: the original is a profiled 828-byte pass whose cold blocks were moved to 0x102c94f5; plain compilation cannot reproduce its block placement or register allocation
 1021e6e0  open  other: the original is a 1892-byte switch over tuple opcodes; reproducing its block layout byte-for-byte is impractical

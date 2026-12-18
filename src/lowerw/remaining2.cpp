@@ -86,17 +86,6 @@ int __fastcall WvmCorsigsAreSame(tagCORSIG *a, tagCORSIG *b)
     return memcmp(a, b, la) == 0;
 }
 
-// @ 0x101f33f0 open frame: the original uses EBP locals and two global tables indexed by GetIndex()
-void __fastcall WvmLoOvConvert(Tuple *t)
-{
-    int base = ((TupleType &)t->type).BaseType();
-    int idx = (int)(unsigned)GetIndex();
-    Tuple *op = *(Tuple **)((char *)t->prev + 0);
-    void *slot = _alloca(4);
-    *(Tuple **)slot = op;
-    WvmMakeInstr(0, (Tuple *)slot, (void *)(base == 2 ? g_103f9db8[idx] : g_103f9e60[idx]));
-}
-
 // @ 0x101f3220 open regalloc: the original passes the condition on the stack (EDX is held live at 0x628)
 void __fastcall WvmLoCorrectCBranch(Tuple *t)
 {

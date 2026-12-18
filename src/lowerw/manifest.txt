@@ -1,4 +1,12 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lowerw/label.cpp  ?WvmLoLabel@@YIXPAVTuple@@@Z  100eb280
+lowerw/label.cpp  ?WvmMoveTuple@@YIXPAVTuple@@@Z  100ebe30
+lowerw/return.cpp  ?WvmLoReturn@@YIXPAUtagFUNC@@PAVTuple@@@Z  101819a0
+lowerw/indircall.cpp  ?WvmCreateIndirCallSymbol@@YIXXZ  101974f0
 lowerw/sig.cpp  ?WvmSigIsET@@YIHPAUtagCORSIG@@W4CorElementType@@@Z  101b0ee0
+lowerw/label.cpp  ?WvmLoMoveOpcode@@YIXPAUtagFUNC@@PAVTuple@@@Z  101b1680
+lowerw/fdescr.cpp  ?WvmFuncDescrType@@YIGXZ  101b1e40
+lowerw/compare.cpp  ?WvmLoCompare@@YIXPAUtagFUNC@@PAVTuple@@@Z  101b1e60
 lowerw/wvm.cpp  ?WvmGetNativeIntSig@@YIPAUtagCORSIG@@H@Z  101f3100
+lowerw/ovconvert.cpp  ?WvmLoOvConvert@@YIXPAVTuple@@@Z  101f33f0  ltcg
 lowerw/switch.cpp  ?WvmLowerSwitches@@YIXPAUtagFUNC@@@Z  101f3bd0

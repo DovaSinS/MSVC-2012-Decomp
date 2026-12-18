@@ -458,7 +458,7 @@ void __fastcall PogoOptRemoveCodesegInBB(tagBLOCK *b)
     }
 }
 
-// @ 0x10214da0 open regalloc: the original keeps the tail pointer in ecx and the old tail in eax when appending, the build swaps them
+// @ 0x10214da0 forced reg _tail$1 ecx
 void __fastcall PogoOptLayoutTrace(tagTRACE **head, tagTRACE *t, tagTRACE ***tail)
 {
     tagTRACE *p = *head;

@@ -22,6 +22,7 @@ class TupleType {
 public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
+    static bool EquivType(const TupleType &, const TupleType &);
 };
 
 class Tuple {
@@ -52,4 +53,9 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static void Unlink(Tuple *t);
+    static void InsertAfter(Tuple *where, Tuple *t);
+    static Tuple *FindSrcSym(Tuple *list, tagSYM *sym);
+    static Tuple *FindDstSym(Tuple *list, tagSYM *sym);
+    static void UnlinkList(Tuple *first, Tuple *last);
 };

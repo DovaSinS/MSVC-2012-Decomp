@@ -1,5 +1,8 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ncolormd/cand.cpp  ?NColMdInsertCandStore@@YIXPAVTuple@@PAUtagSYM@@1@Z  1004b9d0
+ncolormd/cand.cpp  ?NColMdInsertCandLoad@@YIXPAVTuple@@PAUtagSYM@@1@Z  1004d120
 ncolormd/mdtransform.cpp  ?NColMdTransformExitsave@@YIXPAVTuple@@@Z  1008f8f0
 ncolormd/mdtransform.cpp  ?NColMdTransformEnterload@@YIXPAVTuple@@@Z  1008fb00
+ncolormd/initialize.cpp  ?NColMdInitialize@@YIXXZ  100fc340
 ncolormd/insert.cpp  ?NColMdInsertPhysregStore@@YIXPAVTuple@@PAUtagSYM@@1@Z  10222b00
 ncolormd/physreg.cpp  ?NColMdSpecialRegBenefit@@YIHPAVTuple@@PAUtagSYM@@@Z  10222b80

@@ -1,2 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+dag/remove.cpp  ?DagRemoveDep@@YIXPAUtagDAGEDGE@@@Z  100e64d0
+dag/symbols.cpp  ?DagAddSymDef@@YIXPAUtagSYM@@PAUtagDAGNODE@@@Z  101966d0
+dag/symbols.cpp  ?DagAddSymRef@@YIXPAUtagSYM@@PAUtagDAGNODE@@@Z  10196710
+dag/graph.cpp  ?DagCreateGraph@@YIPAUtagDAGGRAPH@@P6IXPAUtagDAGNODE@@@ZP6IX00PAUtagDAGEDGE@@I@Z@Z  1019de00
 dag/refs.cpp  ?DagGetNoFuncUnit@@YIHPAVTuple@@@Z  101bdcd0
