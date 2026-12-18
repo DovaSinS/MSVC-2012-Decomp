@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the Visual C++ 2012 Update 5 compiler and the c2.dll this project decompiles, from Microsoft's own download.
 
-  python3 tools/setup.py            download about 100 MB, unpack, check every file's SHA-256, prepare wine
+  python3 tools/setup.py            download about 100 MB, unpack, check every file's SHA-256, prepare wine (on Windows: check cl.exe runs)
   python3 tools/setup.py --check    only check what is already there
   python3 tools/setup.py --no-wine  skip the wine prefix
 
@@ -127,6 +127,19 @@ def check():
     return bad
 
 
+def vs_root(x):
+    """The unpacked Visual Studio folder: msiextract writes Program Files/Microsoft Visual Studio 11.0, an
+    administrative install (msiexec /a) may name the Program Files level otherwise."""
+    p = os.path.join(x, *VS.split("/"))
+    if os.path.isdir(p):
+        return p
+    for d, sub, _f in os.walk(x):
+        if os.path.basename(d).lower() == "microsoft visual studio 11.0" and \
+                os.path.isfile(os.path.join(d, "VC", "bin", "cl.exe")):
+            return d
+    sys.exit("the unpacked installers have no Microsoft Visual Studio 11.0 folder with VC/bin/cl.exe in %s" % x)
+
+
 def unpack(img, tmp):
     for pkg in PACKAGES:
         d = os.path.join(tmp, pkg)
@@ -145,11 +158,15 @@ def unpack(img, tmp):
         for f in os.listdir(d):
             for m in re.finditer(re.escape(f.encode()), blob, re.I):
                 real = m.group(0).decode()
-                if real != f and not os.path.exists(os.path.join(d, real)):
+                if real != f and not os.path.exists(os.path.join(d, real)):    # (never on Windows: names ignore case)
                     os.symlink(f, os.path.join(d, real))
-        subprocess.run(["msiextract", "-C", os.path.join(tmp, "x"), msi[0]], cwd=d, check=True, timeout=600,
-                       stdout=subprocess.DEVNULL)
-    vs = os.path.join(tmp, "x", *VS.split("/"))
+        if os.name == "nt":       # Windows' own installer, an administrative install: unpacks, installs nothing
+            subprocess.run(["msiexec", "/a", os.path.join(d, msi[0]), "/qn", "TARGETDIR=" + os.path.join(tmp, "x")],
+                           cwd=d, check=True, timeout=600, stdout=subprocess.DEVNULL)
+        else:
+            subprocess.run(["msiextract", "-C", os.path.join(tmp, "x"), msi[0]], cwd=d, check=True, timeout=600,
+                           stdout=subprocess.DEVNULL)
+    vs = vs_root(os.path.join(tmp, "x"))
     out = os.path.join(tmp, "out")
     os.makedirs(os.path.join(out, "vc11", "bin", "1033"))
     os.makedirs(os.path.join(out, "target"))
@@ -187,6 +204,15 @@ def wine():
     print("cl 17.00.61030 runs under wine")
 
 
+def native():
+    r = subprocess.run([os.path.join(WORK, "vc11", "bin", "cl.exe")], stdin=subprocess.DEVNULL, capture_output=True,
+                       timeout=180)
+    text = (r.stdout + r.stderr).decode("latin1")
+    if "17.00.61030" not in text:
+        sys.exit("cl.exe does not run:\n" + text[-800:])
+    print("cl 17.00.61030 runs (natively)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--iso", help="use this copy of VS2012.5.iso instead of downloading")
@@ -198,7 +224,7 @@ def main():
     if a.write_sums or check():
         if a.check:
             sys.exit("\n".join(check()[:20]))
-        if not shutil.which("msiextract"):
+        if os.name != "nt" and not shutil.which("msiextract"):
             sys.exit("msiextract is missing: install msitools (apt install msitools, brew install msitools)")
         with tempfile.TemporaryDirectory(dir=WORK) as t:
             unpack(Image(a.iso), t)
@@ -213,7 +239,9 @@ def main():
     if bad:
         sys.exit("the unpacked files are not the expected ones:\n  " + "\n  ".join(bad[:20]))
     print("toolchain and c2.dll OK: %d files match data/toolchain.sha256" % sum(1 for _ in open(SUMS)))
-    if not a.no_wine:
+    if os.name == "nt":
+        native()
+    elif not a.no_wine:
         wine()
 
 

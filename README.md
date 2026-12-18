@@ -18,7 +18,8 @@ and sizes from the symbol file Microsoft publishes for this DLL.
 
 ## Start
 
-You need Python 3.10 or newer, git, wine, and `msiextract` (the package is called `msitools`). macOS, Linux, or WSL.
+You need Python 3.10 or newer and git. On macOS and Linux (or WSL) also wine and `msiextract` (the package is called
+`msitools`); on Windows nothing else: the compiler runs natively and Windows' own installer unpacks it.
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
@@ -26,6 +27,14 @@ python3 tools/setup.py                 # about 100 MB from Microsoft, hash-check
 python3 tools/check.py src/tuple/list.cpp --quiet      # builds a few functions and compares them
 python3 tools/task.py                  # what to work on
 python3 tools/task.py 0x10160c40       # one function: where it belongs, what is known, its disassembly
+```
+
+On Windows (PowerShell or cmd), the same with `py` and the other activate script:
+
+```bat
+py -m venv .venv && .venv\Scripts\activate && pip install -r requirements.txt
+py tools\setup.py
+py tools\check.py src\tuple\list.cpp --quiet
 ```
 
 Write the function, put a marker above it, and compare:

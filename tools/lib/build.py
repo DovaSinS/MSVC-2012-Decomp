@@ -1,4 +1,4 @@
-"""Compile a source file with cl 17.00.61030 under wine and hand back its functions.
+"""Compile a source file with cl 17.00.61030 (under wine, or natively on Windows) and hand back its functions.
 
 Every file is compiled with BASE. `// build:` lines at the top of the file add to it:
 
@@ -27,6 +27,9 @@ class BuildError(Exception):
     pass
 
 
+NATIVE = os.name == "nt"      # on Windows the compiler runs as it is; elsewhere under wine
+
+
 def env():
     return dict(os.environ, WINEPREFIX=os.path.join(WORK, "wineprefix"), WINEDEBUG="-all",
                 WINEDLLOVERRIDES="mscoree,mshtml=")
@@ -36,7 +39,8 @@ def run(args, cwd=ROOT, timeout=TIMEOUT):
     # into a file, not a pipe: a helper process wine leaves behind keeps a pipe open for half a minute
     with tempfile.TemporaryFile() as log:
         try:
-            r = subprocess.run(["wine"] + args, cwd=cwd, env=env(), stdin=subprocess.DEVNULL, stdout=log,
+            r = subprocess.run(([] if NATIVE else ["wine"]) + args, cwd=cwd, env=None if NATIVE else env(),
+                               stdin=subprocess.DEVNULL, stdout=log,
                                stderr=subprocess.STDOUT, timeout=timeout)
         except subprocess.TimeoutExpired:
             raise BuildError("no answer from %s within %d seconds" % (os.path.basename(args[0]), timeout))
