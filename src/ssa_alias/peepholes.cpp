@@ -1,6 +1,15 @@
 // SSA peepholes: late pattern rewrites.
 #include "fleet/tuple_s011.h"
 
+// @ 0x10112630 forced 0,1,2,4,5,3
+void SsaMarkIndirPhi(Tuple *phi, Tuple *operand)
+{
+    if (operand->kind == 6 || (operand->kind == 7 && (operand->prev->flags & 8)))
+        phi->flags |= 8;
+    else
+        phi->flags &= ~8;
+}
+
 // @ 0x101e5610 exact
 Tuple *SsaDeriveInstrDef(Tuple *t)
 {

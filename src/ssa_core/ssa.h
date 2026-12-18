@@ -22,7 +22,7 @@ public:
     unsigned char field_26;         // 0x26
     unsigned char field_27;         // 0x27
     int field_28;                   // 0x28
-    int field_2c;                   // 0x2c
+    union { int field_2c; struct tagBLOCK *containingBlock; }; // 0x2c
     Tuple *src;                     // 0x30
     Tuple *field_34;                // 0x34
 };

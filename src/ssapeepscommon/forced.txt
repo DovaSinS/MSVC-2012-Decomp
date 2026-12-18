@@ -1,0 +1,5 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+ssapeepscommon/worklist.cpp  ?PpSsaWLAddToUnvisitedNoDup@@YIHPAUtagPPSSAWORKLIST@@PAVTuple@@@Z  1007d440  0,4,5,1,3,2
+ssapeepscommon/definitions.cpp  ?CleanSsaBaseSet@@YIII@Z  1013f760  0,2,3,1
+ssapeepscommon/worklist.cpp  ?MatchPattern1@PpSsaFoldMemOpEqNS@@YI_NPAVTuple@@0AAPAV2@@Z  10185960  0,1,3,4,2
+ssapeepscommon/worklist.cpp  ?MatchPattern3@PpSsaFoldMemOpEqNS@@YI_NPAVTuple@@0@Z  101859d0  0,1,3,4,2; reg t131 edx
