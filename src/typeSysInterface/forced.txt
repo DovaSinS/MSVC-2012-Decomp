@@ -1,0 +1,5 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+typeSysInterface/types.cpp  ?GetTypeWithId@TypeSystem@@YIPAUtagRICHTYPE@@I@Z  10053890  reg t138 eax
+typeSysInterface/types.cpp  ?TypeIsConflicting@TypeSystem@@YIHPAUtagRICHTYPE@@@Z  10133260  0,1,3,4,2
+typeSysInterface/types.cpp  ?IsScalarType@TypeSystem@@YIHPAUtagRICHTYPE@@@Z  10190700  0,4,5,1,3,2
+typeSysInterface/types.cpp  ?TypeHasVftable@TypeSystem@@YIEPAUtagRICHTYPE@@@Z  101ac3b0  0,2,3,1
