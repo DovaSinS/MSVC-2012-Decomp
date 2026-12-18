@@ -3,21 +3,35 @@
 
 extern void __fastcall MscRemoveSsrFromToBeAllocated(tagSYMBOL *sym);
 
-// @ 0x101d6c70 open layout: the original has a shared trailing ret reached by jmp; the build folds it into each path
+struct SsrItem {
+    SsrItem *next;                                    // 0x0
+    tagSYMBOL *owner;                                 // 0x4
+};
+
+#pragma pack(push, 1)
+struct SsrSegs {
+    char pad[0x47];
+    SsrItem *head;                                    // 0x47, unaligned
+};
+
+struct tagSYMBOL {
+    char pad[0xc];
+    SsrSegs *field_c;                                 // 0xc
+};
+#pragma pack(pop)
+
+// @ 0x101d6c70 exact
 void __fastcall MscSwapSsrToBeAllocatedSegs(tagSYMBOL *a, tagSYMBOL *b)
 {
-    tagSYMBOL *p = *(tagSYMBOL **)((char *)a + 0xc);
-    if (p == *(tagSYMBOL **)((char *)b + 0xc))
+    if (a->field_c == b->field_c)
         return;
-    if (!p)
-        return;
-    p = *(tagSYMBOL **)((char *)p + 0x47);
-    while (p) {
-        if (*(tagSYMBOL **)((char *)p + 4) == a) {
-            *(tagSYMBOL **)((char *)p + 4) = b;
-            MscRemoveSsrFromToBeAllocated(a);
-            return;
+    if (a->field_c) {
+        for (SsrItem *p = a->field_c->head; p; p = p->next) {
+            if (p->owner == a) {
+                p->owner = b;
+                break;
+            }
         }
-        p = *(tagSYMBOL **)p;
     }
+    MscRemoveSsrFromToBeAllocated(b);
 }

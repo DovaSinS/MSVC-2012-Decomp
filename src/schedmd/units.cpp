@@ -12,7 +12,7 @@ public:
     unsigned char field_f;
     int field_10;
     int field_14;
-    void *field_18;
+    Tuple *prev;
     void *field_1c;
     int field_20;
     int field_24;
@@ -34,30 +34,30 @@ int SchmdFuncUnitAvailable(int unit)
 int SchmdDagIssuePort(tagDAGNODE *node);
 
 // Find the tail of a block, looking through a bounded number of tuples.
-// @ 0x10253a70 open
-// regalloc: the original keeps `last` in esi, the step count in edx and the
-// kind byte in al; every source form here puts the step count in esi or eax.
+// @ 0x10253a70 exact
 Tuple *SchmdBlockTailForPreSched(Tuple *start, Tuple *second)
 {
-    Tuple *last = 0;
-    int steps = 0;
+    Tuple *tail = 0;
+    int count = 0;
     Tuple *t = start;
     while (t) {
-        switch (t->kind) {
+        unsigned char kind = t->kind;
+        switch (kind) {
         case 0x11:
-            if (t->opcode == 0x599)
-                return (Tuple *)t->field_18;
-            break;
+            return t;
         case 0x16:
-            return (Tuple *)t->field_18;
+            if (t->opcode == 0x599)
+                return t->prev;
+            break;
         case 0x1a:
             return t;
         }
-        if (steps >= 0x50)
-            return last;
-        last = t;
+        if (count >= 0x50) {
+            tail = t;
+            break;
+        }
         t = t->next;
-        steps++;
+        count++;
     }
-    return last;
+    return tail;
 }

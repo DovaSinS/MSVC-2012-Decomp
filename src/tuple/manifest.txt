@@ -24,10 +24,12 @@ tuple/copy.cpp  ?CopyList@Tuple@@SIPAV1@PAV1@@Z  101e73e0
 tuple/ops.cpp  ?FindAnAdjacentLabel@Tuple@@SIPAV1@PAV1@@Z  101e7490
 tuple/ops.cpp  ?FindPrevBB@Tuple@@SIPAV1@PAV1@E@Z  101e7500
 tuple/ops.cpp  ?FindPrevPragmaEBB@Tuple@@SIPAV1@PAV1@@Z  101e7520
+tuple/reguse.cpp  ?FindRegUseBB@Tuple@@SIPAV1@PAV1@PAUtagSYM@@PAPAV1@@Z  101e75d0
 tuple/ops.cpp  ?InsertSrc1@Tuple@@SIPAV1@PAV1@0@Z  101e7610
 tuple/ops.cpp  ?IsBeforeTup@Tuple@@SIHPAV1@0@Z  101e7620
 tuple/opcode.cpp  ?IsOpcodeBinary@Tuple@@SIEK@Z  101e7630
 tuple/opcode.cpp  ?IsOpcodeUnary@Tuple@@SIEK@Z  101e7670
+tuple/makers.cpp  ?MakePhysRegTmpVar@Tuple@@SIPAV1@KVTupleType@@@Z  101e76e0
 tuple/ops.cpp  ?MakeProbeWithInfo@Tuple@@SIPAV1@PAUtagPROBEINFO@@@Z  101e7730
 tuple/ops.cpp  ?SkipPas@Tuple@@SIEPAPAV1@@Z  101e79d0
 tuple/ops.cpp  ?get_hasNoIEEE@BottomUpInformation@@QAE_NXZ  101e79f0

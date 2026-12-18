@@ -10,13 +10,12 @@ class ShaderDescriptor {
 
 struct Desc { char bytes[0x40]; };
 
-// @ 0x10234110 open regalloc: the original uses esi/edi for the kind and result, this build uses esi/edx
-unsigned int __fastcall sub_10234110(unsigned int kind)
+// @ 0x10234110 exact
+unsigned int __fastcall ShaderDescriptor::GetDescriptorSize(unsigned int n)
 {
-    Desc *d = (Desc *)sub_102342d0();
-    unsigned int size = kind * 4 + 0x24;
-    if (*(int *)((char *)d + 0x20))
-        size += kind * 4;
+    unsigned int size = n * 4 + 0x24;
+    if (*(int *)(sub_102342d0() + 0x20))
+        size += n * 4;
     return size;
 }
 

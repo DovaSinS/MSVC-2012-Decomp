@@ -18,38 +18,37 @@ struct StoreRegion {
     NCOLUSE *uses;                                  // 0x18
 };
 
-// @ 0x10221590 open regalloc: the original keeps life in edx, the position in ebx and the previous region in ecx; the build keeps them in edx/ecx/edi
+// @ 0x10221590 exact
 void NColCombineStoreRegion(tagNCOLLIFETIME *life, tagNCOLREGION *region, unsigned position)
 {
-    StoreRegion *r = (StoreRegion *)life->regions;
+    StoreRegion *cur = (StoreRegion *)life->regions;
     StoreRegion *prev = 0;
-    while (r) {
-        if (!r->field_14 && r->uses->position == position && !r->uses->next)
+    while (cur) {
+        if (cur->field_14 == 0 && cur->uses->position == position && cur->uses->next == 0)
             break;
-        prev = r;
-        r = r->next;
+        prev = cur;
+        cur = cur->next;
     }
-    if (!r)
-        return;
-    if (prev)
-        prev->next = r->next;
-    else
-        life->regions = (tagNCOLREGION *)r->next;
-    NCOLUSE *uses = ((StoreRegion *)region)->uses;
-    NCOLUSE *up = 0;
-    for (;;) {
-        if (uses->position > position)
-            break;
-        up = uses;
-        uses = uses->next;
-        if (!uses)
-            break;
-    }
-    if (up) {
-        r->uses->next = up->next;
-        up->next = r->uses;
-    } else {
-        r->uses->next = ((StoreRegion *)region)->uses;
-        ((StoreRegion *)region)->uses = r->uses;
+    if (cur) {
+        if (!prev)
+            life->regions = (tagNCOLREGION *)cur->next;
+        else
+            prev->next = cur->next;
+        NCOLUSE *before = 0;
+        NCOLUSE *q = region->uses;
+        while (q) {
+            if (q->position > position)
+                break;
+            before = q;
+            q = q->next;
+        }
+        NCOLUSE *use = cur->uses;
+        if (before) {
+            use->next = before->next;
+            before->next = use;
+        } else {
+            use->next = region->uses;
+            region->uses = use;
+        }
     }
 }

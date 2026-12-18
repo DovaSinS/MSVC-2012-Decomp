@@ -16,17 +16,16 @@ void LiStartComment()
     tls_98a0 += LiPrint(g_10028574, chMdComment);
 }
 
-// @ 0x101cedd0 open schedule: the original keeps esi (TLS base) live from entry and pushes the format at each branch end
-int LiNextComment(int x)
+// @ 0x101cedd0 exact
+int LiNextComment(int flag)
 {
-    if (x) {
+    if (flag) {
         LiSetColumn(0x38);
         LiStartComment();
-        LiPrint(g_100176cc);
+        tls_98a0 += LiPrint(g_100176cc);
     } else {
-        LiPrint(g_10028578);
+        tls_98a0 += LiPrint(g_10028578);
     }
-    tls_98a0 += LiPrint(0);
     return 0;
 }
 

@@ -9,5 +9,4 @@
 101b6020  open  regalloc: the original keeps caller in esi and callee in edi and saves ecx across the pool allocation
 101b6060  open  regalloc: the original preserves ecx across the loop, adding a push/pop pair
 101b60f0  open  regalloc: the original keeps field_cf-1 in edi, the count in ebx, and computes -1-n+0+count; the build folds it
-101b6130  open  schedule: the original tests the call-site head before pushing esi and keeps the loop test at the bottom
 101b6150  open  regalloc: the original reloads the callee for CgRemoveCallerEdge and keeps ecx for CgRemoveCallSites

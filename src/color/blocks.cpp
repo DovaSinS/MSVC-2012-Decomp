@@ -12,18 +12,19 @@ struct SymLife {
 };
 
 // Insert split points in all single-block lives of a symbol.
-// @ 0x101b8f30 open layout: loop condition checked at top via jmp, not bottom.
+// @ 0x101b8f30 exact
 void __fastcall ForceSingleBlockLives(tagSYM *sym)
 {
     SymLife *p = (SymLife *)sym->symList;
     for (;;) {
         if (SbvTestBit(p->bv, sym->globalRegno)) {
-            tagSYM *q = p->list;
-            Tuple *t = q->def;
-            if (t->kind == 0x1a)
-                ColMakeSplitPointOne(t, sym->globalRegno);
+            Tuple *t = (Tuple *)p->list;
+            // Skip a leading non-label tuple: the split point is the label tuple after the head.
+            if (t->next->kind == 0x1a)
+                t = t->next;
+            ColMakeSplitPointOne(t, sym->globalRegno);
+            p->flags |= 0x40000;
         }
-        p->flags |= 0x40000;
         if (p == (SymLife *)sym->symListEnd)
             break;
         p = p->next;

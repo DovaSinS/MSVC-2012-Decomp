@@ -1,4 +1,2 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10192d50  open  layout: same code, but the original puts the SchmdBlockNeedPreSchedule call in a cold block after the loop, tests the loop at the top, and keeps two epilogues (93 bytes against our 91)
-10225fb0  open  -
-102260f0  open  -

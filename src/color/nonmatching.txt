@@ -3,7 +3,6 @@
 101b6ad0  open  other: two bit-vector set differences feed a block walk with several symbol-type conditional branches and split-point creation; source shape not yet found
 101b6cd0  open  other: single-block splitting with recursive descent through instruction lists; source shape not yet found
 101b6f70  open  other: pseudoreg colorability walk not reconstructed.
-101b70b0  open  layout: separate early-return epilogue merged by compiler.
 101b7110  open  other: assigns physical registers to symbols by walking conflict bit-vectors with cost heuristics; source shape not yet found
 101b7460  open  layout: epilogue shared after noreturn assert; compiler puts it before.
 101b7520  open  regalloc: bv spilled instead of t; extra callee-saved push.
@@ -18,13 +17,11 @@
 101b8990  open  other: flags split appearances across a function's blocks with nested bit-vector walks; source shape not yet found
 101b8c80  open  other: two symbol walks and a scan of a thread-local table of 0x400 entries, with assert paths and conditional clearing of copy properties; source shape not yet found
 101b8e80  open  other: airlock removal walk not reconstructed.
-101b8f30  open  layout: loop condition checked at top via jmp, not bottom.
 101b9090  open  other: loop membership test and bit-vector checks with a conditional hoist into the preheader; source shape not yet found
 101b9240  open  other: computes initial split points across a function with a large nested loop structure; source shape not yet found
 101b9970  open  other: inserts additional splits by walking conflict sets across a function; source shape not yet found
 101b9d50  open  other: inserts a single additional split with symbol-specific logic; source shape not yet found
 101b9fd0  open  other: benefit-ordered insertion not reconstructed.
-101ba0a0  open  other: sorted insertion with two-phase comparison not reconstructed.
 101ba150  open  other: inserts split points through a large multi-stage pass over symbols and blocks; source shape not yet found
 101baab0  open  other: recomputes live ranges from def/use chains with conditional branches on symbol types; source shape not yet found
 101bad50  open  other: global register ordering walk not reconstructed.
@@ -37,4 +34,3 @@
 101bc640  open  other: subsumes pseudo-registers through a def list with type-specific branches; source shape not yet found
 101bc990  open  other: attempts to recalculate liveness for a symbol with a long conditional sequence; source shape not yet found
 101bcf60  open  other: source reconstructs both walks but the compiler emits fs:[0] instead of the original's fs:[0x2c] for the thread-local table, and register allocation differs in the defer path
-101bd110  open  regalloc: regno in edx vs esi; push esi placement.

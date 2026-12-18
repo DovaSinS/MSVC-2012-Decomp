@@ -5,8 +5,11 @@ misc/properties.cpp  ?set_ipIsNoReturn@BottomUpInformation@@QAEX_N@Z  101afc90
 misc/strings.cpp  ??$GetStringByteCount@G@@YIIPBEI@Z  101d4bb0
 misc/strings.cpp  ??$wcsncpy_s@$0EAA@@@YAHAAY0EAA@GPBGI@Z  101d5300
 misc/symbols.cpp  ?MscCompareSymPriority@@YIHPAUtagSYMLIST@@0@Z  101d5ef0
+misc/opcodes.cpp  ?MscCorManagedMemAccessIntrin@@YIHG@Z  101d5f30
 misc/symbols.cpp  ?MscIsAsmOnly@@YIHPAUtagFUNC@@@Z  101d5fb0
 misc/opcodes.cpp  ?MscOpcodeFaultsIfNot32ByteAligned@@YIHK@Z  101d6170
+misc/rest.cpp  ?MscRemoveSsrFromToBeAllocated@@YIXPAUtagSYMBOL@@@Z  101d6340
+misc/ssr.cpp  ?MscSwapSsrToBeAllocatedSegs@@YIXPAUtagSYMBOL@@0@Z  101d6c70
 misc/ssrtree.cpp  ?SsrTreeFindTreeInTree@@YIHPAUtagSSRTREE@@0@Z  101d6cd0
 misc/hashtab.cpp  ?get_hashtab@@YIKPAUhashtab@@KPAH@Z  101d6f90
 misc/hashtab.cpp  ?init_hashtab@@YIPAUhashtab@@HHP6IKK@Z@Z  101d6fe0

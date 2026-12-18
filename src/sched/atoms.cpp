@@ -158,29 +158,20 @@ int SchAtomHasImplicitSPUpdate(Tuple *atom)
 int SchmdDagIssuePort(tagDAGNODE *node);
 
 // Whether the two atoms can issue in the same cycle.
-// @ 0x10225fb0 open
-// other: the compiler merges return blocks that the original keeps separate.
+// @ 0x10225fb0 exact
 int SchAtomCanBePaired(tagDAGNODE *a, tagDAGNODE *b)
 {
-    int pb = SchmdDagIssuePort(b);
-    int pa = SchmdDagIssuePort(a);
-    // Pairs are allowed when the second atom uses port 0x40, or when both use port 0x30.
-    switch (pa) {
+    int portB = SchmdDagIssuePort(b);
+    int portA = SchmdDagIssuePort(a);
+    switch (portA) {
     case 0x10:
-        if (pb == 0x40) return 1;
-        if (pb == 0x10) return 0;
-        return 0;
+        return portB == 0x40 || portB == 0x20;
     case 0x20:
-        if (pb == 0x40) return 1;
-        if (pb == 0x10) return 0;
-        return 0;
+        return portB == 0x40 || portB == 0x10;
     case 0x30:
-        if (pb == 0x40) return 1;
-        if (pb == 0x20) return 1;
-        return 1;
-    default:
         return 0;
     }
+    return portB == 0x40 || portB == 0x10 || portB == 0x20;
 }
 
 // The functional unit this atom issues on, or -1 when none is free this cycle: its own unit has to be free, then the
@@ -218,50 +209,26 @@ short __fastcall SchAtomGetFuncUnit(tagDAGNODE *node, tagDAGNODE **pair, int che
     return unit;
 }
 
-// The atom fields read when deciding a load-to-use stall.
-struct LoadAtom {
-    int field_0;
-    int field_4;
-    int opcode;
-    int field_c;
-    unsigned short field_10;
-    unsigned short field_12;
-    int field_14;
-    int field_18;
-    int field_1c;
-    int field_20;
-    LoadAtom *field_24;
-    int field_28;
-    int field_2c;
-    LoadAtom *field_30;
-};
-
 int SchmdAgiStall(tagDAGEDGE *edge, tagSYM *sym);
 
 // Load-to-use delay: -1 when the load feeds a consumer in the next cycle.
-// @ 0x102260f0 open
-// other: the build negates the call result into -1/0 instead of testing it and
-// using `or eax, -1`, and the first failure branch has an inverted polarity.
+// @ 0x102260f0 exact
 int SchAtomLoadToUseStall(tagDAGEDGE *edge, tagSYM *sym)
 {
-    LoadAtom *a = (LoadAtom *)edge->node->atom;
-    if (a->opcode != 0x13b)
+    Tuple *t = edge->node->atom;
+    unsigned short low = (unsigned short)t->field_10;
+    if (t->opcode != 0x13b || (low & 0xfff) != 4)
         return 0;
-    if ((a->field_10 & 0xfff) != 4)
-        return 0;
-    LoadAtom *mid = a->field_30;
-    LoadAtom *b = (LoadAtom *)edge->field_c->atom;
-    if (b && (unsigned char)b->field_c == 2) {
-        LoadAtom *c = b->field_24;
-        if (c->field_c == (int)sym->field_c)
+    Tuple *src = t->field_30;
+    Tuple *u = edge->field_c->atom;
+    if (u && u->kind == 2) {
+        if (((tagSYM *)u->field_24)->field_c == sym->field_c)
             return 0;
     }
-    char k = (char)mid->field_c;
-    if (((1 << k) & 0x60) != 0)
-        return 0;
-    if (k != 2)
-        return 0;
-    if (!SchmdAgiStall(edge, sym))
-        return -1;
+    unsigned char kind = src->kind;
+    if (((1 << kind) & 0x60) || kind == 2) {
+        if (SchmdAgiStall(edge, sym) == 0)
+            return -1;
+    }
     return 0;
 }

@@ -11,17 +11,24 @@ p2dpc/ctor.cpp  ??0TupleToHLSLCodeSegLocMap@@QAE@PAVTuple@@@Z  1022a0f0
 p2dpc/strings.cpp  ??RCompareUTFStrings@@QAE_NPBE0@Z  1022a9e0  ltcg
 p2dpc/com.cpp  ?AddRef@IntrinsicsIncludeHandler@@UAGKXZ  1022acb0  /O2
 p2dpc/descriptor.cpp  ?CreateDescriptor@ShaderDescriptor@@SIPAU1@XZ  1022c930
+p2dpc/points_to_s015.cpp  ?FindSymToAddrOf@PointsToAnalysis@@CI?ATAddrOf@1@PBT21@PAUtagSYM@@@Z  1022d2a0  /O2
 p2dpc/format.cpp  ?Format@TextBuffer@DPCCodeEmitter@@QAAXPBDZZ  1022d2c0  /GS
 p2dpc/basetype.cpp  ?GenBaseType@DPCCodeEmitter@@IAEXW4BASE_TYPE_ID_TYPE@@@Z  1022d420
 p2dpc/defaulttype.cpp  ?GenDefaultPrimType@DPCCodeEmitter@@IAEXXZ  1022f710
 p2dpc/emit.cpp  ?GenGroupVarStorageClass@HLSLEmitter@@EAEXXZ  102303d0
 p2dpc/emit.cpp  ?GenMemResourceStoreComplete@DPCCodeEmitter@@IAEXXZ  102314f0
+p2dpc/descriptor.cpp  ?GetDescriptorSize@ShaderDescriptor@@CIII@Z  10234110
 p2dpc/fileinfo_s016.cpp  ?GetFileData@EncodedFileInfo@folder_encoder_details@@QAEPBXPAH@Z  10234130
 p2dpc/fileinfo.cpp  ?GetFileName@EncodedFileInfo@folder_encoder_details@@QAEPBDXZ  10234160
+p2dpc/misc_s015.cpp  ?GetLastInstrTup@DPCCodeEmitter@@KIPAVTuple@@PAUtagBLOCK@@@Z  10234180
+p2dpc/size.cpp  ?GetSymHLSLSize@DPCCodeEmitter@@KIIPAUtagSYM@@@Z  10234340  ltcg
 p2dpc/size.cpp  ?GetTupHLSLSize@DPCCodeEmitter@@KIIPAVTuple@@@Z  10234360  ltcg
 p2dpc/loops.cpp  ?InLoopNest@DPCCodeEmitter@@KIHPAUtagLOOP@@PAUtagBLOCK@@@Z  102343e0
+p2dpc/intrinsics.cpp  ?Init@IntrinsicsIncludeHandler@@QAE_NXZ  10234400
 p2dpc/invmb.cpp  ?InvaidateMBSym@PointsToAnalysis@@AAEXPAUtagSYM@@PATAddrOf@1@@Z  10234740
 p2dpc/invalidate.cpp  ?InvalidateAddrOf@PointsToAnalysis@@AAEXPATAddrOf@1@@Z  102347a0
+p2dpc/debug.cpp  ?IsDPDebugInfoGenerationEnabled@@YIHXZ  10234830
+p2dpc/misc_s015.cpp  ?IsTuplePtr@DPCCodeEmitter@@KIHPAVTuple@@@Z  10234b10
 p2dpc/emit.cpp  ?LoopFastOptCheckNests@DPCCodeEmitter@@QAEXPAUtagLOOP@@@Z  10234c60
 p2dpc/marksym.cpp  ?MarkSymToDeclCallback@DPCCodeEmitter@@KIXPAUtagSYMWALKDATA@@@Z  102352f0
 p2dpc/populate.cpp  ?PopulateSym@PointsToAnalysis@@CIXPAUtagSYM@@@Z  102353f0

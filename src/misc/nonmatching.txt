@@ -10,7 +10,6 @@
 101d56a0  open  other: the operand-shape tests and the helper call do not reproduce the exact branches
 101d5750  open  other: the 64-bit constant-range checks do not reproduce the exact code
 101d5980  open  other: the compare lowering sequence does not reproduce the exact code
-101d5f30  open  layout: the jle for 0xba4 goes to the continuation of the test instead of the shared return-0 block
 101d5f70  open  frame: the original reserves a stack slot with push/pop ecx and keeps the symbol pointer in eax; the build reuses ecx
 101d5ff0  open  layout: the original has the xor/eax return-1 block before the range tests; the build places it after
 101d6060  open  other: the read lock and the symbol-list walk differ in register allocation
@@ -18,12 +17,10 @@
 101d62e0  open  other: the original reserves a stack slot with push/pop ecx and passes an uninitialised dead argument; the build passes a clean literal
 101d6300  open  other: the original reserves a stack slot with push/pop ecx and passes an uninitialised dead argument
 101d6320  open  other: the original reserves a stack slot with push/pop ecx and passes an uninitialised dead argument
-101d6340  open  other: the segment flags and list walk do not reproduce the exact branch order
 101d63a0  open  layout: the build puts the tagged-segment path first and folds the dec chain into direct compares
 101d6440  open  other: the string-cat lowering sequence does not reproduce the exact code
 101d6780  open  other: the string-length lowering sequence does not reproduce the exact code
 101d69f0  open  other: the string-set lowering sequence does not reproduce the exact code
-101d6c70  open  layout: the original has a shared trailing ret reached by jmp; the build folds it into each path
 101d6ca0  open  other: the compiler reloads edx from a saved register before each helper call; the original relies on edx surviving across the calls
 102557b8  open  other: a compiler-generated SEH epilogue with a stack-cookie check, not expressible in C++
 10255c69  open  other: the CRT's hand-written __ftol2_pentium4 routine, not expressible in C++

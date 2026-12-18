@@ -22,12 +22,10 @@ unsigned int __fastcall DPCCodeEmitter::GetSymHLSLArraySize(tagSYM *sym)
     return (sym->field_24 + 3) / 4;
 }
 
-// @ 0x10234340 open other: the compiler tail-calls GetSymHLSLArraySize instead of the original's call/jmp
+// @ 0x10234340 exact
 unsigned int __fastcall DPCCodeEmitter::GetSymHLSLSize(tagSYM *sym)
 {
-    if (UseArray(sym))
-        return GetSymHLSLArraySize(sym);
-    return 4;
+    return (UseArray(sym) ? GetSymHLSLArraySize(sym) : 1) * 4;
 }
 
 // @ 0x10234360 exact

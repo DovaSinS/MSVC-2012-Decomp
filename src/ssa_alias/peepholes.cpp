@@ -117,18 +117,19 @@ void SsaOptRenamePhiArg(Tuple *t, int n)
     ++def->field_10;
 }
 
-// @ 0x101e5a30 open schedule: the original hoists the field_28 load before the flag test into edx, the build loads it after
-Tuple *SsaObtainTosAndOperandsForPhi(Tuple *t, tagOPTRENAME **out)
+// @ 0x101e5a30 exact
+Tuple *SsaObtainTosAndOperandsForPhi(Tuple *phi, tagOPTRENAME **out)
 {
-    Tuple *src = t->src;
-    tagOPTRENAME *result;
+    Tuple *src = phi->src;
     if (src->kind == 7) {
-        void **table = t->flags & 8 ? (void **)tls_11460 : (void **)tls_11468;
-        result = (tagOPTRENAME *)table[src->field_28];
+        int idx = src->field_28;
+        if (phi->flags & 8)
+            *out = (tagOPTRENAME *)tls_11460[idx];
+        else
+            *out = (tagOPTRENAME *)tls_11468[idx];
     } else {
-        result = SsaOptTos(SsaOptHshLeaf(src), src);
+        *out = SsaOptTos(SsaOptHshLeaf(src), src);
     }
-    *out = result;
     return src;
 }
 
@@ -180,28 +181,37 @@ void SsaGoptRenameOperation(Tuple *t, tagBLOCK *block)
     SsaThreadKillActions(t, renamed, 2);
 }
 
-extern "C" void *__fastcall getmem(int fixed, unsigned size);
+char *__fastcall getmem(unsigned pool, unsigned size);
 extern "C" void *__cdecl memcpy(void *dst, const void *src, unsigned n);
 
-// @ 0x101e5830 open other: the original keeps the two allocation branches separate, the build tail-merges them
+// The thread block slots used below, reached from the block start (`tls_0`).
+struct SsaTls {
+    char pad_11460[0x11460];
+    void **table1;                                    // 0x11460
+    char pad_11464[4];
+    char **table2;                                    // 0x11468
+    char pad_11498[0x11498 - 0x1146c];
+    int limit;                                        // 0x11498
+};
+extern __declspec(thread) SsaTls tls_0;
+
+// @ 0x101e5830 exact
 void SsaIncreaseCurrentVarLimit()
 {
-    void **table1 = tls_11460;
-    char **table2 = tls_11468;
-    unsigned oldCount = (unsigned)tls_11498;
-    unsigned count = oldCount * 2;
-    unsigned bytes = count * 4;
-    if (table1) {
-        void **p = (void **)getmem(0x18, bytes);
-        tls_11460 = p;
-        memcpy(p, table1, (unsigned)tls_11498 * 4);
+    int newLimit = tls_0.limit * 2;
+    if (tls_0.table1) {
+        void **old = tls_0.table1;
+        void **arr = (void **)getmem(0x18, newLimit * 4);
+        tls_0.table1 = arr;
+        memcpy(arr, old, tls_0.limit * 4);
     }
-    if (table2) {
-        char **p = (char **)getmem(0x18, bytes);
-        tls_11468 = p;
-        memcpy(p, table2, oldCount * 4);
+    if (tls_0.table2) {
+        char **old = tls_0.table2;
+        char **arr = (char **)getmem(0x18, newLimit * 4);
+        tls_0.table2 = arr;
+        memcpy(arr, old, tls_0.limit * 4);
     }
-    tls_11498 = (int)count;
+    tls_0.limit = newLimit;
 }
 
 struct tagSYM {
@@ -255,26 +265,28 @@ struct HshEntry {
     void *field_8;
 };
 
-// @ 0x101e5ce0 open schedule: the original loads sym->field_c into a stack local before dividing, the build divides a register copy; register assignment of the hash bucket also differs
+// @ 0x101e5ce0 exact
 int SsaOptHshRegOrUnaliasedSym(tagSYM *sym)
 {
-    void *p = sym->field_c;
-    unsigned bucket = ((tagSYM *)p)->field_20 % 0xd3;
-    HshEntry *e = (HshEntry *)tls_11490[bucket];
-    while (e) {
-        void *cand = e->field_8;
-        void *key = tls_114b8 ? p : (void *)sym;
-        int match = ((tagSYM *)key)->field_20 == ((tagSYM *)cand)->field_20 &&
-                    ((tagSYM *)key)->kind == ((tagSYM *)cand)->kind;
-        if (match)
-            return e->field_4;
-        e = e->field_0;
+    void **pfield = &sym->field_c;
+    tagSYM *field_c = (tagSYM *)*pfield;
+    unsigned bucket = field_c->field_20 % 0xd3;
+    HshEntry *p = (HshEntry *)tls_11490[bucket];
+    while (p) {
+        tagSYM *k = (tagSYM *)p->field_8;
+        if (tls_114b8) {
+            if (field_c->field_20 == k->field_20 && ((tagSYM *)*pfield)->kind == k->kind)
+                return p->field_4;
+        } else {
+            if (sym->field_20 == k->field_20 && sym->kind == k->kind)
+                return p->field_4;
+        }
+        p = p->field_0;
     }
     HshEntry *n = (HshEntry *)getmem(0x17, 0xc);
-    ++tls_114a0;
+    tls_114a0++;
     n->field_4 = tls_114a0;
-    if (tls_114b8)
-        n->field_8 = p;
+    n->field_8 = tls_114b8 ? *pfield : (void *)sym;
     n->field_0 = (HshEntry *)tls_11490[bucket];
     tls_11490[bucket] = n;
     return tls_114a0;
@@ -298,23 +310,49 @@ void SsaOptKillWithRegSet(Tuple *t1, Tuple *t2, tagBLOCK *block)
     }
 }
 
-// @ 0x101e5db0 open schedule: the original loads kind after the first opcode compare, the build loads it first; the final test also uses a branch where the build uses sete
+// @ 0x101e5db0 exact
 int SsaOptIgnoreOperation(Tuple *t)
 {
-    unsigned op = (unsigned)t->opcode;
-    unsigned char kind = t->kind;
-    if (op == 0x50d || (kind == 0x15 && op == 0x555) ||
-        op == 0x510 || op == 0x553 || op == 0x54e || op == 0x528 ||
-        op == 0x51e || op == 0x512 || op == 0x546 || op == 0x547 ||
-        op == 0x545)
+    if (t->opcode == 0x50d)
         return 1;
-    if (kind == 0x14)
+    if (t->kind == 0x15 && t->opcode == 0x555)
         return 1;
-    return 0;
+    return t->opcode == 0x510 || t->opcode == 0x553 || t->opcode == 0x54e ||
+           t->opcode == 0x528 || t->opcode == 0x51e || t->opcode == 0x512 ||
+           t->opcode == 0x546 || t->opcode == 0x547 || t->opcode == 0x545 ||
+           t->kind == 0x14;
 }
 
-// @ 0x101e5a80 open other: hash-table insertion with SsaDetermineIndirBucket/SsaCmpTupleTrees not yet reconstructed
-int SsaOptHshEa(Tuple *t) { return 0; }
+int SsaDetermineIndirBucket(Tuple *t);
+int SsaCmpTupleTrees(Tuple *a, Tuple *b);
+
+struct SsaHashNode {
+    SsaHashNode *next;                                // 0x0
+    int hash;                                         // 0x4
+    Tuple *tuple;                                     // 0x8
+};
+
+extern __declspec(thread) SsaHashNode **tls_11494;
+extern __declspec(thread) int tls_114a4;
+
+// @ 0x101e5a80 exact
+int SsaOptHshEa(Tuple *t)
+{
+    int bucket = SsaDetermineIndirBucket(t);
+    SsaHashNode *p = tls_11494[bucket];
+    while (p) {
+        if (p->tuple->kind == 5 && SsaCmpTupleTrees(t, p->tuple) != 0)
+            return p->hash;
+        p = p->next;
+    }
+    SsaHashNode *n = (SsaHashNode *)getmem(0x17, 0xc);
+    tls_114a4++;
+    n->hash = tls_114a4;
+    n->tuple = t;
+    n->next = tls_11494[bucket];
+    tls_11494[bucket] = n;
+    return tls_114a4;
+}
 
 // @ 0x101e5b10 open other: large instruction hash function with many opcode cases not yet reconstructed
 int SsaOptHshInstr(Tuple *t) { return 0; }

@@ -25,7 +25,6 @@
 101f3a30  open  frame: the original aligns the stack and homes ECX
 101f3b10  open  frame: the original has an EBP frame with two ECX home slots; plain source has no frame
 101f3b50  open  layout: the original uses a jump table and a cold area; plain source uses branches
-101f3bd0  open  regalloc: the original keeps the loop pointer in EDX and lives without ESI until the loop body
 101f3c10  open  frame: the original aligns the stack and stores arguments in EBP locals
 101f3cd0  open  frame: the original has an extra ECX home slot and keeps temporaries in EBP locals
 101f3d80  open  regalloc: the original returns STATETYPE and uses many EBP locals

@@ -11,3 +11,4 @@ bitvect/operations.cpp  ?SbvCreate@@YIPAUtagBV@@W4tagMEMPOOL@@@Z  10126700
 bitvect/operations.cpp  ?FbvIsEmpty@@YIEPAUtagBV@@@Z  10137970
 bitvect/operations.cpp  ?FbvClrBit@@YIXPAUtagBV@@K@Z  10137f20
 bitvect/operations.cpp  ?SbvChunkCount@@YIKPAUtagBV@@@Z  101b0850
+bitvect/bv.cpp  ?FbvAnyCommon@@YIEPAUtagBV@@0@Z  101b5ea0

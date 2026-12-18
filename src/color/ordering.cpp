@@ -23,36 +23,37 @@ void __fastcall FlagAsNotReallyLastUseEasy(tagSYM *sym, Tuple *t)
     }
 }
 
-// Insert a symbol into a list ordered by (start, benefit).
-// @ 0x101ba0a0 open other: sorted insertion with two-phase comparison not reconstructed.
+// Insert a symbol into a list ordered by (start, order).
+// @ 0x101ba0a0 exact
 tagSYM *__fastcall InsertInList(tagSYM *sym, tagSYM *list)
 {
     sym->flags &= ~1;
     sym->nextList = 0;
-    tagSYM *p = list;
-    if (!p)
-        p = sym;
-    else {
-        int start = sym->start;
-        tagSYM *q = p;
-        while (q) {
-            if (start < q->start ||
-                (start == q->start && sym->benefit < q->benefit)) {
-                sym->prevList = q->prevList;
-                sym->nextList = q;
-                if (q->prevList)
-                    q->prevList->nextList = sym;
-                q->prevList = sym;
-                if (!sym->prevList)
-                    p = sym;
+    if (!list) {
+        list = sym;
+    } else if (sym->start > list->start ||
+               (sym->start == list->start && sym->order >= list->order)) {
+        sym->nextList = list;
+        list->prevList = sym;
+        list = sym;
+    } else {
+        tagSYM *cur = list;
+        while (sym->start < cur->start ||
+               (sym->start == cur->start && sym->order < cur->order)) {
+            if (!cur->nextList)
                 break;
-            }
-            q = q->nextList;
+            cur = cur->nextList;
         }
-        if (!q) {
-            sym->prevList = 0;
-            q->nextList = sym;
+        if (cur->start > sym->start ||
+            (cur->start == sym->start && cur->order > sym->order)) {
+            cur->nextList = sym;
+            sym->prevList = cur;
+        } else {
+            sym->nextList = cur;
+            sym->prevList = cur->prevList;
+            cur->prevList->nextList = sym;
+            cur->prevList = sym;
         }
     }
-    return p;
+    return list;
 }

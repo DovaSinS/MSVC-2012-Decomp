@@ -1,4 +1,3 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100e46d0  open  other: with two plain search loops it comes to 232 bytes; jumping from both searches into one shared match block (a jump statement the rules bar) gave the same instructions as the original (layout only): the original loads the producer atom before the thread-local read, ends the opcode chain with a shared jne into the match block, and moves the flags-register check after the match code
 100e7070  open  regalloc: same logic; the original keeps the list cursor in esi, b in ebx and out in edi, re-reads the thread block per use and hoists the flags register before the second loop; ours picks ecx/esi/ebx differently
-10253a70  open  -

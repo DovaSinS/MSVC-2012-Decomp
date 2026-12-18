@@ -1,12 +1,57 @@
 // Tuple constructors.
-#include "fleet/tuple_s045.h"
+struct tagSYM;
+struct tagBV;
+struct tagBLOCK;
+
+enum tagMEMPOOL { MP_HEAP = 0 };
+
+class TupleType {
+public:
+    unsigned bits;                                  // bits 12..16: the base type
+    TupleType() : bits(0) {}
+    TupleType(const TupleType &other) : bits(other.bits) {}
+};
+
+class Tuple {
+public:
+    void *vtable;
+    Tuple *next;
+    int opcode;
+    unsigned char kind;
+    unsigned char flags;
+    unsigned char field_e;
+    unsigned char condition;
+    TupleType type;
+    int field_14;
+    Tuple *prev;
+    tagBLOCK *block;
+    unsigned short line;
+    unsigned short field_22;
+    int field_24;
+    int field_28;
+    int field_2c;
+    Tuple *src;
+    Tuple *dst;
+
+private:
+    static void *__fastcall operator new(unsigned n, tagMEMPOOL pool);
+
+public:
+    static Tuple *MakeTextConst(char *text);
+    static Tuple *MakePhysRegTmpVar(unsigned long reg, TupleType type);
+    static Tuple *MakeSplit(tagBV *bv);
+    static Tuple *MakeReg(unsigned long reg, TupleType type, tagSYM *a, tagSYM *b);
+};
+
+tagSYM *__fastcall SymMakeTmpVar(TupleType type);
+unsigned long __fastcall MapOpcode(unsigned long op);
 
 __declspec(noinline) void * __fastcall Tuple::operator new(unsigned n, tagMEMPOOL pool) { (void)n; (void)pool; return 0; }
 
 extern char g_1002bab4;               // the address of the TextConstTuple vtable
 extern char g_1002ba68;               // the address of the SplitPointTuple vtable
 extern int g_103f3878;
-extern __declspec(thread) int tls_113ec;
+extern __declspec(thread) char tls_8[];
 extern __declspec(thread) unsigned short tls_dcbc;
 
 // @ 0x101e77b0 open regalloc: the original saves ecx with push/pop ecx around the body and loads g_103f3878 into ecx before storing field_24; this compiler keeps text in edi and loads the global into ecx after the store. No /O or ltcg setting changed it. Otherwise the source matches (64 of 66 bytes).
@@ -27,12 +72,13 @@ Tuple * __fastcall Tuple::MakeTextConst(char *text)
     return t;
 }
 
-// @ 0x101e76e0 open regalloc: the original computes the TLS base and reg*100 before the first call, reaching the table with `add eax,8; add esi,[eax+0x113ec]`. This compiler defers the TLS load until after the call and uses edi for reg. No /O or ltcg setting changed it.
+// @ 0x101e76e0 exact
 Tuple * __fastcall Tuple::MakePhysRegTmpVar(unsigned long reg, TupleType type)
 {
-    tagSYM *sym1 = SymMakeTmpVar(type);
-    tagSYM *sym2 = (tagSYM *)((char *)tls_113ec + reg * 100);
-    return MakeReg(0x4fb, type, sym1, sym2);
+    char *base = tls_8;
+    char *element = *(char **)(base + 0x113ec) + reg * 100;
+    tagSYM *tmp = SymMakeTmpVar(type);
+    return MakeReg(0x4fb, type, tmp, (tagSYM *)element);
 }
 
 // @ 0x101e7750 open schedule: the original emits `mov eax,esi` (the return value) before loading the TLS line, this compiler emits it after the `mov [esi+0x20],cx` store. Both are 82 bytes; no /O or ltcg setting changed the order.

@@ -8,10 +8,11 @@ cg/recursion.cpp  ?CgIdentifyRecursionInScc@@YIXPAUtagCGNSCC@@@Z  1013acb0  /Ob1
 cg/recursion.cpp  ?CgNodeStackInit@@YIXPAUtagCGNLIST@@K@Z  1013ace0  /Ob1
 cg/order.cpp  ?CgAddToOrderList@@YIXPAUtagSYMBOL@@@Z  10197330
 cg/edges.cpp  ??DEdgeIterator@CallGraph@@QBEPAUtagCALLGRAPHEDGE@@XZ  101b5ee0
-cg/edges2.cpp  ?CgAllocCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6040
+cg/edges2.cpp  ?CgAllocCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6040  ltcg
 cg/edges.cpp  ?CgFindCalleeEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b6090
 cg/edges.cpp  ?CgFindCallerEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b60b0
 cg/edges.cpp  ?CgFindNode@@YIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  101b60d0
+cg/edges2.cpp  ?CgRemoveCallSites@@YIXPAUtagCALLGRAPHEDGE@@@Z  101b6130  ltcg
 cg/build.cpp  ?CgRemoveCallerEdge@@YIXPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6190
-cg/edges2.cpp  ?CgRemoveOneCallSite@@YIXPAUtagCALLGRAPHCALLSITE@@@Z  101b61b0
-cg/edges2.cpp  ?CgRemoveOneCallee@@YIXPAUtagCALLGRAPHEDGE@@@Z  101b61c0
+cg/edges2.cpp  ?CgRemoveOneCallSite@@YIXPAUtagCALLGRAPHCALLSITE@@@Z  101b61b0  ltcg
+cg/edges2.cpp  ?CgRemoveOneCallee@@YIXPAUtagCALLGRAPHEDGE@@@Z  101b61c0  ltcg
