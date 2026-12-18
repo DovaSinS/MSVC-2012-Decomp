@@ -1,0 +1,28 @@
+// build: ltcg /Ob1
+#include "tuple.h"
+
+struct tagBLOCK {
+    char field_0[0x1c];
+    Tuple *first;
+    Tuple *end;
+};
+
+// Keep the callee visible so LTCG can drop the unused second argument.
+__declspec(noinline) void Tuple::Remove(Tuple *t, int)
+{
+    t->prev->next = t->next;
+    t->next->prev = t->prev;
+    Free(t);
+}
+
+// @ 0x10044ac0 open frame: LTCG drops the second argument but saves esi only after the empty-block check
+void PtInlDeleteBlockStartEnd(tagBLOCK *block)
+{
+    Tuple *end = block->end;
+    for (Tuple *t = block->first->next; t != end; ) {
+        Tuple *next = t->next;
+        if (t->opcode == 0x599 || t->opcode == 0x598)
+            Tuple::Remove(t, 0);
+        t = next;
+    }
+}
