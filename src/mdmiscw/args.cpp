@@ -1,5 +1,5 @@
 // Managed (MSIL) argument and signature handling in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 
 // @ 0x101f7f30 exact
 int WvmParamIsDirectSubstCandidate(tagSYMBOL *sym, int n)

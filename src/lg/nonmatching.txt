@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101cd910  open  regalloc: the original keeps c in ecx, uses edx for the loop pointer and falls through a shared epilogue; the build keeps c in edi and returns 1 directly. Off by one byte in the loop tail.

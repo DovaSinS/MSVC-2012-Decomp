@@ -1,5 +1,5 @@
 // Local variable overlays in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 
 struct RegSym {
     RegSym *next;                                    // +0

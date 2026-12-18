@@ -7,8 +7,6 @@ struct tagBLOCK;
 struct tagFUNC;
 struct tagPROBEINFO;
 
-enum TyBaseType { TBT_UNKNOWN = 0 };
-
 // Tuple::kind
 enum {
     KIND_REG = 1,          // a register operand
@@ -59,17 +57,6 @@ public:
     int field_4c;
     int field_50;
     int field_54;
-    int field_38;
-    unsigned char scopeEntryKill : 1;           // 0x3c, bit 0
-    unsigned char securitySideEffect : 1;       // 0x3c, bit 1
-    unsigned char field_3c_rest : 6;
-    unsigned char field_3d;
-    unsigned char field_3e;
-    unsigned char field_3f;
-
-    unsigned char get_scopeEntryKill();
-    unsigned char get_securitySideEffect();
-    TyBaseType get_tupleTypeBaseType();
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);

@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 bgi/functions.cpp  ?FirstInstruction@@YIPAVTuple@@PAUtagFUNC@@@Z  101c6c30  0,2,1,3
+bgi/strings.cpp  ?HasVaAListName@@YIHPAUtagSYM@@@Z  101c6fd0  0,2,3,4,5,6,1

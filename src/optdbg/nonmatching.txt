@@ -8,7 +8,7 @@
 101dae80  open  -
 101daf00  open  -
 101db010  open  -
-101db0f0  open  regalloc: cb is kept in ebx in the original, in edi in this build; the loop is rotated as a result
+101db0f0  layout  -
 101db140  open  -
 101db1f0  open  inline: vector::clear is inlined here, but the original calls it out of line
 101db230  open  -

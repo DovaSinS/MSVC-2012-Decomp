@@ -1,6 +1,9 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1023c7c0  open  other: the build tail-calls the constructor, the original reserves a stack slot and calls it
 1023da00  open  type: constructor with inlined STL allocator calls
 1023dc60  open  type: the two std::map allocator types match, but the D3D singleton conversion
+1023dd80  open  schedule: the original loads eax from [ecx] then compares with [edx], and ends with cmp/sbb/neg for b < o.b; cl 17 always loads [edx] first for the first compare (tried 10 source shapes and /O2).
+1023dda0  open  schedule: same branch-order difference as BytecodeRange::operator<.
 1023df40  open  other: pool-allocator range iteration
 1023e180  open  other: walks function tuples and internal helpers
 1023e3e0  open  other: tuple manipulation with internal helpers
@@ -14,8 +17,14 @@
 1023ed90  open  other: needs alias tables and internal helpers
 1023ef00  open  type: needs tagFUNC/tagSYM internals, WideCharToMultiByte inlining and alloca
 1023f090  open  other: 1512-byte symbol emitter with many helper calls
+1023f8b0  open  regalloc: needs /O2 for the right registers, but /O2 inserts a nop and uses mov esp,ebp; pop ebp where the original has leave.
+1023fb30  open  -
+1023fb80  open  -
 1023fbf0  open  type: PDB::OpenEx2W and DIA COM interfaces not available in source form
 1023fd20  open  other: PDB/DIA line-number reader
 1023ffb0  open  other: PDB/DIA symbol reader
 10240160  open  type: needs SYMBOL/SYM internals and helper calls
+102402f0  open  frame: Release calls [imp_??3@YAXPAX@Z], which cannot be declared dllimport without a C2375 redefinition.
 10240340  open  other: 64-bit seek with overflow checks
+102404f0  open  schedule: the build subtracts field_538 before loading field_534, the original loads field_534 first
+10240b10  open  regalloc: db_typedef register allocation differs; /O2 swaps the wrong registers back.

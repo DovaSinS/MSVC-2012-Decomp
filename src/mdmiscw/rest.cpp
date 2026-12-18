@@ -1,6 +1,6 @@
 // Remaining mdmiscw.obj lowering helpers, left open where the original's
 // register allocation or block layout does not come out of ordinary source.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 #include <string.h>
 
 struct tagBLOCK;

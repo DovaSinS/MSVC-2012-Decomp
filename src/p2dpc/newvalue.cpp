@@ -1,4 +1,4 @@
-#include "p2dpc.h"
+#include "fleet/p2dpc_s016.h"
 
 // getmem(unsigned pool, unsigned size) is declared in pool.h
 extern "C++" __declspec(noreturn) void __cdecl fatal(int code, ...); // ?fatal@@YAXHZZ

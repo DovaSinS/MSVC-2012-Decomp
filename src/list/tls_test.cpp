@@ -1,5 +1,5 @@
 // Functions using thread-local lister state.
-#include "list.h"
+#include "fleet/list_s050.h"
 
 // @ 0x101cec20 exact
 void LiMarkSymListed(tagSYMBOL *sym)

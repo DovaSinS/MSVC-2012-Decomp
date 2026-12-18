@@ -1,5 +1,5 @@
 // Metadata helpers in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 #include <string.h>
 
 extern char g_1003b368[14];

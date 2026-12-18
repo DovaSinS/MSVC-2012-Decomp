@@ -1,5 +1,5 @@
 // Symbol helpers in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 
 // @ 0x101f6260 open frame: the original aligns esp to 8 and tail-merges the failure path
 void WvmAllocUnrefLocal(tagSYMBOL *sym)

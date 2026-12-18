@@ -1,5 +1,5 @@
 // Whole-program inlining decisions.
-#include "tuple.h"
+#include "fleet/tuple_s084.h"
 
 struct tagFUNC;
 struct tagCALLGRAPHNODE;

@@ -1,5 +1,5 @@
 // The optimisation/object graph.
-#include "../include/oo.h"
+#include "oo.h"
 
 // Is `ancestor` reached from `node` by repeatedly following field_8?
 // @ 0x101f21c0 exact

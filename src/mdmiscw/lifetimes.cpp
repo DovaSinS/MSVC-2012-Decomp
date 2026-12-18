@@ -1,5 +1,5 @@
 // Lifetime tracking in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 
 // The compiler state consulted while renaming lifetimes.  The thread-local at
 // offset 0x11534 holds a pointer to the table whose block list starts at +0x10.
@@ -9,7 +9,7 @@ struct RenameStateTable {
 };
 extern __declspec(thread) RenameStateTable *tls_11534;
 
-// @ 0x101f7900 layout
+// @ 0x101f7900 forced 0,1,2,6,7,8,9,3,4,5,10,11,12
 void WvmIdentifyLifetimes(tagFUNC *func)
 {
     void *p = *(void **)((char *)func + 8);

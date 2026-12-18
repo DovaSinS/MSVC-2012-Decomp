@@ -1,6 +1,6 @@
 // COMDAT attribute names. The case order matches the jump table in the
 // original; case 2 is deliberately first.
-#include "list.h"
+#include "fleet/list_s050.h"
 
 // @ 0x101ce560 exact
 char *LiComdatAttrib(unsigned char kind)

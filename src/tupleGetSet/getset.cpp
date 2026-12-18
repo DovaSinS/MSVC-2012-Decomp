@@ -1,5 +1,5 @@
 // Trivial accessors of Tuple's flags and type.
-#include "tuple.h"
+#include "fleet/tuple_s084.h"
 
 // @ 0x101e7c00 exact
 unsigned char Tuple::get_scopeEntryKill()

@@ -1,5 +1,5 @@
 // Per-function listing setup.
-#include "list.h"
+#include "fleet/list_s050.h"
 
 // @ 0x1011d7b0 exact
 void LiMdFuncInit(tagFUNC *)

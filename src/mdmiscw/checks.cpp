@@ -1,5 +1,5 @@
 // Security and MSIL capability checks in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 
 extern void *CGnodes;
 extern tagSYMBOL *symlook(unsigned long, void *mod);

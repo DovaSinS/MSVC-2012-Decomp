@@ -1,5 +1,5 @@
 // Miscellaneous lister free functions.
-#include "list.h"
+#include "fleet/list_s050.h"
 
 // @ 0x101d0900 open regalloc: the original keeps ecx across SSGetClosedListerBuffer; mine keeps sym in esi
 void LiSpillBuffer(tagSYMBOL *sym)

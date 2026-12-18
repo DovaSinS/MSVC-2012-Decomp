@@ -1,5 +1,5 @@
 // The token hash table in mdmiscw.obj.
-#include "mdmiscw.h"
+#include "fleet/mdmiscw_s046.h"
 
 struct HashEntry {
     HashEntry *next;

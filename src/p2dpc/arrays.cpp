@@ -1,4 +1,4 @@
-#include "p2dpc.h"
+#include "fleet/p2dpc_s016.h"
 
 // @ 0x1022f9c0 open schedule: the original uses idiv with a pushed constant; the build strength-reduces division by 4
 void DPCCodeEmitter::GenDoubleUse(Tuple *t, int isSigned)

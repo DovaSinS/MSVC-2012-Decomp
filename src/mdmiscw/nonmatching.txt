@@ -1,18 +1,49 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101f6260  open  frame: the original aligns esp to 8 and tail-merges the failure path
+101f62c0  open  other: the original needs the exact MSIL type-signature field layout
+101f6330  open  other: the original finds the largest candidate before allocating
 101f63a0  open  -
+101f64c0  open  other: the original checks two capability flags through TLS
 101f6560  open  -
+101f6870  open  other: the original builds a chain of unary tuples
+101f6900  open  other: the original builds a cast tuple through iltype and newname
+101f6a80  open  other: the original walks the tuple list calling FindNext
 101f6b70  open  -
+101f6d10  open  other: the original tests and sets bits in a bit vector
+101f6db0  open  frame: the original has no frame pointer and pushes the last call argument from ecx
+101f6e20  open  other: the original has a branch between the symlook and direct-symbol paths
 101f6eb0  open  -
 101f70d0  open  -
+101f7240  open  frame: the original pushes ebx, esi, edi (not ebx, edi, esi) after the frame
+101f7290  open  other: the original walks a chain at +0x34, not the list at +0
+101f72f0  open  regalloc: the original keeps esi live past the je and pops it on the call path only
 101f7310  open  -
+101f7480  open  frame: the original has an extra push ecx spill slot the compiler omits
 101f74e0  open  -
 101f75d0  open  -
+101f7790  open  regalloc: the original keeps the function in edi and the flags in edx
+101f7850  open  regalloc: the original keeps the state pointer in edi and the bucket index in esi
+101f7950  open  regalloc: the original loads 0xffffff into ecx after pushing ecx
+101f79b0  open  layout: the original jumps to a shared exit, the compiler duplicates the tail
+101f7a50  open  regalloc: the original keeps abits in ecx and bbits in eax; compiler swaps them
+101f7aa0  open  frame: the original reserves a stack slot for the MakeSym argument
+101f7b20  open  other: the original needs the exact SSR descriptor layout
 101f7c10  open  -
+101f7df0  open  other: the original computes liveness before overlaying
+101f7e60  open  other: the original tests and merges bit vectors
 101f7f50  open  -
 101f80a0  open  -
+101f84c0  open  regalloc: the original keeps the overlay pointer in a callee-saved register
 101f8640  open  -
+101f8810  open  other: the original selects kinds 1-4 and an extra case for kind 6
+101f8870  open  other: the original tail-calls the symbol test for opcode 1 or 2
+101f88c0  open  other: the original walks the tuple list undoing address CSEs
 101f89b0  open  -
 101f8ca0  open  -
+101f8e40  open  regalloc: the original keeps the TLS base in ebx and reuses edi as zero; call sequence matches
 101f8f30  open  -
 101f90c0  open  -
+101f9450  open  schedule: the original keeps the two chain loads in ecx/eax, the compiler reuses eax
 101f9470  open  -
+101f95b0  open  other: the original walks the tuple list undoing dead phis
+101f9640  open  other: the original walks uses through FindUse

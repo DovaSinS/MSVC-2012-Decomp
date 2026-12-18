@@ -1,6 +1,6 @@
 // Segment definition and end listing. The callbacks live in the per-thread
 // dispatch table; returning a symbol unchanged means it is not ours to print.
-#include "list.h"
+#include "fleet/list_s050.h"
 
 // @ 0x101d00b0 exact
 tagSYMBOL *LiPrintSegDef(tagSYMBOL *sym, int)
