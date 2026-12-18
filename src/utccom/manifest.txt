@@ -24,6 +24,7 @@ utccom/com_interfaces.cpp  ??3CEnumExternalFilenames@@SIXPAX@Z  10194700
 utccom/com_interfaces.cpp  ?QueryInterface@XEnumExternalFilenames@CEnumExternalFilenames@@UAGJABU_GUID@@PAPAX@Z  10194740
 utccom/com_interfaces.cpp  ??2CEnumExternalFilenames@@SIPAXI@Z  10194a30
 utccom/com_interfaces.cpp  ?AllocBuffer@CEnumExternalFilenames@@QAEPAXH@Z  10194a60
+utccom/notify.cpp  ?UtcCOMUpdateStatus@@YIXKK@Z  10194ac0  ltcg /Ob1
 utccom/com_interfaces.cpp  ??2CLinkError@@SIPAXI@Z  10194bb0
 utccom/com_interfaces.cpp  ??3CCOFFSym@@SIXPAX@Z  10194f60
 utccom/com_interfaces.cpp  ?Release@XEnumCOFFSymRW@CCOFF@@UAGKXZ  10197f90

@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+wpautl/param_queries.cpp  ?WpaCallIsUnvisited@@YIHPAVTuple@@@Z  100ced20  0,1,2,3,4,6,7,5
 wpautl/entries.cpp  ?WpaTupIsNoAliasCall@@YIHPAVTuple@@@Z  100cf940  0,1,2,3,6,7,4,5; speed off
 wpautl/symbols.cpp  ?WpaSymIsGlobal@@YIHPAUtagSYM@@@Z  100d06e0  0,1,3,4,2
 wpautl/params.cpp  ?WpaCodeGenParamIsConst@@YIHPAUtagFUNC@@PAUtagSYMBOL@@PAPAUtagCONSTPARAMINFO@@@Z  101016b0  0,3,4,1,2

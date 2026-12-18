@@ -1,2 +1,7 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+wpatd/propagation.cpp  ?WpaSSAConstPropConstArgs@@YIHPAVTuple@@@Z  100797c0  0,4,1,3,5,7,8,2,6; speed off
+wpatd/propagation.cpp  ?WpaTDLeafHasMemRefAlignInfo@@YIHPAVTuple@@PAE@Z  10079ca0  0,1,3,2
+wpatd/global.cpp  ?WpaLeafIsSSAGlobArg@@YIHPAVTuple@@PAI@Z  1019de90  0,6,7,1,2,3,4,5
+wpatd/propagation.cpp  ?WpaFindSSAGlobArgInCall@@YIHPAVTuple@@PAUtagSYMBOL@@PAI@Z  101a5580  0,7,8,1,2,3,6,10,11,4,5,9
 wpatd/constvalid.cpp  ?WpaSSAIsConstValidForGlobProp@@YIHI@Z  101a7b80  0,3,4,1,2
+wpatd/propagation.cpp  ?WpaTDIsOptionalAlignmentArg@@YIHPAVTuple@@@Z  101abef0  reg arg eax; prio arg first

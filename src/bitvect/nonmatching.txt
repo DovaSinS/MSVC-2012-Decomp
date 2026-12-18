@@ -1,2 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10053c40  open  inline: forcing SbvFindNode and block order leaves only reversed memory operands in the two halves of the intersection
+1009e8f0  open  layout: the build repeats the position comparison instead of sharing the zero-node path after the search
+100d3900  open  regalloc: the original keeps bit in edi and uses edx for both a missing node and the boolean result
 1016beb0  open  frame: the original reserves a stack word with push ecx and releases it with pop ecx; all other instructions match
+1018ac40  open  regalloc: the build spills the mask and keeps the old word live, while the original reloads the word
+101a9a80  open  regalloc: the build delays saving esi until after the empty check and compares the chunk positions in reverse order

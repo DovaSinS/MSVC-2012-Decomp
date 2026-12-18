@@ -6,6 +6,16 @@ msil/argloc.cpp  ?MSILGenArgNum0@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  10
 msil/argloc.cpp  ?MSILGenArgNum1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd490
 msil/argloc.cpp  ?MSILGenArgNum2@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd4a0
 msil/argloc.cpp  ?MSILGenArgNum3@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd4b0
+msil/consts.cpp  ?MSILGenConst0@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd5c0
+msil/consts.cpp  ?MSILGenConst1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd600
+msil/consts.cpp  ?MSILGenConst2@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd640
+msil/consts.cpp  ?MSILGenConst3@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd680
+msil/consts.cpp  ?MSILGenConst4@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd6c0
+msil/consts.cpp  ?MSILGenConst5@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd700
+msil/consts.cpp  ?MSILGenConst6@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd740
+msil/consts.cpp  ?MSILGenConst7@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd780
+msil/consts.cpp  ?MSILGenConst8@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd7c0
+msil/consts.cpp  ?MSILGenConstM1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd800
 msil/argloc.cpp  ?MSILGenLocNum0@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd940
 msil/argloc.cpp  ?MSILGenLocNum1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd950
 msil/argloc.cpp  ?MSILGenLocNum2@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd960

@@ -1,8 +1,51 @@
+// build: /GS
 #include "fleet/pogo_s021.h"
+#include <stdarg.h>
 
-// @ 0x10201500 open other: not yet reconstructed
+extern AccessControlled<tagSYMBOL *, ValidateNoWorkerWrite> Eentry_list;
+extern AccessControlled<unsigned short *, ValidateNoWorkerWrite> PogoFilename;
+extern AccessControlled<int, ValidateNoWorkerWrite> FPogoOverride;
+extern AccessControlled<unsigned short *, ValidateNoWorkerWrite> PogoLogFilename;
+void __fastcall PogoOpenDatabase(unsigned short *, unsigned short *);
+char *__fastcall und_name_aux(tagSYMBOL *, int, int);
+int __cdecl PogoPrint(int, const char *, ...);
+int __cdecl PogoWriteLog(const char *, ...);
+extern "C" __declspec(dllimport) int __cdecl _wfopen_s(_iobuf **, const wchar_t *, const wchar_t *);
+extern "C" __declspec(dllimport) void __cdecl _wperror(const wchar_t *);
+extern "C" __declspec(dllimport) int __cdecl _vsnprintf_s(char *, unsigned, unsigned, const char *, va_list);
+extern "C" char g_1003c2bc[];
+extern "C" char g_1003c2e0[];
+extern "C" char g_10028320[];
+
+// @ 0x10201500 exact
 void __fastcall PogoAddBranchStatus(tagPOGOCALLSITE *site, unsigned a, unsigned b, POGOBRANCHTYPE type, POGOBRANCHSTATUS status, int flag)
 {
+    struct BranchStatusNode {
+        BranchStatusNode *next;
+        unsigned short a;
+        char pad_6[2];
+        POGOBRANCHTYPE type;
+        POGOBRANCHSTATUS status;
+        unsigned char b;
+        char pad_11[3];
+        int flag;
+    };
+    struct Callsite {
+        char field_0[0x18];
+        BranchStatusNode **table;
+        char pad_1c[0x18];
+        unsigned short buckets;
+    };
+    Callsite *callsite = (Callsite *)site;
+    unsigned bucket = a % callsite->buckets;
+    BranchStatusNode *node = (BranchStatusNode *)getmem(0, 0x18);
+    node->b = (unsigned char)b;
+    node->type = type;
+    node->status = status;
+    node->flag = flag;
+    node->a = (unsigned short)a;
+    node->next = callsite->table[bucket];
+    callsite->table[bucket] = node;
 }
 
 // @ 0x10202470 open other: not yet reconstructed
@@ -11,14 +54,36 @@ int __fastcall PogoBiasedBranch(Tuple *t, int bias)
     return 0;
 }
 
-// @ 0x102035a0 open other: not yet reconstructed
+// @ 0x102035a0 exact
 void __fastcall PogoCreateFinalOrder(tagSYMLIST **out)
 {
+    struct FinalOrderNode {
+        FinalOrderNode *next;
+        tagSYMBOL *entry;
+    };
+    FinalOrderNode *head = 0;
+    for (tagSYMBOL *e = Eentry_list.value; e; e = *(tagSYMBOL **)((char *)e + 0x80)) {
+        if (!(*(unsigned char *)((char *)*(int *)((char *)e + 8) + 0x388) & 4)) {
+            FinalOrderNode *node = (FinalOrderNode *)getmem(0x12, 8);
+            node->next = head;
+            node->entry = e;
+            head = node;
+            *(int *)((char *)*(int *)((char *)e + 0x58) + 0xfc) &= ~0xc;
+        }
+    }
+    *out = (tagSYMLIST *)head;
 }
 
-// @ 0x102035f0 open other: not yet reconstructed
+// @ 0x102035f0 exact
 void __fastcall PogoDatabaseInit(unsigned short *name)
 {
+    PogoOpenDatabase(PogoFilename.value, name);
+    if (FPogoOverride.value == 0 && name) {
+        PogoLogFile.value = 0;
+        if (PogoLogFilename.value &&
+            _wfopen_s(&PogoLogFile.value, (const wchar_t *)PogoLogFilename.value, L"a") != 0)
+            _wperror((const wchar_t *)PogoLogFilename.value);
+    }
 }
 
 // @ 0x10203c80 open other: not yet reconstructed
@@ -26,9 +91,12 @@ void __fastcall PogoEngageProbabilityMode(tagFUNC *func, int on)
 {
 }
 
-// @ 0x102045a0 open other: not yet reconstructed
+// @ 0x102045a0 exact
 void __fastcall PogoInlineWarn(tagFUNC *func, Tuple *t, char *name)
 {
+    tagSYMBOL *sym = Tuple::GetCallFeSym(t);
+    PogoPrint(0x7f, &g_1003c2bc[0], und_name_aux(sym, 0, 1));
+    PogoPrint(0x7f, &g_1003c2e0[0], und_name_aux((tagSYMBOL *)func->field_0, 0, 1), name);
 }
 
 // @ 0x10204c60 open other: not yet reconstructed
@@ -47,10 +115,15 @@ void __fastcall PogoPreLower(tagFUNC *func)
 {
 }
 
-// @ 0x10205d70 open other: not yet reconstructed
-int PogoPrint(int level, const char *fmt, ...)
+// @ 0x10205d70 exact
+int __cdecl PogoPrint(int level, const char *fmt, ...)
 {
-    return 0;
+    char buffer[0x2080];
+    va_list args;
+    va_start(args, fmt);
+    int result = _vsnprintf_s(buffer, 0x2080, -1, fmt, args);
+    PogoWriteLog(g_10028320, buffer);
+    return result;
 }
 
 // @ 0x10206310 open other: not yet reconstructed
@@ -74,9 +147,17 @@ tagPROBEINFO *__fastcall sub_102072a0(tagPROBEINFO *pi, Tuple *t, POGOBRANCHTYPE
     return 0;
 }
 
-// @ 0x10207330 open other: not yet reconstructed
+// @ 0x10207330 exact
 void __fastcall PogoSetBranchProb(Tuple *t)
 {
+    char *probe = (char *)t->field_28;
+    __int64 taken = *(__int64 *)(probe + 0x20);
+    __int64 notTaken = *(__int64 *)(probe + 0x28);
+    __int64 total = taken + notTaken;
+    if (total == 0)
+        *(__int64 *)(probe + 0x30) = 0;
+    else
+        *(__int64 *)(probe + 0x30) = (taken * 100000000) / total;
 }
 
 // @ 0x10207180 open other: not yet reconstructed

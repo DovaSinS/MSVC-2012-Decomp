@@ -1,0 +1,91 @@
+// build: /Ob1 /EHs-c-
+#include "buffer.h"
+#include <string.h>
+#include <new>
+#pragma intrinsic(strlen)
+
+class StringOffsetMap {
+    char field_0[0x20];
+public:
+    unsigned Lookup(const char *) const;
+    void Insert(const char *, unsigned);
+};
+
+namespace CPPCollectionClasses {
+
+template<class Alloc>
+class StringTable : public Array<char, 4096, Alloc> {
+    StringOffsetMap offsets;
+protected:
+    bool Find(const char *, unsigned *) const;
+    unsigned Add(const char *);
+public:
+    StringTable();
+    unsigned AddString(const char *);
+};
+
+// @ 0x1018d0a0 forced 0,2,3,1
+bool StringTable<PoolAlloc4>::Find(const char *text, unsigned *offset) const
+{
+    unsigned pos = offsets.Lookup(text);
+    if (pos == ~0u)
+        return false;
+    *offset = pos;
+    return true;
+}
+
+// @ 0x1018d3b0 open frame: the inlined strlen matches but the build omits the push ecx and pop ecx around the body
+unsigned StringTable<PoolAlloc4>::Add(const char *text)
+{
+    unsigned pos = count;
+    Append(text, strlen(text) + 1);
+    offsets.Insert((const char *)data + pos, pos);
+    return pos;
+}
+
+// @ 0x1018d070 forced 0,1,3,2
+unsigned StringTable<PoolAlloc4>::AddString(const char *text)
+{
+    // The address passed to Find is the upper word of an eight-byte stack slot.
+    unsigned slots[2];
+    unsigned &pos = slots[1];
+    pos = 0;
+    if (Find(text, &pos))
+        return pos;
+    return Add(text);
+}
+
+}
+
+typedef CPPCollectionClasses::StringTable<PoolAlloc4> DebugStrings;
+
+template<int Pool, class T> T *Allocate()
+{
+    void *p = getmem(Pool, sizeof(T));
+    return p ? new (p) T : 0;
+}
+
+// @ 0x100fefe0 open frame: the build tail-jumps to the constructor instead of reserving a stack word and calling it
+template DebugStrings *Allocate<5, DebugStrings>();
+
+class rwlock {
+public:
+    void AcquireExclusive();
+    void Release();
+};
+extern rwlock *global_symtab_lock;
+struct DebugState {
+    char field_0[0x37c];
+    DebugStrings *strings;
+};
+extern __declspec(thread) DebugState *tls_850;
+
+// @ 0x1018d020 open frame: missing the aligned frame and the TLS state is loaded into ecx rather than eax
+extern "C" unsigned __fastcall DbgAddStringToStringTable(const char *text)
+{
+    rwlock *lock = global_symtab_lock;
+    lock->AcquireExclusive();
+    unsigned pos = tls_850->strings->AddString(text);
+    lock->Release();
+    return pos;
+}

@@ -2,14 +2,17 @@
 #include "fleet/decls_s032.h"
 
 extern unsigned g_103fa5bc, g_103fa5d8, g_103fa5dc, g_103fa5e4;
+extern __declspec(thread) int tls_dcf4;
 
-// @ 0x1024a350 open other: the compiler schedules the global load and stack setup in a different order
+// @ 0x1024a350 exact
 Tuple *CgiExpandXtest(Tuple *instr, Tuple **args)
 {
     if (instr->dst == 0)
         return instr->next;
-    Tuple *reg = MakePhysRegTmpReg(0x161, *(TupleType *)&g_103fa608);
-    Tuple *t = MakeInstrNoSrc(0x4f4, InsertBefore, instr, *(TupleType *)&g_103fa608);
+    Tuple *reg = MakePhysRegTmpReg(*(TupleType *)&g_103fa608);
+    Tuple *t = MakeInstrNoSrc(0x4f4, *(TupleType *)&g_103fa608, reg, InsertBefore, instr);
+    // The new instruction is recorded on the temporary register's symbol.
+    *(void **)((char *)reg->field_24 + 0x18) = t;
     return MakeUnary(0x27b, *(TupleType *)&g_103fa5dc, instr->dst, reg, InsertBefore, instr);
 }
 
@@ -35,17 +38,19 @@ Tuple *CgiReadCR(unsigned long index, Tuple *instr)
     return t;
 }
 
-// @ 0x1024ec20 open other: the compiler keeps the temporary in a different register across the calls
+// @ 0x1024ec20 exact
 Tuple *CgiSegmentLimit(Tuple *instr, Tuple **args)
 {
-    Tuple *tmp = LoMakeTmpVarReg(*(TupleType *)&g_103fa5ec);
-    MakeUnary(0x13b, *(TupleType *)&g_103fa5ec, args[0]->next->next, tmp, InsertBefore, instr);
-    if (instr->dst == 0) {
-        Tuple *t = MakeUnary(0x12c, *(TupleType *)&g_103fa5ec, tmp, args[1], InsertBefore, instr);
-        AppendDst(t, MakePhysReg(0x161, *(TupleType *)&g_103fa608));
-        return t;
-    }
-    return instr->next;
+    Tuple *tmp = LoMakeTmpVarReg(args[0]->type);
+    MakeUnary(0x13b, tmp->type, tmp, args[0], InsertBefore, instr);
+    Tuple *dst = instr->dst;
+    TupleType type = instr->type;
+    // The destination defaults to the temporary when the instruction has none.
+    if (dst == 0)
+        dst = tmp;
+    Tuple *t = MakeUnary(0x12c, type, dst, tmp, InsertBefore, instr);
+    AppendDst(t, MakePhysReg(0x161, *(TupleType *)&g_103fa608));
+    return t;
 }
 
 // @ 0x102499e0 open other: the compiler computes the constant with sete/and instead of sbb/neg
@@ -71,11 +76,11 @@ Tuple *CgiReadFSGSBase(Tuple *instr)
     return MakeUnary(reg, *(TupleType *)&g_103fa5c8, old, p, InsertBefore, instr);
 }
 
-// @ 0x1024ee90 open schedule: the compiler pushes the global directly instead of loading it into eax first
+// @ 0x1024ee90 exact
 Tuple *CgiSimpleIntrinsicMemoryBarrier(Tuple *instr, TupleType type, unsigned long opcode)
 {
-    Tuple *t = MakeInstr(opcode, InsertBefore, instr, type);
-    if (tls_dcfc == 0 && FWvmSafe == 0) {
+    Tuple *t = MakeInstr(opcode, type, InsertBefore, instr);
+    if (tls_dcf4 != 0 && FWvmSafe.value == 0) {
         AppendSrc(t, MakeSymSet(1));
         AppendDst(t, MakeSymSet(1));
     }

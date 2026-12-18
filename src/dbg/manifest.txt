@@ -1,7 +1,8 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 dbg/arrays.cpp  ??0?$Buffer@$0BIAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  100fe420
 dbg/arrays.cpp  ?Append@?$Array@D$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXQBDI@Z  100fe480
-dbg/hashed.cpp  ?ZeroAll@?$FixedSizeArray@URow@?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@$0BAA@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAEXXZ  100fe5a0
+dbg/hashed.cpp  ??0?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAE@XZ  100fe540  ltcg /Ob1 /EHs-c- /GS
+dbg/hashed.cpp  ?ZeroAll@?$FixedSizeArray@URow@?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@$0BAA@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAEXXZ  100fe5a0  ltcg /Ob1 /EHs-c- /GS
 dbg/arrays.cpp  ?Append@?$Array@E$0EAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABE@Z  100feee0
 dbg/blockend.cpp  ?db_blockend@DebugSSymbols@DebugInfoClasses@@AAEXXZ  100fef00
 dbg/arrays.cpp  ??0?$Buffer@$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  100fefc0
