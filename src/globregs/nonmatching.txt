@@ -1,3 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100de7e0  open  regalloc: same walk and tests; the original keeps the tuple in edi, the operand in esi and the symbol in ebx with only the thread block and the pass count spilled, ours holds the tuple in ebx and spills the symbol and the dummy register's address as well; the loop top is also placed after the next-link in the original
+1016bc30  open  layout: same instructions, but the original tests both loops at the top (jmp to the test, back-edge je and jmp) where this build tests at the bottom; no spelling changed it (while, for, continue, flag)
 101c3a20  open  regalloc: the original keeps the symbol list head in esi and the loop in edi; the build chooses the reverse
 101c3a60  open  regalloc: the build re-zeroes the return and shifts the TLS load past the callee-saved pushes

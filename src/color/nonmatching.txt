@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10197a70  open  regalloc: the original keeps the bit vector in ecx across SbvFreeList (a callee known not to write ecx, whole-program knowledge); we reload it from memory; the rare free path and the unlink loop are also placed differently
 101b6ad0  open  other: two bit-vector set differences feed a block walk with several symbol-type conditional branches and split-point creation; source shape not yet found
 101b6cd0  open  other: single-block splitting with recursive descent through instruction lists; source shape not yet found
 101b6f70  open  other: pseudoreg colorability walk not reconstructed.

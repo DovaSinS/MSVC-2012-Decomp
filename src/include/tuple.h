@@ -120,4 +120,7 @@ public:
     static Tuple *AppendSrcSymSet(Tuple *t, unsigned pas);
     static Tuple *AppendDstSymSet(Tuple *t, unsigned pas);
 
+    // The address of a symbol's data as an operand (interf.obj's CreateRestrictUserVarDef). Declaration only.
+    static Tuple *MakeDataAddr(unsigned long op, tagSYM *sym);
+
 };
