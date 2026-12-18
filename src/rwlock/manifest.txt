@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+rwlock/exclusive.cpp  ?AcquireExclusive@rwlock@@QAEXXZ  101188c0

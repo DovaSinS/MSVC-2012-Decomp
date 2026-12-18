@@ -1,0 +1,3 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+ioin/loread.cpp  ?loread@@YIJPAUtagILMAP@@@Z  10123970  0,1,3,2
+ioin/shread.cpp  ?shread@@YIFPAUtagILMAP@@@Z  10130090  0,1,3,2

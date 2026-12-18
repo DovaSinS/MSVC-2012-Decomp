@@ -4,6 +4,7 @@ utccom/com_interfaces.cpp  ?Release@XObjFile2@CC2@@UAGKXZ  100f2020
 utccom/com_interfaces.cpp  ?Release@XEnumPublics@CC2@@UAGKXZ  100f2040
 utccom/com_interfaces.cpp  ?Release@XCOFFObj@CC2@@UAGKXZ  100f2060
 utccom/com_interfaces.cpp  ??3CCOFF@@SIXPAX@Z  100f20d0
+utccom/freerecycled.cpp  ?FreeAllRecycledObjects@@YIXXZ  100f2110
 utccom/com_interfaces.cpp  ??2CLinkData@@SIPAXI@Z  100f5b40
 utccom/com_interfaces.cpp  ?AllocBuffer@CLinkData@@QAEPAXH@Z  100f65f0
 utccom/com_interfaces.cpp  ?EnumCOFFSymRO@XCOFFSymTabRO@CCOFF@@UAGJPAPAUIEnumCOFFSymRO@@@Z  100f7410
@@ -25,6 +26,7 @@ utccom/com_interfaces.cpp  ?QueryInterface@XEnumExternalFilenames@CEnumExternalF
 utccom/com_interfaces.cpp  ??2CEnumExternalFilenames@@SIPAXI@Z  10194a30
 utccom/com_interfaces.cpp  ?AllocBuffer@CEnumExternalFilenames@@QAEPAXH@Z  10194a60
 utccom/notify.cpp  ?UtcCOMUpdateStatus@@YIXKK@Z  10194ac0  ltcg /Ob1
+utccom/setlinkerror.cpp  ?Set@CLinkError@@QAEXW4__MIDL___MIDL_itf_objint_0000_0022_0001@@_K1PAGK@Z  10194b60
 utccom/com_interfaces.cpp  ??2CLinkError@@SIPAXI@Z  10194bb0
 utccom/com_interfaces.cpp  ??3CCOFFSym@@SIXPAX@Z  10194f60
 utccom/com_interfaces.cpp  ?Release@XEnumCOFFSymRW@CCOFF@@UAGKXZ  10197f90

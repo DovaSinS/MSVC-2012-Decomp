@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+warn/prepareflowgraph.cpp  ?WrnPrepareFlowGraph@@YIXPAUtagFUNC@@@Z  101085e0  0,2,1
 warn/properties.cpp  ?set_ipRecursive@BottomUpInformation@@QAEX_N@Z  101af800  0,2,1
