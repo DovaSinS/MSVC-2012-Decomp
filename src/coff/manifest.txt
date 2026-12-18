@@ -1,3 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+coff/fixups.cpp  ?Fixup@DATABUF@@QAEXKPAUtagSYMBOL@@G@Z  100c3fc0  /Ob1
+coff/fixups.cpp  ?coff_tokenFixupType@@YIGXZ  1011e540  /Ob1
+coff/sections.cpp  ?coff_closesection@@YIXPAUtagSYMBOL@@@Z  101aefb0  /Ob1
+coff/sections.cpp  ?add_section@@YIPAUsection_s@@PAUtagSYMBOL@@@Z  101b3d10  /Ob1
 coff/coff.cpp  ?FixTokenOffset@DATABUF@@QAEXKPAUtagSYMBOL@@E@Z  101b6210
 coff/coff.cpp  ?coff_type@@YIGPAUtagSYMBOL@@@Z  101b64e0

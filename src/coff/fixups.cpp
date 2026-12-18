@@ -1,0 +1,55 @@
+// build: /Ob1
+struct C2State {
+    char field_0[0x398];
+    unsigned char flags;
+};
+extern __declspec(thread) C2State *tls_850;
+struct tagSYMBOL;
+unsigned long coff_fixup_helper(tagSYMBOL *, unsigned short, unsigned char);
+
+void CoffEmitRelocation(tagSYMBOL *, unsigned long, unsigned long, unsigned short);
+struct DATABUF {
+    void Fixup(unsigned long, tagSYMBOL *, unsigned short);
+    void CoffEmitRelocation(tagSYMBOL *, unsigned long, unsigned long, unsigned short);
+};
+
+// Both module modes use IMAGE_REL_AMD64_TOKEN in this build.
+// @ 0x1011e540 exact
+unsigned short coff_tokenFixupType()
+{
+    if (tls_850->flags & 2)
+        return 0xd;
+    return 0xd;
+}
+
+// @ 0x100c4060 open regalloc: the original keeps type in dx across coff_tokenFixupType; this build saves esi instead
+int coff_isTokenFixup(unsigned short type)
+{
+    return type == coff_tokenFixupType();
+}
+
+// @ 0x100c3fc0 exact
+void DATABUF::Fixup(unsigned long offset, tagSYMBOL *sym, unsigned short type)
+{
+    CoffEmitRelocation(sym, offset, coff_fixup_helper(sym, type, 0), type);
+}
+
+// @ 0x100c4130 open frame: only the extra push ecx and pop ecx around the body are missing
+void coff_fixup(unsigned long offset, tagSYMBOL *sym, unsigned short type)
+{
+    CoffEmitRelocation(sym, offset, coff_fixup_helper(sym, type, 0), type);
+}
+
+// @ 0x100c45c0 open frame: the calls match, but the original reserves an extra stack word before saving esi
+void coff_fixTokenOffset(unsigned long offset, tagSYMBOL *sym, unsigned char useCurrent)
+{
+    unsigned short type = coff_tokenFixupType();
+    CoffEmitRelocation(sym, offset, coff_fixup_helper(sym, type, useCurrent), type);
+}
+
+// @ 0x100c4b20 open other: the original loads the TLS base before the two fixups even though neither uses it
+void coff_fixfaroffset48(unsigned long offset, tagSYMBOL *sym)
+{
+    coff_fixup(offset, sym, 0xb);     // SECREL: 32-bit section-relative offset
+    coff_fixup(offset + 4, sym, 0xa); // SECTION: 16-bit section number
+}

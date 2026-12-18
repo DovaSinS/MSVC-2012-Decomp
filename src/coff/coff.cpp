@@ -104,17 +104,10 @@ struct DATABUF {
 extern unsigned short coff_tokenFixupType();
 extern unsigned long coff_fixup_helper(tagSYMBOL *, unsigned short, unsigned char);
 
-// The helper's public name has three parameters but the call passes four: the second value is also pushed.
-// A function pointer keeps the public name while giving the call its four arguments.
-typedef unsigned long (*Helper4)(tagSYMBOL *, unsigned short, unsigned char, unsigned short);
-typedef void (DATABUF::*Reloc3)(tagSYMBOL *, unsigned long, unsigned long);
-
 // @ 0x101b6210 exact
 void DATABUF::FixTokenOffset(unsigned long off, tagSYMBOL *sym, unsigned char c)
 {
     unsigned short t = coff_tokenFixupType();
-    Helper4 p = (Helper4)coff_fixup_helper;
-    unsigned long r = p(sym, t, 1, t);
-    Reloc3 q = (Reloc3)&DATABUF::CoffEmitRelocation;
-    (this->*q)(sym, off, r);
+    // The relocation type is pushed before evaluating the nested call.
+    CoffEmitRelocation(sym, off, coff_fixup_helper(sym, t, 1), t);
 }
