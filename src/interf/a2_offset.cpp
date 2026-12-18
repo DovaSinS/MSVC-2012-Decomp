@@ -4,7 +4,7 @@
 int __fastcall ItfPartialInterf(Tuple *a, Tuple *b);
 int __fastcall ItfPasInterferenceOffset(unsigned a, unsigned b, int typeA, int typeB, long *offset);
 
-// @ 0x10155470 layout
+// @ 0x10155470 forced 0,2,3,4,6,5,1
 int __fastcall ItfInterferenceOffset(Tuple *a, Tuple *b, long *offset)
 {
     *offset = 0;

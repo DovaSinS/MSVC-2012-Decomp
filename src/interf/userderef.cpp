@@ -25,7 +25,7 @@ int __fastcall GetUserVarsAux(tagSYM *sym, tagBV *bv, tagSYM **a, tagBV **b, int
 unsigned __fastcall ItfCSEGetNextValNum();
 
 // LAYOUT: the original keeps the clearing of *found out of line (profile); this build keeps it inline.
-// @ 0x10180e60 layout
+// @ 0x10180e60 forced 0,2,3,6,1,4,5
 int __fastcall GetUserVars(tagSYM *sym, tagBV *bv, tagSYM **a, tagBV **b, int *found)
 {
     // The frame has two slots; the counter sits in the upper one.

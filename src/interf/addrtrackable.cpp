@@ -24,7 +24,7 @@ struct PasRec {
 };
 
 // LAYOUT: the original places the inner loop blocks in profile order; the instructions are the same.
-// @ 0x10051f40 layout
+// @ 0x10051f40 forced 0,1,2,6,3,4,7,8,9,5
 void __fastcall RemoveAddressTrackableLocals()
 {
     for (PasRec *rec = tls_ec44; rec; rec = rec->next) {

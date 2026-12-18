@@ -32,7 +32,7 @@ struct tagSYM {
 
 enum { KIND_INT_CONST = 7 };
 
-// @ 0x1019c650 layout
+// @ 0x1019c650 forced 0,1,3,2
 Tuple *__fastcall GrgChangeRegToImmed(Tuple *instr, Tuple *old, tagSYM *sym)
 {
     Tuple *op = sym->operand;

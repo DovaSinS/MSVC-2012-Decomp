@@ -37,7 +37,7 @@ Tuple *__fastcall LoptFoldToEa(Tuple *other, Tuple *sym);
 unsigned long __fastcall MapOpcode(unsigned long op);
 
 // Turn every LEA of the list back into an add of the same operands.
-// @ 0x1019fb70 layout
+// @ 0x1019fb70 forced 0,3,1,2,4
 void __fastcall LoptUndoOplea(tagSYM *sym)
 {
     tagGOPTLIST *cursor = sym->field_60;

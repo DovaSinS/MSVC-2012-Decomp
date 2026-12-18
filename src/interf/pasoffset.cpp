@@ -9,7 +9,7 @@ struct PasWord {                                        // the map table is walk
 };
 extern __declspec(thread) PasWord *tls_ec1c;            // the map table
 
-// @ 0x101554d0 layout
+// @ 0x101554d0 forced 0,1,8,2,3,4,6,7,5
 int ItfPasInterferenceOffset(unsigned a, unsigned b, int before, int after, long *offset)
 {
     unsigned base = tls_ec48;

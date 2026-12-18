@@ -12,7 +12,7 @@ struct SymNumber {
     unsigned number;
 };
 
-// @ 0x100714a0 layout
+// @ 0x100714a0 forced 0,3,4,1,2,6,7,5
 void ItfSetSymNum(tagSYM *sym, unsigned number)
 {
     sym->field_3c = (tagSYM *)number;

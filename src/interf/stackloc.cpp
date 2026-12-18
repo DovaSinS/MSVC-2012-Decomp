@@ -9,7 +9,7 @@ struct tagSYMLIST {
 int __fastcall ItfIsMemberOfPas(tagSYM *sym, unsigned pas);
 tagSYMLIST *__fastcall StkGetOverlayedSyms(tagSYM *sym);
 
-// @ 0x100dcf70 layout
+// @ 0x100dcf70 forced 0,2,6,10,7,8,9,3,4,5,11,12,1
 int __fastcall ItfStackLocIsMemberOfPas(tagSYM *sym, unsigned pas)
 {
     if (ItfIsMemberOfPas(sym, pas))

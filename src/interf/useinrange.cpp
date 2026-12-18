@@ -3,7 +3,7 @@
 
 int ItfPartialInterf(Tuple *a, Tuple *b);
 
-// @ 0x1016da30 layout
+// @ 0x1016da30 forced 0,7,8,1,2,5,3,4,6,10,11,9
 Tuple *ItfUseInRange(Tuple *first, Tuple *last, Tuple *with)
 {
     Tuple *end = last->next;

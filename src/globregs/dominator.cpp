@@ -45,7 +45,7 @@ struct tagARC {
 void __fastcall FbvAnd(tagBV *a, tagBV *b);
 unsigned long __fastcall FbvNext(tagBV *bv);
 
-// @ 0x10053cc0 layout
+// @ 0x10053cc0 forced 0,1,2,3,5,6,7,8,9,10,13,14,4,11,12
 tagBLOCK *__fastcall GrgFindNearestDominator(tagBV *bv, tagBLOCK *block, tagARC *arc)
 {
     unsigned long last = (unsigned long)-1;

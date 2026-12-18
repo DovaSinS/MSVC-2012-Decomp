@@ -13,13 +13,11 @@ interf/bottomupflags.cpp  ?ItfIsTooBigPasIndex@@YIHI@Z  10139cd0
 interf/bottomupinfo.cpp  ?ItfBlockHasBeenClosed@@YIHPAVTuple@@PAUtagTUPLIST@@@Z  1017a330
 interf/bottomupinfo.cpp  ?get_ipKilledSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10181550
 interf/userderef.cpp  ?ItfCSEGetConstVal@@YIIPAVTuple@@@Z  1018ff20
-interf/bottomupinfo.cpp  ?ItfIntrinArgInterf@@YIIPAVTuple@@PAUtagBV@@IPAUtagBLOCK@@@Z  101a0730
-interf/bottomupinfo.cpp  ?get_ipRefdSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  101a0c20
-interf/userderef.cpp  ?NewDerefSym@@YIPAUtagSYM@@XZ  101a2650
-interf/restrictdef.cpp  ?CreateRestrictUserVarDef@@YIXPAUtagSYM@@PAVTuple@@@Z  101a2570
 interf/getcopy.cpp  ?GetCopy@@YIPAUtagBV@@PAPAUtagSYM@@H@Z  10196810
 interf/bottomupinfo.cpp  ?ItfIntrinArgInterf@@YIIPAVTuple@@PAUtagBV@@IPAUtagBLOCK@@@Z  101a0730
 interf/bottomupinfo.cpp  ?get_ipRefdSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  101a0c20
+interf/restrictdef.cpp  ?CreateRestrictUserVarDef@@YIXPAUtagSYM@@PAVTuple@@@Z  101a2570
+interf/userderef.cpp  ?NewDerefSym@@YIPAUtagSYM@@XZ  101a2650
 interf/noaliascall.cpp  ?ItfAddRestrictUserVarDerefSideEffectBarrier@@YIXPAVTuple@@PAUtagBV@@IPAUtagBLOCK@@@Z  101ac550
 interf/pas.cpp  ?GetSymWithOffset@@YIPAUtagSYM@@PAU1@J@Z  101cc610
 interf/checkmbarg.cpp  ?ItfCheckForMBarg@@YIPAUtagSYM@@PAVTuple@@@Z  101cc9c0

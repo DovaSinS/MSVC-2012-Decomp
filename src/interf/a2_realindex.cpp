@@ -3,7 +3,7 @@
 
 unsigned __fastcall ItfGetRealIndex(unsigned index);
 
-// @ 0x10049b90 layout
+// @ 0x10049b90 forced 0,1,5,2,4,6,10,11,12,7,9,3,8
 void __fastcall ItfChangeToRealIndex(Tuple *t)
 {
     if (t->flags & TUPLE_IS_INSTR) {

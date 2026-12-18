@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+globlopt/oplea.cpp  ?LoptUndoOplea@@YIXPAUtagSYM@@@Z  1019fb70  0,3,1,2,4

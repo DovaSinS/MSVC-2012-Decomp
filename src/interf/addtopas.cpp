@@ -9,7 +9,7 @@ struct tagPAS {
 char *__fastcall getmem(unsigned pool, unsigned size);
 
 // Put `sym` on the list unless it is on it already; symbols of kind 10 and 11 are never listed.
-// @ 0x10070c00 layout
+// @ 0x10070c00 forced 0,1,2,5,7,3,4,6
 tagPAS *__fastcall AddToPas(tagPAS *list, tagSYM *sym, int pool)
 {
     unsigned char kind = sym->byte_8;

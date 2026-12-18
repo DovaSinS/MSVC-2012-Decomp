@@ -30,22 +30,19 @@ static __forceinline bool IsFlagsOpcode(int opcode)
 
 // The AGI stall of an edge on the symbol `sym`: 1 when the consumer addresses memory through it, else for the one
 // register symbol with the flags opcodes. The generic stall model has the atom-level answer.
-// @ 0x100e46d0 open layout: same instructions; the original loads the producer atom before the thread-local read, ends the opcode chain with a shared jne into the match block, and moves the flags-register check after the match code
+// @ 0x100e46d0 open other: written without goto it comes to 232 bytes; the two searches written with goto into a shared match block gave the same instructions (layout only): the original loads the producer atom before the thread-local read, ends the opcode chain with a shared jne into the match block, and moves the flags-register check after the match code
 int __fastcall SchmdAgiStall(tagDAGEDGE *edge, tagSYM *sym)
 {
     if (tls_850->flags_398 & 0x40)
         return SchAtomAgiStall(edge, sym);
     Tuple *consumer = edge->field_c->atom;
     Tuple *op;
-    for (op = consumer->src; op; op = op->next) {
-        if (op->kind == 6 || op->kind == 5)
-            goto found;
-    }
-    for (op = consumer->dst; op; op = op->next) {
-        if (op->kind == 6)
-            goto found;
-    }
-    {
+    for (op = consumer->src; op && op->kind != 6 && op->kind != 5; op = op->next)
+        ;
+    if (!op)
+        for (op = consumer->dst; op && op->kind != 6; op = op->next)
+            ;
+    if (!op) {
         Tuple *producer = edge->node->atom;
         if ((unsigned char *)sym == tls_113f4 + 0x1f4) {
             if (IsFlagsOpcode(producer->opcode))
@@ -54,7 +51,6 @@ int __fastcall SchmdAgiStall(tagDAGEDGE *edge, tagSYM *sym)
         }
         return 0;
     }
-found:
     if (op->dst && (tagSYM *)op->dst->field_28 == sym)
         return 1;
     return op->src && op->src->kind == KIND_REG && (tagSYM *)op->src->field_28 == sym;

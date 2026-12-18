@@ -9,7 +9,7 @@ struct tagFUNC {
 extern __declspec(thread) int tls_dcbc;         // the line of the current instruction
 extern __declspec(thread) int tls_dcb0;         // that line plus the function's base
 
-// @ 0x1016be40 layout
+// @ 0x1016be40 forced 0,1,3,9,10,11,2,4,5,6,7,8
 void __fastcall GrgSetLineNum(Tuple *t, tagFUNC *func)
 {
     Tuple *p = t;

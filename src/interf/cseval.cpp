@@ -15,7 +15,7 @@ struct CseEntry {
 unsigned __fastcall ItfCSEGetNextValNum();
 int __fastcall SymCmpSym(tagSYM *a, tagSYM *b);
 
-// @ 0x101a9840 layout
+// @ 0x101a9840 forced 0,1,2,4,5,7,8,9,3,6
 unsigned __fastcall ItfCSEGetCodeAddrVal(tagSYMBOL *sym)
 {
     for (unsigned i = 1; i < tls_ecc4; i++) {
@@ -32,7 +32,7 @@ unsigned __fastcall ItfCSEGetCodeAddrVal(tagSYMBOL *sym)
     return n;
 }
 
-// @ 0x10194e50 layout
+// @ 0x10194e50 forced 0,1,2,5,6,8,9,10,3,4,7
 unsigned __fastcall ItfCSEGetDataAddrVal(tagSYM *sym)
 {
     for (unsigned i = 1; i < tls_ecc4; i++) {
