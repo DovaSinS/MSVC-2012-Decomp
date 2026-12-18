@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+stackpack/stackpack.cpp  ?initSymbolForCleanStackAllocHelper@StackPack@@CIXPAXPAUtagSYMBOL@@@Z  10191ff0
+stackpack/stackpack.cpp  ?ColoringStackLocals@StackPack@@IAEXPAUtagFUNC@@@Z  101a8c50

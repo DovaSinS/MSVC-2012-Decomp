@@ -1,0 +1,33 @@
+#include "stacklocals.h"
+
+struct tagSYMLIST {
+    tagSYMLIST *next;
+    tagSYM *sym;
+};
+struct Overlay {
+    int offset;
+    int field_4;
+    tagSYMLIST *members;
+    Overlay *next;
+};
+
+extern __declspec(thread) Overlay *tls_11500;
+tagSYMLIST *StkGetOverlayedSyms(tagSYM *);
+
+// @ 0x1008fba0 open other: the compiler reuses the null list pointer in eax instead of clearing eax again on the false return
+int StkIsOverlayedWithAddrTakenSyms(tagSYM *sym)
+{
+    for (tagSYMLIST *p = StkGetOverlayedSyms(sym); p; p = p->next)
+        if (p->sym->flags & 2)
+            return 1;
+    return 0;
+}
+
+// @ 0x10194fa0 forced 0,5,1,3,4,6,2
+void StkUpdateOverlayOffsets(int, int)
+{
+    for (Overlay *p = tls_11500; p; p = p->next) {
+        tagSYM *sym = p->members->sym;
+        p->offset = sym->kind == 3 ? sym->offset : sym->location->offset;
+    }
+}

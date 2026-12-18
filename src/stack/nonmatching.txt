@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1008fba0  open  other: the compiler reuses the null list pointer in eax instead of clearing eax again on the false return
