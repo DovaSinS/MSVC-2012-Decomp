@@ -47,12 +47,6 @@ void __fastcall PogoPreLower(tagFUNC *func)
 {
 }
 
-// @ 0x10204210 open other: not yet reconstructed
-tagSYMBOL *__fastcall PogoGenInternalCall(Tuple *t, tagSYMBOL *sym)
-{
-    return 0;
-}
-
 // @ 0x10205d70 open other: not yet reconstructed
 int PogoPrint(int level, const char *fmt, ...)
 {
@@ -82,11 +76,6 @@ tagPROBEINFO *__fastcall sub_102072a0(tagPROBEINFO *pi, Tuple *t, POGOBRANCHTYPE
 
 // @ 0x10207330 open other: not yet reconstructed
 void __fastcall PogoSetBranchProb(Tuple *t)
-{
-}
-
-// @ 0x10207a40 open other: not yet reconstructed
-void __fastcall PogoTupRemove(Tuple *t)
 {
 }
 
