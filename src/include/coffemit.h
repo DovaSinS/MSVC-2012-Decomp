@@ -5,3 +5,37 @@
 struct CoffHdr {
     char* name;
 };
+
+struct tagIFILE;
+struct tagCOFF_PHYSSECT {
+    char field_0[0xc];
+    tagIFILE *file;
+};
+
+struct tagCOFF_VIRTSECT {
+    tagCOFF_PHYSSECT *physical;
+    char *name;
+    unsigned long flags;
+    char pad_c[4];
+    unsigned index;
+    unsigned short flags_14;
+    unsigned char byte_16;
+    char pad_17;
+    long field_18;
+    unsigned field_1c;
+};
+
+template<int Pool, class T> class BTree {
+    void *root;
+    unsigned count;
+    char field_8[0x18];
+    void Add(unsigned index, T *item);
+    T **FindCore(unsigned index);
+public:
+    unsigned limit; // upper bound used by CoffGetSym
+    unsigned Append(T *item);
+    T *Find(unsigned index);
+    T *Foreach(bool restart);
+};
+
+extern BTree<10, tagCOFF_VIRTSECT> *g_103e6fdc;
