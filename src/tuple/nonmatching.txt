@@ -1,10 +1,14 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1004cf90  open  layout: LTCG shares the pop esi and branches directly to Remove instead of two separate tail jumps
 10064510  layout  -
 100a8b50  open  other: the build keeps after in esi and computes the address of list->next; the original keeps after in eax and loads the link into ecx
+100a9fd0  open  frame: the original aligns esp to eight bytes and calls Free; LTCG emits a frameless tail jump
 100b4520  open  other: the original sets eax to 0 again before the last ret, the build knows it is 0
+100bd910  open  schedule: the build hoists the first next load and puts the empty-suffix return after the splice
 100bfeb0  layout  -
 10181380  open  frame: the original reserves an extra stack word with push ecx and releases it after restoring esi
 10197300  open  schedule: mov esi,edx precedes push edi instead of following it; the remaining instructions match
+101acd70  open  schedule: the compiler loads list->next before the loop instead of reading it at the shared loop head
 101e7320  open  regalloc: the original saves the incoming ecx (push ecx / pop ecx) and makes a full call to SymSetSyDef with a jump over the other arm; this compiler keeps t in edi and tail-calls. Neither ltcg nor any /O option changed the choice.
 101e7350  open  other: two codegen choices differ -- the original uses `lea ecx,[ecx+0x50]` to reach the BottomUpInformation member while this compiler uses `add ecx,0x50`, and it emits two separate return blocks (`xor eax,eax; ret` and `xor eax,eax; inc eax; ret`) while this compiler merges them into `sete cl; mov eax,ecx`. No /O or ltcg setting changed either.
 101e73a0  open  schedule: the original starts with push ebp / mov ebp,esp / push ecx (a frame with a saved argument), uses `and eax,6` (not `test al,6`), checks the field_24 pointer for null before reading field_18, and makes a full call to CmpInstrs rather than tail-jumping. This compiler strips the frame, uses test al,6, drops the null check, and tail-jumps. None of the /O or ltcg settings changed it.

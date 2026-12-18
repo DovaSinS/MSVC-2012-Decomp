@@ -3,10 +3,19 @@
 #pragma once
 
 struct tagCALLGRAPHNODE;
+struct CallGraphModule {
+    char field_0[0x390];
+    unsigned short order;
+};
+#pragma pack(push, 1)
 struct tagSYMBOL {
-    char field_0[0x20];
+    char field_0[8];
+    CallGraphModule *module;
+    char field_c[0x14];
     unsigned char flags;
-    char field_21[0x37];
+    char field_21[0x1a];
+    unsigned attributes;
+    char field_3f[0x19];
     // The descriptor at +0x58 holds the flags for inlining estimates.
 #pragma pack(push, 1)
     struct Descriptor {
@@ -18,7 +27,13 @@ struct tagSYMBOL {
         Descriptor *descriptor;
         tagCALLGRAPHNODE *node;
     };
+    long instantiationFlags;
+    int field_60;
+    int field_64;
+    char field_68[0x26];
+    unsigned callSiteCount;
 };
+#pragma pack(pop)
 
 struct tagCALLGRAPHEDGE;
 struct tagCALLGRAPHCALLSITE;
@@ -37,22 +52,30 @@ struct tagCALLGRAPHNODE {
     char field_4c[0x40];
     unsigned index : 31;
     unsigned : 1;
+    unsigned field_90;
+    unsigned short popularity;
+    char field_96[0x6a];
 };
 
 class ValidateNoWorkerWrite;
 template<class T, class V> class AccessControlled { public: T value; };
 
+#pragma pack(push, 1)
 struct tagCALLGRAPHEDGE {
-    tagCALLGRAPHEDGE *calleeNext;                   // +0: next in the callee's list of callers
-    tagCALLGRAPHEDGE *callerNext;                   // +4: next in the caller's list of callees
+    union { tagCALLGRAPHEDGE *calleeNext; tagCALLGRAPHEDGE *next; }; // +0: callees or free list
+    tagCALLGRAPHEDGE *callerNext;                   // +4: next in the list of callers
     tagCALLGRAPHNODE *caller;                       // +8
     void *callee;                                   // +0xc: node (or symbol id for a virtual edge)
     tagCALLGRAPHCALLSITE *callSites;                // +0x10
+    unsigned char field_14;
 };
 
 struct tagCALLGRAPHCALLSITE {
     tagCALLGRAPHCALLSITE *next;                     // +0
+    char field_4[8];
+    unsigned short position;
 };
+#pragma pack(pop)
 
 // The pool heads: the first field of every pooled item is its link in the free list.
 extern tagCALLGRAPHEDGE *g_103e5f48;
