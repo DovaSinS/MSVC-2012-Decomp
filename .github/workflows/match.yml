@@ -99,7 +99,7 @@ jobs:
         run: |
           flags=""
           if [ "$PROVEN" = true ] || [ "$LABEL" = true ]; then flags="--forced-proven"; fi
-          if [ "$CLEANUP" = true ] || [ "$MAINTAINER" = true ]; then flags="--cleanup"; fi
+          if [ "$CLEANUP" = true ] || [ "$MAINTAINER" = true ]; then flags="$flags --cleanup"; fi
           if xargs -r -d '\n' python3 tools/ci/source_check.py --only-comments "$BASE" < "$RUNNER_TEMP/changed.txt"; then
             flags="$flags --notes-only"
           fi
