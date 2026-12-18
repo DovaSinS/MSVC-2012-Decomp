@@ -15,7 +15,6 @@
 10214950  open  other: the original builds traces over a range of blocks; register allocation differs
 10214af0  open  other: the original mixes strncmp with block splitting; register allocation differs
 10214c00  open  regalloc: first 15 instructions match exactly; the remaining differences are kind/opcode in
-10214da0  open  regalloc: the original keeps the tail pointer in ecx and the old tail in eax when appending, the build swaps them
 10214e00  open  other: the original deletes arcs in two loops and uses [ebp+8] as the arc cursor; register allocation differs
 10214ef0  open  other: the original reorders four block lists with a different register allocation
 10215080  open  other: a sequence of small instruction-pair rewrites over every tuple of the function; the
