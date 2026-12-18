@@ -498,23 +498,18 @@ template struct DelayLoadFunctor<long __stdcall(const unsigned short *, const un
 // @ 0x101f1cb0 open other: the function-name global differs (g_1003a7f4)
 template struct DelayLoadFunctor<void __stdcall(unsigned char *)>;
 
-template <class T> struct MscoreeFunctor {
-    void *field_0;
-    void *field_4;
-    void *field_8;
-    long Init(const char *name);
+}}
+
+// ---- EH sorting ------------------------------------------------------------
+
+struct EHClause {
+    int field_0;
+    int tryOffset;
+    int flags;
+    int classToken;
+    int handlerOffset;
+    int data;
 };
-template <class T>
-long MscoreeFunctor<T>::Init(const char *name)
-{
-    void *h = 0;
-    int r = GetMSCOREE(&h);
-    if (r >= 0) { DelayLoadFunctor<T> f; return f.Init((HINSTANCE__ *)h, name); }
-    return r;
-}
-// @ 0x101f1cf0 open other: the function-name global differs (g_1003a80c)
-template struct MscoreeFunctor<int __stdcall(unsigned char *, unsigned long, unsigned char **, unsigned long *)>;
-template struct MscoreeFunctor<void __stdcall(unsigned char *)>;  }}  // ---- EH sorting ------------------------------------------------------------  struct EHClause;
 
 // @ 0x101f1d70 exact
 int __cdecl MSILEHClauseSort(const void *pa, const void *pb)
