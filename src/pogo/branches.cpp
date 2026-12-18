@@ -14,7 +14,7 @@ __declspec(noinline) int __fastcall PogoIsProbeableLoopBranch(Tuple *t)
 }
 
 // Whether a zero-trip loop branch is known dead from the profile.
-// @ 0x10207ee0 open other: the final if/else is folded into neg;sbb;inc eax, the original branches to the shared return 0
+// @ 0x10207ee0 exact
 int __fastcall PogoZTripBranchIsDead(Tuple *t)
 {
     tagPOGOBRANCHINFO *info;
@@ -22,10 +22,8 @@ int __fastcall PogoZTripBranchIsDead(Tuple *t)
         && (info = PogoLookupBranchInfoFromData(
                 ((tagPOGOBRANCHPROBE *)t->field_28)->callsite,
                 ((tagPOGOBRANCHPROBE *)t->field_28)->probeId, 1,
-                ((tagPOGOBRANCHPROBE *)t->field_28)->type))) {
-        if (PogoBranchStatusIsLive(*(POGOBRANCHSTATUS *)((char *)info + 0xc)))
-            return 0;
+                ((tagPOGOBRANCHPROBE *)t->field_28)->type))
+        && !PogoBranchStatusIsLive(info->status))
         return 1;
-    }
     return 0;
 }

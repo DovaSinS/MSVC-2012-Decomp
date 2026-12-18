@@ -44,7 +44,6 @@
 10204d30  open  other: not yet reconstructed
 10204dd0  open  other: not yet reconstructed byte-exact; the lowering walk still differs
 102053a0  open  other: lowers probes over a whole function; not reconstructed
-102054d0  open  other: MakeTmpVar argument materialised with push eax rather than push ecx/mov ecx,esp/mov [ecx],eax
 102054f0  open  other: measures block counts and marks labels hot or cold; not reconstructed
 102055c0  open  other: the original uses lea ecx,[ecx+0x50] for the nested this, the build uses add ecx,0x50
 10205600  open  schedule: the original pops esi in the final epilogue, the build pops it after reading PogoLogFile
@@ -102,4 +101,3 @@
 10207d20  open  other: not yet reconstructed
 10207d70  open  other: the original loads the inverse table with movzx, the build uses an 8-bit mov al
 10207db0  open  other: writes the function's profile information to the database; not reconstructed
-10207ee0  open  other: the final if/else is folded into neg;sbb;inc eax, the original branches to the shared return 0

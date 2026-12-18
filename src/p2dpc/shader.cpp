@@ -1,5 +1,3 @@
-// @ 0x10234420 open regalloc: the original loads the COM-style vtable into edx; the build picks ecx for the same two bytes
-
 struct ID3D10Blob;
 extern "C" void *__fastcall sub_102342d0();
 
@@ -33,14 +31,14 @@ private:
     void SetShaderProperties(ID3D10Blob *p);
 };
 
+// @ 0x10234420 exact
 void ShaderDescriptor::Init()
 {
     field_0 = 1;
     GetterResult *g = (GetterResult *)sub_102342d0();
     field_14 = g->field_20;
-    g = (GetterResult *)sub_102342d0();
-    VObj *v = g->field_58;
-    unsigned r = v->v4();
+    // Virtual call on a fresh getter result (keeps the vtable load in edx, as the original).
+    unsigned r = ((GetterResult *)sub_102342d0())->field_58->v4();
     field_1c = 0;
     field_18 = r;
     g = (GetterResult *)sub_102342d0();

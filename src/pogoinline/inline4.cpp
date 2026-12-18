@@ -34,22 +34,23 @@ void __fastcall PogoInlineSetParamMapping(tagCALLGRAPHNODE *node,
     SbvSetBit(((tagBV ***)node->pgd->field_4c)[d][a], c);
 }
 
-// @ 0x1020f710 open    regalloc: /O1 writes the new node through eax, the original copies it into ecx first
+// @ 0x1020f710 exact
 tagBLOCKLIST *__fastcall PogoInlineAddEntryBlock(tagBLOCKLIST *a,
     tagBV *bv, tagBLOCK *blk, long n, unsigned long *p)
 {
+    tagBLOCKLIST *q;
     if (!FbvTestAndSetBit(bv, blk->field_b8)) {
         ++*p;
-        tagBLOCKLIST *node = (tagBLOCKLIST *)getmem(8, 0xc);
-        node->next = a;
-        node->block = blk;
+        q = (tagBLOCKLIST *)getmem(8, 0xc);
+        q->next = a;
+        q->block = blk;
         blk->set_flags(blk->get_flags() | 2);
-        a = node;
+        a = q;
     } else {
-        tagBLOCKLIST *q = a;
+        q = a;
         while (q && q->block != blk)
             q = q->next;
-        q->count += n;
     }
+    q->count += n;
     return a;
 }
