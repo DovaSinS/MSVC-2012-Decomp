@@ -9,7 +9,13 @@ struct tagSYM {
     TupleType field_0;                              // the symbol's type
     char field_4[8];
     tagSYM *field_c;
-    char field_10[0x10];
+    union {
+        char field_10[0x10];
+        struct {
+            char field_10[8];
+            Tuple *definition;
+        } sdsu;
+    };
     unsigned long field_20;
     tagSYM *field_24;
     long field_28;
