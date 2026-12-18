@@ -1,3 +1,9 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 globopt/list.cpp  ?GoptSideEffectsInRange@@YIHPAVTuple@@0@Z  101122e0  0,1,4,5,2,3
 globopt/small.cpp  ?GoptCantCse@@YIHPAVTuple@@@Z  10155b20  0,2,3,1
+globopt/arguments.cpp  ?GoptUnlinkAndFreeArgs@@YIXPAVTuple@@@Z  10156350  0,5,1,2,3,4,6
+globopt/list.cpp  ?GoptGenSym@@YIXPAUtagSYM@@@Z  1015cda0  0,2,1
+globopt/list.cpp  ?GoptListRemove@@YIPAUtagGOPTLIST@@PAU1@PAX@Z  1015f130  0,1,2,3,7,4,5,6
+globopt/cse.cpp  ?GoptIsOnList@@YIEPAUtagGOPTLIST@@PAVTuple@@@Z  10160c40  0,3,4,1,2,6,7,5
+globopt/list.cpp  ?GoptReplaceUse@@YIXPAUtagSYM@@PAVTuple@@1@Z  1019fe60  0,3,4,1,2,5,6
+globopt/list.cpp  ?GoptGetAvailbleAssign@@YIPAUtagSYM@@PAU1@PAUtagBV@@@Z  101a9760  0,3,4,6,7,1,2,5

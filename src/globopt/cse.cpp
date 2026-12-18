@@ -1,3 +1,4 @@
+// build: ltcg /Ob1
 class Tuple {
 public:
     unsigned char field_0[0x25];
@@ -9,13 +10,23 @@ struct tagGOPTLIST {
     Tuple *node;
 };
 
-// @ 0x10160c40 layout
+// @ 0x10160c40 forced 0,3,4,1,2,6,7,5
 unsigned char GoptIsOnList(tagGOPTLIST *list, Tuple *node)
 {
     for (; list; list = list->next)
         if (list->node == node)
             return 1;
     return 0;
+}
+
+tagGOPTLIST *GoptListPush(tagGOPTLIST *, void *);
+
+// @ 0x10160c20 exact
+tagGOPTLIST *GoptListAddUnique(tagGOPTLIST *list, Tuple *node)
+{
+    if (!GoptIsOnList(list, node))
+        list = GoptListPush(list, node);
+    return list;
 }
 
 // @ 0x101af1c0 exact

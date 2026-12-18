@@ -2,12 +2,16 @@
 globopt/bottomup.cpp  ?get_ipHasOnlyCanCseIntrinsics@BottomUpInformation@@QAE_NXZ  10050f10
 globopt/small.cpp  ?GoptListInit@@YIXXZ  1009c210
 globopt/small.cpp  ?GoptListTerm@@YIXXZ  1009c230
+globopt/blocks.cpp  ?GoptFuncIsHuge@@YIHXZ  1009c250  /Ob1
+globopt/arguments.cpp  ?GoptGenerateConvert@@YIPAVTuple@@VTupleType@@PAV1@1@Z  101580d0
+globopt/list.cpp  ?GoptGetDef@@YIPAVTuple@@PAUtagSYM@@@Z  1015d6b0
 globopt/list.cpp  ?GoptGetUse@@YIPAVTuple@@PAUtagSYM@@@Z  1015e140
-globopt/cse.cpp  ?GoptListCount@@YIHPAUtagGOPTLIST@@@Z  1015f4d0
+globopt/cse.cpp  ?GoptListCount@@YIHPAUtagGOPTLIST@@@Z  1015f4d0  ltcg /Ob1
+globopt/cse.cpp  ?GoptListAddUnique@@YIPAUtagGOPTLIST@@PAU1@PAVTuple@@@Z  10160c20  ltcg /Ob1
 globopt/walk.cpp  ?GoptSingleUseCpropAliasRefSym@@YIXPAUtagSYM@@@Z  10197e90
 globopt/bottomup.cpp  ?get_ipRecursive@BottomUpInformation@@QAE_NXZ  101a85f0
 globopt/small.cpp  ?GoptGetCondCode@@YIEPAVTuple@@@Z  101aa750
 globopt/small.cpp  ?GoptSetInstrBlock@@YIEPAVTuple@@PAH@Z  101ac530
-globopt/cse.cpp  ?GoptMarkNodesDontUse4CSE@@YIEPAVTuple@@PAH@Z  101af1c0
+globopt/cse.cpp  ?GoptMarkNodesDontUse4CSE@@YIEPAVTuple@@PAH@Z  101af1c0  ltcg /Ob1
 globopt/equiv.cpp  ?GoptMakeEquivSym@@YIPAUtagSYM@@PAU1@VTupleType@@KJ@Z  101b13b0
 globopt/copyprop.cpp  ?GoptWvmCanCopyProp@@YIEPAVTuple@@0@Z  101c35f0
