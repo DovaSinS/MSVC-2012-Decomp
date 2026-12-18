@@ -6,16 +6,12 @@ on:
   pull_request_target:
     types: [opened, reopened, edited, synchronize, closed, ready_for_review, converted_to_draft]
   schedule:
-    - cron: "41 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write          # to push the claims branch; nothing from a pull request is checked out or run here
   pull-requests: read
-
-concurrency:
-  group: claims
-  cancel-in-progress: true
 
 jobs:
   claims:
@@ -32,16 +28,35 @@ jobs:
           persist-credentials: false
       - name: List the functions in open pull requests
         run: |
+          date +%s > "$RUNNER_TEMP/started"           # a snapshot of the open pull requests as of this moment
           gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json number,title,body > "$RUNNER_TEMP/pulls.json"
           mkdir "$RUNNER_TEMP/diffs"
           for n in $(python3 -c 'import json,sys; print(*[p["number"] for p in json.load(open(sys.argv[1]))])' "$RUNNER_TEMP/pulls.json"); do
             gh pr diff "$n" --repo "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/diffs/$n.diff" || true
           done
           python3 tools/ci/claims.py "$RUNNER_TEMP/pulls.json" "$RUNNER_TEMP/claims.txt" "$RUNNER_TEMP/diffs"
+      # Runs are not cancelled when another starts (a cancelled run shows on its pull request as a failed check):
+      # each one lists every open pull request, and a run publishes only when no newer snapshot is there already.
       - name: Publish to the claims branch
         run: |
-          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
-          git init -q -b claims && cp ../claims.txt . && git add claims.txt
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "claims.txt: functions in open pull requests"
-          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" claims
+          started=$(cat "$RUNNER_TEMP/started")
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub" && git init -q
+          for try in 1 2 3 4 5; do
+            have=""; at=0
+            if git fetch -q "$url" claims 2>/dev/null; then
+              have=$(git rev-parse FETCH_HEAD)
+              at=$(git log -1 --format=%B FETCH_HEAD | sed -n 's/^snapshot: \([0-9]*\)$/\1/p'); at=${at:-0}
+            fi
+            if [ "$at" -gt "$started" ]; then
+              echo "a newer snapshot ($at) is published already; this one ($started) is not needed"; exit 0
+            fi
+            git checkout -q --orphan "c$try" && git rm -rq --cached . 2>/dev/null || true
+            cp ../claims.txt . && git add claims.txt
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "claims.txt: functions in open pull requests" -m "snapshot: $started"
+            if [ -n "$have" ]; then lease="--force-with-lease=claims:$have"; else lease="--force"; fi
+            if git push -q $lease "$url" HEAD:claims; then echo "published snapshot $started"; exit 0; fi
+            echo "the claims branch moved meanwhile; checking again"; sleep $((try * 3))
+          done
+          echo "could not publish after 5 tries; the next run will"; exit 0
