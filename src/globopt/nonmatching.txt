@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101a7ba0  open  layout: same calls and operands; the original places the unique-use block and the use loop in the cold area and pushes esi in the prologue, ours falls into the unique block and pushes esi later; not proven with c2force
 101c3140  open  other: the build simplifies the opcode range test and keeps the tuple argument in a different register
 101c32a0  open  other: the original is a 359-byte loop with copyprop bookkeeping; reproducing its stack layout byte-for-byte is impractical
 101c3410  open  other: register allocation after MakeUnary keeps dst in esi and the result in eax; the original keeps dst in esi and the result in edx
