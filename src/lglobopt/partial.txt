@@ -1,0 +1,2 @@
+# bodies that are not the whole function yet: va  -  note   (tools/manifests.py)
+1006d150  -  partial: claim only, the body is not written yet
