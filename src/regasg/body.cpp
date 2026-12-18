@@ -11,13 +11,12 @@ void __fastcall RegResetRegMap(Tuple *);
 struct tagBV;
 enum tagMEMPOOL { MEMPOOL_DEFAULT = 9 };
 tagBV *__fastcall BvAllocPbv(tagMEMPOOL pool);
-void __cdecl freemem(void *);
+void __fastcall freemem(tagMEMPOOL pool);
 
 // ?FWvmSafe@@3V?$AccessControlled@HVValidateNoWorkerWrite@@@@A at 0x103f99a4.
 extern int g_103f99a4;
 
-// @ 0x101e3d40 open schedule: the original schedules `mov ecx,func` between the last cmp and jne, and keeps the
-// result of the final BvAllocPbv in a push/pop around freemem; the build emits a plain call sequence
+// @ 0x101e3d40 exact
 void __fastcall RegSimpleAssignBody(tagFUNC *func)
 {
     memset(tls_0.regmap, 0, 0x580);
@@ -28,10 +27,12 @@ void __fastcall RegSimpleAssignBody(tagFUNC *func)
         *sbv = bv;
         ++sbv;
     }
-    bool useGlobal = tls_0.field_dcf4 != 0 && !g_103f99a4 && !tls_0.field_f6d8 && !tls_0.field_da24;
-    if (useGlobal)
-        RegBuildGlobalConflict(func);
-    else
+    if (tls_0.field_dcf4 != 0 && !g_103f99a4 && !tls_0.field_f6d8) {
+        if (!tls_0.field_da24)
+            RegBuildGlobalConflict(func);
+        else
+            RegBuildConflict(func);
+    } else
         RegBuildConflict(func);
     Tuple *t = *(Tuple **)(*(void ***)((char *)func + 8));
     t = *(Tuple **)((char *)t + 0x1c);
@@ -49,5 +50,5 @@ void __fastcall RegSimpleAssignBody(tagFUNC *func)
             RegResetRegMap(t);
         }
     }
-    freemem((void *)BvAllocPbv(MEMPOOL_DEFAULT));
+    freemem(MEMPOOL_DEFAULT);
 }

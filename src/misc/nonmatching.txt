@@ -22,7 +22,6 @@
 101d62e0  open  other: the original reserves a stack slot with push/pop ecx and passes an uninitialised dead argument; the build passes a clean literal
 101d6300  open  other: the original reserves a stack slot with push/pop ecx and passes an uninitialised dead argument
 101d6320  open  other: the original reserves a stack slot with push/pop ecx and passes an uninitialised dead argument
-101d63a0  open  layout: the build puts the tagged-segment path first and folds the dec chain into direct compares
 101d6440  open  other: the string-cat lowering sequence does not reproduce the exact code
 101d6780  open  other: the string-length lowering sequence does not reproduce the exact code
 101d69f0  open  other: the string-set lowering sequence does not reproduce the exact code
