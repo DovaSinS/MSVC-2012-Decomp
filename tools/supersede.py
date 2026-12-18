@@ -28,6 +28,10 @@ def cut(text, va):
     while start > 0 and lines[start - 1].lstrip().startswith("//"):
         start -= 1
     end = next((j for j in range(i + 1, len(lines)) if lines[j] in ("}", "};")), None)
+    nxt = next((j for j in range(i + 1, len(lines)) if lines[j].strip() and not lines[j].lstrip().startswith("//")), None)
+    if nxt is not None and "{" in lines[nxt] and lines[nxt].rstrip().endswith("}") and \
+            lines[nxt].count("{") == lines[nxt].count("}"):
+        end = nxt                                         # a one-line body: `int F(int a) { return 0; }`
     if end is None or any(markers.LINE.match(l) for l in lines[i + 1:end]):
         return None
     if start > 0 and end + 1 < len(lines) and not lines[start - 1].strip() and not lines[end + 1].strip():
