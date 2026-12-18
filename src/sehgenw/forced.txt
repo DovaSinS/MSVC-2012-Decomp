@@ -4,4 +4,5 @@ sehgenw/traversal.cpp  ?WvmEhgSetUnknownEhState@@YIXPAUtagFUNC@@@Z  10182bd0  0,
 sehgenw/traversal.cpp  ?ExceptPrevInstrOrLab@@YIPAVTuple@@PAV1@@Z  10183a40  0,5,1,2,6,3,4
 sehgenw/catch.cpp  ?TCFinCatch@@YIPAUtagEXCEPTINFO@@XZ  10183aa0  0,1,3,4,2
 sehgenw/catch.cpp  ?TCFinFinally@@YIPAU_finally_info@@XZ  10183ad0  0,1,3,4,2
+sehgenw/eh.cpp  ?WvmEhMoveCodeOut@@YIXPAVTuple@@00@Z  101f97e0  reg t132 eax
 sehgenw/state.cpp  ?WvmTCState@@YIHXZ  101f9ea0  0,2,3,1

@@ -1,3 +1,5 @@
+// @ 0x10234420 forced reg t154 edx
+
 struct ID3D10Blob;
 extern "C" void *__fastcall sub_102342d0();
 

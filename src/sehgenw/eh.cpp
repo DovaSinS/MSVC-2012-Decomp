@@ -4,13 +4,13 @@ public:
     char pad[0x4];
     void *field_4;
     char pad2[0x10];
-    void *field_18;
+    Tuple *field_18;
+    static void __fastcall MoveRangeBefore(Tuple *, Tuple *, Tuple *);
 };
-void __fastcall MoveRangeBefore(void *, void *, void *);
 
-// @ 0x101f97e0 open regalloc: the original loads the stack argument into eax first, the build uses ecx directly
+// @ 0x101f97e0 forced reg t132 eax
 void __fastcall WvmEhMoveCodeOut(Tuple *a, Tuple *b, Tuple *c)
 {
-    void *first = c->field_4;
-    MoveRangeBefore(first, a, b->field_18);
+    Tuple *first = (Tuple *)c->field_4;
+    Tuple::MoveRangeBefore(first, a, b->field_18);
 }
