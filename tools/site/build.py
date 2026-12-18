@@ -82,9 +82,20 @@ def chart(points):
     s = '<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="Functions done over time">' % (W, H)
     for v in sorted({0, top // 2, top}):
         s += '<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="var(--line)"/><text x="%d" y="%.1f" text-anchor="end">%d</text>' % (L, W - R, y(v), y(v), L - 6, y(v) + 4, v)
-    for name, color, f in (("with unproven", "var(--layout)", lambda p: p[1] + p[2]), ("done", "var(--exact)", lambda p: p[1])):
+    lines = (("with unproven", "var(--layout)", lambda p: p[1] + p[2]), ("done", "var(--exact)", lambda p: p[1]))
+    # end labels: "with unproven" is never below "done", so keep it at least a text line above (both 748 drew on top)
+    hi, lo = (y(f(points[-1])) + 4 for _n, _c, f in lines)
+    gap = 15
+    if lo - hi < gap:
+        mid = (hi + lo) / 2
+        hi, lo = mid - gap / 2, mid + gap / 2
+        if hi < T + 4:
+            hi, lo = T + 4, T + 4 + gap
+        if lo > H - B + 4:
+            hi, lo = H - B + 4 - gap, H - B + 4
+    for (name, color, f), ly in zip(lines, (hi, lo)):
         s += '<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (color, " ".join("%.1f,%.1f" % (x(i), y(f(p))) for i, p in enumerate(points)))
-        s += '<text x="%.1f" y="%.1f">%s %d</text>' % (W - R + 8, y(f(points[-1])) + 4, name, f(points[-1]))
+        s += '<text x="%.1f" y="%.1f">%s %d</text>' % (W - R + 8, ly, name, f(points[-1]))
     w = (W - L - R) / (len(points) - 1)
     for i, (d, e, l) in enumerate(points):
         s += '<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="transparent"><title>%s: %d done, %d layout (unproven)</title></rect>' % (x(i) - w / 2, T, w, H - T - B, d, e, l)
