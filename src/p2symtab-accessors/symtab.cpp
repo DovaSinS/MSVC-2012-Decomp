@@ -22,12 +22,23 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(
 struct tagSYMBOL {
     char pad_00[0x04];              // 0x00
     char *name;                     // 0x04  the name in the source encoding
-    char pad_08[0x3a];              // 0x08
+    char pad_08[0x2e];
+    long usageFlags;                // 0x36
+    char pad_3a[8];
     long pogoLive;                  // 0x42  bit 0: marked live by PGO
     char pad_46[0x12];              // 0x46
     void *field_58;                 // 0x58
-    char pad_5c[0x5a];              // 0x5c
+    long instantiationFlags;        // 0x5c
+    char pad_60[4];
+    unsigned long assignedID;       // 0x64
+    char pad_68[0x4a];
+    struct OutlineInfo *outline;    // 0xb2
     LISTER_BUFFER *closedBuffer;    // 0xb6
+};
+
+struct OutlineInfo {
+    char field_0[0x34];
+    int field_34;
 };
 
 struct WpaHolder {
@@ -41,6 +52,34 @@ public:
     char pad_00[0x1c];              // 0x00
     unsigned char closed;           // 0x1c
 };
+
+extern __declspec(thread) unsigned long tls_f70c;
+
+// @ 0x101b2400 exact
+unsigned long SSGetFunctionAssignedID(tagSYMBOL *sym)
+{
+    if (!sym->assignedID)
+        sym->assignedID = ++tls_f70c;
+    return sym->assignedID;
+}
+
+// @ 0x10104e80 open other: the original clears eax again before incrementing it on the true path; the build reuses the initial zero
+bool SSGetIsOutlined(tagSYMBOL *sym)
+{
+    return sym->outline && sym->outline->field_34;
+}
+
+// @ 0x100f1970 exact
+unsigned long SSMarkWasUsed(tagSYMBOL *sym)
+{
+    return !_interlockedbittestandset(&sym->usageFlags, 0);
+}
+
+// @ 0x100f1930 exact
+int SSMarkIsInstantiate(tagSYMBOL *sym)
+{
+    return !_interlockedbittestandset(&sym->instantiationFlags, 5);
+}
 
 // @ 0x101e0b70 exact
 bool __fastcall SSMarkIsPogoLive(tagSYMBOL *sym)
@@ -66,4 +105,3 @@ unsigned short *__fastcall SSGetUnameW(tagSYMBOL *sym)
     MultiByteToWideChar(0xfde9, 0, sym->name, -1, tls_3898, 0x1020);
     return tls_3898;
 }
-

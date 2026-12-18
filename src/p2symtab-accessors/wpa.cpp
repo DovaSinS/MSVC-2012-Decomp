@@ -26,6 +26,15 @@ struct WpaHolder {
 };
 #pragma pack(pop)
 
+// @ 0x10114f40 exact
+_WPAANALYSIS *SSGetWpaAnalysis(tagSYMBOL *sym)
+{
+    if (SsrGetKind(sym) != SSR_FUNC)
+        return 0;
+    WpaHolder *holder = (WpaHolder *)sym->field_58;
+    return holder ? holder->wpa : 0;
+}
+
 // @ 0x101e0b80 exact
 _WPAANALYSIS *__fastcall SSSetWpaAnalysis(tagSYMBOL *sym, _WPAANALYSIS *wpa)
 {
