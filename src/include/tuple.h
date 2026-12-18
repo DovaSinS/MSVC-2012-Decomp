@@ -134,6 +134,7 @@ public:
     static Tuple *FindNextLabelOrInstr(Tuple *t);
     static Tuple *FindNextOpcodeBB(Tuple *t, unsigned, unsigned);
     static Tuple *FindNextInstr(Tuple *t);
+    static void Remove(Tuple *t, int how);
     static Tuple *FindPrevInstr(Tuple *t);
     static void MoveAfter(Tuple *where, Tuple *t);
     static void MoveBefore(Tuple *where, Tuple *t);

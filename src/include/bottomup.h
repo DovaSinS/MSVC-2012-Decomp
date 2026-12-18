@@ -13,7 +13,8 @@ class BottomUpInformation {
     tagBV *ipRefDerefParamsBv;
     tagPARAMPTRGSINFO *ipParamPtrGSInfo;
     unsigned ipSecureParamsBv;
-    unsigned char field_2c[12];
+    unsigned deadParamMap;
+    unsigned char field_30[8];
     unsigned char ipParamPtrGSInfoCount;
     unsigned char : 4;
     unsigned char ipPtlInlineeNoReturn : 1;
@@ -34,6 +35,7 @@ public:
     tagBV *get_ipRefDerefParamsBv();
     tagPARAMPTRGSINFO *get_ipParamPtrGSInfo();
     unsigned get_ipSecureParamsBv();
+    unsigned get_deadParamMap();
     unsigned char get_ipParamPtrGSInfoCount();
     bool get_ipPtlInlineeNoReturn();
     bool get_ipIsNoReturn();
