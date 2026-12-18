@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+pogoinline/inline3.cpp  ?PogoInlineFoldableNum@@YIIPAUtagCALLGRAPHNODE@@FF@Z  10210a00  reg _a$1 ecx; reg _i$1 edx; reg _n$1 ecx; reg _node$1 edx
