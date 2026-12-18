@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-101be800  open  schedule: the original zeroes the loop counter after the allocator call, this compiler hoists it before the round-up
 101be860  open  other: the FixedSizeArray local's inline buffer and the HashedArray::Row layout are not yet reconstructed
 101be930  open  other: IdScopeManager::GetFuncSourceFileLine uses STL _Tree::find and string-iterator comparison; source not reconstructed
 101bea10  open  other: IdScopeManager::RecordExtraFile uses several STL map/vector template calls; source not reconstructed

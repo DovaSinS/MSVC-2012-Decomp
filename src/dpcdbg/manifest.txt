@@ -22,6 +22,7 @@ dpcdbg/memory_stream.cpp  ?Revert@CMemoryIStream@@UAGJXZ  10240330  /O2
 dpcdbg/memory_stream.cpp  ?AryDim@XCOFFAuxSym@CCOFFAuxSym@@UAGJPAKK@Z  102403f0  /O2
 dpcdbg/memory_stream.cpp  ?Stat@CMemoryIStream@@UAGJPAUtagSTATSTG@@K@Z  10240480  /O2
 dpcdbg/sym_lookups.cpp  ?SymTagMappingExists@CDPCDbgInfoGenerator@DebugInfoClasses@@AAE_NI@Z  102404c0
+dpcdbg/debug_symbols.cpp  ?UpdateOffset@DPCDebugSSymbols@DebugInfoClasses@@QAEXXZ  102404f0
 dpcdbg/memory_stream.cpp  ?Write@CMemoryIStream@@UAGJPBXKPAK@Z  10240520  /O2
 dpcdbg/symbols_entry.cpp  ?db_entry@DPCDebugSSymbols@DebugInfoClasses@@QAEXPAUtagFUNC@@@Z  10240a80
 dpcdbg/debug_symbols.cpp  ?db_funcend@DPCDebugSSymbols@DebugInfoClasses@@UAEXXZ  10240ad0

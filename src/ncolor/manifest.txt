@@ -10,6 +10,7 @@ ncolor/zerosym.cpp  ?NColZeroSymScratch@@YIXXZ  10179100  /O2
 ncolor/ddsconsider.cpp  ?NColDdsConsider@@YIXPAUtagSYM@@00@Z  1017ae70
 ncolor/queries.cpp  ?NColDdsDeleteListItem@@YIXPAUtagNCOLDDSSYM@@@Z  1017aec0
 ncolor/sortlists.cpp  ?NColSortAndOrderLists@@YIPAPAUtagNCOLLIFETIME@@QAPAU1@II@Z  10185200
+ncolor/queries.cpp  ?NColInsertInNumList@@YIXPAPAUtagNCOLTUPNUMLIST@@I@Z  10186f70
 ncolor/insertrange.cpp  ?NColInsertRange@@YIPAUtagNCOLTUPRGN@@PAUtagNCOLLIFETIME@@II@Z  10187440
 ncolor/appearsloop.cpp  ?NColAppearsInLoop@@YIHPAUtagBLOCK@@@Z  1018a140
 ncolor/coverage.cpp  ?NColIsLousyCoverage@@YIHPAUtagNCOLREGION@@HPAI1II@Z  10190c70

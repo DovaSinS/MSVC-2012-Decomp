@@ -9,7 +9,6 @@
 101b7640  open  other: builds a chain of split globalregs with per-instruction gen/kill recomputation and liveness updates; source shape not yet found
 101b7860  open  other: spills a pseudo-register with a long sequence of liveness updates and block rewrites; source shape not yet found
 101b7c60  open  other: the main coloring loop with multiple sub-passes and per-symbol decisions; source shape not yet found
-101b7fb0  open  other: interference-component test not reconstructed.
 101b80e0  open  other: walks a block list accumulating gen/kill bit-vectors and testing them against block liveness; source shape not yet found
 101b82a0  open  other: corrects dead bits by walking defs and clearing masks across the function; source shape not yet found
 101b8620  open  other: builds gen/kill sets by walking instructions and propagating globalreg masks; source shape not yet found

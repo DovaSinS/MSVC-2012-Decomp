@@ -18,6 +18,7 @@ dbg/arrays.cpp  ?Append@?$Array@UCV_Line_t@@$0BAA@V?$PooledMemoryAllocator@$0A@@
 dbg/poolzero.cpp  ?Grow@?$GrowableBuffer@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI@Z  101a5460  ltcg /Ob1
 dbg/arrays.cpp  ?Append@?$Array@E$0BAAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXQBEI@Z  101a8740
 dbg/buffer.cpp  ?AllocBuffer@?$GrowableBuffer@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI_N0@Z  101be7a0
+dbg/buffer.cpp  ?AllocBytes@?$PooledMemoryAllocator@$03@CPPCollectionClasses@@KIPAXI@Z  101be800
 dbg/freelist.cpp  ?GetFreeListInstance@?$PooledMemoryAllocator@$03@CPPCollectionClasses@@SIPAUPooledMemoryAllocatorFreelist@@W4tagMEMPOOL@@@Z  101be910
 dbg/buffer.cpp  ?Grow@?$GrowableBuffer@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI@Z  101be980
 dbg/symbols.cpp  ?MergeComequIntoSymbol@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@00@Z  101be9b0

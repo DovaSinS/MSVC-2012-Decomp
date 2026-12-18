@@ -73,12 +73,16 @@ struct tagNCOLTUPNUMLIST {
 
 char *getmem(unsigned pool, unsigned size);
 
-// @ 0x10186f70 open schedule: the build hoists the first link load before the loop and reloads at the bottom; the original loads once at the loop head
+// @ 0x10186f70 exact
 void NColInsertInNumList(tagNCOLTUPNUMLIST **link, unsigned position)
 {
     tagNCOLTUPNUMLIST *current;
-    while ((current = *link) != 0 && position > current->position)
+    do {
+        current = *link;
+        if (!current || position <= current->position)
+            break;
         link = &current->next;
+    } while (current);
     tagNCOLTUPNUMLIST *item = (tagNCOLTUPNUMLIST *)getmem(8, sizeof(tagNCOLTUPNUMLIST));
     item->position = position;
     item->next = *link;
