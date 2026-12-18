@@ -1,4 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100f3350  open  frame: the build tail-jumps instead of reserving a stack word around the removal call
+10115b80  open  schedule: the build restores init in ecx before moving the symlook result to edx; the original reverses the two moves
+1019b140  open  frame: the build saves edi only on the free-list path; the original saves it on entry
+101ac040  open  frame: the build saves edi only when clearing a reused node, and places allocation last
 101e0630  open  other: 326-byte name-shortener; the build's loop and register allocation differ from the original
 101e07d0  open  frame: the original reserves a word with push ecx and makes a real call; the build tail-jumps
 101e07e0  open  regalloc: the original keeps 'this' in ebx and the comparison in [ebp+0xc]; the build uses other registers
