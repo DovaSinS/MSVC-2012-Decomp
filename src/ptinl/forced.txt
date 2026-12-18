@@ -1,4 +1,6 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+ptinl/invariantargs.cpp  ?PtInlProcessCallSiteInvariantArgs@@YIXPAUtagBLOCK@@PAVTuple@@PAUtagSYMBOL@@@Z  10107a40  0,1,2,3,8,4,5,6,7
+ptinl/decision.cpp  ?PtInlDecision@@YIXPAUtagCALLGRAPHNODE@@@Z  1013bda0  0,1,4,5,6,7,8,9,2,3
 ptinl/graph.cpp  ?PtInlCodeMotionPred@@YIPAUtagBLOCK@@PAU1@@Z  1017d4b0  0,10,11,13,1,2,6,7,3,5,4,8,9,12
 ptinl/graph.cpp  ?PtInlBlockNotRealRmdrEntry@@YIHPAUtagBLOCK@@@Z  1017d730  0,1,4,5,2,6,3,7,8
 ptinl/graph.cpp  ?PtInlUnsafeSuccessors@@YIHPAUtagBLOCK@@@Z  1017d7d0  0,4,5,1,2,3,7,8,6

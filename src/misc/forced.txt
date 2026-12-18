@@ -1,10 +1,15 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 misc/queries.cpp  ?MscInitializerOptsAreAllowed@@YIHPAUtagFUNC@@@Z  1004eeb0  0,1,5,6,2,3,4
 misc/properties.cpp  ?MscCheckNoReturn@@YIXPAUtagFUNC@@@Z  10084fd0  0,2,1
+misc/savelocations.cpp  ?MscSaveLocationsDontReachExit@@YIHPAUtagFUNC@@PAPAUtagSHRINKLOC@@K@Z  10085a70  0,1,10,2,3,5,8,9,4,6,7
 misc/queries.cpp  ?MscAvoidGlobalRefetching@@YIEPAVTuple@@@Z  1009b080  0,5,6/1,2,3,4
 misc/vectorzero.cpp  ?MscIsLoadingZero@@YIHPAVTuple@@@Z  100caa80  0,2,1
 misc/queries.cpp  ?MscCanReorderParams@@YIHPAUtagSYMBOL@@@Z  100ceab0  0,3/1,2
 misc/groups.cpp  ?MscFindGroup@@YIPAUtagSYM@@PAU1@0@Z  101413d0  0,5,6,1,2,3,4,8,9,7
+misc/memopndnotvalid.cpp  ?MemOpndNotValid@@YIHPAVTuple@@0@Z  101413f0  0,2,3,4,5,7,9,10,8,6,1
 misc/intrinsics.cpp  ?our_abs64@@YI_J_J@Z  1014df30  0,1,2,4,3
 misc/pas.cpp  ?MscGetSrcPasIndex@@YIIPAVTuple@@@Z  10153c00  0,1,2,3,5,7/4,6; reg * ecx
 misc/pas.cpp  ?MscGetDstPasIndex@@YIIPAVTuple@@@Z  10153c20  0,3,1,5,7,2/4,6; reg * ecx
+misc/hoistintrin.cpp  ?MscHoistIntrinTuple@@YIHPAVTuple@@@Z  1018f3c0  0,1,2,5,6,7,3,4
+misc/findsymintree.cpp  ?SsrTreeFindSymInTree@@YIHPAUtagSSRTREE@@PAUtagSYMBOL@@@Z  101a40e0  0,1,2,3,7,5,6,4
+misc/findaddtree.cpp  ?SsrTreeFindAddTreeInTreeBv@@YIHPAUtagBV@@PAUtagSSRTREE@@@Z  101a9a30  0,2,1

@@ -1,0 +1,20 @@
+class Tuple;
+struct tagSYM {
+    char field_0[0xc];
+    tagSYM *root;
+    tagSYM *nextEquiv;
+    int field_14;
+    Tuple *def;
+    char field_1c[8];
+    long size;
+    long offset;
+};
+
+// Records the definition for a symbol and everything that overlaps it.
+// @ 0x101137a0 layout
+void SymSetSyDef(tagSYM *sym, Tuple *def)
+{
+    for (tagSYM *s = sym->root; s; s = s->nextEquiv)
+        if (s == sym || (s->offset < sym->size + sym->offset && sym->offset < s->size + s->offset))
+            s->def = def;
+}
