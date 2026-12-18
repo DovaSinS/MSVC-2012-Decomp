@@ -1,4 +1,5 @@
 // Parameter summaries attached to whole-program call graph entries.
+#include "paraminfo.h"
 class ValidateNoWorkerWrite;
 template<class T, class V> class AccessControlled { public: T value; };
 extern AccessControlled<int, ValidateNoWorkerWrite> PogoMasterFlag;
@@ -132,14 +133,6 @@ void WpaClearEntryMemRefAlignParamInfo(tagSYMBOL *sym)
         entry->alignments = (tagMEMREFALIGNPARAMINFO *)getmem(5, sizeof(tagMEMREFALIGNPARAMINFO));
 }
 
-struct tagWPAPARAMINFO {
-    tagSYMBOL *symbol;
-    tagWPAPARAMINFO *next;
-    tagCONSTPARAMINFO *constant;
-    unsigned char field_c[5];
-    unsigned char isRestrict : 1;
-};
-
 struct tagFUNC {
     unsigned char field_0[0x40];
     tagWPAPARAMINFO *params;
@@ -169,4 +162,15 @@ int WpaCodeGenParamIsConst(tagFUNC *func, tagSYMBOL *sym, tagCONSTPARAMINFO **)
     if (!info || !info->constant)
         return 0;
     return 1;
+}
+
+// @ 0x101a30a0 exact
+void WpaClearRangeParamInfo(unsigned char param, tagWPARANGEPARAMINFO *ranges)
+{
+    unsigned i = 0;
+    if (PogoMasterFlag.value != 1) {
+        while (ranges[i].param && ranges[i].param != param)
+            ++i;
+        ranges[i].range = 0;
+    }
 }

@@ -1,19 +1,30 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 wpautl/params.cpp  ?WpaEntryRangeParamInfo@@YIPAUtagWPARANGEPARAMINFO@@PAUtagSYMBOL@@@Z  100ce7b0
 wpautl/symbols.cpp  ?WpaSymIsUnaliasedScalar@@YIHPAUtagSYM@@@Z  100ce7c0  /Ob1
+wpautl/entries.cpp  ?WpaSymIsSafe@@YIHPAUtagSYM@@@Z  100cea50  ltcg /Ob1
+wpautl/entries.cpp  ?WpaChkEntryCG@@YIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  100cead0  ltcg /Ob1
 wpautl/symbols.cpp  ?WpaSetSymNoRestrict@@YIXPAUtagSYM@@W4WPA_PHASE@@@Z  100ceb20  /Ob1
+wpautl/entries.cpp  ?WpaCallHasUnknownUnaliasedSideEffect@@YIHPAVTuple@@@Z  100ced00  ltcg /Ob1
 wpautl/params.cpp  ?WpaEntryConstParamInfo@@YIPAUtagCONSTPARAMINFO@@PAUtagSYMBOL@@@Z  10107070
 wpautl/params.cpp  ?WpaEntryConstGlobInfo@@YIPAUtagCONSTGLOBINFO@@PAUtagSYMBOL@@@Z  101070d0
 wpautl/params.cpp  ?WpaEntryMemRefAlignParamInfo@@YIPAUtagMEMREFALIGNPARAMINFO@@PAUtagSYMBOL@@@Z  101080f0
 wpautl/symbols.cpp  ?WpaEntryIsTrackable@@YIHPAUtagSYMBOL@@@Z  10109fe0  /Ob1
+wpautl/entries.cpp  ?WpaEntryMightBeTrackable@@YIHPAUtagSYMBOL@@@Z  10109ff0  ltcg /Ob1
+wpautl/entries.cpp  ?WpaConstructGlobInitValue@@YIPAVTuple@@PAUtagFUNC@@PAUtagSYM@@@Z  1012cf10  ltcg /Ob1
+wpautl/entries.cpp  ?WpaEntryHasUnknownUnaliasedSideEffect@@YIHPAUtagSYMBOL@@@Z  10137790  ltcg /Ob1
 wpautl/params.cpp  ?WpaClearEntryConstGlobInfo@@YIXPAUtagSYMBOL@@@Z  101377b0
 wpautl/params.cpp  ?WpaEntryAlmostRestrictParamInfo@@YIPAUtagBV@@PAUtagSYMBOL@@@Z  10138520
 wpautl/sets.cpp  ?WpaSbvMinusDestructive@@YIXPAPAUtagBV@@PAU1@@Z  1013bdf0
+wpautl/entries.cpp  ?WpaSymbolIsKilledBeforeDynInitializers@@YIHPAUtagSYMBOL@@@Z  1016a480  ltcg /Ob1
 wpautl/sets.cpp  ?WpaSbvTestBit@@YIHPAUtagBV@@K@Z  1016a530
+wpautl/entries.cpp  ?WpaClearScratchFields@@YIXXZ  101a0c40  ltcg /Ob1
 wpautl/sets.cpp  ?WpaSbvOrDestructive@@YIXPAPAUtagBV@@PAU1@@Z  101a26b0
+wpautl/params.cpp  ?WpaClearRangeParamInfo@@YIXEPAUtagWPARANGEPARAMINFO@@@Z  101a30a0
 wpautl/sets.cpp  ?WpaAddSymToList@@YIPAUtagBESYMLIST@@PAU1@PAUtagSYM@@H@Z  101a7c40
+wpautl/entries.cpp  ?WpaTupIsCtorCall@@YIHPAVTuple@@@Z  101acc40  ltcg /Ob1
 wpautl/symbols.cpp  ?WpaSsrIsCtor@@YIHPAUtagSYMBOL@@@Z  101acc70  /Ob1
 wpautl/params.cpp  ?WpaClearMemRefAlignParamInfo@@YIXEPAUtagMEMREFALIGNPARAMINFO@@@Z  101accb0
 wpautl/params.cpp  ?WpaClearConstParamInfo@@YIXEPAUtagCONSTPARAMINFO@@@Z  101ad610
+wpautl/entries.cpp  ?WpaGenConstGlobAssume@@YIPAVTuple@@PAV1@0VTupleType@@@Z  101b0860  ltcg /Ob1
 wpautl/params.cpp  ?WpaClearEntryConstParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3db0
 wpautl/params.cpp  ?WpaClearEntryMemRefAlignParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3dd0
