@@ -2,9 +2,13 @@
 #include "imeta_scope.h"
 
 struct ICLRMetaHost : IMetaUnknown {};
+struct ICLRRuntimeInfo : IMetaUnknown {};
+struct ICLRMetaHostPolicy : IMetaUnknown {};
+struct ICLRStrongName : IMetaUnknown {};
 struct HINSTANCE__;
 extern "C" __declspec(dllimport) int __stdcall FreeLibrary(HINSTANCE__ *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchange(volatile long *, long);
+extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long *, long, long);
 extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
 
 extern IMetaUnknown *g_103f9984;
@@ -126,6 +130,128 @@ template LockHolder::Holder(ZeroInitGlobalSpinLock *const &);
 template void ZeroInitGlobalSpinLock::Guard::Assign(ZeroInitGlobalSpinLock *const &);
 // @ 0x1013e290 exact
 template void ZeroInitGlobalSpinLock::Guard::Release();
+
+typedef Holder<ICLRRuntimeInfo *, DoNothingHelper<ICLRRuntimeInfo *>, ReleaseHelper<ICLRRuntimeInfo *> > RuntimeHolder;
+// @ 0x1013de00 forced 0,4/1,2,3
+template void RuntimeHolder::Release();
+
+extern unsigned long g_fHasNewActivationAPIs;
+long GetCLRMetaHost(ICLRMetaHost **);
+
+// @ 0x1013df60 forced 0,2,1
+bool HasNewActivationAPIs()
+{
+    if (g_fHasNewActivationAPIs == ~0UL) {
+        ICLRMetaHost *host = 0;
+        long available = GetCLRMetaHost(&host) >= 0;
+        InterlockedCompareExchange((volatile long *)&g_fHasNewActivationAPIs, available, -1);
+    }
+    return g_fHasNewActivationAPIs != 0;
+}
+
+template<class T, void (*Acquire)(T &), void (*Drop)(T &)>
+class ZeroInitGlobalHolder {
+public:
+    T value;
+    bool assigned;
+    void Assign(const T &next);
+    __forceinline void Release()
+    {
+        if (assigned) {
+            Drop(value);
+            assigned = false;
+        }
+    }
+};
+
+template<class T> class ZeroInitGlobalReleaseHolder :
+    public ZeroInitGlobalHolder<T, DoNothingHelper<T>, ReleaseHelper<T> > {
+public:
+    ~ZeroInitGlobalReleaseHolder();
+};
+
+class ZeroInitGlobalHMODULEHolder :
+    public ZeroInitGlobalHolder<HINSTANCE__ *, DoNothingHelper<HINSTANCE__ *>, FreeLibraryHelper> {};
+
+extern ZeroInitGlobalReleaseHolder<ICLRMetaHost *> g_hCLRMetaHost;
+extern ZeroInitGlobalReleaseHolder<ICLRMetaHostPolicy *> g_hCLRMetaHostPolicy;
+extern ZeroInitGlobalReleaseHolder<ICLRStrongName *> g_hCLRStrongName;
+extern ZeroInitGlobalReleaseHolder<RuntimeInfo *> g_hRuntimeInfo;
+extern ZeroInitGlobalHMODULEHolder g_hModMscoreeHolder;
+extern ICLRMetaHost *g_pCLRMetaHost;
+extern ICLRMetaHostPolicy *g_pCLRMetaHostPolicy;
+extern ICLRStrongName *g_pCLRStrongName;
+extern HINSTANCE__ *g_hModMscoree;
+
+// LTCG resolved each receiver to a single global. Only RuntimeInfo still
+// takes its replacement from the caller rather than a known global.
+// @ 0x101adc60 forced 0,2,1
+template<> ZeroInitGlobalReleaseHolder<ICLRMetaHost *>::~ZeroInitGlobalReleaseHolder()
+{
+    g_hCLRMetaHost.Release();
+}
+
+// @ 0x101adc80 forced 0,2,1
+template<> ZeroInitGlobalReleaseHolder<ICLRMetaHostPolicy *>::~ZeroInitGlobalReleaseHolder()
+{
+    g_hCLRMetaHostPolicy.Release();
+}
+
+// @ 0x101adcf0 forced 0,2,1
+template<> ZeroInitGlobalReleaseHolder<ICLRStrongName *>::~ZeroInitGlobalReleaseHolder()
+{
+    g_hCLRStrongName.Release();
+}
+
+// @ 0x101ada90 forced 0,2,1
+template<> ZeroInitGlobalReleaseHolder<RuntimeInfo *>::~ZeroInitGlobalReleaseHolder()
+{
+    g_hRuntimeInfo.Release();
+}
+
+template<class T> __forceinline void ReplaceGlobal(ZeroInitGlobalReleaseHolder<T> &holder, const T &next)
+{
+    holder.Release();
+    holder.value = next;
+    holder.assigned = true;
+}
+
+// @ 0x1013e410 forced 0,2/1
+template<> void ZeroInitGlobalHolder<ICLRMetaHost *, DoNothingHelper<ICLRMetaHost *>,
+    ReleaseHelper<ICLRMetaHost *> >::Assign(ICLRMetaHost *const &)
+{
+    ReplaceGlobal(g_hCLRMetaHost, g_pCLRMetaHost);
+}
+
+// @ 0x1013e6b0 forced 0,2/1
+template<> void ZeroInitGlobalHolder<ICLRMetaHostPolicy *, DoNothingHelper<ICLRMetaHostPolicy *>,
+    ReleaseHelper<ICLRMetaHostPolicy *> >::Assign(ICLRMetaHostPolicy *const &)
+{
+    ReplaceGlobal(g_hCLRMetaHostPolicy, g_pCLRMetaHostPolicy);
+}
+
+// @ 0x1013e710 forced 0,2/1
+template<> void ZeroInitGlobalHolder<ICLRStrongName *, DoNothingHelper<ICLRStrongName *>,
+    ReleaseHelper<ICLRStrongName *> >::Assign(ICLRStrongName *const &)
+{
+    ReplaceGlobal(g_hCLRStrongName, g_pCLRStrongName);
+}
+
+// @ 0x1013e2c0 forced 0,2/1
+template<> void ZeroInitGlobalHolder<RuntimeInfo *, DoNothingHelper<RuntimeInfo *>,
+    ReleaseHelper<RuntimeInfo *> >::Assign(RuntimeInfo *const &next)
+{
+    ReplaceGlobal(g_hRuntimeInfo, next);
+}
+
+// @ 0x1013e6e0 forced 0,2/1
+template<> void ZeroInitGlobalHolder<HINSTANCE__ *, DoNothingHelper<HINSTANCE__ *>,
+    FreeLibraryHelper>::Assign(HINSTANCE__ *const &)
+{
+    g_hModMscoreeHolder.Release();
+    g_hModMscoreeHolder.value = g_hModMscoree;
+    g_hModMscoreeHolder.assigned = true;
+}
 
 }
 }
