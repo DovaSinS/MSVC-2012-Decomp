@@ -1,3 +1,4 @@
+// build: /Ob1
 // COFF object-file emission (coffemit.obj).
 #include "coffemit.h"
 
@@ -24,14 +25,27 @@ struct tagCOFF_RELOC {
 tagCOFF_RELOC *CoffGetNextRelocCommon(tagCOFF_RELOC *);
 
 struct DATABUF {
-    char field_0[0x10];
+    int field_0;
+    unsigned long baseOffset;
+    char field_8[8];
     tagCOFF_RELOC *relocations;
     char field_14[8];
     tagSYMBOL *symbol;
     SymNode *head;
     _IMAGE_RELOCATION *CoffGetNextReloc();
+    void CoffEmitRelocation(tagSYMBOL *, unsigned long, unsigned long, unsigned short);
     bool operator<(const DATABUF &other) const;
 };
+
+void CoffEmitRelocationCommon(_IMAGE_RELOCATION *, tagSYMBOL *, unsigned long, unsigned long, unsigned short);
+
+// @ 0x100c3ff0 exact
+void DATABUF::CoffEmitRelocation(tagSYMBOL *target, unsigned long offset, unsigned long index, unsigned short type)
+{
+    offset += baseOffset;
+    _IMAGE_RELOCATION *relocation = CoffGetNextReloc();
+    CoffEmitRelocationCommon(relocation, target, offset, index, type);
+}
 
 // @ 0x1011a5d0 exact
 _IMAGE_RELOCATION *DATABUF::CoffGetNextReloc()
