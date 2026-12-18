@@ -1,5 +1,6 @@
 // The type-information dependency visitor: it puts a type index on the transitive-closure work list.
 #include "fleet/tuple_s077.h"
+#include "leaves.h"
 
 #pragma pack(push, 1)
 struct lfClass { char field_0[6]; unsigned long field_6; unsigned long field_a; unsigned long field_e; };
@@ -12,6 +13,9 @@ struct lfPointer { char field_0[2]; unsigned long field_2; unsigned long field_6
 namespace TypeSystem {
 
 class TransitiveClosure {
+    template<typename T, typename V> friend void WalkDependenciesOfArrayRecord(T*, V&);
+    template<typename T, typename V> friend void WalkDependenciesOfVirtualBaseClassLeaf(T*, V&);
+    template<typename T, typename V> friend void WalkDependenciesOfProcedureRecord(T*, V&);
     void AddToWorkList(unsigned);
     template<typename T, typename V> friend void WalkDependenciesOfClassRecord(T*, V&);
     template<typename T, typename V> friend void WalkDependenciesOfMemberFunctionRecord(T*, V&);
@@ -21,6 +25,31 @@ class TransitiveClosure {
 };
 
 class TIDependencyVisitor { public: void* field_0; TransitiveClosure* field_4; };
+
+// @ 0x101302c0 open frame: the original reserves a stack word with push ecx and releases it after AddToWorkList
+template<typename T, typename V>
+void WalkDependenciesOfArrayRecord(T *p, V &v)
+{
+    v.field_4->AddToWorkList(p->elementType);
+}
+template void WalkDependenciesOfArrayRecord(const lfArray *, TIDependencyVisitor &);
+
+// @ 0x101acac0 open frame: the build omits the push/pop ecx pair around the work list call
+template<typename T, typename V>
+void WalkDependenciesOfVirtualBaseClassLeaf(T *p, V &v)
+{
+    v.field_4->AddToWorkList(p->baseType);
+}
+template void WalkDependenciesOfVirtualBaseClassLeaf(const lfVBClass *, TIDependencyVisitor &);
+
+// @ 0x101308c0 open frame: the original reserves an extra stack word before saving esi and edi
+template<typename T, typename V>
+void WalkDependenciesOfProcedureRecord(T *p, V &v)
+{
+    v.field_4->AddToWorkList(p->returnType);
+    v.field_4->AddToWorkList(p->argumentList);
+}
+template void WalkDependenciesOfProcedureRecord(const lfProc *, TIDependencyVisitor &);
 
 // @ 0x101e6bf0 open other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
 template<typename T, typename V>

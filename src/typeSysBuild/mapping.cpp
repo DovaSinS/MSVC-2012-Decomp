@@ -1,6 +1,7 @@
 // The type-information mapping visitor: it renames a type index for each record's dependencies.
 // The lf* structures are CodeView type records; their fields are read at the offsets the code uses.
 #include "fleet/tuple_s077.h"
+#include "leaves.h"
 
 #pragma pack(push, 1)
 struct lfClass { char field_0[6]; unsigned long field_6; unsigned long field_a; unsigned long field_e; };
@@ -12,7 +13,7 @@ struct lfPointer { char field_0[2]; unsigned long field_2; unsigned long field_6
 
 namespace TypeSystem {
 
-enum TIDependencyFlags { FLAG_0 = 0, FLAG_1 = 1, FLAG_4 = 4 };
+enum TIDependencyFlags { FLAG_0 = 0, FLAG_1 = 1, FLAG_2 = 2, FLAG_4 = 4 };
 
 class TIMappingVisitor {
 public:
@@ -23,6 +24,33 @@ public:
     template<typename T, typename V> friend void WalkDependenciesOfBaseSymbol(T*, V&);
     template<typename T, typename V> friend void WalkDependenciesOfPointerRecord(T*, V&);
 };
+
+// @ 0x10130670 exact
+template<typename T, typename V>
+void WalkDependenciesOfArrayRecord(T *p, V &v)
+{
+    v.VisitTI(p->elementType, FLAG_0);
+    v.VisitTI(p->indexType, FLAG_1);
+}
+template void WalkDependenciesOfArrayRecord(lfArray *, TIMappingVisitor &);
+
+// @ 0x101ad2f0 exact
+template<typename T, typename V>
+void WalkDependenciesOfVirtualBaseClassLeaf(T *p, V &v)
+{
+    v.VisitTI(p->baseType, FLAG_2);
+    v.VisitTI(p->vbptrType, FLAG_1);
+}
+template void WalkDependenciesOfVirtualBaseClassLeaf(lfVBClass *, TIMappingVisitor &);
+
+// @ 0x10130890 exact
+template<typename T, typename V>
+void WalkDependenciesOfProcedureRecord(T *p, V &v)
+{
+    v.VisitTI(p->returnType, FLAG_0);
+    v.VisitTI(p->argumentList, FLAG_4);
+}
+template void WalkDependenciesOfProcedureRecord(lfProc *, TIMappingVisitor &);
 
 // @ 0x101e6c00 exact
 template<typename T, typename V>

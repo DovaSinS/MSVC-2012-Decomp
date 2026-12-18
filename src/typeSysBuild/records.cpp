@@ -1,5 +1,6 @@
 // Reading CodeView records and their variable-length fields.
 #include "type_builder.h"
+#include "pool.h"
 
 extern "C" unsigned __cdecl strlen(const char *);
 #pragma intrinsic(strlen)
@@ -8,16 +9,6 @@ struct lfEasy;
 struct lfVftable;
 
 namespace TypeSystem {
-
-class TRReader {
-public:
-    const char *start;
-    const char *end;
-    const char *cursor;
-    int IsAtEndOfFile();
-    void SkipString();
-    unsigned __int64 ReadUnsigned();
-};
 
 // @ 0x10130660 exact
 int TRReader::IsAtEndOfFile()
@@ -55,11 +46,37 @@ const char *Builder::GetString(const char *&cursor)
     return start;
 }
 
+struct Tpi {
+    virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+    virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
+    virtual int Close();
+};
+
+struct Pdb {
+    virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+    virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
+    virtual void slot8(); virtual void slot9(); virtual void slot10();
+    virtual int Close();
+};
+
 class PdbTRP {
+    char field_4[0x10];
+    Pdb *pdb;
+    Tpi *types;
 public:
+    void Delete();
     virtual const lfEasy *GetTypeRecord(unsigned id, int *size);
     virtual const lfVftable *GetVftableRecord(unsigned id);
 };
+
+// @ 0x101b42b0 exact
+void PdbTRP::Delete()
+{
+    types->Close();
+    types = 0;
+    pdb->Close();
+    pdb = 0;
+}
 
 // @ 0x1012fd50 exact
 const lfVftable *PdbTRP::GetVftableRecord(unsigned id)
@@ -83,9 +100,26 @@ public:
 };
 
 class ILTRP : public RecordProvider {
+    char field_18[8];
+    int hasIL;
+    int hasPch;
+    void **ilMap;
+    void **pchMap;
+    void *savedIL;
+    void *savedPch;
 public:
     virtual const lfEasy *GetTypeRecord(unsigned id, int *size);
+    virtual void EndReadingVftableRecords();
 };
+
+// @ 0x10135d00 forced 0,1,2,4,3
+void ILTRP::EndReadingVftableRecords()
+{
+    if (hasIL)
+        *ilMap = savedIL;
+    if (hasPch)
+        *pchMap = savedPch;
+}
 
 class MergedTRP : public RecordProvider {
 public:
@@ -111,3 +145,18 @@ const lfEasy *MergedTRP::GetTypeRecord(unsigned id, int *size)
 }
 
 }
+
+template<int Pool, class T> T *Allocate()
+{
+    char *storage = getmem(Pool, sizeof(T));
+    if (storage)
+        return new (storage) T;
+    return 0;
+}
+
+// @ 0x101abe10 exact
+template TypeSystem::ILTRP *Allocate<36, TypeSystem::ILTRP>();
+// @ 0x101b2e40 exact
+template TypeSystem::MergedTRP *Allocate<37, TypeSystem::MergedTRP>();
+// @ 0x101b38d0 exact
+template TypeSystem::PdbTRP *Allocate<37, TypeSystem::PdbTRP>();
