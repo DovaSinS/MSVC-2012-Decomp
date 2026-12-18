@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+sdsu/sideeffect.cpp  ?SduTreeQuerySideEffect@@YIHPAVTuple@@@Z  100b9d20  0,2,1,3

@@ -1,0 +1,18 @@
+struct tagBLOCK;
+struct tagLOOP {
+    char field_0[8];
+    tagLOOP *parent;
+    char field_c[0xc];
+    tagBLOCK *tail;
+};
+
+// Gives a loop a new tail block, and the loops around it that ended in the same block.
+// @ 0x10048480 layout
+void LgUpdateTails(tagLOOP *loop, tagBLOCK *tail)
+{
+    tagBLOCK *old = loop->tail;
+    do {
+        loop->tail = tail;
+        loop = loop->parent;
+    } while (loop && loop->tail == old);
+}

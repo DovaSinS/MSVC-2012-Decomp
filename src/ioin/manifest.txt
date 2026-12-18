@@ -1,6 +1,9 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ioin/close.cpp  ?ilmap_close@@YIXPAUtagILMAP@@@Z  100faf00
+ioin/readdouble.cpp  ?doread@@YI?AU_DOUBLE@@PAUtagILMAP@@@Z  1012cfa0
 ioin/rtread.cpp  ?rtread@@YI?AUs_realt@@PAUtagILMAP@@@Z  1012cfc0
 ioin/nread.cpp  ?nread@@YIXPAUtagILMAP@@HPAD@Z  1012cff0
 ioin/tiread.cpp  ?tiread@@YIKPAUtagILMAP@@@Z  10133ad0
+ioin/skipindex.cpp  ?tiskip@@YIXPAUtagILMAP@@@Z  10198900
 ioin/io.cpp  ?ilmap_error@@YIXPAGI@Z  101ede70
 ioin/io.cpp  ?lsskip@@YIFPAUtagILMAP@@@Z  101edf90

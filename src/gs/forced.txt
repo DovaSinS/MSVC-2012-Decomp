@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 gs/buffercandidate.cpp  ?GSBufferCandidate@@YIHPAUtagFUNC@@PAUtagSYMBOL@@@Z  1005f210  0,2,1,3,5,6,4
+gs/ptrmember.cpp  ?GSPODParamHasPtrMember@@YIHPAUtagSYM@@PAUtagSYMBOL@@@Z  101b0bf0  0,4,1,2,3,5

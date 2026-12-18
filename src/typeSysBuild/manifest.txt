@@ -13,6 +13,8 @@ typeSysBuild/records.cpp  ?SkipVirtualBaseClassLeaf@TypeSystem@@YIXPAVTRReader@1
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfVirtualBaseClassLeaf@UlfVBClass@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfVBClass@@AAVTIMappingVisitor@0@@Z  101ad2f0
 typeSysBuild/records.cpp  ??$Allocate@$0CF@VMergedTRP@TypeSystem@@@@YIPAVMergedTRP@TypeSystem@@XZ  101b2e40
 typeSysBuild/records.cpp  ??$Allocate@$0CF@VPdbTRP@TypeSystem@@@@YIPAVPdbTRP@TypeSystem@@XZ  101b38d0
+typeSysBuild/guidne.cpp  @!=@8  101b3f80
+typeSysBuild/guid.cpp  @==@8  101b3f90
 typeSysBuild/records.cpp  ?Delete@PdbTRP@TypeSystem@@QAEXXZ  101b42b0
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfBaseSymbol@USYMTYPE@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUSYMTYPE@@AAVTIMappingVisitor@0@@Z  101e6bd0
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfClassRecord@UlfClass@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfClass@@AAVTIMappingVisitor@0@@Z  101e6c00

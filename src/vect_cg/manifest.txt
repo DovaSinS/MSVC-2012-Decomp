@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+vect_cg/intrinsic.cpp  ?VECT_CgTranslateIntrinsic@@YIPAVTuple@@PAV1@@Z  10176d40
+vect_cg/subscript.cpp  ?GetLastSubscript@@YIPAUSubscript@@PAU1@@Z  101b38f0

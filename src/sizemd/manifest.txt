@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sizemd/isshift.cpp  ?SmdOpcodeIsShift@@YIHPAVTuple@@@Z  101430c0
 sizemd/resize.cpp  ?SmdCanResizeReg@@YIHPAUtagSYM@@HH@Z  101ad9d0
 sizemd/shorten.cpp  ?SmdInstrHiSignExtensionOfLo16@@YIHPAVTuple@@@Z  10254070
 sizemd/shorten.cpp  ?SmdInstrHiSignExtensionOfLo32@@YIHPAVTuple@@@Z  102540b0
