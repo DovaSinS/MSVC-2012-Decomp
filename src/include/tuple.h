@@ -175,7 +175,7 @@ public:
     static Tuple *ReplaceSrc(Tuple *t, Tuple *old, Tuple *nw);
     static Tuple *FindSrcSym(Tuple *t, tagSYM *sym);
     static void InsertListAfter(Tuple *where, Tuple *list, int flags);
-    static Tuple *MakePragma(unsigned code);
+    static Tuple *MakePragma(unsigned long code);   // ?MakePragma@Tuple@@SIPAV1@K@Z
     static Tuple *MakeIndir(unsigned long op, TupleType type, tagSYM *sym, long off, Tuple *a, Tuple *b,
                             unsigned int n, unsigned char cc);
     static void RemoveSrc(Tuple *t, Tuple *src);
@@ -203,4 +203,23 @@ public:
     static Tuple *MakeTmpCompare(TupleType type, Tuple *a, Tuple *b,
                                  void (__fastcall *fn)(Tuple *, Tuple *), Tuple *where);
 
+    // Fleet wave 4b: what the functions of that wave call, in the form their public names give. Declarations only;
+    // no change to the layout above.
+    static int CmpInstrs(Tuple *a, Tuple *b);
+    static Tuple *MakeUserVar(tagSYMBOL *sym);
+    static Tuple *FindSrcRegInterf(Tuple *t, tagSYM *sym);
+    static Tuple *FindDstRegInterf(Tuple *t, tagSYM *sym);
+    static Tuple *FindUseSym(Tuple *t, tagSYM *sym, Tuple **out);
+    static Tuple *ReplaceAndUnlinkSrc(Tuple *t, Tuple *a, Tuple *b);
+    static Tuple *ReplaceAndUnlinkDst(Tuple *t, Tuple *a, Tuple *b);
+    static Tuple *PrependSrc(Tuple *t, Tuple *a);
+    static Tuple *MakePhysReg(unsigned long reg, TupleType type);
+    static Tuple *UnlinkSrc(Tuple *t, Tuple *src);
+    static Tuple *ReplaceDst(Tuple *t, Tuple *a, Tuple *b);
+    static Tuple *MakeBinary(unsigned long op, TupleType type, Tuple *a, Tuple *b, Tuple *c,
+                             void (__fastcall *fn)(Tuple *, Tuple *), Tuple *where);
+    static Tuple *FindOrMakeAnAdjacentLabel(Tuple *t);
+    static void RemoveRange(Tuple *first, Tuple *last);
+    static void MoveRangeBefore(Tuple *where, Tuple *first, Tuple *last);
+    static void RemoveLabel(Tuple *t);
 };

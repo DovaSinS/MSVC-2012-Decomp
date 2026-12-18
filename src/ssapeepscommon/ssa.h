@@ -1,6 +1,10 @@
 // Tuple layout as used by the SSA peepholes. Offsets are read off 17.00.61030.
 #pragma once
 
+struct tagSYM;
+struct tagBV;
+struct TupleType;
+
 enum tagMEMPOOL { MEMPOOL_DEFAULT = 0 };
 
 struct SsaRegister {
@@ -45,4 +49,14 @@ public:
     static unsigned char QuerySideEffectHelper(Tuple *, unsigned char);
     static Tuple *AppendSrc(Tuple *, Tuple *);
     static void RemoveSrc(Tuple *, Tuple *);
+    static void SwapSrcs(Tuple *);
+    static Tuple *__fastcall FindDstRegInterf(Tuple *, tagSYM *);
+    static Tuple *__fastcall MakePhysReg(unsigned long, TupleType);
+    void __fastcall set_ssa_DefNo(unsigned);
 };
+
+unsigned char FbvTestBit(tagBV *, unsigned long);
+int __fastcall MscIsTupCopy(Tuple *, int);
+int __fastcall ItfPartialInterf(Tuple *, Tuple *);
+int __fastcall ItfTotalInterf(Tuple *, Tuple *);
+int __fastcall PpCcLiveAtTuple(Tuple *);

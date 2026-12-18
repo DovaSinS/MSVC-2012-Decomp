@@ -1,4 +1,36 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10042440  open  regalloc: the original spills the smaller operand to [ebp-4]/[ebp+0xc] and the shift to [ebp+0x14]; ours uses [ebp+0xc]/[ebp+0x14] and [ebp-4]
+10083ba0  open  other: 2573-byte profiled function with ~160 blocks; complete state-machine body written but the instruction sequence and register allocation are not reproduced
+100845d0  open  schedule: the original places the `*symOut` test block after the shared epilogue, re-zeroes esi there and jmp-s back; this build falls through with mov eax,esi before pop edi
+10084600  open  other: the opcode dispatch table and the two recursive helper calls do not match byte-exactly
+10084790  open  layout: whole body present; the build keeps the candidate list in different registers and orders the two TLS tests differently
+10094bc0  open  layout: reconstructed from the disassembly; block order differs (profiled split function)
+10094e80  open  schedule: the frame, shifts and bit tests match; the original interleaves the two BaseType computations and keeps the low-bit compare out of line with a different mask idiom
+10095a00  open  layout: profiled cold blocks and the base-block scan do not match byte-exactly
+100b8a10  open  regalloc: the original keeps the tree root in esi and the walk cursor in ebx; the build swaps them
+100b8d10  open  regalloc: whole body present; the build recomputes the src list head where the original keeps it in a spilled slot
+100b98b0  layout  -
+100ba640  open  layout: the profiled cold blocks reorder the flag propagation tail and the frame differs
+100baf10  open  layout: the original walks the actual arguments and the source list together, with the rare
+100bb0d0  open  regalloc: whole body present; the build holds the walkers in esi/edi in the opposite order
+100bb710  open  layout: the profiled rare blocks are moved to the cold area; the reference walk and kind tests do not match byte-exactly
+100bc2a0  open  layout: whole body present; the two probes of the candidate list and the warning path sit in cold blocks in the original
+100bc4c0  open  layout: whole body present; the long string-comparison path is in the original's cold area
+100bc550  open  regalloc: whole body present; the build keeps the two list walkers in opposite registers
+100fa420  open  layout: whole body present; the warning path is in the original's cold area
+10100f60  open  other: the recursive scope walk and the comparison helper do not match byte-exactly
+10109450  open  regalloc: the original keeps the tuple in esi and the node in edi; the build swaps them
+1010af20  open  regalloc: the original keeps the node in ecx and the TLS base in edx; the build swaps them
+1010bc30  open  layout: 301 bytes of rare blocks were moved away; the decision chain does not match byte-exactly
+101369b0  open  regalloc: whole body present; the build evaluates the 64-bit thresholds in a different order
+1018e810  open  layout: the profiled cold blocks and the TLS current-scope swap do not match byte-exactly
+10192620  open  other: the tree-kill tests and the early-out flag checks do not match byte-exactly
+10193b00  open  layout: whole body present; the TLS-dependent compare and the tree-walk fallback live in cold blocks
+10197c30  open  regalloc: the original keeps the call tuple in esi, the forwarded tuple in ebx and the input in
+10197df0  open  layout: whole body present; the range-overlap and source-list probes live in the original's cold area
+101a2de0  open  layout: whole body present; the profiled cold blocks that build the two children are placed away from the main loop
+101a3290  open  schedule: the original schedules push edi after the load of field_24 and keeps the result in ebx across the epilogue; the build hoists the push and returns eax through a shared epilogue
+101a9bf0  open  regalloc: the original keeps s in edx across the call and moves m to esi; this build saves both in esi/edi, and also computes the field_394 test as a boolean expression
 101c9aa0  open  other: duplicate loop test and TLS displacement differ from the original
 101c9b00  open  regalloc: the build uses edi for the outer loop, the original uses edx
 101c9b50  open  regalloc: the build keeps the import list in esi and the depth flag in edi; the original does the reverse

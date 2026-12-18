@@ -1,4 +1,65 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1005b4e0  open  layout: the aliased-rename-candidate tests (QuerySideEffectHelper, the opcode sets and the cold RegAttrib case) are reconstructed, but the tail test and the hot/cold block order differ
+1005bb60  open  other: the Lopt rename walk with its many opcode cases not yet reconstructed byte for byte
+1005bf80  open  layout: profiled and split; the state-machine body covers every block and call but its instructions, registers and cold block order are not the original's
+1005c900  open  layout: profiled and split; the state-machine body covers every block and call but its instructions, registers and cold block order are not the original's
+1005d5c0  open  other: phi renaming walk with cold alias-test blocks not yet reconstructed
+1005d820  open  other: leaf hash function with the two hash chains not yet reconstructed byte for byte
+1005dbf0  open  other: push-def rename with its pool and stack bookkeeping not yet reconstructed byte for byte
+1005df70  open  layout: the cold NoCodeGenPass and memory-operand paths are moved out of line
+1005e290  open  other: associative-definition check with its alias and range tests not yet reconstructed byte for byte
+1005e540  open  other: the walk over a tuple's source list and the SsaOptPushDefRename calls are reconstructed, but the two class branches and their cold opcode tests do not get the original's code
+1005ff90  open  regalloc: the build uses fs:[0] for the TLS base where the original uses fs:[0x2c], loads the 0x18 constant into a different register, and does not keep the ebp frame; the resets themselves are all present
+10065b40  open  other: top-level SSA driver not yet matched
+10065d10  open  other: SSA cleanup walk not yet matched
+100797e0  open  layout: the growth path of the use list is placed out of line in the original
+1007b6e0  open  schedule: the original walks the operand list through the `next` field, the build uses a plain array
+10084c10  open  schedule: the three allocations and the block walk are ordered differently in the original
+1008d6f0  open  regalloc: the original keeps the instruction in edi and the new leaf in ebx, the build has them the other way round
+1008e730  open  regalloc: the original keeps the phi in eax and its source operand in edx, the build swaps them
+1008ea10  open  other: the recursive web walk and the two bit-vector tables are reconstructed, but the cold allocation path and the order of the bit tests differ
+1008edb0  open  other: the original drives the walk from a handle in func->field_8 with several shared block ends, the build uses an ordinary pointer walk
+1008ee20  open  regalloc: the original relies on ecx surviving set_ssa_DefNo so it needs no esi save
+1008f070  open  layout: the two cold paths are moved to the end of the function in the original
+1008f1a0  open  other: the original has a cold block for the associate-def call and hoists the TLS flag read; the build keeps both in the main path
+1008f200  open  layout: the phi-selection checks sit in a cold section in the original
+1008f3e0  open  other: the rho insertion and the two source walks around a copy are reconstructed, but the register for the temporary, the shifted stack arguments and the cold MakeSym path differ
+1008f680  open  schedule: the build uses a frame pointer and a different set of registers for the growth path
+1009bd50  open  layout: rare opcode cases live in a cold block in the original
+1009be20  open  schedule: the second record is built before the first list link is stored in the original
+1009bef0  open  layout: the cold validation blocks are placed after the function in the original
+101115e0  open  regalloc: the original saves the block in esi and the tuple in edi, the build swaps them
+10112580  open  schedule: the constant and phi tuples are built in a different order
+10158400  open  schedule: MakeUnary's block is ordered differently after the opcode map
+10158480  open  layout: the cold push-def checks live in a separate section in the original
+10158720  open  schedule: the original saves esi in the prologue, the build saves it just before its first use in the loop
+10158770  open  schedule: the rewritten-def and hash arguments are placed differently on the stack
+10158960  open  layout: the cold kind-7 branch is placed after the function in the original
+10168f10  open  frame: the original reserves a stack slot with push ecx and calls SsaFillForwardVects without tail-merging; the build does neither
+10168f90  open  other: forward-vector filling not yet matched
+10169320  open  other: the forward-vector pass over a block's instructions and the recursive successor walk are reconstructed, but the opcode sets and the cold block for register operands differ
+101696d0  open  layout: the build's hot/cold split and the register used for the pop table differ from the original's profiled layout
+101699b0  open  layout: the original moves the tls_11468 branch to a cold piece and loads tls_index first
+10169a70  open  other: the three rename-stack rollback walks are not yet reconstructed byte for byte
+1016f160  open  other: the aliased-end walk over a function's blocks, the RegAttrib test and the RemoveDst/Remove calls are reconstructed, but the two cold opcode tables do not match
+1017b750  open  schedule: the hash bucket and the tree compare of kind-7/8 constants are ordered differently here
+1017b7f0  open  schedule: the original walks the list twice with the TLS base kept in edi, the build reloads it between the walks
+1017b860  open  schedule: the two bit-vector tests and the loop back-edge are ordered differently
+1017bb50  open  layout: the insertion path is placed after the early-exit blocks; the build keeps it in line
+1017bc10  open  frame: the original saves esi in the prologue in register order, the build pushes it just before getmem
+1017bc80  open  other: the two indirection tables and the per-block walk are reconstructed, but the SsaDetermineIndirBucket/SsaOptLookupIndir calls and the bit setting do not get the original's registers
+1017bdb0  open  frame: the original reserves a dead 4-byte slot with push ecx/pop ecx, the build needs no slot
+1017be00  open  other: tree comparison with the cold leaf-comparison path not yet reconstructed byte for byte
+1017c260  open  layout: the original's cold block ends in a conditional tail call, which the layout checker cannot pair
+1017c280  open  frame: the original aligns esp to 8 for the division, the build emits no aligned prologue
+1017c2b0  open  layout: rare blocks are moved into the cold area, this build keeps them in line
+10188670  open  layout: the cold register-set path is placed after the function in the original
+1018e2a0  open  schedule: the tls_11494 store is moved after the tls_114a8 read
+1019b490  open  other: the use list is addressed through a 0xc-byte record in the thread block
+101acf80  open  frame: the original spills all four arguments to a frame with push ebp, the build keeps two in registers
+101ad000  open  other: forward rewrite/store not yet matched
+101ae450  open  schedule: the two reallocations keep the old byte count in a stack slot here
+101e5640  open  other: the two walks over a tuple's sources and its dst, and the SsaGoptPopDef calls, are reconstructed, but the kind/opcode tables and the carry of the returned value differ
 101e57b0  open  frame: the original saves ebx in the prologue, the build saves it just before its first use
 101e58c0  open  layout: the original keeps the early-exit epilogue within the function, the build moves it to a cold block afterward
 101e5950  open  other: Lopt rename function with RegAttrib table not yet reconstructed

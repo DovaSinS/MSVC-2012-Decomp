@@ -1,4 +1,8 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ssa_alias/ssa_t152.cpp  ?SsaOptCleanup@@YIXPAUtagFUNC@@HH@Z  10065af0
+ssa_alias/ssa_t152.cpp  ?SsaOptimize@@YIXPAUtagFUNC@@HHH@Z  1008b970
+ssa_alias/ssa_t152.cpp  ?SsaPartiallyAvailable@@YIXPAUtagFUNC@@H@Z  1008e6e0
+ssa_alias/phi_rewrites.cpp  ?SsaOptMakeSimplePhiNode@@YIPAVTuple@@PAV1@PAUtagBLOCK@@@Z  10112650
 ssa_alias/peepholes.cpp  ?SsaDeriveInstrDef@@YIPAVTuple@@PAV1@@Z  101e5610
 ssa_alias/peepholes.cpp  ?SsaGoptDeriveRvalDefNo@@YIHPAVTuple@@@Z  101e5620
 ssa_alias/peepholes.cpp  ?SsaIncreaseCurrentVarLimit@@YIXXZ  101e5830

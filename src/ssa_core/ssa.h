@@ -25,4 +25,6 @@ public:
     union { int field_2c; struct tagBLOCK *containingBlock; }; // 0x2c
     Tuple *src;                     // 0x30
     Tuple *field_34;                // 0x34
+
+    static void __fastcall RemoveEx(Tuple *t);
 };

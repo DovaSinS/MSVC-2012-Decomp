@@ -1,6 +1,14 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+inline/float.cpp  ?set_hasNoFloat@BottomUpInformation@@QAEX_N@Z  1004f530
 inline/properties.cpp  ?get_ipKillDerefParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  10050f50
+inline/init.cpp  ?InlInit@@YIXXZ  100fbee0
+inline/initconsts.cpp  ?InlInitWvm@@YIXXZ  100fbf30
+inline/settings.cpp  ?InlInitUsrSetting@@YIXPAUtagINLINECONSTS@@@Z  100fc1d0
+inline/initconsts.cpp  ?InlInitNative@@YIXXZ  100fd390
+inline/initconsts.cpp  ?InlInitNativeByte@@YIXXZ  100fd570
 inline/properties.cpp  ?get_ipRefDerefParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  10109430
+inline/warning_t178.cpp  ?InlCreateWarning@@YIXIHPAUtagSYMBOL@@@Z  101963d0
+inline/purelist.cpp  ?InlAddToLocalInlinedPureFunctionList@@YIXPAUtagSYMBOL@@@Z  1019c6a0
 inline/checks.cpp  ?InlCheckInlineeAttribs@@YIHPAUtagFUNC@@PAUtagSYMBOL@@HHHH@Z  101c9c40
 inline/checks.cpp  ?InlCollectCallRegPres@@YIXPAUtagBLOCK@@PAVTuple@@E@Z  101c9c70
 inline/lifetimes.cpp  ?InlGetCalleeMaxLifeTimes@@YIEPAVTuple@@@Z  101c9db0

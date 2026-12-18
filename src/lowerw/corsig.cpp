@@ -5,6 +5,7 @@
 extern "C" void *__fastcall WvmCorsigSkipCMod(unsigned char *);
 extern "C" void __fastcall WvmWriteCEEType(char *sig, void *data);
 extern "C" tagCORSIG *__fastcall ModGetCorSig(void *mod);
+unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *p);   // defined in corsig_next.cpp
 
 // A signature blob: a 4-byte length followed by that many bytes.
 // The public name tagCORSIG is used for this type so mangled names match.

@@ -1,0 +1,4 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10178fe0  open  regalloc: the profile saves func in esi at the entry and walks the RenameStateTable list in ecx;
+1018a690  open  other: the profile rotates the tuple walks and moves the SsaRemoveAllUses/RemoveEx rewrite to a
+1018a870  layout  -
