@@ -1,4 +1,19 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+imeta/queries.cpp  ?CorSigUncompressToken@@YIKPBEPAI@Z  100eec80
+imeta/queries.cpp  ?IMetaGetMethodSigFromToken@@YIXPAUtagCILMETASCOPE@@KPAPBEPAK@Z  100eedc0
+imeta/queries.cpp  ?IMetaGetTypeDefFlags@@YIKPAUtagCILMETASCOPE@@KI@Z  1013d380
+imeta/holders.cpp  ?Assign@?$Holder@PAVZeroInitGlobalSpinLock@Util@LegacyActivationShim@@$1?Lock@123@CIXAAPAV123@@Z$1?Unlock@123@CIX0@Z@Util@LegacyActivationShim@@QAEXABQAVZeroInitGlobalSpinLock@23@@Z  1013dcd0  /Ob1
+imeta/holders.cpp  ?Release@?$Holder@PAVZeroInitGlobalSpinLock@Util@LegacyActivationShim@@$1?Lock@123@CIXAAPAV123@@Z$1?Unlock@123@CIX0@Z@Util@LegacyActivationShim@@QAEXXZ  1013e290  /Ob1
+imeta/holders.cpp  ??0?$Holder@PAVZeroInitGlobalSpinLock@Util@LegacyActivationShim@@$1?Lock@123@CIXAAPAV123@@Z$1?Unlock@123@CIX0@Z@Util@LegacyActivationShim@@QAE@ABQAVZeroInitGlobalSpinLock@12@@Z  1013e2f0  /Ob1
+imeta/holders.cpp  ??0?$Holder@PAUICLRMetaHost@@$1??$DoNothingHelper@PAUICLRMetaHost@@@Util@LegacyActivationShim@@YIXAAPAU1@@Z$1??$ReleaseHelper@PAUICLRMetaHost@@@23@YIX0@Z@Util@LegacyActivationShim@@QAE@ABQAUICLRMetaHost@@@Z  1013e3a0  /Ob1
+imeta/holders.cpp  ?Assign@?$Holder@PAUICLRMetaHost@@$1??$DoNothingHelper@PAUICLRMetaHost@@@Util@LegacyActivationShim@@YIXAAPAU1@@Z$1??$ReleaseHelper@PAUICLRMetaHost@@@23@YIX0@Z@Util@LegacyActivationShim@@QAEXABQAUICLRMetaHost@@@Z  1013e3c0  /Ob1
+imeta/holders.cpp  ??0?$Holder@PAUHINSTANCE__@@$1??$DoNothingHelper@PAUHINSTANCE__@@@Util@LegacyActivationShim@@YIXAAPAU1@@Z$1?FreeLibraryHelper@23@YIX0@Z@Util@LegacyActivationShim@@QAE@ABQAUHINSTANCE__@@@Z  1013e4e0  /Ob1
+imeta/holders.cpp  ?Assign@?$Holder@PAUHINSTANCE__@@$1??$DoNothingHelper@PAUHINSTANCE__@@@Util@LegacyActivationShim@@YIXAAPAU1@@Z$1?FreeLibraryHelper@23@YIX0@Z@Util@LegacyActivationShim@@QAEXABQAUHINSTANCE__@@@Z  1013e500  /Ob1
+imeta/holders.cpp  ?Release@RuntimeInfo@Util@LegacyActivationShim@@QAEXXZ  101adab0  /Ob1
+imeta/queries.cpp  ?IMetaGetImplFlags@@YIXPAUtagCILMETASCOPE@@HPAK@Z  101b1a20
+imeta/queries.cpp  ?IMetaSetImplFlags@@YIXPAUtagCILMETASCOPE@@HK@Z  101b2270
+imeta/holders.cpp  ?IMetaReleaseDispenserAndAlink@@YIXXZ  101b3580  /Ob1
+imeta/holders.cpp  ?IMetaUnloadALink@@YIXXZ  101b35a0  /Ob1
 imeta/imeta.cpp  ?CorSigCompressToken@@YIKIPAX@Z  101ee1b0
 imeta/sections.cpp  ?DataSize@COR_ILMETHOD_SECT@@QBEIXZ  101ee250
 imeta/imeta.cpp  ?EHCount@COR_ILMETHOD_DECODER@@QBEIXZ  101ee2c0
