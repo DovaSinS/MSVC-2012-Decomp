@@ -1,4 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100804f0  open  type: the build masks cl rather than ecx before the byte comparison; casting the tag also narrows the load
+1008d490  open  frame: the original reserves a stack word and calls SsaAddAllUses; the build tail-jumps
+10185a00  open  frame: the build delays saving ebx and edi until after the operand checks and duplicates the false return; the isolated LTCG link also relocates tls_114cc
+1019e5b0  open  frame: the original reserves a stack word and calls SsaAddAllUses; the build tail-jumps
 1021f040  open  regalloc: the original puts b in ebx, the subset id in edx and the new id in edi; the build rotates these and is two bytes shorter
 1021f130  open  frame: the original reserves one four-byte stack slot (push ecx / pop ecx) that the build drops
 1021f1b0  open  other: the opcode-form branches and MakeEa rewrite sequence are not reproduced

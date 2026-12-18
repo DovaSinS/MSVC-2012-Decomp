@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+ssa_alias/peepholes.cpp  ?SsaMarkIndirPhi@@YIXPAVTuple@@0@Z  10112630  0,1,2,4,5,3
