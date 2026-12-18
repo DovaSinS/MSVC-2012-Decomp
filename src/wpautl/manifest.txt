@@ -1,0 +1,11 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+wpautl/params.cpp  ?WpaEntryRangeParamInfo@@YIPAUtagWPARANGEPARAMINFO@@PAUtagSYMBOL@@@Z  100ce7b0
+wpautl/params.cpp  ?WpaEntryConstParamInfo@@YIPAUtagCONSTPARAMINFO@@PAUtagSYMBOL@@@Z  10107070
+wpautl/params.cpp  ?WpaEntryConstGlobInfo@@YIPAUtagCONSTGLOBINFO@@PAUtagSYMBOL@@@Z  101070d0
+wpautl/params.cpp  ?WpaEntryMemRefAlignParamInfo@@YIPAUtagMEMREFALIGNPARAMINFO@@PAUtagSYMBOL@@@Z  101080f0
+wpautl/params.cpp  ?WpaClearEntryConstGlobInfo@@YIXPAUtagSYMBOL@@@Z  101377b0
+wpautl/params.cpp  ?WpaEntryAlmostRestrictParamInfo@@YIPAUtagBV@@PAUtagSYMBOL@@@Z  10138520
+wpautl/params.cpp  ?WpaClearMemRefAlignParamInfo@@YIXEPAUtagMEMREFALIGNPARAMINFO@@@Z  101accb0
+wpautl/params.cpp  ?WpaClearConstParamInfo@@YIXEPAUtagCONSTPARAMINFO@@@Z  101ad610
+wpautl/params.cpp  ?WpaClearEntryConstParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3db0
+wpautl/params.cpp  ?WpaClearEntryMemRefAlignParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3dd0
