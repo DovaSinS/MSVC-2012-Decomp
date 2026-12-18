@@ -226,7 +226,7 @@ static __forceinline unsigned long SbvNextInline(tagSBVNEXTPOS *pos)
     NARROW_DST(dst, g_103fa2c0); \
     if (s1zero) TO_XOR();
 
-// @ 0x1006d150 open frame: the whole body, 3,336 instructions against the original's 3,353, first difference at +3. The original has the double-aligned frame (and esp,-8, locals from esp), which needs /Oy and which this function gets from the whole link or the profile, so every stack reference differs. Leaving stack slots and the choice among ebx/esi/edi out of the comparison, 82% of the original's instructions are here and 36% line up in order. What else differs: the register number in each XMM range test is compared in memory four times where this build loads it once (in a small test c2force's spill of that temporary gives the original's form); the hot copies of the test have <= 0x7f before >= 0x70; 7,459 bytes are in the cold area; Remove is called without its unused second argument and get_opcode is known to keep ecx (whole-program link)
+// @ 0x1006d150 open frame: the whole body, 3,336 instructions against the original's 3,353, first difference at +3. The original has the double-aligned frame (and esp,-8, locals from esp), which no option or source of one compile gives a function without 8-byte floating locals: the whole link's call graph hints it. Forced in c2 (c2force frame:align=on) the prologue is the original's up to the frame size, 0x64 against 0x5c. What is left is the allocator's and the profile's: 46 temporaries that hold a symbol's register number are kept in memory in the original (cmp [eax+0x20] four times over; spill: lines give exactly that form), d is kept in memory, about 950 register picks, tail merges (FbvSetBit 246 calls against 238) and the hot and cold block order (7,459 bytes in the cold area). Case by case, registers and stack slots left out, the 42 switch cases differ in 282 instructions in all with the frame and the 47 spill lines forced; a search over the register picks (103 reg: lines kept of 4,761 tried) brings 81% of the original's instructions with their registers, not byte-exact. Remove is called with ecx only and get_opcode keeps ecx and edx: the whole link's too.
 void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
 {
     tagBV *gen = NewFbv();
@@ -404,9 +404,7 @@ void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
                 case 0x39e: case 0x39f:
                     KILL4();
                     if (SIZE(dst) < 0x20) {
-                        if (s1zero)
-                            TO_XOR();
-                        else if (IS_XMM(src1) && Z(S1 + 1) && Z(S1))
+                        if (s1zero || (IS_XMM(src1) && Z(S1 + 1) && Z(S1)))
                             TO_XOR();
                     }
                     break;
@@ -444,9 +442,7 @@ void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
                 case 0x156: case 0x157: case 0x340: case 0x341:
                     KILL4();
                     if (SIZE(dst) < 0x20) {
-                        if (s1zero)
-                            TO_XOR();
-                        else if (IS_XMM(src1) && Z(S1 + 3) && Z(S1 + 2) && Z(S1 + 1) && Z(S1))
+                        if (s1zero || (IS_XMM(src1) && Z(S1 + 3) && Z(S1 + 2) && Z(S1 + 1) && Z(S1)))
                             TO_XOR();
                     }
                     break;
