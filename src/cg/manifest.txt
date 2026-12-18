@@ -7,6 +7,7 @@ cg/recursion.cpp  ?CgIdentifyRecursion@@YIXXZ  1013ac80  /Ob1
 cg/recursion.cpp  ?CgIdentifyRecursionInScc@@YIXPAUtagCGNSCC@@@Z  1013acb0  /Ob1
 cg/recursion.cpp  ?CgNodeStackInit@@YIXPAUtagCGNLIST@@K@Z  1013ace0  /Ob1
 cg/order.cpp  ?CgAddToOrderList@@YIXPAUtagSYMBOL@@@Z  10197330
+cg/allocation.cpp  ??$Allocate@$0BC@VCallGraph@@AAI@@YIPAVCallGraph@@AAI@Z  101b2330  /Ob1 /EHs-c-
 cg/edges.cpp  ??DEdgeIterator@CallGraph@@QBEPAUtagCALLGRAPHEDGE@@XZ  101b5ee0
 cg/edges2.cpp  ?CgAllocCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6040  ltcg
 cg/edges.cpp  ?CgFindCalleeEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b6090
