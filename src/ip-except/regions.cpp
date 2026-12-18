@@ -1,7 +1,22 @@
-// build: /Ob1
+// build: /Ob1 /EHs-c-
 // Exception regions and the visitors that propagate thrown-type information.
+#include <new>
 struct tagBV;
-struct tagCALLGRAPHNODE;
+struct tagCALLGRAPHNODE {
+    char field_0[0x8c];
+    unsigned long index : 31;
+};
+struct CatchFlags {
+    char field_0[0x18];
+    unsigned char flags;
+};
+struct CatchInfo {
+    char field_0[0x3c];
+    CatchFlags *handler;
+};
+template<class T> T *MscListGetTail(T *);
+char *getmem(unsigned, unsigned);
+unsigned char SbvTestBit(tagBV *, unsigned long);
 void SbvOr(tagBV *dst, tagBV *src);
 void SbvSetBit(tagBV *bv, unsigned long bit);
 
@@ -16,18 +31,35 @@ public:
     CppEHRegionNode *nextCatch;
     CppEHRegionNode *firstChild;
     CppEHRegionNode *parent;
-    char field_1c[8];
+    union {
+        tagBV *callees;
+        CatchInfo *catchInfo;
+    };
+    unsigned field_20;
     tagBV *cumulativeThrownTypes;
-    int field_28;
+    tagBV *inFlightThrowInfoSymbols;
     unsigned short regionNumber;
     unsigned short field_2e;
-    unsigned regionFlags;
+    union {
+        unsigned regionFlags;
+        struct {
+            unsigned pool : 8;
+            unsigned kind : 4;
+        };
+    };
     unsigned char field_34 : 2;
     unsigned char unknownCumulative : 1;
     unsigned char unknownInFlight : 1;
-    unsigned char : 3;
+    unsigned char field_34_4 : 1;
+    unsigned char : 1;
+    unsigned char field_34_6 : 1;
     unsigned char dead : 1;
 
+    enum Kind { Root = 1, Try, Catch };
+    CppEHRegionNode(Kind, CppEHRegionNode *, unsigned);
+    void AppendChildRegion(CppEHRegionNode *);
+    tagBV *GetInFlightThrowInfoSymbols();
+    bool Calls(tagCALLGRAPHNODE *);
     bool IsRoot() const;
     bool IsTry() const;
     bool IsCatch() const;
@@ -38,6 +70,48 @@ public:
     bool GetChildCumulativeThrownTypes(tagBV *types);
     void SetTryRegion(CppEHRegionNode *region);
 };
+
+// @ 0x1013a2c0 forced 0,2,3,5,4,1; prio outer first; reg outer ecx
+CppEHRegionNode::CppEHRegionNode(Kind k, CppEHRegionNode *outer, unsigned number)
+{
+    kind = k;
+    regionNumber = (unsigned short)number;
+    parent = outer;
+    field_34 = unknownCumulative = field_34_4 = field_34_6 = 0;
+    if (k == Catch)
+        dead = 1;
+    else
+        dead = 0;
+    if (outer)
+        outer->AppendChildRegion(this);
+}
+
+// @ 0x1013a310 forced 0,1,3,2
+void CppEHRegionNode::AppendChildRegion(CppEHRegionNode *child)
+{
+    child->next = 0;
+    CppEHRegionNode *tail = MscListGetTail(firstChild);
+    if (tail)
+        tail->next = child;
+    else
+        firstChild = child;
+}
+
+// @ 0x10138b80 open schedule: even with layout 0,3,1,4,2 the ecx reload follows the parent step instead of starting the loop
+tagBV *CppEHRegionNode::GetInFlightThrowInfoSymbols()
+{
+    if (IsCatch() || IsRoot())
+        return inFlightThrowInfoSymbols;
+    return parent->GetInFlightThrowInfoSymbols();
+}
+
+// @ 0x10138bf0 forced 0,2,3,1
+bool CppEHRegionNode::Calls(tagCALLGRAPHNODE *node)
+{
+    if (!callees)
+        return false;
+    return static_cast<bool>(SbvTestBit(callees, node->index));
+}
 
 // @ 0x10138bd0 exact
 bool CppEHRegionNode::IsRoot() const
@@ -162,8 +236,23 @@ void CollectDeadCatchesVisitor::VisitCatch(CppEHRegionNode *node)
         SbvSetBit(deadCatches, node->regionNumber);
 }
 
-class ThrownExceptionSolver {
+class DeleteDeadCatchesVisitor {
+    tagBV *deadCatches;
 public:
+    virtual void VisitCatch(CppEHRegionNode *node);
+};
+
+// @ 0x1013a570 exact
+void DeleteDeadCatchesVisitor::VisitCatch(CppEHRegionNode *node)
+{
+    if (SbvTestBit(deadCatches, node->regionNumber))
+        node->catchInfo->handler->flags |= 2;
+}
+
+class ThrownExceptionSolver {
+    char field_4[0x2c];
+public:
+    ThrownExceptionSolver();
     virtual bool InitializeBottomUp(tagCALLGRAPHNODE *node);
 };
 
@@ -173,4 +262,45 @@ bool ThrownExceptionSolver::InitializeBottomUp(tagCALLGRAPHNODE *)
     return true;
 }
 
+}
+
+using InterProceduralExceptionOptimization::CppEHRegionNode;
+using InterProceduralExceptionOptimization::ThrownExceptionSolver;
+typedef CppEHRegionNode::Kind RegionKind;
+
+template<int Pool, class T, class A, class B, class C>
+T *Allocate(A a, B b, C c)
+{
+    void *p = getmem(Pool, sizeof(T));
+    return p ? new (p) T(a, b, c) : 0;
+}
+
+// @ 0x10139ff0 forced 0,1,3,2
+template CppEHRegionNode *Allocate<8, CppEHRegionNode, RegionKind &, CppEHRegionNode *&, unsigned &>(
+    RegionKind &, CppEHRegionNode *&, unsigned &);
+// @ 0x1013a280 forced 0,1,3,2
+template CppEHRegionNode *Allocate<44, CppEHRegionNode, RegionKind &, CppEHRegionNode *&, unsigned &>(
+    RegionKind &, CppEHRegionNode *&, unsigned &);
+
+template<int Pool, class T> T *Allocate()
+{
+    void *p = getmem(Pool, sizeof(T));
+    return p ? new (p) T() : 0;
+}
+// @ 0x1013be10 open frame: the build tail-jumps to the solver constructor instead of reserving a stack word and calling it
+template ThrownExceptionSolver *Allocate<44, ThrownExceptionSolver>();
+
+namespace InterProceduralExceptionOptimization {
+template<int Pool>
+CppEHRegionNode *AllocateNodeFunction(RegionKind kind, CppEHRegionNode *parent, unsigned number)
+{
+    CppEHRegionNode *node = Allocate<Pool, CppEHRegionNode, RegionKind &, CppEHRegionNode *&, unsigned &>(
+        kind, parent, number);
+    node->pool = Pool;
+    return node;
+}
+// @ 0x10139fc0 exact
+template CppEHRegionNode *AllocateNodeFunction<8>(RegionKind, CppEHRegionNode *, unsigned);
+// @ 0x1013a250 exact
+template CppEHRegionNode *AllocateNodeFunction<44>(RegionKind, CppEHRegionNode *, unsigned);
 }
