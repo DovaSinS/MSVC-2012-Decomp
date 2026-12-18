@@ -1,3 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ptinl/graph.cpp  ?PtInlMoveExprToAllSuccs@@YIPAVTuple@@PAV1@PAUtagBLOCK@@1@Z  1017de80
+ptinl/eligibility.cpp  ?PtInlHasBigStack@@YIHPAUtagFUNC@@@Z  1017f910
+ptinl/eligibility.cpp  ?PtInlHasStructParam@@YI_NPAUtagSYMBOL@@VTupleType@@@Z  1017f950
 ptinl/properties.cpp  ?get_ipPtlInlineeNoReturn@BottomUpInformation@@QAE_NXZ  101812e0
 ptinl/inline.cpp  ?set_ipPtlInlineeNoReturn@BottomUpInformation@@QAEX_N@Z  101e0be0
