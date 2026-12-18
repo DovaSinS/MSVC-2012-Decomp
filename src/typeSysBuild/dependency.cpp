@@ -13,6 +13,7 @@ struct lfPointer { char field_0[2]; unsigned long field_2; unsigned long field_6
 namespace TypeSystem {
 
 class TransitiveClosure {
+    template<typename T, typename V> friend void WalkDependenciesOfEnumRecord(T*, V&);
     template<typename T, typename V> friend void WalkDependenciesOfArrayRecord(T*, V&);
     template<typename T, typename V> friend void WalkDependenciesOfVirtualBaseClassLeaf(T*, V&);
     template<typename T, typename V> friend void WalkDependenciesOfProcedureRecord(T*, V&);
@@ -25,6 +26,16 @@ class TransitiveClosure {
 };
 
 class TIDependencyVisitor { public: void* field_0; TransitiveClosure* field_4; };
+
+// @ 0x101a5720 open frame: the build omits the stack word reserved across AddToWorkList
+template<typename T, typename V>
+void WalkDependenciesOfEnumRecord(T *p, V &v)
+{
+    if (p->leaf == 0x1507 && !p->underlyingType)
+        p->underlyingType = 0x74; // T_INT4
+    v.field_4->AddToWorkList(p->underlyingType);
+}
+template void WalkDependenciesOfEnumRecord(lfEnum *, TIDependencyVisitor &);
 
 // @ 0x101302c0 open frame: the original reserves a stack word with push ecx and releases it after AddToWorkList
 template<typename T, typename V>
