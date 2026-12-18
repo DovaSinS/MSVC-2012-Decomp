@@ -3,7 +3,26 @@
 #include "symtab.h"
 #include <cstring>
 
+class ValidateNoWorkerWrite;
+template<class T, class V> class AccessControlled { public: T value; };
+extern AccessControlled<int, ValidateNoWorkerWrite> EmitIDRefProcSym;
+
 namespace DebugInfoClasses {
+
+// @ 0x10119a40 exact
+void DebugSSymbols::db_funcend()
+{
+    buffer.sub_1011a540(2);
+    buffer.sub_1011a540(EmitIDRefProcSym.value ? 0x114f : 6); // S_PROC_ID_END or S_END
+}
+
+// @ 0x101b27c0 exact
+void DebugSSymbols::db_buildinfo(unsigned long id)
+{
+    buffer.sub_1011a540(6);
+    buffer.sub_1011a540(0x114c); // S_BUILDINFO
+    buffer.sub_10119cf0(id);
+}
 
 // @ 0x101becc0 open regalloc: the original keeps the symbol in ebx and the name in the dead argument slot
 void DebugSSymbols::db_attrSlotSym(tagSYMBOL *sym)

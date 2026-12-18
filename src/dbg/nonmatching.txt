@@ -1,4 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100ffbb0  open  frame: the build omits the stack word at entry and tail-jumps to assert instead of calling it in the cold block
+10119a10  open  frame: the original reserves an extra stack word and keeps padding in edi instead of esi
+101a0570  open  frame: only the stack allocation differs, two pushes for eight bytes instead of sub esp,0xc
 101be860  open  other: the FixedSizeArray local's inline buffer and the HashedArray::Row layout are not yet reconstructed
 101be930  open  other: IdScopeManager::GetFuncSourceFileLine uses STL _Tree::find and string-iterator comparison; source not reconstructed
 101bea10  open  other: IdScopeManager::RecordExtraFile uses several STL map/vector template calls; source not reconstructed
