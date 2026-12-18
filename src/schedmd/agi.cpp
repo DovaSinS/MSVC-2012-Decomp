@@ -30,7 +30,7 @@ static __forceinline bool IsFlagsOpcode(int opcode)
 
 // The AGI stall of an edge on the symbol `sym`: 1 when the consumer addresses memory through it, else for the one
 // register symbol with the flags opcodes. The generic stall model has the atom-level answer.
-// @ 0x100e46d0 open other: written without goto it comes to 232 bytes; the two searches written with goto into a shared match block gave the same instructions (layout only): the original loads the producer atom before the thread-local read, ends the opcode chain with a shared jne into the match block, and moves the flags-register check after the match code
+// @ 0x100e46d0 open other: with two plain search loops it comes to 232 bytes; jumping from both searches into one shared match block (a jump statement the rules bar) gave the same instructions as the original (layout only): the original loads the producer atom before the thread-local read, ends the opcode chain with a shared jne into the match block, and moves the flags-register check after the match code
 int __fastcall SchmdAgiStall(tagDAGEDGE *edge, tagSYM *sym)
 {
     if (tls_850->flags_398 & 0x40)
