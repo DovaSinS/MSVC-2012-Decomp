@@ -5,11 +5,12 @@
 namespace CPPCollectionClasses {
 
 // Take a block of at least `size` bytes, rounded to eight, from the per-thread freelist.
-// @ 0x101be800 open schedule: the original zeroes the loop counter after the allocator call, this compiler hoists it before the round-up
+// @ 0x101be800 exact
 void *PooledMemoryAllocator<4>::AllocBytes(unsigned size)
 {
     unsigned rounded = (size + 7) & ~7u;
-    PooledMemoryAllocatorFreelist *freelist = GetFreeListInstance((tagMEMPOOL)0);
+    // The pool argument is unused (the instance is per-pool-size); the original leaves size in ecx for the call.
+    PooledMemoryAllocatorFreelist *freelist = GetFreeListInstance((tagMEMPOOL)size);
     PooledMemoryAllocatorFreelist *head = freelist->next;
     unsigned count = 0;
     PooledMemoryAllocatorFreelist *p = head;

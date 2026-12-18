@@ -207,19 +207,57 @@ void __fastcall FlagAsNotReallyLastUseHard(tagSYM *sym, Tuple *t)
     }
 }
 
-// @ 0x101b7fb0 open other: interference-component test not reconstructed.
-int __fastcall ComponentKilled(tagSYM *sym, Tuple *t, Tuple *, tagSYM *end)
+// @ 0x101b7fb0 exact
+int __fastcall ComponentKilled(tagSYM *sym, Tuple *t, Tuple *from, tagSYM *end)
 {
-    unsigned regno = sym->regno;
-    for (tagINTERF *p = end->interf; p; p = p->next) {
-        if (!(p->bits & 1))
-            continue;
-        if (p->field_24 == (int)regno)
-            return 1;
-        if (ItfPasDirection((Tuple *)p->field_28, (Tuple *)sym) == -1)
-            continue;
-        if (ItfIsMemberOfPas((tagSYM *)p->field_28, sym->globalRegno))
-            return 1;
+    int alive = 1;
+    Tuple *p = from;
+    if (t == p)
+        return 0;
+    tagSYM *cls = (tagSYM *)sym->interf;
+    for (p = p->prev; p != t; p = p->prev) {
+        if (p->flags & 1) {
+            if (alive) {
+                for (Tuple *q = p->dst; q; q = q->next) {
+                    switch (q->kind) {
+                    case 1:
+                        if (q->sym == end) {
+                            alive = 0;
+                            break;
+                        }
+                        // A register operand for another symbol falls through to the range test.
+                    case 2: {
+                        tagSYM *other = (tagSYM *)q->field_24;
+                        if (cls == (tagSYM *)other->interf) {
+                            if (sym == other)
+                                return 1;
+                            if (sym->field_28 >= other->field_24 + other->field_28)
+                                break;
+                            if (other->field_28 >= sym->field_24 + sym->field_28)
+                                break;
+                            return 1;
+                        }
+                        break;
+                    }
+                    case 6:
+                        if (ItfIsMemberOfPas(cls, (unsigned long)q->sym))
+                            return 1;
+                        break;
+                    case 11:
+                        if (ItfPasDirection(p, q) != -1 &&
+                            ItfIsMemberOfPas(cls, q->field_24))
+                            return 1;
+                        break;
+                    }
+                }
+            } else {
+                for (Tuple *r = p->src; r; r = r->next)
+                    if (r->kind == 1 && r->sym == end)
+                        alive = 1;
+            }
+        } else if (p->kind == 0x19 && p->sym) {
+            alive = SbvTestBit(*(tagBV **)((char *)p->sym->def + 0x4c), end->globalRegno);
+        }
     }
     return 0;
 }

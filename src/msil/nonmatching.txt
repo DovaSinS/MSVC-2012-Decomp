@@ -12,7 +12,6 @@
 101fa890  open  other: 5558-byte MSILBytesToTuples; opcode dispatch tables and many MSIL lowering helpers unknown
 101fbe50  open  other: 629-byte MSILCall; CIL call-site/signature struct layout and ~12 callees unknown
 101fc0d0  open  regalloc: the original reloads the source tuple through a spilled pointer between helper calls
-101fc1a0  open  schedule: the original loads the TupleType early and reserves its stack slot with push/mov, the build pushes it directly
 101fc1d0  open  type: 790-byte MSILCmp; type-arithmetic result struct and conversion helpers unknown
 101fc4f0  open  other: the condition-code decoding and fixup-list walk are not fully reconstructed
 101fc640  open  other: the conversion opcode and the two integer arguments are not fully decoded
@@ -41,7 +40,6 @@
 101fd980  open  -
 101fd9e0  open  -
 101fda40  open  regalloc: the original keeps the base in eax and the found index in edx, the build uses edi/eax
-101fdad0  open  -
 101fdaf0  open  other: the fixup-list walk and target-label lookup are not fully reconstructed
 101fdc80  open  other: 1608-byte MSILInit; PE/CLI header layouts and Win32 import thunks unknown
 101fe2d0  open  -
@@ -77,16 +75,12 @@
 101ff8f0  open  other: the constructor/this conversion sequence for newobj is not fully reconstructed
 101ff9a0  open  -
 101ffa90  open  -
-101ffae0  open  -
-101ffb30  open  -
 101ffbc0  open  other: 1952-byte MSILReadProc; module/function/local-symbol struct layouts unknown
 10200360  open  -
 102003e0  open  -
 10200460  open  -
 102004d0  open  -
 10200550  open  -
-102005b0  open  -
-10200600  open  -
 10200650  open  -
 102006a0  open  other: the constant TupleType comes from g_103fa184 and the exact conversion sequence is uncertain
 10200760  open  other: the type test for TypedReference is not fully reconstructed

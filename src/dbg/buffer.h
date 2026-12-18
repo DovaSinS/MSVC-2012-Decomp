@@ -32,7 +32,7 @@ extern __declspec(thread) PooledMemoryAllocatorFreelist tls_698;
 
 // Keep the body visible to the LTCG build of Reset: the pool argument is unused.
 template<int N>
-PooledMemoryAllocatorFreelist *PooledMemoryAllocator<N>::GetFreeListInstance(tagMEMPOOL)
+__declspec(noinline) PooledMemoryAllocatorFreelist *PooledMemoryAllocator<N>::GetFreeListInstance(tagMEMPOOL)
 {
     static_assert(N == 0 || N == 4, "unknown debug allocator pool");
     return N == 0 ? &tls_690 : &tls_698;
@@ -75,7 +75,7 @@ public:
 
 }
 
-void *__fastcall getmem(unsigned pool, unsigned size);
+char *__fastcall getmem(unsigned pool, unsigned size);
 
 typedef CPPCollectionClasses::PooledMemoryAllocator<4> PoolAlloc4;
 typedef CPPCollectionClasses::PooledMemoryAllocator<0> PoolAlloc0;
