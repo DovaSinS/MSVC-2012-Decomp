@@ -1,2 +1,8 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+threadpool/workers.cpp  ??0ThreadPool@@QAE@XZ  100f23c0  /EHs-c-
+threadpool/workers.cpp  ??0Thread@ThreadPool@@QAE@PAV1@H@Z  100f2580  /EHs-c-
+threadpool/wait.cpp  ?AlertableWaitForMultipleObjects@@YIKKPBQAXHK@Z  100f2a00  ltcg /Ob1
+threadpool/wait.cpp  ?WaitForWorkers@ThreadPool@@QAEXK@Z  100f2a90  ltcg /Ob1
+threadpool/workers.cpp  ?ThreadMain@Thread@ThreadPool@@SGIPAX@Z  101aa6f0  /EHs-c-
+threadpool/workers.cpp  ?Close@Thread@ThreadPool@@SIXPAU12@@Z  101aa740  /EHs-c-
 threadpool/filter.cpp  ?ExceptionFilter@ThreadPool@@AAEHABUThread@1@PAU_EXCEPTION_POINTERS@@@Z  101e72a0

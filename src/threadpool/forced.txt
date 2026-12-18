@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+threadpool/workers.cpp  ??$HeapAllocate@UThread@ThreadPool@@QAV2@AAI@@YIPAUThread@ThreadPool@@$$QBQAV1@AAI@Z  100f2790  0,1,3,2

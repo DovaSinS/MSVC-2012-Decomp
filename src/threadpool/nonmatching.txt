@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100f2960  open  frame: the build uses a 12-byte frame and a separate temporary for push_back; the original reserves 16 bytes and reuses the argument slot
