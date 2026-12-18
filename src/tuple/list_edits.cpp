@@ -30,6 +30,14 @@ void Tuple::Replace(Tuple *old, Tuple *replacement)
         RemoveLabel(old);
 }
 
+// @ 0x1007cda0 exact
+void Tuple::RemoveBranch(Tuple *branch)
+{
+    FreeList(branch->condSetterList);
+    branch->condSetterList = 0;
+    Remove(branch, 0);
+}
+
 // @ 0x1008d660 exact
 Tuple *Tuple::InlineTupList(Tuple *t)
 {

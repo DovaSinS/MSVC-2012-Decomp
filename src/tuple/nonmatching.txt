@@ -6,6 +6,10 @@
 100b4520  open  other: the original sets eax to 0 again before the last ret, the build knows it is 0
 100bd910  open  schedule: the build hoists the first next load and puts the empty-suffix return after the splice
 100bfeb0  layout  -
+100da710  open  frame: missing the eight-byte stack alignment and the kind mask uses test instead of and
+10157200  open  schedule: even with 0,1,5/3,2,4 the build loads item->next before comparing the setter
+1015d800  open  frame: the build omits the stack word reserved before saving esi and edi
+1016c9a0  open  frame: missing push ecx and pop ecx around the argument setup and MakeTmpUnary call
 10181380  open  frame: the original reserves an extra stack word with push ecx and releases it after restoring esi
 10197300  open  schedule: mov esi,edx precedes push edi instead of following it; the remaining instructions match
 101acd70  open  schedule: the compiler loads list->next before the loop instead of reading it at the shared loop head
