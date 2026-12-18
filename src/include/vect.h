@@ -7,8 +7,20 @@ struct VectListNode {
     int field_4;
 };
 
+struct Coefficient {
+    Coefficient *next;
+    Tuple *iv;
+    int field_8, field_c, field_10, field_14, field_18;
+};
+
 struct Subscript {
-    char field_0[8];
+    Subscript *next;
+    Coefficient *coefficients;
+    int field_8, field_c;
+    Tuple *owner;
+    char field_14[0x14];
+    int field_28;
+    char field_2c[0xc];
 };
 
 struct QuestionInfo {
@@ -25,11 +37,21 @@ struct QuestionInfo {
 
 // The record behind Tuple::field_3c.
 struct VectInfo {
-    char field_0[0xa0];
+    char field_0[0x1c];
+    Tuple *stride;
+    char field_20[0x14];
+    int level;
+    char field_38[0x30];
+    Tuple *inner;
+    Tuple *sibling;
+    Tuple *outer;
+    char field_74[0x2c];
     unsigned field_a0;
     unsigned field_a4;
     VectListNode *field_a8;
     VectListNode *field_ac;
+    char field_b0[3];
+    bool badDependence;
 };
 
 Tuple *__fastcall VECT_GetSubscriptedMemref(Tuple *t, Subscript &sub);
