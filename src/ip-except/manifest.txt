@@ -1,0 +1,12 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ip-except/regions.cpp  ?InitializeBottomUp@ThrownExceptionSolver@InterProceduralExceptionOptimization@@UAE_NPAUtagCALLGRAPHNODE@@@Z  10138770  /Ob1
+ip-except/regions.cpp  ?VisitRoot@PropagateThrownTypesVisitor@InterProceduralExceptionOptimization@@UAEXPAVCppEHRegionNode@2@@Z  10138840  /Ob1
+ip-except/regions.cpp  ?VisitNodeHelperWithChange@PropagateThrownTypesVisitor@InterProceduralExceptionOptimization@@QAEXPAVCppEHRegionNode@2@@Z  10138850  /Ob1
+ip-except/regions.cpp  ?SetHasUnknownCumulativeThrownTypes@CppEHRegionNode@InterProceduralExceptionOptimization@@QAE_N_N@Z  101389c0  /Ob1
+ip-except/regions.cpp  ?VisitTry@PropagateInFlightThrownTypesVisitor@InterProceduralExceptionOptimization@@UAEXPAVCppEHRegionNode@2@@Z  10138ac0  /Ob1
+ip-except/regions.cpp  ?IsCatch@CppEHRegionNode@InterProceduralExceptionOptimization@@QBE_NXZ  10138bb0  /Ob1
+ip-except/regions.cpp  ?IsRoot@CppEHRegionNode@InterProceduralExceptionOptimization@@QBE_NXZ  10138bd0  /Ob1
+ip-except/regions.cpp  ?SetHasUnknownInFlightThrownTypes@CppEHRegionNode@InterProceduralExceptionOptimization@@QAE_NXZ  10139d60  /Ob1
+ip-except/regions.cpp  ?SetIsDead@CppEHRegionNode@InterProceduralExceptionOptimization@@QAEX_N@Z  10139f90  /Ob1
+ip-except/regions.cpp  ?IsTry@CppEHRegionNode@InterProceduralExceptionOptimization@@QBE_NXZ  1013a380  /Ob1
+ip-except/descriptors.cpp  ?GetTypeDescriptorName@InterProceduralExceptionOptimization@@YIPADPAUtagSYMBOL@@@Z  1013a4d0  /Ob1
