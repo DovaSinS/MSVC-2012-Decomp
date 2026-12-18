@@ -12,8 +12,10 @@ list/lifsetnewfile_101ce730.cpp  ?LiFSetNewFile@@YIEXZ  101ce730  /Zc:wchar_t-
 list/tls_test.cpp  ?LiMarkSymListed@@YIXPAUtagSYMBOL@@@Z  101cec20
 list/comment.cpp  ?LiMdMasmListSymbols@@YIXXZ  101cec50
 list/free.cpp  ?LiPrintEnd@@YIXXZ  101cf130
+list/liprintinitsym_101cf950.cpp  ?LiPrintInitSym@@YIXPAUinitil@@@Z  101cf950
 list/liprintinitsymname_101cfa40.cpp  ?LiPrintInitSymName@@YIXPAUtagSYMBOL@@J0@Z  101cfa40
 list/comment.cpp  ?LiPrintLineNum@@YIKK@Z  101cfe90
+list/liprintpublic_101cfed0.cpp  ?LiPrintPublic@@YIXPAUtagSYMBOL@@@Z  101cfed0
 list/segment.cpp  ?LiPrintSegDef@@YIPAUtagSYMBOL@@PAU1@H@Z  101d00b0
 list/segment.cpp  ?LiPrintSegEnd@@YIPAUtagSYMBOL@@PAU1@@Z  101d00f0
 list/switch.cpp  ?LiSizeToMasmSz@@YIPADIH@Z  101d0890
