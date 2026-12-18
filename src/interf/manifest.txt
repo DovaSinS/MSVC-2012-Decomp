@@ -1,17 +1,24 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 interf/bottomupinfo.cpp  ?set_ipIsNoThrow@BottomUpInformation@@QAEX_N@Z  1004f550
+interf/bottomup.cpp  ?set_ipNoGlobalStateMods@BottomUpInformation@@QAEX_N@Z  1004f570
 interf/bottomupflags.cpp  ?get_ipNoGlobalStateMods@BottomUpInformation@@QAE_NXZ  10050e20
 interf/bottomupflags.cpp  ?get_ipNoGlobalStateRefs@BottomUpInformation@@QAE_NXZ  10050e40
+interf/newvaluepas.cpp  ?ItfGetRealIndex@@YIII@Z  10050e60
 interf/bottomupflags.cpp  ?get_hasInfiniteLoop@BottomUpInformation@@QAE_NXZ  10050ef0
 interf/bottomupinfo.cpp  ?get_ipKilledGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10050fc0
 interf/bottomupinfo.cpp  ?get_ipRefdGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10050fe0
 interf/bottomupflags.cpp  ?get_ipNoUnknownRefs@BottomUpInformation@@QAE_NXZ  10051000
 interf/bottomupflags.cpp  ?get_ipNoUnknownKills@BottomUpInformation@@QAE_NXZ  10051020
 interf/restrictvars.cpp  ?InsertRestrictUserVarEntryDefs@@YIXPAUtagFUNC@@@Z  10051f80
+interf/smallq.cpp  ?ItfWPAfBuildInterference@@YIXPAUtagFUNC@@W4WPA_PHASE@@@Z  10098e90
+interf/smallq.cpp  ?ItfCSEGetNextValNum@@YIIXZ  100a6210
 interf/bottomupinfo.cpp  ?get_ipNotGlobalParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  101094b0
+interf/pasfree.cpp  ?ItfFindInitValueRec@@YIPAUtagBV@@PAUtagSYMBOL@@@Z  1012d380
+interf/pasfree.cpp  ?ItfFreePasBvPairs@@YIXPAPAUtagPASBVPAIR@@@Z  101399c0
 interf/bottomupflags.cpp  ?ItfIsTooBigPasIndex@@YIHI@Z  10139cd0
 interf/bottomupinfo.cpp  ?ItfBlockHasBeenClosed@@YIHPAVTuple@@PAUtagTUPLIST@@@Z  1017a330
 interf/bottomupinfo.cpp  ?get_ipKilledSafeGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10181550
+interf/pasfree.cpp  ?ItfPushNestedLocals@@YIPAUtagUSERSCOPELIST@@PAU1@PAVTuple@@@Z  1018af10
 interf/userderef.cpp  ?ItfCSEGetConstVal@@YIIPAVTuple@@@Z  1018ff20
 interf/getcopy.cpp  ?GetCopy@@YIPAUtagBV@@PAPAUtagSYM@@H@Z  10196810
 interf/bottomupinfo.cpp  ?ItfIntrinArgInterf@@YIIPAVTuple@@PAUtagBV@@IPAUtagBLOCK@@@Z  101a0730

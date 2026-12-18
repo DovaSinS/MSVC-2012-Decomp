@@ -3,6 +3,7 @@ interf/a2_realindex.cpp  ?ItfChangeToRealIndex@@YIXPAVTuple@@@Z  10049b90  0,1,5
 interf/addrtrackable.cpp  ?RemoveAddressTrackableLocals@@YIXXZ  10051f40  0,1,2,6,3,4,7,8,9,5
 interf/addtopas.cpp  ?AddToPas@@YIPAUtagPAS@@PAU1@PAUtagSYM@@H@Z  10070c00  0,1,2,5,7,3,4,6
 interf/symnumset.cpp  ?ItfSetSymNum@@YIXPAUtagSYM@@I@Z  100714a0  0,3,4,1,2,6,7,5
+interf/smallq.cpp  ?ItfPasDirection@@YIHPAVTuple@@0@Z  100ce230  0,1,3,4,2
 interf/stackloc.cpp  ?ItfStackLocIsMemberOfPas@@YIHPAUtagSYM@@I@Z  100dcf70  0,2,6,10,7,8,9,3,4,5,11,12,1
 interf/a2_offset.cpp  ?ItfInterferenceOffset@@YIHPAVTuple@@0PAJ@Z  10155470  0,2,3,4,6,5,1
 interf/pasoffset.cpp  ?ItfPasInterferenceOffset@@YIHIIHHPAJ@Z  101554d0  0,1,8,2,3,4,6,7,5
@@ -11,7 +12,9 @@ interf/a2_userange.cpp  ?ItfUseOrDefInRange@@YIPAVTuple@@PAV1@00@Z  10160b40  0,
 interf/definrange.cpp  ?ItfDefInRange@@YIPAVTuple@@PAV1@00@Z  1016c3c0  0,7,8,1,2,3,4,5,6,10,11,9
 interf/useinrange.cpp  ?ItfUseInRange@@YIPAVTuple@@PAV1@00@Z  1016da30  0,7,8,1,2,5,3,4,6,10,11,9
 interf/userderef.cpp  ?GetUserVars@@YIHPAUtagSYM@@PAUtagBV@@PAPAU1@PAPAU2@PAH@Z  10180e60  0,2,3,6,1,4,5
+interf/pasfree.cpp  ?ItfSymIsInScopes@@YIHPAUtagUSERSCOPELIST@@PAUtagSYM@@@Z  1018aee0  0,1,7,8,10,11,2,5,3,4,9,6
 interf/cseaddsym.cpp  ?ItfCSEAddSymValued@@YIXPAUtagSYM@@@Z  10191780  0,1,3,4,5,2
 interf/cseval.cpp  ?ItfCSEGetDataAddrVal@@YIIPAUtagSYM@@@Z  10194e50  0,1,2,5,6,8,9,10,3,4,7
+interf/smallq.cpp  ?FoundTooManyUsedUnaliasedGlobals@@YIHPAUtagFUNC@@HH@Z  1019d410  0,2,1
 interf/cseval.cpp  ?ItfCSEGetCodeAddrVal@@YIIPAUtagSYMBOL@@@Z  101a9840  0,1,2,4,5,7,8,9,3,6
 interf/asmalias.cpp  ?FlagNakedAsmParams@@YIXPAUtagFUNC@@@Z  101cc5c0  0,2,1,3,4,5,6,7,8,9,10,11,12,13

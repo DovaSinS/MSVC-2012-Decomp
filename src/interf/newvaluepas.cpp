@@ -24,3 +24,14 @@ unsigned ItfNewValuePas(unsigned pas)
     }
     return pas;
 }
+
+// @ 0x10050e60 exact
+unsigned ItfGetRealIndex(unsigned pas)
+{
+    unsigned start = tls_ec48;
+    if (pas < start)
+        return pas;
+    unsigned slot = pas - start;
+    slot += slot;
+    return tls_ec1c[slot].lo;
+}
