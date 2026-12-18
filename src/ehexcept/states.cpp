@@ -18,10 +18,17 @@ struct _eh_try_info {
     _eh_try_info *next;
     _eh_try_info *stackNext;
     _eh_info *info;
-    int field_c;
+    int number;
     int state;
-    char field_14[0xc];
+    char field_14[8];
+    int field_1c;
     tagEXCEPTINFO *firstCatch;
+    tagEXCEPTINFO *lastCatch;
+    char field_28[8];
+    tagSYMBOL *label;
+    char field_34[0x10];
+    unsigned flags;
+    int field_48;
 };
 
 extern __declspec(thread) _eh_try_info *tls_db38;
@@ -68,6 +75,53 @@ void ehstate_push(_eh_info *);
 Tuple *EhgUpdateEhState(int, int, _eh_info *, Tuple *);
 int FgNumberBlocksHelper(tagFLOWGRAPH *, tagSYMBOL *, int);
 void EhTopologicalEhState(tagFUNC *);
+
+struct tagSYMBOL {
+    char field_0[0xc];
+    tagSYMBOL *segment;
+};
+extern __declspec(thread) int tls_db30;
+extern __declspec(thread) _eh_info *tls_db34;
+tagSYMBOL *newlabel();
+tagSYMBOL *extract_base_text_segm(tagSYMBOL *);
+tagSYMBOL *build_ehtext_segm(tagSYMBOL *);
+void reinit_ehinfo();
+
+// @ 0x1009b2b0 open frame: the build omits the stack word and loads the initial state before testing it
+void EhInitEhCodegen(tagFUNC *func)
+{
+    build_ehtext_segm(extract_base_text_segm(func->symbol->segment));
+    reinit_ehinfo();
+    if (tls_db34)
+        ehstate_push(tls_db34);
+}
+
+// @ 0x101b2290 forced 0,3,4,6,1,2,5
+void EhMarkLiveStates()
+{
+    for (_eh_info *info = tls_db40; info; info = info->stackNext) {
+        if (info->flags & 0x800)
+            break;
+        info->flags |= 0x800;
+    }
+    if (tls_db34)
+        tls_db34->flags |= 0x800;
+}
+
+// @ 0x100c55e0 exact
+_eh_try_info *new_ehtry()
+{
+    _eh_try_info *item = (_eh_try_info *)getmem(0, sizeof(_eh_try_info));
+    item->next = 0;
+    item->number = tls_db30++;
+    item->flags &= ~1u;
+    item->field_1c = 0;
+    item->firstCatch = 0;
+    item->lastCatch = 0;
+    item->label = newlabel();
+    Tuple::MakeLabel(item->label);
+    return item;
+}
 
 // @ 0x10099720 exact
 void reinit_ehinfo()
