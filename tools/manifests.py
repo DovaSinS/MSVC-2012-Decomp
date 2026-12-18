@@ -52,7 +52,7 @@ def wanted():
             kind, row = "partial.txt", "%08x  -  %s" % (va, note)
         else:
             kind, row = "nonmatching.txt", "%08x  %s  %s" % (va, state, note or "-")
-        rows.setdefault(os.path.join(d, kind), []).append(row)
+        rows.setdefault(d + "/" + kind, []).append(row)          # project paths: `/` on Windows too
     return {p: HEAD[os.path.basename(p)] + "\n" + "\n".join(r) + "\n" for p, r in rows.items()}
 
 
