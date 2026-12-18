@@ -63,8 +63,10 @@ public:
 
 template<class T, int N, class Alloc>
 class Array : public Buffer<N * sizeof(T), Alloc> {
+protected:
     unsigned count;
 public:
+    Array() : count(0) {}
     void Append(const T &item)
     {
         GrowableBuffer<Alloc>::Append(&item, sizeof(T), 0);
