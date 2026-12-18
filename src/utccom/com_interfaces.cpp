@@ -12,6 +12,7 @@ struct ICOFFSymTabRW;
 struct tagIFILE;
 unsigned long IfileSize(tagIFILE *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long *);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 extern "C" const _GUID _GUID_6d2c4950_b788_11d1_a71b_0060083e8c78;
 extern "C" const _GUID _GUID_33640ad0_b2c6_11d1_a71b_0060083e8c78;
 extern "C" const _GUID _GUID_01b3c322_b2fc_11d1_a71b_0060083e8c78;
@@ -91,6 +92,8 @@ struct CCOFFAuxSym {
 };
 
 struct CCOFF {
+    static void *operator new(unsigned);
+    static void operator delete(void *);
     int ExternalQueryInterface(const _GUID *, void **);
     unsigned long ExternalRelease();
     struct XEnumCOFFSymRO {
@@ -129,15 +132,21 @@ struct CCOFF {
 };
 
 struct CCOFFSym {
+    static void *operator new(unsigned);
+    static void operator delete(void *);
     int ExternalQueryInterface(const _GUID *, void **);
     struct XCOFFSymRO { virtual long __stdcall QueryInterface(const _GUID &, void **); };
-    struct XEnumAuxSym { virtual long __stdcall QueryInterface(const _GUID &, void **); };
+    struct XEnumAuxSym {
+        virtual long __stdcall QueryInterface(const _GUID &, void **);
+        virtual unsigned long __stdcall Release();
+    };
     struct XCOFFSymRW {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
         virtual long __stdcall FCOMSymbol(int *);
         virtual long __stdcall EnumAuxSym(IEnumAuxSym **);
     };
-    char field_0[0x10];
+    char field_0[0xc];
+    volatile long references;
     XEnumAuxSym aux;
     XCOFFSymRO symbolRO;
     XCOFFSymRW symbolRW;
@@ -162,7 +171,8 @@ struct CLinkData {
     unsigned char *data;
     int size;
     int ownsData;
-    char field_c[8];
+    int field_c;
+    volatile long references;
     XLinkDataRO dataRO;
     XLinkDataRW dataRW;
 };
@@ -188,6 +198,7 @@ struct CLinkError {
 };
 
 struct CObjectContrib {
+    static void *operator new(unsigned);
     int ExternalQueryInterface(const _GUID *, void **);
     struct XObjectContrib {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
@@ -208,13 +219,16 @@ struct CObjectContrib {
 };
 
 struct CPublicSym {
+    static void *operator new(unsigned);
+    static void operator delete(void *);
     int ExternalQueryInterface(const _GUID *, void **);
     unsigned long ExternalRelease();
     struct XPublicSym {
         virtual long __stdcall QueryInterface(const _GUID &, void **);
         virtual unsigned long __stdcall Release();
     };
-    char field_0[8];
+    int field_0;
+    volatile long references;
     XPublicSym symbol;
 };
 
@@ -240,10 +254,121 @@ struct CEnumExternalFilenames {
     unsigned short *buffer;
     int ownsBuffer;
     int count;
-    char field_c[8];
+    int field_c;
+    volatile long references;
     XEnumExternalFilenames names;
     XEnumExternalFilenames2 names2;
 };
+
+// Each class has a stack of five reusable objects in RecycleData.
+struct tagRECYCLEDATA {
+    int count;
+    void *objects[5];
+};
+extern tagRECYCLEDATA RecycleData[];
+
+template<class T> __forceinline void *AllocateRecycled(tagRECYCLEDATA &cache)
+{
+    if (cache.count > 0)
+        return cache.objects[--cache.count];
+    return malloc(sizeof(T));
+}
+
+template<class T> __forceinline void Recycle(void *p, tagRECYCLEDATA &cache)
+{
+    if (cache.count < 5) {
+        memset(p, 0, sizeof(T));
+        cache.objects[cache.count] = p;
+        // The original increments the count in memory after indexing.
+        ++(volatile int &)cache.count;
+    } else {
+        free(p);
+    }
+}
+
+// @ 0x100f7b00 exact
+void *CCOFF::operator new(unsigned)
+{
+    tagRECYCLEDATA &cache = RecycleData[0];
+    if (cache.count <= 0)
+        return malloc(sizeof(CCOFF));
+    return cache.objects[--cache.count];
+}
+
+// @ 0x10119680 exact
+void *CObjectContrib::operator new(unsigned)
+{
+    return AllocateRecycled<CObjectContrib>(RecycleData[1]);
+}
+
+// @ 0x1011e560 exact
+void *CCOFFSym::operator new(unsigned)
+{
+    return AllocateRecycled<CCOFFSym>(RecycleData[2]);
+}
+
+// @ 0x101186c0 exact
+void *CPublicSym::operator new(unsigned)
+{
+    return AllocateRecycled<CPublicSym>(RecycleData[4]);
+}
+
+// @ 0x100f20d0 exact
+void CCOFF::operator delete(void *p)
+{
+    Recycle<CCOFF>(p, RecycleData[0]);
+}
+
+// @ 0x10194f60 exact
+void CCOFFSym::operator delete(void *p)
+{
+    Recycle<CCOFFSym>(p, RecycleData[2]);
+}
+
+// @ 0x10198960 exact
+void CPublicSym::operator delete(void *p)
+{
+    Recycle<CPublicSym>(p, RecycleData[4]);
+}
+
+template<class T> __forceinline unsigned long ReleaseObject(T *owner)
+{
+    if (owner->references) {
+        InterlockedDecrement(&owner->references);
+        long remaining = owner->references;
+        if (remaining)
+            return remaining;
+        delete owner;
+    }
+    return 0;
+}
+
+// @ 0x10198930 exact
+unsigned long CPublicSym::ExternalRelease()
+{
+    return ReleaseObject(this);
+}
+
+// @ 0x10198030 forced 0,1,4,2,3
+unsigned long CCOFF::ExternalRelease()
+{
+    return ReleaseObject(this);
+}
+
+// @ 0x10194f20 forced 0,1,2,4,3
+unsigned long __stdcall CCOFFSym::XEnumAuxSym::Release()
+{
+    CCOFFSym *owner = OWNER(CCOFFSym, aux);
+    unsigned long remaining = 0;
+    if (owner->references) {
+        InterlockedDecrement(&owner->references);
+        if (owner->references)
+            remaining = owner->references;
+        else
+            delete owner;
+    }
+    return remaining;
+}
 
 // QueryInterface returns the owner's enumerator, so restart it before use.
 // @ 0x100f7410 exact
@@ -336,57 +461,37 @@ void *CEnumExternalFilenames::AllocBuffer(int chars)
     return buffer = (unsigned short *)p2malloc(chars * sizeof(*buffer));
 }
 
-// Each object type has a five-entry cache. The allocation size is constant
-// in these specializations, even though operator new takes a size argument.
-extern int g_103e5ed0, g_103e5ee8, g_103e5f00;
-extern void *g_103e5ed4[5], *g_103e5eec[5], *g_103e5f04[5];
-
 // @ 0x100f5b40 exact
 void *CLinkData::operator new(unsigned)
 {
-    if (g_103e5ee8 > 0)
-        return g_103e5eec[--g_103e5ee8];
-    return malloc(sizeof(CLinkData));
+    return AllocateRecycled<CLinkData>(RecycleData[6]);
 }
 
 // @ 0x101b1f80 exact
 void CLinkData::operator delete(void *p)
 {
-    if (g_103e5ee8 < 5) {
-        memset(p, 0, sizeof(CLinkData));
-        // Keep the index load separate from the in-memory increment.
-        g_103e5eec[g_103e5ee8] = p;
-        ++(volatile int &)g_103e5ee8;
-    } else
-        free(p);
+    Recycle<CLinkData>(p, RecycleData[6]);
 }
 
 // @ 0x10194a30 exact
 void *CEnumExternalFilenames::operator new(unsigned)
 {
-    if (g_103e5ed0 > 0)
-        return g_103e5ed4[--g_103e5ed0];
-    return malloc(sizeof(CEnumExternalFilenames));
+    return AllocateRecycled<CEnumExternalFilenames>(RecycleData[5]);
 }
 
 // @ 0x10194700 exact
 void CEnumExternalFilenames::operator delete(void *p)
 {
-    if (g_103e5ed0 < 5) {
-        memset(p, 0, sizeof(CEnumExternalFilenames));
-        // Keep the index load separate from the in-memory increment.
-        g_103e5ed4[g_103e5ed0] = p;
-        ++(volatile int &)g_103e5ed0;
-    } else
-        free(p);
+    Recycle<CEnumExternalFilenames>(p, RecycleData[5]);
 }
 
 // @ 0x10194bb0 exact
 void *CLinkError::operator new(unsigned)
 {
-    if (g_103e5f00 <= 0)
+    tagRECYCLEDATA &cache = RecycleData[7];
+    if (cache.count <= 0)
         return malloc(sizeof(CLinkError));
-    return g_103e5f04[--g_103e5f00];
+    return cache.objects[--cache.count];
 }
 
 struct CilObjHeader {
