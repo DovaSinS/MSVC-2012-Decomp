@@ -106,6 +106,11 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static void SetLinenumbers(Tuple *first, Tuple *end);
+    static unsigned char IsOpcodeCommutative(unsigned long op);
+    static unsigned char IsShiftOp(Tuple *t);
+    static Tuple *HoistLeaf(Tuple *t, void (__fastcall *fn)(Tuple *, Tuple *), Tuple *where);
+    static Tuple *UseLeaf(Tuple *t);
     static Tuple *MakeIntConst(TupleType type, __int64 value);
     static Tuple *UnlinkDst(Tuple *t, Tuple *dst);
     static Tuple *MakeUnary(unsigned long opcode, TupleType type, Tuple *a, Tuple *b,
@@ -158,6 +163,7 @@ public:
     static unsigned char QuerySideEffectHelper(Tuple *t, unsigned char);
     static Tuple *FindDef(Tuple *t, Tuple *leaf, Tuple **out);
     static Tuple *FindDefSym(Tuple *t, tagSYM *sym, Tuple **out);
+    static Tuple *FindDstSym(Tuple *t, tagSYM *sym);
     static int GetParameterNumber(Tuple *t, Tuple *param);
     static int GetParameterNumberFromSym(Tuple *t, tagSYM *sym);
     static Tuple *FindPrevPragmaEBB(Tuple *t);
@@ -174,6 +180,10 @@ public:
     static void MoveAfter(Tuple *where, Tuple *t);
     static void MoveBefore(Tuple *where, Tuple *t);
     static void InvertCBranch(Tuple *t);
+    static void InvertCBranchCondCode(Tuple *t);
+    static void RemoveFromCondSetterList(Tuple *branch, Tuple *setter);
+    static void RemoveBranch(Tuple *branch);
+    static void RemoveEx(Tuple *t);
     static void ReplaceBranchTarget(Tuple *t, Tuple *dest, int);
     static int HasBranchLabel(Tuple *t);
     static int HasFallThrough(Tuple *t);

@@ -1,0 +1,94 @@
+#include "tuple.h"
+
+extern __declspec(thread) int tls_1073c;
+extern __declspec(thread) unsigned short tls_dcbc;
+void PogoTupInvertCBranch(Tuple *);
+
+// @ 0x10048300 forced 0,2,1
+void Tuple::InvertCBranch(Tuple *t)
+{
+    if (tls_1073c)
+        PogoTupInvertCBranch(t);
+    InvertCBranchCondCode(t);
+}
+
+// @ 0x101ac470 exact
+void Tuple::SetLinenumbers(Tuple *first, Tuple *end)
+{
+    for (Tuple *t = first; t != end; t = t->next)
+        t->line = tls_dcbc;
+}
+
+// @ 0x10157200 open schedule: even with 0,1,5/3,2,4 the build loads item->next before comparing the setter
+void Tuple::RemoveFromCondSetterList(Tuple *branch, Tuple *setter)
+{
+    Tuple **link = &branch->condSetterList;
+    Tuple *item = *link;
+    // List nodes carry the setter pointer in the type word.
+    if ((Tuple *)item->type.bits == setter) {
+        *link = item->next;
+    } else {
+        while ((Tuple *)item->next->type.bits != setter)
+            item = item->next;
+        link = &item->next;
+        item = *link;
+        *link = item->next;
+    }
+    Free(item);
+}
+
+// @ 0x1015d800 open frame: the build omits the stack word reserved before saving esi and edi
+Tuple *Tuple::ReplaceDst(Tuple *t, Tuple *oldDst, Tuple *newDst)
+{
+    Tuple *result = ReplaceAndUnlinkDst(t, oldDst, newDst);
+    Free(oldDst);
+    return result;
+}
+
+// @ 0x1016c9a0 open frame: missing push ecx and pop ecx around the argument setup and MakeTmpUnary call
+Tuple *Tuple::HoistLeaf(Tuple *leaf, void (__fastcall *insert)(Tuple *, Tuple *), Tuple *where)
+{
+    return MakeTmpUnary(0x510, leaf->type, leaf, insert, where);
+}
+
+// @ 0x100da710 open frame: missing the eight-byte stack alignment and the kind mask uses test instead of and
+Tuple *Tuple::UseLeaf(Tuple *leaf)
+{
+    if ((1u << leaf->kind) & 0xffe) {
+        if (leaf->operandFlags & 0x40)
+            leaf = Copy(leaf, 0);
+        leaf->operandFlags |= 0x40;
+    }
+    return leaf;
+}
+
+// @ 0x100a2a90 exact
+unsigned char Tuple::IsOpcodeCommutative(unsigned long op)
+{
+    if (op != 0x52c && op != 0x52e) {
+        if (op <= 0x530)
+            return 0;
+        if (op <= 0x533)
+            return 1;
+        if (op > 0x540)
+            return 0;
+        if (op <= 0x53e)
+            return 0;
+    }
+    return 1;
+}
+
+// @ 0x100a42c0 forced 0,1,2,4,5,6/3
+unsigned char Tuple::IsShiftOp(Tuple *t)
+{
+    switch (t->opcode) {
+    case 0x530: case 0x537:
+        return 1;
+    case 0x553:
+        switch (t->intrinNum) {
+        case 0xe9: case 0xea: case 0xeb:
+            return 1;
+        }
+    }
+    return 0;
+}
