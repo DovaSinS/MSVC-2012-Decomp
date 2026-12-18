@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+warn/findsym.cpp  ?WrnFindOnSymList@@YIPAUWRNSYMLIST@@PAU1@PAUtagSYM@@@Z  10104f50  0,3,4,1,2
 warn/properties.cpp  ?set_ipRecursive@BottomUpInformation@@QAEX_N@Z  101af800  0,2,1

@@ -5,10 +5,12 @@ tuple/splice.cpp  ?InsertAfter@Tuple@@SIXPAV1@0@Z  100db600  /Ob1
 tuple/list.cpp  ?InsertBefore@Tuple@@SIXPAV1@0@Z  10111510
 tuple/splice.cpp  ?MoveBefore@Tuple@@SIXPAV1@0@Z  10112700  /Ob1
 tuple/splice.cpp  ?ReverseList@Tuple@@SIPAV1@PAV1@@Z  101516f0  /Ob1
+tuple/removeswitch.cpp  ?RemoveSwitch@Tuple@@SIXPAV1@@Z  10155870
 tuple/queries.cpp  ?IsOpcodeAssertion@Tuple@@SIEK@Z  10156d90
 tuple/operands.cpp  ?ChangeToExtract@Tuple@@SIXPAV1@@Z  1015a920
 tuple/operands.cpp  ?ChangeToAddress@Tuple@@SIXPAV1@@Z  1015a940
 tuple/instrblock.cpp  ?FindBlock@Tuple@@SIPAUtagBLOCK@@PAV1@@Z  1015f850
+tuple/makesymsimple.cpp  ?MakeSymSimple@Tuple@@SIPAV1@PAUtagSYM@@@Z  1016c050
 tuple/splice.cpp  ?GetListTail@Tuple@@SIPAV1@PAV1@@Z  10178970  /Ob1
 tuple/instrblock.cpp  ?SetInstrBlock@Tuple@@SIXPAUtagFUNC@@@Z  1017c9a0
 tuple/navigation.cpp  ?ListUsesReg@Tuple@@SIHPAV1@PAUtagSYM@@@Z  10185ee0

@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lg/reachinfo.cpp  ?LgFreeReachInfoGraph@@YIXPAUtagFLOWGRAPH@@@Z  10083240
+lg/blockreach.cpp  ?LgB1ReachesB2@@YIHPAUtagFUNC@@PAUtagBLOCK@@1@Z  10086110

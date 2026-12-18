@@ -1,3 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100b9d20  layout  -
 101e4680  open  other: 466-byte SDSU argument hoist with many nested tuple rewrites
 101e4860  open  other: 302-byte SDSU tree rewrite; too large to reconstruct from the disassembly

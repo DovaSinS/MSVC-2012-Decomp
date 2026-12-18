@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+lg/parentloop.cpp  ?LgIsParentLoop@@YIHPAUtagLOOP@@0@Z  1004ab50  0,3,4,1,2,6,7,5

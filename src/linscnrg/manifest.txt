@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+linscnrg/peek.cpp  ?LsraPriQPeekTop@@YIPAUtagLSRAINTERVAL@@PAUtagLSRAPRIQ@@@Z  1009e400
 linscnrg/priority.cpp  ?LsraPriQGetSpillCand@@YIPAUtagLSRAINTERVAL@@PAUtagLSRAPRIQ@@@Z  10222be0
 linscnrg/priority.cpp  ?LsraPriQResize@@YIXPAUtagLSRAPRIQ@@@Z  10222c60
 linscnrg/priority.cpp  ?LsraSpillAtInterval@@YIXPAUtagLSRAPRIQ@@PAUtagLSRAINTERVAL@@0@Z  10222ca0

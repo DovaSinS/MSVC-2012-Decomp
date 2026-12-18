@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+wpatd/constvalid.cpp  ?WpaSSAIsConstValidForGlobProp@@YIHI@Z  101a7b80  0,3,4,1,2

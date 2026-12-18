@@ -1,3 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+coff/memallo.cpp  ?coff_memallo@@YIPAXI@Z  10128430
+coff/recreate.cpp  ?CoffRecreateSection@@YIXPAUtagSYMBOL@@@Z  101aef90
+coff/writemeta.cpp  ?CoffWriteMeta@@YIKPAEK@Z  101b23f0
 coff/coff.cpp  ?FixTokenOffset@DATABUF@@QAEXKPAUtagSYMBOL@@E@Z  101b6210
 coff/coff.cpp  ?coff_type@@YIGPAUtagSYMBOL@@@Z  101b64e0

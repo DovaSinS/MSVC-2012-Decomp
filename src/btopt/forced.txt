@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+btopt/blocklabel.cpp  ?BtGetBlkLabel@@YIPAVTuple@@PAUtagBLOCK@@@Z  10044760  0,2,1

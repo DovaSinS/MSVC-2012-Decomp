@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+symbolemission/comparelist.cpp  ?CompareSymListOrder@SymbolEmission@@CIHPAUtagSYMLIST@@0@Z  1011c710
+symbolemission/generated.cpp  ?MarkAsCompilerGenerated@SymbolEmission@@SIXPAUtagSYMBOL@@@Z  101a9d80

@@ -1,3 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ptinl/localmemset.cpp  ?PtInlSetLocalMemSet@@YIXPAVTuple@@PAUtagBV@@@Z  1017d0b0
 ptinl/properties.cpp  ?get_ipPtlInlineeNoReturn@BottomUpInformation@@QAE_NXZ  101812e0
+ptinl/copylabel.cpp  ?PtInlCopyInlineeLabel@@YIPAVTuple@@PAV1@@Z  101a5230
 ptinl/inline.cpp  ?set_ipPtlInlineeNoReturn@BottomUpInformation@@QAEX_N@Z  101e0be0
