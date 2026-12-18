@@ -514,21 +514,7 @@ long MscoreeFunctor<T>::Init(const char *name)
 }
 // @ 0x101f1cf0 open other: the function-name global differs (g_1003a80c)
 template struct MscoreeFunctor<int __stdcall(unsigned char *, unsigned long, unsigned char **, unsigned long *)>;
-// @ 0x101f1d20 open other: the function-name global differs (g_1003a7f4)
-template struct MscoreeFunctor<void __stdcall(unsigned char *)>;
-
-}}
-
-// ---- EH sorting ------------------------------------------------------------
-
-struct EHClause {
-    int field_0;
-    int tryOffset;
-    int flags;
-    int classToken;
-    int handlerOffset;
-    int data;
-};
+template struct MscoreeFunctor<void __stdcall(unsigned char *)>;  }}  // ---- EH sorting ------------------------------------------------------------  struct EHClause;
 
 // @ 0x101f1d70 exact
 int __cdecl MSILEHClauseSort(const void *pa, const void *pb)
