@@ -1,4 +1,8 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+globopt/bottomup.cpp  ?get_ipHasOnlyCanCseIntrinsics@BottomUpInformation@@QAE_NXZ  10050f10
 globopt/cse.cpp  ?GoptListCount@@YIHPAUtagGOPTLIST@@@Z  1015f4d0
+globopt/walk.cpp  ?GoptSingleUseCpropAliasRefSym@@YIXPAUtagSYM@@@Z  10197e90
+globopt/bottomup.cpp  ?get_ipRecursive@BottomUpInformation@@QAE_NXZ  101a85f0
 globopt/cse.cpp  ?GoptMarkNodesDontUse4CSE@@YIEPAVTuple@@PAH@Z  101af1c0
+globopt/equiv.cpp  ?GoptMakeEquivSym@@YIPAUtagSYM@@PAU1@VTupleType@@KJ@Z  101b13b0
 globopt/copyprop.cpp  ?GoptWvmCanCopyProp@@YIEPAVTuple@@0@Z  101c35f0
