@@ -4,7 +4,7 @@
   python3 tools/site/build.py --out _site [--pulls PULLS.json]
 
 PULLS.json is `gh pr list --state merged --json number,author,mergeCommit`; each merged pull request's author is
-credited with the functions it added. The page holds counts and Microsoft's public function names, no code.
+credited with the functions it added, from main before it to its merge commit (base_of: also "Rebase and merge"). The page holds counts and Microsoft's public function names, no code.
 """
 import argparse, collections, csv, html, io, json, os, re, subprocess, sys, tarfile
 
@@ -134,11 +134,30 @@ def main():
     for d in sorted(days):
         s = collections.Counter(states(days[d]).values())
         points.append((d, s["exact"] + s["forced"], s["layout"]))
+    def base_of(c, merges):
+        """main before the pull request merged as c. A merge commit: its first parent. "Rebase and merge" leaves no
+        merge commit (c is the last rebased commit): walk back over the commits with c's author, stopping at another
+        pull request's merge commit or a merge, so the whole pull request is counted, not only its last commit.
+        A squash merge is one commit, so the walk stops at once."""
+        if len(git("rev-list", "--parents", "-n", "1", c).split()) > 2:
+            return c + "^1"
+        who = git("log", "-1", "--format=%ae", c).strip()
+        k = 1
+        for line in git("log", "--first-parent", "--format=%H %P|%ae", c + "~1").splitlines():
+            ids, email = line.rsplit("|", 1)
+            ids = ids.split()
+            if email != who or ids[0] in merges or len(ids) > 2:
+                break
+            k += 1
+        return "%s~%d" % (c, k)
+
+    pulls = json.load(open(a.pulls)) if a.pulls else []
+    merges = {(p.get("mergeCommit") or {}).get("oid", "") for p in pulls}
     credit = collections.Counter()
-    for p in json.load(open(a.pulls)) if a.pulls else []:
+    for p in pulls:
         c = (p.get("mergeCommit") or {}).get("oid", "")
         if re.fullmatch(r"[0-9a-f]{40}", c) and git("cat-file", "-t", c).strip() == "commit":
-            now, was = states(c), states(c + "^")
+            now, was = states(c), states(base_of(c, merges))
             credit[(p.get("author") or {}).get("login") or "unknown"] += sum(
                 1 for va, s in now.items() if s in DONE and was.get(va) not in DONE)
     e, p, l = (sum(1 for f in own if done.get(f.va) == s) for s in ("exact", "forced", "layout"))
