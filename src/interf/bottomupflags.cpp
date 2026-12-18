@@ -9,7 +9,10 @@ class BottomUpInformation {
     // src/interf/bottomupinfo.cpp write bits 0x39.6, 0x39.7, 0x3a.2, 0x3a.4 and 0x3b.1.
     unsigned char ipNoUnknownKills : 1;             // 0x39 bit 0
     unsigned char ipNoUnknownRefs : 1;              // 0x39 bit 1
-    unsigned char : 4;
+    unsigned char ipSafeGlobalNotKilled : 1;
+    unsigned char ipSafeGlobalNotRefd : 1;
+    unsigned char : 1;
+    unsigned char ipHasOnlyCanCseIntrinsics : 1;
     unsigned char ipPogoWillReturn : 1;             // 0x39 bit 6
     unsigned char ipNoGlobalStateMods : 1;          // 0x39 bit 7
     unsigned char ipNoGlobalStateRefs : 1;          // 0x3a bit 0
@@ -22,13 +25,80 @@ class BottomUpInformation {
     unsigned char hasInfiniteLoop : 1;              // 0x3b bit 1
     unsigned char : 6;
     bool CanReadRealValue();                       // private: mangling is AAE, not QAE
+    bool CanWriteRealValue();
 public:
+    bool get_ipSafeGlobalNotKilled();
+    bool get_ipSafeGlobalNotRefd();
+    void set_ipSafeGlobalNotKilled(bool value);
+    void set_ipSafeGlobalNotRefd(bool value);
+    void set_ipNoGlobalStateRefs(bool value);
+    void set_ipNoUnknownKills(bool value);
+    void set_ipNoUnknownRefs(bool value);
+    void set_ipHasOnlyCanCseIntrinsics(bool value);
     bool get_ipNoGlobalStateMods();
     bool get_ipNoGlobalStateRefs();
     bool get_hasInfiniteLoop();
     bool get_ipNoUnknownRefs();
     bool get_ipNoUnknownKills();
 };
+
+// @ 0x10050f30 exact
+bool BottomUpInformation::get_ipSafeGlobalNotKilled()
+{
+    if (CanReadRealValue())
+        return ipSafeGlobalNotKilled;
+    return false;
+}
+
+// @ 0x10050ed0 exact
+bool BottomUpInformation::get_ipSafeGlobalNotRefd()
+{
+    if (CanReadRealValue())
+        return ipSafeGlobalNotRefd;
+    return false;
+}
+
+// @ 0x1004f4d0 exact
+void BottomUpInformation::set_ipSafeGlobalNotKilled(bool value)
+{
+    if (CanWriteRealValue())
+        ipSafeGlobalNotKilled = value;
+}
+
+// @ 0x1004f500 exact
+void BottomUpInformation::set_ipSafeGlobalNotRefd(bool value)
+{
+    if (CanWriteRealValue())
+        ipSafeGlobalNotRefd = value;
+}
+
+// @ 0x1004f5a0 exact
+void BottomUpInformation::set_ipNoGlobalStateRefs(bool value)
+{
+    if (CanWriteRealValue())
+        ipNoGlobalStateRefs = value;
+}
+
+// @ 0x1004f5c0 exact
+void BottomUpInformation::set_ipNoUnknownKills(bool value)
+{
+    if (CanWriteRealValue())
+        ipNoUnknownKills = value;
+}
+
+// @ 0x1004f5e0 exact
+void BottomUpInformation::set_ipNoUnknownRefs(bool value)
+{
+    if (CanWriteRealValue())
+        ipNoUnknownRefs = value;
+}
+
+// @ 0x100f1c40 exact
+void BottomUpInformation::set_ipHasOnlyCanCseIntrinsics(bool value)
+{
+    if (CanWriteRealValue())
+        ipHasOnlyCanCseIntrinsics = value;
+}
 
 // @ 0x10050e20 exact
 bool BottomUpInformation::get_ipNoGlobalStateMods()

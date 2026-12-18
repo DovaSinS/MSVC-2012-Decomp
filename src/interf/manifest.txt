@@ -1,13 +1,21 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+interf/bottomupflags.cpp  ?set_ipSafeGlobalNotKilled@BottomUpInformation@@QAEX_N@Z  1004f4d0
+interf/bottomupflags.cpp  ?set_ipSafeGlobalNotRefd@BottomUpInformation@@QAEX_N@Z  1004f500
 interf/bottomupinfo.cpp  ?set_ipIsNoThrow@BottomUpInformation@@QAEX_N@Z  1004f550
+interf/bottomupflags.cpp  ?set_ipNoGlobalStateRefs@BottomUpInformation@@QAEX_N@Z  1004f5a0
+interf/bottomupflags.cpp  ?set_ipNoUnknownKills@BottomUpInformation@@QAEX_N@Z  1004f5c0
+interf/bottomupflags.cpp  ?set_ipNoUnknownRefs@BottomUpInformation@@QAEX_N@Z  1004f5e0
 interf/bottomupflags.cpp  ?get_ipNoGlobalStateMods@BottomUpInformation@@QAE_NXZ  10050e20
 interf/bottomupflags.cpp  ?get_ipNoGlobalStateRefs@BottomUpInformation@@QAE_NXZ  10050e40
+interf/bottomupflags.cpp  ?get_ipSafeGlobalNotRefd@BottomUpInformation@@QAE_NXZ  10050ed0
 interf/bottomupflags.cpp  ?get_hasInfiniteLoop@BottomUpInformation@@QAE_NXZ  10050ef0
+interf/bottomupflags.cpp  ?get_ipSafeGlobalNotKilled@BottomUpInformation@@QAE_NXZ  10050f30
 interf/bottomupinfo.cpp  ?get_ipKilledGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10050fc0
 interf/bottomupinfo.cpp  ?get_ipRefdGlobs@BottomUpInformation@@QAEPAUtagSSRTREE@@XZ  10050fe0
 interf/bottomupflags.cpp  ?get_ipNoUnknownRefs@BottomUpInformation@@QAE_NXZ  10051000
 interf/bottomupflags.cpp  ?get_ipNoUnknownKills@BottomUpInformation@@QAE_NXZ  10051020
 interf/restrictvars.cpp  ?InsertRestrictUserVarEntryDefs@@YIXPAUtagFUNC@@@Z  10051f80
+interf/bottomupflags.cpp  ?set_ipHasOnlyCanCseIntrinsics@BottomUpInformation@@QAEX_N@Z  100f1c40
 interf/bottomupinfo.cpp  ?get_ipNotGlobalParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  101094b0
 interf/bottomupflags.cpp  ?ItfIsTooBigPasIndex@@YIHI@Z  10139cd0
 interf/bottomupinfo.cpp  ?ItfBlockHasBeenClosed@@YIHPAVTuple@@PAUtagTUPLIST@@@Z  1017a330

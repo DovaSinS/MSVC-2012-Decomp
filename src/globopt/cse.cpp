@@ -6,7 +6,17 @@ public:
 
 struct tagGOPTLIST {
     tagGOPTLIST *next;
+    Tuple *node;
 };
+
+// @ 0x10160c40 layout
+unsigned char GoptIsOnList(tagGOPTLIST *list, Tuple *node)
+{
+    for (; list; list = list->next)
+        if (list->node == node)
+            return 1;
+    return 0;
+}
 
 // @ 0x101af1c0 exact
 unsigned char GoptMarkNodesDontUse4CSE(Tuple *node, int *)
