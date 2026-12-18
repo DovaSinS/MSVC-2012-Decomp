@@ -1,0 +1,25 @@
+// Unrolling of a loop nest, lur.obj.
+struct tagFUNC;
+struct tagLOOP {
+    tagLOOP *next;                  // 0x00
+    tagLOOP *child;                 // 0x04
+};
+
+void __fastcall LoptCalcInit();
+void __fastcall LoptScratchInit();
+void __fastcall LoptScratchClear();
+int __fastcall LurUnrollLoop(tagFUNC *func, tagLOOP *loop);
+
+// @ 0x1015b8c0 exact
+int __fastcall LurUnrollNests(tagFUNC *func, tagLOOP *loop)
+{
+    int changed = 0;
+    LoptCalcInit();
+    LoptScratchInit();
+    for (; loop; loop = loop->next) {
+        changed |= LurUnrollNests(func, loop->child);
+        changed |= LurUnrollLoop(func, loop);
+        LoptScratchClear();
+    }
+    return changed;
+}
