@@ -1,0 +1,8 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+mdmiscw/loops.cpp  ?WvmGetDefLifetime@@YIPAUtagBV@@PAUtagSYM@@I@Z  101f74b0
+mdmiscw/hash.cpp  ?WvmHashLookupToken@@YIPAUtagSYMBOL@@K@Z  101f7810
+mdmiscw/loops.cpp  ?WvmHideAddressOfHandleTypes@@YIXPAVTuple@@@Z  101f78e0
+mdmiscw/args.cpp  ?WvmParamIsDirectSubstCandidate@@YIHPAUtagSYMBOL@@H@Z  101f7f30
+mdmiscw/loops.cpp  ?WvmRemoveLifetime@@YIXPAUtagSYM@@PAUtagBV@@@Z  101f8520
+mdmiscw/lifetimes.cpp  ?WvmRenameLifetimes@@YIXPAUtagFUNC@@@Z  101f8560
+mdmiscw/rest.cpp  ?WvmReplaceSyms@@YIXPAUtagFUNC@@PAPAUtagSYM@@@Z  101f85c0

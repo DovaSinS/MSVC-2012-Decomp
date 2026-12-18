@@ -1,0 +1,5 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sizemd/shorten.cpp  ?SmdInstrHiSignExtensionOfLo16@@YIHPAVTuple@@@Z  10254070
+sizemd/shorten.cpp  ?SmdInstrHiSignExtensionOfLo32@@YIHPAVTuple@@@Z  102540b0
+sizemd/shorten.cpp  ?SmdInstrHiSignExtensionOfLo8@@YIHPAVTuple@@@Z  102540f0
+sizemd/shorten.cpp  ?SmdShortenReplace@@YIHPAVTuple@@H@Z  10254130

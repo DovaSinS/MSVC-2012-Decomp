@@ -1,9 +1,15 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101ce430  open  regalloc: the original pushes ecx twice for the lock's unused arguments and keeps esi across the branch
 101ce5d0  open  -
+101ce850  open  frame: the TLS write forces fs:[0] and an extra push esi; the original uses fs:[2Ch] with hardcoded offsets
 101ce8b0  open  -
 101cec80  open  -
+101cedd0  open  schedule: the original keeps esi (TLS base) live from entry and pushes the format at each branch end
+101ceee0  open  frame: the compiler needs push esi to keep line across LiGetPrevLine, and uses fs:[0] instead of fs:[2Ch]
+101cef20  open  schedule: the original saves esi at entry and keeps a common tail block for LiPrintFeSym
 101cef70  open  -
 101cf160  open  -
+101cf270  open  frame: after list_namestring the compiler uses the fs:[0] TLS-address form instead of the original's fs:[2Ch] + hardcoded offset
 101cf2a0  open  -
 101cf3f0  open  -
 101cf680  open  -
@@ -13,3 +19,5 @@
 101d0130  open  -
 101d0400  open  -
 101d0610  open  -
+101d0900  open  regalloc: the original keeps ecx across SSGetClosedListerBuffer; mine keeps sym in esi
+101d0ac0  open  frame: the original has one extra push ecx before the length is stored

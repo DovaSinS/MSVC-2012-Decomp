@@ -38,7 +38,7 @@ private:
     static AddrOf __fastcall GetAddrOf(tagSYM *sym, AddrOf const *list);
 };
 
-// @ 0x10236ca0 layout
+// @ 0x10236ca0 forced 0,1,2,3; codemotion L5 off
 void __fastcall PointsToAnalysis::SetAddrOf(tagSYM *sym, AddrOf *list, AddrOf value)
 {
     if (sym->field_18 != 0) {
@@ -50,7 +50,7 @@ void __fastcall PointsToAnalysis::SetAddrOf(tagSYM *sym, AddrOf *list, AddrOf va
     }
 }
 
-// @ 0x1022c1c0 layout
+// @ 0x1022c1c0 forced 0,1,2,3,4,5; codemotion L3 off; codemotion L6 off
 void __fastcall PointsToAnalysis::CalcOffset(unsigned long &off, unsigned long kind, Tuple *a, Tuple *b)
 {
     if (kind == 0x52c) {

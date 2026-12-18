@@ -1,0 +1,20 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+dpcdbg/allocate.cpp  ??$Allocate@$07UBytecodeRange@DebugInfoClasses@@@@YIPAUBytecodeRange@DebugInfoClasses@@XZ  1023c6e0
+dpcdbg/allocate.cpp  ??$Allocate@$07VCDPCDbgInfoGenerator@DebugInfoClasses@@AAPAUtagFUNC@@QAVDPCDebugSSymbols@2@@@YIPAVCDPCDbgInfoGenerator@DebugInfoClasses@@AAPAUtagFUNC@@$$QBQAVDPCDebugSSymbols@1@@Z  1023c790
+dpcdbg/templates.cpp  ??$sprintf_s@$0EAA@@@YAHAAY0EAA@DPBDZZ  1023d950
+dpcdbg/debug_symbols.cpp  ??0DPCDebugSSymbols@DebugInfoClasses@@QAE@XZ  1023dc40
+dpcdbg/local_sym_info.cpp  ??0LocalSymInfo@@QAE@ABU0@@Z  1023dd10
+dpcdbg/memory_stream.cpp  ?AddRef@CMemoryIStream@@UAGKXZ  1023de90  /O2
+dpcdbg/memory_stream.cpp  ?Clone@CMemoryIStream@@UAGJPAPAUIStream@@@Z  1023df20  /O2
+dpcdbg/memory_stream.cpp  ?Commit@CMemoryIStream@@UAGJK@Z  1023e140  /O2
+dpcdbg/code_loc.cpp  ?Compare@HLSLCodeLoc@@SIHABU1@0@Z  1023e150
+dpcdbg/info_generator.cpp  ?EmitDebugInfo@CDPCDbgInfoGenerator@DebugInfoClasses@@QAEXXZ  1023e670
+dpcdbg/com_stubs.cpp  ?Init@XObjHandler6@CC2@@UAGJPAUIUnknown@@HHHPAPAG@Z  1023fb20  /O2
+dpcdbg/memory_stream.cpp  ?Revert@CMemoryIStream@@UAGJXZ  10240330  /O2
+dpcdbg/memory_stream.cpp  ?AryDim@XCOFFAuxSym@CCOFFAuxSym@@UAGJPAKK@Z  102403f0  /O2
+dpcdbg/memory_stream.cpp  ?Stat@CMemoryIStream@@UAGJPAUtagSTATSTG@@K@Z  10240480  /O2
+dpcdbg/memory_stream.cpp  ?Write@CMemoryIStream@@UAGJPBXKPAK@Z  10240520  /O2
+dpcdbg/symbols_entry.cpp  ?db_entry@DPCDebugSSymbols@DebugInfoClasses@@QAEXPAUtagFUNC@@@Z  10240a80
+dpcdbg/debug_symbols.cpp  ?db_funcend@DPCDebugSSymbols@DebugInfoClasses@@UAEXXZ  10240ad0
+dpcdbg/debug_symbols.cpp  ?db_inlineSite@DPCDebugSSymbols@DebugInfoClasses@@UAEXPAUtagLOCBLK@@PAVBinaryAnnotation@CodeViewInfo@@@Z  10240ae0
+dpcdbg/debug_symbols.cpp  ?db_inlineSiteEnd@DPCDebugSSymbols@DebugInfoClasses@@UAEXXZ  10240b00

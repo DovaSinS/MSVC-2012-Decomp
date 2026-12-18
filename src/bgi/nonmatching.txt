@@ -52,7 +52,6 @@
 101c6d80  open  frame: the original sets up a full ebp frame with [ebp-4] for the end argument and keeps the source list in ebx/esi; the build uses a leaner prologue with edi holding the end and cannot reproduce the register shuffle
 101c6df0  open  -
 101c6ea0  open  other: needs the object-argument walk
-101c6fd0  layout  -
 101c7010  open  other: the call sequence needs the exact LTCG-dropped arguments of MakeCall and Copy
 101c70e0  open  other: needs the alloca symbol walk
 101c71c0  open  other: needs the entrypoint wrapper call walk

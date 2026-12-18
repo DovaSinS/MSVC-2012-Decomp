@@ -27,6 +27,10 @@ shows it.
 * `for (t = t->next; t; t = t->next)` for lists: the test goes to the bottom in functions that never ran, to the top
   in profiled ones. The second is block placement: `LAYOUT`, not a mistake.
 
+* **Two branches that end in one shared epilogue in the original** (`jmp` to a single `pop ebp / ret 8`) where ours
+  copies the epilogue into the branch: c2's code motion copies tails of 20 bytes or less. Not a source difference:
+  force `codemotion FUNC Ln off` for the copied block (SetAddrOf, CalcOffset in p2dpc).
+
 ## Thread-local state
 
 * `mov eax, fs:[0x2c] / mov ecx, [__tls_index] / mov eax, [eax+ecx*4] / mov eax, [eax+0x1073c]` is one read of a

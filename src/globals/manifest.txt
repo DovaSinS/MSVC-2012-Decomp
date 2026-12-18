@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+globals/accesscontrolled.cpp  ??0?$AccessControlled@$$CCJVNoValidation@@@@QAE@J@Z  101c2c00  ltcg

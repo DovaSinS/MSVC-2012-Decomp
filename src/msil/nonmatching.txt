@@ -1,10 +1,14 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101f9ec0  open  -
+101f9f20  open  -
 101f9fa0  open  type: the pointer-to-int conversion and the MakeIndir argument list are not fully reconstructed
+101fa090  open  -
 101fa100  open  regalloc: the binary-operator opcode selection uses a chain this build does not reproduce
 101fa220  open  other: the fixup-list walk and label lookup are not fully reconstructed
 101fa2e0  open  other: the boxed-type constant and the runtime helper call are not fully reconstructed
 101fa440  open  other: the metadata scan that builds the label-offset list is not fully reconstructed
 101fa600  open  other: the local-symbol table construction is not fully reconstructed
+101fa800  open  -
 101fa890  open  other: 5558-byte MSILBytesToTuples; opcode dispatch tables and many MSIL lowering helpers unknown
 101fbe50  open  other: 629-byte MSILCall; CIL call-site/signature struct layout and ~12 callees unknown
 101fc0d0  open  regalloc: the original reloads the source tuple through a spilled pointer between helper calls
@@ -16,7 +20,10 @@
 101fc7a0  open  other: the cpobj element-type handling is not fully reconstructed
 101fc860  open  other: the block-copy size expression is not fully reconstructed
 101fc9a0  open  other: 1182-byte MSILCreateGlobalVars; module/segment/init struct layouts unknown
+101fce40  open  -
 101fcec0  open  type: the debug-info record layout is not fully reconstructed
+101fd070  open  -
+101fd110  open  -
 101fd1a0  open  frame: an extra push/pop ecx slot and a push/mov TupleType argument remain around the calls
 101fd200  open  other: 626-byte MSILFixMkRefAny; CIL scope/symbol struct layout and rewrite helpers unknown
 101fd4c0  open  other: the array bounds-check and element-size expression are not fully reconstructed
@@ -31,34 +38,63 @@
 101fd7c0  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
 101fd800  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
 101fd840  open  other: the field-offset and metadata-token conversion are not fully reconstructed
+101fd980  open  -
+101fd9e0  open  -
 101fda40  open  regalloc: the original keeps the base in eax and the found index in edx, the build uses edi/eax
 101fdad0  open  -
 101fdaf0  open  other: the fixup-list walk and target-label lookup are not fully reconstructed
 101fdc80  open  other: 1608-byte MSILInit; PE/CLI header layouts and Win32 import thunks unknown
+101fe2d0  open  -
 101fe370  open  other: the RVA-map record layout and the global base pointer are not fully reconstructed
 101fe430  open  other: the initblk size/value expression is not fully reconstructed
+101fe530  open  -
 101fe5d0  open  frame: an extra push/pop ecx stack slot remains around the MakeBranch call
 101fe610  open  regalloc: the original keeps the sum in ecx, spills the target to [ebp+8] and uses ebx as the loop counter; this build keeps the target in edi and counts down in ecx
+101fe6c0  open  -
+101fe720  open  -
 101fe770  open  other: the element type and index conversion are not fully decoded
 101fe8f0  open  type: the field-symbol class test and GC-pointer flag are not fully reconstructed
 101feac0  open  frame: the original keeps one extra push/pop ecx slot around GenFieldAddress
+101feae0  open  -
 101feb60  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
 101feba0  open  other: the metadata token conversion for loadobj is not fully reconstructed
 101fec70  open  other: the static-field symbol lookup is not fully reconstructed
+101fed80  open  -
 101fee20  open  type: the symbol/GC-flag access chain at [field_24] is not reconstructed with the original member layout
+101feed0  open  -
 101fef60  open  type: the virtual-function table lookup chain is not fully reconstructed
+101ff020  open  -
+101ff0c0  open  -
+101ff120  open  -
 101ff160  open  other: 577-byte call lowering; CIL scope/callsite struct layout and ~11 callees unknown
+101ff400  open  -
 101ff4a0  open  schedule: the original reserves a stack slot with push/mov for the TupleType argument, the build pushes it directly
 101ff4d0  open  regalloc: the original spills the first operand to [ebp-8] and builds the TupleType argument with a reserve-and-store pair; this build keeps it in a register
 101ff580  open  other: the original reserves one stack slot with push ecx/pop ecx around the call, the build does not
+101ff5a0  open  -
 101ff600  open  other: the metadata token lookup that builds a symbol is not fully reconstructed
 101ff830  open  other: the intrinsic opcode and helper-call argument order are inferred from the disassembly
 101ff8f0  open  other: the constructor/this conversion sequence for newobj is not fully reconstructed
+101ff9a0  open  -
+101ffa90  open  -
+101ffae0  open  -
+101ffb30  open  -
 101ffbc0  open  other: 1952-byte MSILReadProc; module/function/local-symbol struct layouts unknown
+10200360  open  -
+102003e0  open  -
+10200460  open  -
+102004d0  open  -
+10200550  open  -
+102005b0  open  -
+10200600  open  -
+10200650  open  -
 102006a0  open  other: the constant TupleType comes from g_103fa184 and the exact conversion sequence is uncertain
 10200760  open  other: the type test for TypedReference is not fully reconstructed
+10200850  open  -
+102008e0  open  -
 102009a0  open  schedule: the build moves scope into esi later and pushes that instead of the incoming ecx
 10200a00  open  other: the shift-count conversion and opcode choice are not fully decoded
+10200ac0  open  -
 10200b40  open  other: the element type and index conversion are not fully decoded
 10200c80  open  type: the field-symbol class test and GC-pointer flag are not fully reconstructed
 10200d90  open  type: the indirect-store type and pointer conversion are not fully reconstructed

@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ecg/inline.cpp  ?LTCGCanSpeculativelyInline@@YIHPAVTuple@@@Z  101c1120

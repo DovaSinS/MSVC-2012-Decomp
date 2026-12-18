@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sdsu/float.cpp  ?SduHasFloat@@YI_NPAVTuple@@@Z  101e4620

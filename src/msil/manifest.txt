@@ -9,12 +9,16 @@ msil/argloc.cpp  ?MSILGenLocNum0@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  10
 msil/argloc.cpp  ?MSILGenLocNum1@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd950
 msil/argloc.cpp  ?MSILGenLocNum2@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd960
 msil/argloc.cpp  ?MSILGenLocNum3@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101fd970
+msil/misc_s025.cpp  ?MSILGetSegType@@YIHPAURVAMapStruct@@@Z  101fda80  ltcg
 msil/helpers.cpp  ?MSILJmpI@@YIPAVTuple@@PAV1@0@Z  101fe5f0  ltcg
 msil/helpers.cpp  ?MSILLoadElemA@@YIPAVTuple@@PAV1@00@Z  101fe8d0  ltcg
+msil/misc_s025.cpp  ?MSILLoweredLoadStoreAddr@@YIPAVTuple@@KPAV1@0@Z  101ff3b0  ltcg
 msil/helpers.cpp  ?MSILReadAnnPhi@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffa20  ltcg
 msil/helpers.cpp  ?MSILReadArgNum@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffa50  ltcg
 msil/helpers.cpp  ?MSILReadArgNum_S@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffa70  ltcg
 msil/helpers.cpp  ?MSILReadLocNum@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffb80  ltcg
 msil/helpers.cpp  ?MSILReadLocNum_S@@YIPAVTuple@@PAUtagCILMETASCOPE@@PAPAEPAI@Z  101ffba0  ltcg
+msil/section.cpp  ?MSILRvaToSection@@YIHPAU_IMAGE_SECTION_HEADER@@PAU_IMAGE_NT_HEADERS64@@PAXKPAPAU1@@Z  10200960
 msil/helpers.cpp  ?MSILSetCorMethodType@@YIXPAVTuple@@H@Z  102009e0  ltcg
+msil/unary.cpp  ?MSILUnaryOp@@YIPAVTuple@@PAV1@K0HH@Z  10201240
 msil/helpers.cpp  ?MSIL_itoa_Hex@@YIHQADE@Z  102014d0  ltcg

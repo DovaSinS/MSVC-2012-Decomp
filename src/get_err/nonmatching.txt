@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101edd50  open  frame: the original builds an 8-byte-aligned ebp frame and calls get_msg; the build tail-calls it

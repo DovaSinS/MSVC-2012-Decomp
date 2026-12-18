@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101b5ea0  open  regalloc: the original assigns ebx=a->bits and edi=loop counter; the build assigns ebx=counter and edi=a->bits, with otherwise identical instructions

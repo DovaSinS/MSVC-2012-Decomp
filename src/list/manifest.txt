@@ -1,0 +1,18 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+list/func.cpp  ?LiMdFuncInit@@YIXPAUtagFUNC@@@Z  1011d7b0
+list/list.cpp  ??0LISTER_BUFFER@@QAE@PAUtagSYMBOL@@@Z  101ce240
+list/list.cpp  ??RListBufferSorter@LISTER_BUFFER@@QBE_NPAV1@0@Z  101ce3b0
+list/methods.cpp  ?Append@LISTER_BUFFER@@QAEHPAD@Z  101ce410
+list/free.cpp  ?LiAlignToSz@@YIPADH@Z  101ce530
+list/comdat.cpp  ?LiComdatAttrib@@YIPADE@Z  101ce560
+list/tls_test.cpp  ?LiMarkSymListed@@YIXPAUtagSYMBOL@@@Z  101cec20
+list/comment.cpp  ?LiMdMasmListSymbols@@YIXXZ  101cec50
+list/free.cpp  ?LiPrintEnd@@YIXXZ  101cf130
+list/comment.cpp  ?LiPrintLineNum@@YIKK@Z  101cfe90
+list/segment.cpp  ?LiPrintSegDef@@YIPAUtagSYMBOL@@PAU1@H@Z  101d00b0
+list/segment.cpp  ?LiPrintSegEnd@@YIPAUtagSYMBOL@@PAU1@@Z  101d00f0
+list/switch.cpp  ?LiSizeToMasmSz@@YIPADIH@Z  101d0890
+list/comment.cpp  ?LiStartComment@@YIXXZ  101d0930
+list/free.cpp  ?MdGetSegName@@YIPADPAUtagSYMBOL@@@Z  101d0a20
+list/methods.cpp  ?Print@LISTER_BUFFER@@QBEXPAU_iobuf@@@Z  101d0a50
+list/switch.cpp  ?utcIsPrint@@YIHH@Z  101d1640
