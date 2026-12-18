@@ -1,4 +1,17 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+tupleGetSet/operands.cpp  ?set_isGcPtrRef@Tuple@@QAEXE@Z  10048420
+tupleGetSet/operands.cpp  ?get_ud_link@Tuple@@QAEPAV1@XZ  10079770
+tupleGetSet/operands.cpp  ?set_ssa_DefNo@Tuple@@QAEXI@Z  1008f5b0
+tupleGetSet/operands.cpp  ?get_reg@Tuple@@QAEPAUtagSYM@@XZ  100deab0
+tupleGetSet/operands.cpp  ?get_kind@Tuple@@QAEEXZ  100dfd80
+tupleGetSet/operands.cpp  ?get_sym@Tuple@@QAEPAUtagSYM@@XZ  100dfd90
+tupleGetSet/operands.cpp  ?get_dst@Tuple@@QAEPAV1@XZ  100e0160
+tupleGetSet/operands.cpp  ?get_src@Tuple@@QAEPAV1@XZ  100e0690
+tupleGetSet/operands.cpp  ?get_condSetterList@Tuple@@QAEPAV1@XZ  10102020
+tupleGetSet/operands.cpp  ?get_opcode@Tuple@@QAEKXZ  101036c0
+tupleGetSet/operands.cpp  ?get_tupleTypeSize@Tuple@@QAEGXZ  10175300
+tupleGetSet/operands.cpp  ?get_tupleType@Tuple@@QAEAAVTupleType@@XZ  101a4060
+tupleGetSet/operands.cpp  ?get_intrinNum@Tuple@@QAEGXZ  101ab4f0
 tupleGetSet/getset.cpp  ?get_scopeEntryKill@Tuple@@QAEEXZ  101e7c00
 tupleGetSet/getset.cpp  ?get_securitySideEffect@Tuple@@QAEEXZ  101e7c10
 tupleGetSet/getset.cpp  ?get_tupleTypeBaseType@Tuple@@QAE?AW4TyBaseType@@XZ  101e7c20

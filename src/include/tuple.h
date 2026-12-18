@@ -39,26 +39,39 @@ public:
     unsigned char condition;
     TupleType type;
     int field_14;
-    Tuple *prev;
+    union { Tuple *prev; Tuple *ud_link; };
     tagBLOCK *block;
     unsigned short line;
     unsigned short field_22;
-    int field_24;
-    int field_28;
+    union { int field_24; tagSYM *sym; };
+    union { int field_28; tagSYM *reg; };
     int field_2c;
     Tuple *src;
     Tuple *dst;
     // 0x38..0x57: what the code of several objects reads there (globopt, vect, pogoopt). Where two pull requests
     // disagreed, the type here is the one every user compiles with.
     int field_38;
-    int field_3c;                                   // a vectoriser record (vect.h), a label number (pogoopt), ...
+    union { int field_3c; Tuple *condSetterList; };  // also a vectoriser record or label number
     int field_40;
     int field_44;
-    unsigned short field_48;                        // switched on by globopt/fold.cpp
+    union { unsigned short field_48; unsigned short intrinNum; };
     unsigned short field_4a;
     int field_4c;
     int field_50;
     int field_54;
+
+    Tuple *get_src();
+    Tuple *get_dst();
+    Tuple *get_ud_link();
+    Tuple *get_condSetterList();
+    tagSYM *get_sym();
+    tagSYM *get_reg();
+    unsigned long get_opcode();
+    unsigned char get_kind();
+    unsigned short get_intrinNum();
+    TupleType &get_tupleType();
+    unsigned short get_tupleTypeSize();
+    void set_ssa_DefNo(unsigned value);
 
     static Tuple *FindNextBB(Tuple *t, unsigned char kind);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
