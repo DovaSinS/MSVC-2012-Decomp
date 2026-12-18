@@ -141,45 +141,6 @@ bool DebugInfoClasses::CDPCDbgInfoGenerator::SymTagMappingExists(unsigned symTag
     return field_4c->find(symTag) != field_4c->end();
 }
 
-// The code-segment location recorded for a tuple, by its address, and nothing when there is none.
-// @ 0x1023fab0 open frame: only the end() temporary's slot differs, a second local at [ebp-8]; the original gives it the dead argument's home [ebp+8], where the build still counts the argument as live
-const HLSLCodeSegLoc *TupleToHLSLCodeSegLocMap::GetTupleHLSLCodeLoc(Tuple *tuple)
-{
-    SymTagMap *m = field_10;
-    SymTagMap::iterator it = m->find((unsigned &)tuple);    // the key is the tuple's address as unsigned
-    return it == m->end() ? 0 : (const HLSLCodeSegLoc *)it->second; // the map stores the location as long
-}
-
-// The symbol a group-shared variable is known by, and nothing when there is none.
-// @ 0x1023e700 open regalloc: the original keeps this in edi and the found node in esi, and gives the end() temporary the dead argument's home [ebp+8]; the build keeps this in esi, reloads the node from [ebp-4] and takes a second local for the temporary
-tagSYM *GroupSharedSymMap::FindGroupSharedSym(unsigned char *name)
-{
-    GroupSharedMap::const_iterator it = field_0->find(name);
-    if (it != field_0->end())
-        return it->second;
-    return 0;
-}
-
-// The debug info of a local symbol, by name, and nothing when there is none.
-// @ 0x1023fa00 open regalloc: the original keeps this in edi and the found node in esi, and gives the end() temporary the dead argument's home [ebp+8]; the build keeps this in esi, reloads the node from [ebp-4] and takes a second local for the temporary
-const LocalSymInfo *DebugInfoClasses::HLSLDbgInfo::GetLocalSymInfo(const unsigned char *name)
-{
-    LocalSymMap::const_iterator it = field_20->find(name);
-    if (it == field_20->end())
-        return 0;
-    return &it->second;
-}
-
-// The debug info of a global symbol, by name, and nothing when there is none.
-// @ 0x1023f9b0 open regalloc: the original keeps this in edi and the found node in esi, and gives the end() temporary the dead argument's home [ebp+8]; the build keeps this in esi, reloads the node from [ebp-4] and takes a second local for the temporary
-const DATASYMHLSL *DebugInfoClasses::HLSLDbgInfo::GetGlobalSymInfo(const unsigned char *name)
-{
-    GlobalSymMap::const_iterator it = field_24->find(name);
-    if (it == field_24->end())
-        return 0;
-    return it->second;
-}
-
 // The name made for a symbol in the generator's buffer, "v" and its number. The buffer is grown four
 // times over, and the name made again, until it fits.
 // @ 0x1023fa50 exact
