@@ -43,17 +43,19 @@ struct tagCORSIG {
 // whole record is packed.
 #pragma pack(push, 1)
 struct tagSYMBOL {
-    int field_0;
+    tagSYMBOL *nextL2;
     char *name;                         // 0x4
     tagMOD *module;                     // 0x8
     int field_c[4];                     // 0xc
     int type;                           // 0x1c: 4 means a pointer-to-member
     int flags;                          // 0x20
     int field_24;
-    int signatureIndex;                 // 0x28
+    union { int signatureIndex; unsigned long key; }; // 0x28
     int field_2c[2];                    // 0x2c
     unsigned char kind;                 // 0x34: 1 managed, 4 native
-    unsigned char field_35[6];          // 0x35
+    unsigned char field_35;
+    unsigned char flags36;
+    unsigned char field_37[4];
     unsigned int typeInfo;              // 0x3b (not aligned)
     unsigned char flags3f;              // 0x3f
     unsigned char field_40[2];          // 0x40
@@ -67,14 +69,23 @@ struct tagSYMBOL {
             tagCORSIG *managedSignature; // 0x55 (not aligned)
         } split;
     } managed;
-    unsigned char field_59[0x13];       // 0x59
+    unsigned char field_59[3];
+    unsigned char flags5c;
+    unsigned char field_5d[0xf];
     int field_6c;                       // 0x6c
+    char field_70[0x10];
+    tagSYMBOL *eeNext;
+    tagSYMBOL **eeLink;
 };
 #pragma pack(pop)
 
-// The module record. Only offsets 0x230 and above are used by these functions.
+struct tagSSRMAP;
 struct tagMOD {
-    char field_0[0x18];
+    int field_0;
+    void *field_4;
+    int field_8;
+    tagSSRMAP **ssrMap;
+    char field_10[8];
     tagSYMLIST *toBeEmitted;            // 0x18
     char field_1c[0x230 - 0x1c];
     int field_230;
@@ -110,6 +121,7 @@ struct tagMOD {
     tagCORSIG **corSigTable;            // 0x32c
     char field_330[0x398 - 0x330];
     unsigned int flags398;              // 0x398
+    char field_39c[0x14];
 };
 
 extern tagL2NAMESYMTAB L2NameSymtab;

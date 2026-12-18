@@ -1,4 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+mod/current.cpp  ?ModStartFunction@@YIXPAUtagSYMBOL@@@Z  10095c90
+mod/references.cpp  ?ModGetCurrModSsrList@@YIPAUtagSYMLIST@@PAUtagMOD@@@Z  101ab470
+mod/references.cpp  ?ModRemoveFromEeList@@YIXPAUtagSYMBOL@@@Z  101b1c30
 mod/listnew.cpp  ??$MscListNew@UtagHASHBUCKET@@@@YIPAUtagHASHBUCKET@@HPAPAU0@@Z  101d7100  /Oi
 mod/corsig.cpp  ?ModAddCorSig@@YIXPAUtagSYMBOL@@@Z  101d7130
 mod/ssr.cpp  ?ModAddNotReadyList@@YIXPAUtagSYMBOL@@@Z  101d7210
