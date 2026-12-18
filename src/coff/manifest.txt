@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+coff/coff.cpp  ?FixTokenOffset@DATABUF@@QAEXKPAUtagSYMBOL@@E@Z  101b6210
+coff/coff.cpp  ?coff_type@@YIGPAUtagSYMBOL@@@Z  101b64e0

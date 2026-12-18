@@ -1,0 +1,105 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10201500  open  other: not yet reconstructed
+102015f0  open  other: not yet reconstructed byte-exact; the decision tree still differs
+102019c0  open  other: needs the tuple flag/opcode predicates of a zero-trip test; not reconstructed
+10201a60  open  other: the original computes func+0x50 with the 6-byte add ecx,0x50; the build emits lea ecx,[ecx+0x50]
+10201b30  open  other: walks blocks and calls PogoAnnotateBranch; structs not reconstructed
+10201cf0  open  other: needs the catch-return tuple shape; not reconstructed
+10201dc0  open  other: not yet reconstructed byte-exact; the per-tuple walk still differs
+10202320  open  other: needs tagPROBEINFO and the 64-bit ratio computation; not reconstructed
+102023a0  open  other: needs tagPROBEINFO pool fields; not reconstructed
+10202470  open  other: not yet reconstructed
+102024e0  open  other: walks a tagBLOCK's instructions to bind a call probe; not reconstructed
+102025a0  open  other: not yet reconstructed byte-exact; the binding walk still differs
+10202830  open  other: not yet reconstructed byte-exact; the binding walk still differs
+10202c30  open  other: not yet reconstructed byte-exact; the pass calls many other Pogo entry points
+10202e80  open  other: needs the call-tuple predicates; not reconstructed
+10202f20  open  other: recursive loop walk with TLS state; not reconstructed
+10202fa0  open  other: walks branch tuples and calls PogoBranchInverted; not reconstructed
+10203050  open  other: not yet reconstructed byte-exact; the arc walk and switch still differ
+102032d0  open  other: not yet reconstructed byte-exact; allocation and field setup still differ
+102035a0  open  other: not yet reconstructed
+102035f0  open  other: not yet reconstructed
+10203650  open  other: not yet reconstructed byte-exact; the graph walk still differs
+10203970  open  other: needs tagPROBEINFO branch fields; not reconstructed
+102039f0  open  other: needs tagPROBEINFO call-intrinsic fields; not reconstructed
+10203ad0  open  other: not yet reconstructed byte-exact; the symbol-emission call sequence still differs
+10203c80  open  other: not yet reconstructed
+10203d20  open  other: rewrites OPEXITGOTO tuples; not reconstructed
+10203ec0  open  other: not yet reconstructed byte-exact; the initialisation sequence still differs
+10204170  open  other: builds the profile entry tuple; not reconstructed
+10204210  open  other: not yet reconstructed
+10204260  open  other: builds a profile thunk; not reconstructed
+10204360  open  schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
+10204390  open  schedule: the build places xor eax,eax after the stores, the original places it before
+10204420  open  other: needs tagPROBEINFO late-intrinsic fields; not reconstructed
+102044b0  open  other: needs tagARC struct and arc probe enums; not reconstructed
+102045a0  open  other: not yet reconstructed
+102045f0  open  other: needs tagPROBEINFO call-info pool; not reconstructed
+10204690  open  other: not yet reconstructed byte-exact; the tuple insertion still differs
+102049b0  open  regalloc: instructions match but the compiler keeps t in ecx and lays the blocks out differently
+10204b70  open  regalloc: 0xb94 compare uses edx/sete instead of eax/jne+xor/inc; bit test uses shr/and
+10204c10  open  frame: the original uses a push ebp/leave frame and a movzx word test, the build narrows it to a byte test
+10204c60  open  other: not yet reconstructed
+10204d30  open  other: not yet reconstructed
+10204dd0  open  other: not yet reconstructed byte-exact; the lowering walk still differs
+102053a0  open  other: lowers probes over a whole function; not reconstructed
+102054d0  open  other: MakeTmpVar argument materialised with push eax rather than push ecx/mov ecx,esp/mov [ecx],eax
+102054f0  open  other: measures block counts and marks labels hot or cold; not reconstructed
+102055c0  open  other: the original uses lea ecx,[ecx+0x50] for the nested this, the build uses add ecx,0x50
+10205600  open  schedule: the original pops esi in the final epilogue, the build pops it after reading PogoLogFile
+10205650  open  other: needs the Pogo database imports and tagMOD fields; not reconstructed
+10205710  open  regalloc: the original keeps the total in esi:edi and the probe in eax, the build swaps them
+10205750  open  other: needs PogoDb* imports and the override struct; not reconstructed
+10205800  open  schedule: field_10 test emitted as mov/test instead of cmp, and operand loads reordered
+10205830  open  regalloc: the original keeps arg 3 in ecx and arg 4 in esi, the build swaps them
+10205870  open  other: not yet reconstructed byte-exact; the per-tuple probe sequence still differs
+10205ab0  open  other: places path probes over a function; not reconstructed
+10205bd0  open  other: needs probe scale tuple fields; not reconstructed
+10205c70  open  other: not yet reconstructed
+10205cc0  open  other: pre-probes a zero-trip test in a tagBLOCK; not reconstructed
+10205d70  open  other: not yet reconstructed
+10205dd0  open  other: not yet reconstructed byte-exact; call order and register choices still differ
+10205f90  open  other: probes all branches of a function; not reconstructed
+102060b0  open  other: inserts a call probe in a tagBLOCK; not reconstructed
+10206190  open  other: inserts the entry probe of a function; not reconstructed
+10206280  open  other: needs tagPROBEINFO and region helpers; not reconstructed
+10206310  open  other: not yet reconstructed
+10206360  open  schedule: compiler sinks the probeInfo load past the flags branch instead of hoisting it before it
+10206380  open  other: not yet reconstructed byte-exact; the tuple walk and probe calls still differ
+10206760  open  other: needs tagPROBEINFO of an intrinsic function; not reconstructed
+10206840  open  other: not yet reconstructed byte-exact; loop walk and call sequence still differ
+10206aa0  open  other: not yet reconstructed byte-exact; probe setup and TLS reads still differ
+10206cf0  open  frame: the original adds a push/pop ecx pair for stack alignment, the build does not
+10206d30  open  other: quicksorts arcs by count; not reconstructed
+10206e00  open  other: the bucket sort and comparison order of the original are not reproduced
+10206ee0  open  regalloc: compiler spills func into edi across PogoReadSimpleProbes; the original keeps it in ecx
+10206f10  open  other: not yet reconstructed
+10206f70  open  other: reads simple probes from the profile database; not reconstructed
+10207090  open  other: not yet reconstructed
+10207140  open  frame: the original saves ecx, esi, edi in that order (stack alignment), the build saves only edi and esi
+10207180  open  other: not yet reconstructed
+102071f0  open  other: needs the tuple-remove predicates and TLS flags; not reconstructed
+10207270  open  schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
+102072a0  open  other: not yet reconstructed
+10207330  open  other: not yet reconstructed
+10207380  open  frame: the original adds a push/pop ecx pair for stack alignment, the build does not
+10207400  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
+10207440  open  other: not yet reconstructed
+102074a0  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
+10207540  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
+102075c0  open  other: needs tagCALLGRAPHNODE fields and symbol flags; not reconstructed
+102076e0  open  schedule: compiler stores *notTaken before loading other->field_c; the original loads first
+10207720  open  other: rewrites a conditional tuple to an unconditional branch; not reconstructed
+10207830  open  other: not yet reconstructed
+10207890  open  other: the original forms the TLS address with add eax,8 then [eax+0x10734], the build uses a single [eax+0x1073c]
+102078f0  open  other: needs the tuple predicates for a simple probe; not reconstructed
+102079e0  open  other: not yet reconstructed
+10207a40  open  other: not yet reconstructed
+10207a90  open  other: removes a branch tuple and fixes its neighbours; not reconstructed
+10207bb0  open  other: removes a call tuple and fixes its neighbours; not reconstructed
+10207ce0  open  frame: the original adds push ebp/ecx and reads the kind mask with and eax,6, the build uses test al,6
+10207d20  open  other: not yet reconstructed
+10207d70  open  other: the original loads the inverse table with movzx, the build uses an 8-bit mov al
+10207db0  open  other: writes the function's profile information to the database; not reconstructed
+10207ee0  open  other: the final if/else is folded into neg;sbb;inc eax, the original branches to the shared return 0

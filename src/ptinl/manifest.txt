@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ptinl/inline.cpp  ?set_ipPtlInlineeNoReturn@BottomUpInformation@@QAEX_N@Z  101e0be0

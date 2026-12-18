@@ -1,0 +1,401 @@
+// Probe recording and the profile's decisions, from pogo.obj.
+#include "fleet/pogo_s020.h"
+
+// The two branch statuses that mean the edge is still live.
+// @ 0x10202e50 exact
+int __fastcall PogoBranchStatusIsLive(POGOBRANCHSTATUS status)
+{
+    return status == POGOBRANCHSTATUS_NONE || status == POGOBRANCHSTATUS_FIRST;
+}
+
+// @ 0x10205700 exact
+int __fastcall PogoNeedPathProfile(tagFUNC *func)
+{
+    return PogoProbeFlavorEntry(func->symbol) != POGO_PROBE_FLAVOR_NONE;
+}
+
+// @ 0x10202e60 exact
+int __fastcall PogoBranchStatusIsUncond(POGOBRANCHSTATUS status)
+{
+    return status == POGOBRANCHSTATUS_SECOND || status == POGOBRANCHSTATUS_THIRD;
+}
+
+// Returning the pointer itself on the empty path keeps the zero already in eax.
+// @ 0x10204ba0 exact
+int __fastcall PogoIsNormalInlinee(Tuple *t)
+{
+    tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
+    if (!info)
+        return (int)info;
+    return (info->field_4a >> 2) & 1;
+}
+
+// @ 0x10204cc0 exact
+tagPOGOBRANCHINFO *__fastcall PogoLookupBranchInfo(tagPROBEINFO *info)
+{
+    // The entry point's mangled name has an unsigned third and fourth argument.
+    typedef tagPOGOBRANCHINFO *(__fastcall *Fn)(tagPOGOCALLSITE *, unsigned, POGOBRANCHTYPE, unsigned);
+    Fn fn = (Fn)PogoLookupBranchInfoFromData;
+    return fn((tagPOGOCALLSITE *)info->function, info->value,
+              (POGOBRANCHTYPE)info->field_14, info->field_10);
+}
+
+// @ 0x102074c0 exact
+void __fastcall PogoSetFunctionSegment(tagSYMBOL *symbol)
+{
+    if (!PogoLocateFunction(symbol, 0, symbol->field_8))
+        return;
+    g_103040a8();
+}
+
+// @ 0x10203ab0 exact
+void __fastcall PogoEarlyBailout(tagFUNC *func)
+{
+    PogoExpandValueProbes(func);
+    PogoRemoveProbes(func);
+    PogoRemoveIllegalTuples(func);
+}
+
+// @ 0x102054d0 open other: MakeTmpVar argument materialised with push eax rather than push ecx/mov ecx,esp/mov [ecx],eax
+Tuple *__fastcall PogoMakeProbeTmpVar(TupleType param)
+{
+    TupleType local;
+    local.bits = g_103fa1f4.bits;
+    Tuple *t = Tuple::MakeTmpVar(local);
+    ((tagPogoTmpSymbol *)t->field_24)->flags_a |= 4;
+    return t;
+}
+
+// @ 0x10206360 open schedule: compiler sinks the probeInfo load past the flags branch instead of hoisting it before it
+POGO_PROBE_FLAVORS __fastcall PogoProbeFlavorEntry(tagSYMBOL *symbol)
+{
+    if (*(int *)symbol->flags_ae & 0x500)
+        return POGO_PROBE_FLAVOR_NONE;
+    tagPROBEINFO *info = symbol->probeInfo;
+    return (POGO_PROBE_FLAVORS)*(unsigned short *)info->flags_e7;
+}
+
+// @ 0x10201ae0 exact
+void __fastcall PogoAnnotateBranch(Tuple *t, __int64 a, __int64 b)
+{
+    PogoAnnotateBranchInfo((tagPROBEINFO *)t->field_28, a, b);
+}
+
+// @ 0x102074a0 open regalloc: prologue pushes ecx before esi; the original pushes esi first
+tagPROBEINFO *__fastcall PogoSetExceptInfo(Tuple *t, unsigned value)
+{
+    typedef tagPROBEINFO *(__stdcall *Fn)(_pogo_probe_type, int);
+    Fn fn = (Fn)PogoAllocProbeInfoFromPool;
+    tagPROBEINFO *info = fn(POGO_PROBE_EXCEPT, 0);
+    t->field_28 = (int)info;
+    info->value = value;
+    return info;
+}
+
+// @ 0x10207540 open regalloc: prologue pushes ecx before esi; the original pushes esi first
+tagPROBEINFO *__fastcall PogoSetValueInfo(Tuple *t, unsigned value)
+{
+    tagPROBEINFO *info = PogoAllocProbeInfoFromPool(POGO_PROBE_VALUE, 0);
+    t->field_28 = (int)info;
+    info->value = value;
+    return info;
+}
+
+// @ 0x10207400 open regalloc: prologue pushes ecx before esi; the original pushes esi first
+tagPROBEINFO *__fastcall PogoSetCallIntrInfo(Tuple *t, unsigned value)
+{
+    tagPROBEINFO *info = PogoAllocProbeInfoFromPool(POGO_PROBE_CALL_INTRINSIC, 0);
+    t->field_28 = (int)info;
+    info->field_49 &= 0xfe;
+    info->value = value;
+    return info;
+}
+
+// @ 0x10207420 exact
+void __fastcall PogoSetCallProbe(unsigned index)
+{
+    tls_107c0->callProbes[index] |= 0x20000000;
+}
+
+// @ 0x10207110 exact
+void __fastcall PogoRecordSegmentSize(tagSYMBOL *symbol, long size)
+{
+    tagPROBEINFO *info = symbol->probeInfo;
+    if (!info)
+        return;
+    if (info->flags_fe & 1)
+        return;
+    tagSegOwner *owner = (tagSegOwner *)info->field_24;
+    if (!owner)
+        return;
+    owner->field_38 = (size + 15) & ~15;
+}
+
+// The ID allocator hands out the old value and then advances the counter.
+// @ 0x10201560 exact
+int __fastcall PogoAllocIDs(int count)
+{
+    int id = tls_107c0->nextID;
+    tls_107c0->nextID += count;
+    return id;
+}
+
+// @ 0x102015c0 exact
+int __fastcall PogoAllocValueIDs(int count)
+{
+    int id = tls_107c0->nextValueID;
+    tls_107c0->nextValueID += count;
+    return id;
+}
+
+// @ 0x10204b40 exact
+int __fastcall PogoIsCallProbe(unsigned index)
+{
+    return (tls_107c0->callProbes[index] >> 29) & 1;
+}
+
+// @ 0x10207590 exact
+int __fastcall PogoShouldNormalInline(tagSYMBOL *symbol, tagPROBEINFO *info, int *result)
+{
+    if (symbol->probeInfo && (symbol->flags_5c & 0x2000)) {
+        *result = 1;
+        return 1;
+    }
+    return 0;
+}
+
+// @ 0x102074e0 exact
+tagPROBELABELINFO *__fastcall PogoSetLabelInfo(Tuple *t, __int64 value)
+{
+    tagPROBELABELINFO *info = (tagPROBELABELINFO *)getmem(0, 8);
+    t->labelInfo = info;
+    *(__int64 *)info = value;
+    return info;
+}
+
+// @ 0x10201b00 exact
+void __fastcall PogoAnnotateBranchInfo(tagPROBEINFO *info, __int64 a, __int64 b)
+{
+    info->field_16 |= 0x10;
+    *(__int64 *)&info->field_20 = a;
+    *(__int64 *)&info->field_28 = b;
+}
+
+// @ 0x10203cf0 exact
+void __fastcall PogoFixCBranch(Tuple *t, unsigned char cc)
+{
+    tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
+    if (PogoBranchInverted(t))
+        info->field_15 = TupCCInverse[cc];
+    else
+        info->field_15 = cc;
+}
+
+// @ 0x10204330 exact
+POGOBRANCHSTATUS __fastcall PogoGetBranchStatus(tagPROBEINFO *info)
+{
+    if (info->field_10 == 5)
+        return POGOBRANCHSTATUS_FORCED;
+    if ((int)info->field_10 > 2)
+        return POGOBRANCHSTATUS_NONE;
+    tagPOGOBRANCHINFO *branch = PogoLookupBranchInfo(info);
+    if (!branch)
+        return POGOBRANCHSTATUS_UNKNOWN;
+    return branch->status;
+}
+
+// @ 0x10207eb0 exact
+int PogoWriteLog(const char *format, ...)
+{
+    if (!PogoLogFile.value)
+        return -1;
+    char *args = (char *)&format + sizeof format;
+    return vfprintf(PogoLogFile.value, format, args);
+}
+
+// @ 0x10203e90 exact
+void __fastcall PogoFunctionDone(tagFUNC *func)
+{
+    int flag = PogoMasterFlag.value;
+    // The volatile read keeps the symbol load ahead of the flag test in the output.
+    tagSYMBOL *symbol = *(tagSYMBOL *volatile *)func;
+    if (flag == 1) {
+        if (!(symbol->flags_ae[0] & 0x80))
+            g_103040c0();
+    } else if (flag == 2) {
+        g_103040a8();
+    }
+}
+
+// @ 0x10206ee0 open regalloc: compiler spills func into edi across PogoReadSimpleProbes; the original keeps it in ecx
+int __fastcall PogoReadCounts(tagFUNC *func)
+{
+    int count = PogoReadSimpleProbes();
+    if (count < 0)
+        return 0;
+    if (PogoValReadValueCounts(func))
+        PogoReadPBI();
+    return count > 0;
+}
+
+// @ 0x10207510 exact
+tagPROBEINFO *__fastcall PogoSetSwitchBranchInfo(Tuple *t)
+{
+    tagPROBEINFO *info = PogoAllocProbeInfoFromPool(POGO_PROBE_SWITCH, 0);
+    t->field_28 = (int)info;
+    info->field_10 = 4;
+    unsigned char cond = t->condition & 0x1f;
+    info->field_16 |= 3;
+    info->field_15 = cond;
+    return info;
+}
+
+// @ 0x10207560 exact
+int __fastcall PogoShouldAbortInline(tagFUNC *func)
+{
+    if (!PogoAlwaysInline(func->symbol))
+        return 0;
+    return Tuple::FindNext((Tuple *)(*func->field_8)->block, 0xe) != 0;
+}
+
+// @ 0x10204da0 exact
+void __fastcall PogoLoptBlockMoveInit(Tuple *a, Tuple *b, __int64 count, tagLOOP *loop)
+{
+    if (CgiIntrinProducesFlow(a->opcode16))
+        tls_10754 = 1;
+}
+
+// @ 0x10205800 open schedule: field_10 test emitted as mov/test instead of cmp, and operand loads reordered
+void __fastcall PogoPlaceLoopScaleProbes(tagLOOP *loop)
+{
+    if (loop->field_10 == 0) {
+        Tuple *b = (Tuple *)loop->field_18->field_20->field_4;
+        if (b->kind == KIND_LABEL)
+            PogoPlaceScaleProbes(loop->field_c->field_20->field_18, b);
+    }
+}
+
+// @ 0x102076e0 open schedule: compiler stores *notTaken before loading other->field_c; the original loads first
+void __fastcall PogoTakenNotTaken(tagBLOCK *block, tagARC **taken, tagARC **notTaken)
+{
+    tagARC *arc = block->arc;
+    *taken = arc;
+    tagARC *other = arc->field_0;
+    if (other) {
+        *notTaken = other;
+        if (other->field_c != block->field_0) {
+            *taken = other;
+            *notTaken = arc;
+        }
+    } else {
+        *notTaken = (tagARC *)0;
+    }
+}
+
+// @ 0x10204b70 open regalloc: 0xb94 compare uses edx/sete instead of eax/jne+xor/inc; bit test uses shr/and
+int __fastcall PogoIsLocalUnwind(Tuple *t)
+{
+    unsigned char kind = t->kind;
+    if (kind == 0x12) {
+        if ((int)t->opcode16 == 0xb94)
+            return 1;
+        return 0;
+    }
+    if (kind == 0xe) {
+        tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
+        if (info && info->type == POGO_PROBE_EXCEPT) {
+            if (*(volatile unsigned char *)&info->field_18[0] & 8)
+                return 1;
+            return 0;
+        }
+    }
+    return 0;
+}
+
+// @ 0x10204bc0 exact
+int __fastcall PogoIsProbeableLoopBranch(Tuple *t)
+{
+    tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
+    int n = (int)info->field_10;
+    if (n > 2)
+        return 0;
+    if (info->field_14)
+        return 0;
+    return n == 0;
+}
+
+// Put both condition codes into their unsigned form before comparing them.
+// @ 0x10202e10 exact
+int __fastcall PogoBranchInverted(Tuple *t)
+{
+    unsigned char mine = ((tagPROBEINFO *)t->field_28)->field_15;
+    unsigned char theirs = t->condition & 0x1f;
+    unsigned char u = TupCCUnsigned[mine];
+    if (u)
+        mine = u;
+    u = TupCCUnsigned[theirs];
+    if (u)
+        theirs = u;
+    return mine != theirs;
+}
+
+// @ 0x10204360 open schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
+int __fastcall PogoGetCallCount(Tuple *t, POGOCALLPROBETYPES type, __int64 *count)
+{
+    tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
+    tagPOGOFUNCTION **source = (tagPOGOFUNCTION **)info->function;
+    tls_107c0 = *source;
+    return PogoGetCallInfoCount(info, POGOCALLPROBE_FIRST, count);
+}
+
+// @ 0x10203020 exact
+int __fastcall PogoCollectStatistics()
+{
+    if (!PogoLogFilename.value) {
+        if (!(tls_850->flags_394 & 2))
+            return 0;
+    }
+    return 1;
+}
+
+// @ 0x10207270 open schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
+void __fastcall PogoSetBranchCount(Tuple *t, POGOARCTYPES arc, __int64 count)
+{
+    tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
+    tls_107c0 = *(tagPOGOFUNCTION **)info->function;
+    PogoSetBranchInfoCount(info, (POGOARCTYPES)0, 0);
+}
+
+// @ 0x10204be0 exact
+int __fastcall PogoIsScaledInlinee(tagPROBEINFO *info, tagSYMBOL *symbol, int param)
+{
+    if (symbol->flags_5c & 0x2000) {
+        if (!PogoQueryMDSProbes())
+            return 1;
+    }
+    if (!info)
+        return 0;
+    return (info->field_4a >> 1) & 1;
+}
+
+// @ 0x10204570 exact
+int __fastcall PogoIgnoreCallTuple(Tuple *t)
+{
+    tagSym2 *symbol = (tagSym2 *)t->src;
+    if (symbol->kind != 2)
+        return 0;
+    tagSymName *name = (tagSymName *)symbol->field_24;
+    tagSymNameInner *inner = name->inner;
+    if (!inner)
+        return 0;
+    return strstr(inner->text, g_1003c478) != 0;
+}
+
+// @ 0x10201590 exact
+tagPROBEINFO *__fastcall PogoAllocProbeInfoFromPool(_pogo_probe_type type, int pool)
+{
+    tagPROBEINFO *info = (tagPROBEINFO *)getmem(pool, 0x50);
+    info->type = type;
+    info->function = tls_107c0;
+    return info;
+}

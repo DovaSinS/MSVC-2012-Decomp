@@ -1,0 +1,8 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ncolor/hot.cpp  ?NColAddingHotTraceToCluster@@YIHPAUtagBLOCK@@I@Z  10220f60
+ncolor/dds.cpp  ?NColDdsDeleteListTail@@YIXPAUtagNCOLDDSSYM@@@Z  10221610
+ncolor/traces.cpp  ?NColFreeTrace@@YIXPATtagNCOLTRACE@@@Z  102221d0
+ncolor/blocks.cpp  ?NColGetBlockLoadPositionStart@@YIPAVTuple@@PAUtagBLOCK@@@Z  10222200
+ncolor/region.cpp  ?NColGetTransferSpillCode@@YIPAUtagNCOLTRANSFERSPILL@@PAU1@I@Z  10222210
+ncolor/traces.cpp  ?NColNewTrace@@YIPATtagNCOLTRACE@@XZ  10222450
+ncolor/traces.cpp  ?NColSetBlockTrace@@YIXPATtagNCOLTRACE@@H@Z  102227f0

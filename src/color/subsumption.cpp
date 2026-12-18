@@ -1,5 +1,5 @@
 // Subsumption, recalculation, and spilling.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // 0x101bc2a0 SubsumeGlobregs: takes a pointer-to-member-function whose mangling differs between compiler versions (P8... vs QA...); cannot produce the original's symbol name
 void __fastcall SubsumeGlobregs(tagFUNC *func, tagBV * (tagFUNC::*method)())

@@ -1,0 +1,20 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+imeta/imeta.cpp  ?CorSigCompressToken@@YIKIPAX@Z  101ee1b0
+imeta/sections.cpp  ?DataSize@COR_ILMETHOD_SECT@@QBEIXZ  101ee250
+imeta/imeta.cpp  ?EHCount@COR_ILMETHOD_DECODER@@QBEIXZ  101ee2c0
+imeta/imeta.cpp  ?EHCount@COR_ILMETHOD_SECT_EH@@QBEIXZ  101ee2d0
+imeta/imeta.cpp  ?GetSect@tagCOR_ILMETHOD_FAT@@QBEPBUCOR_ILMETHOD_SECT@@XZ  101ee300
+imeta/imeta.cpp  ?IMetaEncodeByte@@YIXPAUtagCORSIGBUILDER@@E@Z  101ef3b0
+imeta/read.cpp  ?IMetaExeReadFinish@@YIXPAUtagCILMETASCOPE@@@Z  101ef5f0  ltcg
+imeta/imeta.cpp  ?IMetaGetCorsigFromCorsigBuilder@@YIPAUtagCORSIG@@PAUtagCORSIGBUILDER@@H@Z  101eff10
+imeta/imeta.cpp  ?IMetaGetNewCorsigBuilder@@YIPAUtagCORSIGBUILDER@@KH@Z  101f0d60
+imeta/imeta.cpp  ?IMetaGetRVA@@YIKPAUtagCILMETASCOPE@@K@Z  101f0d90
+imeta/imeta.cpp  ?IMetaGetSigFromToken@@YIXPAUtagCILMETASCOPE@@KPAPBEPAK@Z  101f0db0
+imeta/imeta.cpp  ?IMetaIsTypeToken@@YIHI@Z  101f17b0
+imeta/imeta.cpp  ?IMetaMakeClassSigTok@@YIKPAEHH@Z  101f17e0
+imeta/imeta.cpp  ?IMetaMakeValueTypeOrClassSig@@YIXPAUtagCORSIG@@HEH@Z  101f1810
+imeta/imeta.cpp  ?IMetaMapGuidToChksum@@YIEPAU_GUID@@@Z  101f1850
+imeta/imeta.cpp  ?IsFat@tagCOR_ILMETHOD_FAT@@QBE_NXZ  101f1d50
+imeta/imeta.cpp  ?IsTiny@tagCOR_ILMETHOD_TINY@@QBE_NXZ  101f1d60
+imeta/imeta.cpp  ?MSILEHClauseSort@@YAHPBX0@Z  101f1d70
+imeta/imeta.cpp  ?Next@COR_ILMETHOD_SECT@@QBEPBU1@XZ  101f1df0

@@ -1,0 +1,15 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e57b0  open  frame: the original saves ebx in the prologue, the build saves it just before its first use
+101e5830  open  other: the original keeps the two allocation branches separate, the build tail-merges them
+101e58c0  open  layout: the original keeps the early-exit epilogue within the function, the build moves it to a cold block afterward
+101e5950  open  other: Lopt rename function with RegAttrib table not yet reconstructed
+101e5a30  open  schedule: the original hoists the field_28 load before the flag test into edx, the build loads it after
+101e5a80  open  other: hash-table insertion with SsaDetermineIndirBucket/SsaCmpTupleTrees not yet reconstructed
+101e5b10  open  other: large instruction hash function with many opcode cases not yet reconstructed
+101e5ce0  open  schedule: the original loads sym->field_c into a stack local before dividing, the build divides a register copy; register assignment of the hash bucket also differs
+101e5db0  open  schedule: the original loads kind after the first opcode compare, the build loads it first; the final test also uses a branch where the build uses sete
+101e5e20  open  other: unaliased-use inclusion walk not yet reconstructed
+101e5f90  open  frame: the original reserves a dead 4-byte slot with push ecx/pop ecx, the build needs no slot
+101e5ff0  open  regalloc: the original passes stale registers as the last three call arguments, the build reloads them
+101e6040  open  frame: the original saves edi in the prologue, the build saves it just before its first use
+101e60f0  open  other: thread-kill-actions walk not yet reconstructed

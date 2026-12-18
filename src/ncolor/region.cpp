@@ -1,5 +1,5 @@
 // Regions: lookups and the tree that sorts them by length.
-#include "ncolor.h"
+#include "fleet/ncolor_main.h"
 
 // @ 0x10222210 exact
 tagNCOLTRANSFERSPILL *NColGetTransferSpillCode(tagNCOLTRANSFERSPILL *list, unsigned block)

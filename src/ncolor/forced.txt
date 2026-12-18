@@ -1,0 +1,3 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+ncolor/region.cpp  ?NColUsesInWindow@@YIHPAUtagNCOLREGION@@II@Z  100c6910  0,1,2,3,4,6,5,7
+ncolor/region.cpp  ?NColDdsRemaining@@YIHXZ  1017af60  0,3,4,6,7,1,5,2

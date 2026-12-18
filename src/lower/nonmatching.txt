@@ -1,0 +1,4 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+102510e0  open  other: the original builds the load with a long sequence of stack-passed constructor calls; reproducing the stack layout byte-for-byte is impractical
+10251350  open  other: the original builds the store with a long sequence of stack-passed constructor calls; reproducing the stack layout byte-for-byte is impractical
+102515f0  open  other: register allocation keeps the argument list in edi and the thread block in esi; the original is the reverse

@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+vect_dd/dep.cpp  ?DD_SeperableAdjacentLoopForBounds@DataDependence@@CIPAVTuple@@PAUSubscript@@0@Z  101eb400

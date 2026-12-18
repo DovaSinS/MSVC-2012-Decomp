@@ -1,5 +1,5 @@
 // Miscellaneous p2dpc entry points and the shader-descriptor helper.
-#include "p2dpc.h"
+#include "fleet/p2dpc_main.h"
 
 // @ 0x1022cb00 open other: needs the tagFUNC field layout and context error checks
 void DPProcessStubBufferInfoAndContextErrorCheck(tagFUNC *) {}

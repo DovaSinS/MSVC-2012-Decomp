@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+schedmd/need.cpp  ?SchmdFuncNeedSchedule@@YIHPAUtagFUNC@@H@Z  101a4330
+schedmd/units.cpp  ?SchmdFuncUnitAvailable@@YIHH@Z  10253ca0

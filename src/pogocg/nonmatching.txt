@@ -1,0 +1,11 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10207f20  open  schedule: compiler rotates the tail walk into a link-pointer (tagSYMBOL**) loop (mov edx,[eax]/lea eax,[edx+0x80]/cmp [eax],0); original keeps a tagSYMBOL* loop (mov edx,eax/mov eax,[edx+0x80]/test eax,eax)
+10207f80  open  layout: original pushes esi at entry and places the loop body after the tail block (jmp 0x10207fa2); ours pushes esi inside the branch and lays the loop out in source order; 53 vs 54 bytes
+10207fd0  open  regalloc: original caches imp__PogoDbGetSymtabRecord in ebx and uses ebx=i, edi=count, esi=id; ours calls the import thunk each time and assigns i=edi, count=ebx; 243 vs 274 bytes
+102080f0  open  layout: final link emits lea ecx,[ebx+0x80]/lea edx,[edi+0x80] in the original but ours adds 0x80 to ebx and emits an extra jmp; 286 vs 285 bytes; newseg mangled name also differs
+10208210  open  schedule: compiler hoists cmp [PogoMasterFlag],1 before loading edge->info->sym (cmp is at +b in ours, +6 in original, 231 vs 233 bytes)
+10208330  open  frame: original reserves 4 bytes of stack with push ecx / pop ecx; also orders or-before-and
+10208630  open  frame: original keeps total/count as 64-bit in stack slots [ebp-8]/[ebp-4] and uses imul 0x64; ours keeps them in registers and calls alldiv; 147 vs 167 bytes
+10208f20  open  schedule: original loops back with an unconditional jmp to the count test; ours duplicates the test
+10209330  open  regalloc: original assigns ebx=0 at entry and uses it for mov [PogoStaInstLiveCount]/[g_103fa20c]/[+0xdf], ours folds zeros to `and dword [..],0`; 277 vs 276 bytes
+10209c40  open  frame: the original reserves a 4-byte stack frame with push ecx at entry and pop ecx before ret

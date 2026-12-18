@@ -1,0 +1,6 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1021f040  open  regalloc: the original puts b in ebx, the subset id in edx and the new id in edi; the build rotates these and is two bytes shorter
+1021f130  open  frame: the original reserves one four-byte stack slot (push ecx / pop ecx) that the build drops
+1021f1b0  open  other: the opcode-form branches and MakeEa rewrite sequence are not reproduced
+1021fbc0  open  other: the opcode-to-FM*-helper dispatch and element loop are not reproduced
+1021fda0  open  other: the opcode-table walk and helper-call sequence are not reproduced

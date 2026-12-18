@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+lur/blocks.cpp  ?LurDeriveBlock@@YIPAUtagBLOCK@@PAVTuple@@@Z  101d20f0  0,2,1,3

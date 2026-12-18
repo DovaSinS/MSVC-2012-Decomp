@@ -1,5 +1,5 @@
 // Liveness computation over blocks.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101b80e0 open other: walks a block list accumulating gen/kill bit-vectors and testing them against block liveness; source shape not yet found
 void __fastcall ComputeNewLiveness(tagCOBLOCKLIST *a, tagCOBLOCKLIST *b, int c)

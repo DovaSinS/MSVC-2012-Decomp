@@ -1,0 +1,228 @@
+// More profile-guided flow-graph passes (pogofg.obj).
+#include "fleet/pogofg_s048.h"
+
+// @ 0x1020e950 exact
+// other: small tuple-kind loop; source outline only.
+void __fastcall PogoFgSetSegmentLoc(tagFUNC *func)
+{
+    int seg = 0;
+    PogoTuple *t = ((tagBLOCK *)func->graph->first)->first;
+    for (; t; t = t->next) {
+        unsigned char kind = t->kind;
+        if (kind == 0x11 || kind == 0x1a)
+            *(unsigned char *)&t->field_24 = (unsigned char)seg;
+        else if (kind == 0x16 && t->opcode == 0x59f)
+            ++seg;
+    }
+}
+
+// @ 0x1020d6d0 open
+// other: prepares flow graph for annotation.
+void __fastcall PogoFgPrepForAnnotation(tagFUNC *func, int flag)
+{
+    (void)func;
+    tls_107c4 = flag;
+    int n = tls_dc50;
+    tls_10868 = getmem(8, n * 4);
+    tls_10874 = getmem(8, n * 8);
+    tls_1086c = getmem(8, n * 4);
+    tls_10878 = getmem(8, n * 8);
+    tls_10870 = getmem(8, n * 4);
+    tls_10880 = 0;
+}
+
+// @ 0x1020ae70 open
+// other: creates zero-count probabilities.
+void __fastcall PogoFgCreateZeroCountProbabilities(tagFUNC *func, tagBLOCK *a, tagBLOCK *b, __int64 count)
+{
+    (void)func; (void)a; (void)b; (void)count;
+}
+
+// @ 0x1020ec70 open
+// other: block splitting helper.
+void __fastcall PogoFgSplitBlock(tagBLOCK *a, tagBLOCK *b, Tuple *tuple)
+{
+    (void)a; (void)b; (void)tuple;
+}
+
+// @ 0x1020b440 open
+// other: fixes merges of tuple chains.
+void __fastcall PogoFgFixMerge(Tuple *a, Tuple *b, Tuple *c, Tuple *d, Tuple *e)
+{
+    (void)a; (void)b; (void)c; (void)d; (void)e;
+}
+
+// @ 0x1020d1c0 open
+// other: aborts on count inconsistency.
+void __fastcall PogoFgInconsistencyAbort(tagFUNC *func)
+{
+    (void)func;
+}
+
+// @ 0x1020af90 open
+// other: dynamic instruction count.
+__int64 __fastcall PogoFgDynamicInstrCount(tagFUNC *func)
+{
+    (void)func;
+    return 0;
+}
+
+// @ 0x1020d2c0 open
+// other: flow graph initialization.
+void __fastcall PogoFgInitFlowGraph(tagFUNC *func, int flag)
+{
+    (void)func; (void)flag;
+}
+
+// @ 0x1020b300 open
+// other: fixes conditional branch pairs.
+void __fastcall PogoFgFixJccToJcc(Tuple *a, Tuple *b, int flag)
+{
+    (void)a; (void)b; (void)flag;
+}
+
+// @ 0x1020e4b0 open
+// other: scale counts propagation.
+void __fastcall PogoFgScaleCountsPropagation(tagFUNC *func)
+{
+    (void)func;
+    tls_10760 = 1;
+}
+
+// @ 0x1020d5a0 open
+// other: final flow graph preparation.
+void __fastcall PogoFgPrepFinalFG(tagFUNC *func)
+{
+    (void)func;
+}
+
+// @ 0x1020a070 open
+// other: airlock count computation.
+__int64 __fastcall PogoFgAirlockCount(tagARC *arc, tagBLOCK *block)
+{
+    (void)arc; (void)block;
+    return 0;
+}
+
+// @ 0x1020cef0 open
+// other: scale region lookup.
+tagBLOCK *__fastcall PogoFgGetScaleRegion(tagFUNC *func, tagBLOCK *block, Tuple *tuple, int flag)
+{
+    (void)func; (void)block; (void)tuple; (void)flag;
+    return 0;
+}
+
+// @ 0x1020e120 open
+// other: removes simulated SEH flow.
+int __fastcall PogoFgRemoveSimulatedSEHFlow(tagFUNC *func)
+{
+    (void)func;
+    return 0;
+}
+
+// @ 0x1020dd20 open
+// other: push counts up through tuples.
+void __fastcall PogoFgPushCountsUp(Tuple *tuple, __int64 count)
+{
+    (void)tuple; (void)count;
+}
+
+// @ 0x1020e320 open
+// other: scale counts by probability.
+void __fastcall PogoFgScaleCountsProbability(tagFUNC *func)
+{
+    (void)func;
+}
+
+// @ 0x1020a250 open
+// other: annotation propagation driver.
+int __fastcall PogoFgAnnotationPropagation(tagFUNC *func)
+{
+    tls_1087c = 0;
+    FgNumberBlocksHelper(func->graph, 0, 1);
+    PogoFgInitFlowGraph(func, 1);
+    if (PogoFgExpandFlow(func)) {
+        FgNumberBlocksHelper(func->graph, 0, 1);
+        PogoFgPrepForAnnotation(func, 1);
+        PogoFgRemoveRedundantExceptProbes(func);
+        PogoFgGatherCounts(func);
+        PogoFgInitIgnoredArcs(func);
+        PogoAnnotateBranches(func);
+    }
+    return 1;
+}
+
+// @ 0x1020d030 open
+// other: tail-recursion elimination handling.
+void __fastcall PogoFgHandleTRE(tagBLOCK *block, Tuple *a, Tuple *b)
+{
+    (void)block; (void)a; (void)b;
+}
+
+// @ 0x1020d760 open
+// other: count propagation driver.
+// A pair of blocks in the scale-region list.
+struct RegionPair {
+    RegionPair *next;
+    tagBLOCK *a;
+    tagBLOCK *b;
+    void *field_c;
+};
+
+void __fastcall PogoFgPropagateCounts(tagFUNC *func)
+{
+    RegionPair *pair = (RegionPair *)tls_10880;
+    while (pair) {
+        tagBLOCK *b = pair->b;
+        if (tls_107c4)
+            PogoFgPropagateCountsRegion(func->graph, (tagBLOCK *)((char *)b + 4), (tagBLOCK *)((char *)b + 8), 1);
+        tagARC *arc = FgAddArc(func, b, (tagBLOCK *)((char *)b + 4));
+        (void)arc;
+        pair = pair->next;
+    }
+    tagFLOWGRAPH *g = func->graph;
+    PogoFgPropagateCountsRegion(g, (tagBLOCK *)((char *)g + 4), (tagBLOCK *)g, 0);
+}
+
+// @ 0x1020d3d0 open
+// other: ignored-arcs initialization.
+void __fastcall PogoFgInitIgnoredArcs(tagFUNC *func)
+{
+    (void)func;
+}
+
+// @ 0x1020dea0 open
+// other: count bucket quicksort.
+void __fastcall PogoFgQSortBuckets(tagPOGOCOUNTBUCKET *buckets, int low, int high)
+{
+    (void)buckets; (void)low; (void)high;
+}
+
+// @ 0x1020e020 open
+// other: remove dummy flow.
+void __fastcall PogoFgRemoveDummyFlow(tagFUNC *func)
+{
+    if (!tls_10768)
+        return;
+    tagBLOCK *b = (tagBLOCK *)func->graph->first;
+    if (b) do {
+        PogoTuple *t = b->last->prev;
+        if (t->opcode == 0x54d && !(t->flags & 8)) {
+            PogoTuple *d = t->src;
+            void *p = *(void **)((char *)d + 0x24);
+            void *q = *(void **)((char *)p + 0x37);
+            tagGRAPHEDGE *edge = GrFindEdge((tagGRAPHNODE *)b, *(tagGRAPHNODE **)((char *)q + 0x28));
+            GrDeleteEdge((tagGRAPH *)func->graph, edge);
+            Tuple::Remove((Tuple *)t, (int)edge);
+        }
+        b = b->next;
+    } while (b);
+    FgThreadDFOAndFreeDeadCode(func);
+}
+
+// @ 0x1020e0a0 open
+// other: remove redundant exception probes.
+void __fastcall PogoFgRemoveRedundantExceptProbes(tagFUNC *func)
+{
+    (void)func;
+}

@@ -1,0 +1,5 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101c0b70  open  frame: C-linkage TLS access emits fs:[0] (__tls_array +0) where the original has fs:[0x2c], plus an extra load
+101c0bc0  open  regalloc: the original keeps msg+1 in ecx (lea ecx,[esi+1]); the build uses ebx and an extra push ebx
+101c0c00  open  regalloc: the build moves the AbortInProgress load to the top and uses edi for the loop counter where the original uses esi
+101c0d20  open  frame: SEH prologue/epilogue and 64-bit-wide allocation sequences differ from the original

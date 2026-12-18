@@ -1,6 +1,6 @@
 // Buffer guard initializers.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 #include <intrin.h>
 
 struct NSYMLIST_NODE { void *next; tagSYMBOL *sym; };

@@ -1,0 +1,104 @@
+// _tag_NSYMLIST, tagSYMLIST and tagTUPLIST helpers.
+// build: ltcg
+#include "fleet/bgi_s028.h"
+
+void InsertSymbol(_tag_NSYMLIST *list, tagSYMLIST *node);
+void InsertSymbol(_tag_NSYMLIST *list, tagSYMBOL *sym);
+void InsertSymbolTail(_tag_NSYMLIST *list, tagSYMBOL *sym);
+
+// @ 0x101c78b0 exact
+void InsertSymbol(_tag_NSYMLIST *list, tagSYMLIST *node)
+{
+    if (list->count == 0)
+        list->tail = node;
+    node->next = list->head;
+    ++list->count;
+    list->head = node;
+}
+
+// @ 0x101c7890 open schedule: register/issue order after getmem differs (8 bytes)
+void InsertSymbol(_tag_NSYMLIST *list, tagSYMBOL *sym)
+{
+    tagSYMLIST *node = (tagSYMLIST *)getmem(list->pool, 8);
+    node->sym = sym;
+    InsertSymbol(list, node);
+}
+
+// @ 0x101c78d0 exact
+void InsertSymbolTail(_tag_NSYMLIST *list, tagSYMBOL *sym)
+{
+    tagSYMLIST *node = (tagSYMLIST *)getmem(list->pool, 8);
+    node->next = 0;
+    node->sym = sym;
+    if (list->count > 0)
+        list->tail->next = node;
+    else
+        list->head = node;
+    ++list->count;
+    list->tail = node;
+}
+
+// @ 0x101c6810 exact
+int Contains(_tag_NSYMLIST *list, tagSYMBOL *sym)
+{
+    for (tagSYMLIST *p = list->head; p; p = p->next) {
+        if (p->sym == sym)
+            return 1;
+    }
+    return 0;
+}
+
+// @ 0x101c8720 exact
+int IsInList(tagTUPLIST *list, Tuple *t)
+{
+    for (; list; list = list->next) {
+        if (list->tuple == t)
+            return 1;
+    }
+    return 0;
+}
+
+// @ 0x101c8980 exact
+void MergeLists(_tag_NSYMLIST *dst, _tag_NSYMLIST *src)
+{
+    if (!dst->head)
+        dst->head = src->head;
+    else
+        dst->tail->next = src->head;
+    if (src->head) {
+        dst->tail = src->tail;
+        dst->count += src->count;
+        src->count = 0;
+        src->head = 0;
+        src->tail = 0;
+    }
+}
+
+// @ 0x101c5ec0 open regalloc: original saves src in ECX on the stack and re-reads fields after getmem
+_tag_NSYMLIST *CloneList(_tag_NSYMLIST *src)
+{
+    _tag_NSYMLIST *dst = (_tag_NSYMLIST *)getmem(src->pool, 16);
+    dst->count = 0;
+    dst->head = 0;
+    dst->tail = 0;
+    dst->pool = src->pool;
+    tagSYMLIST *p = src->head;
+    while (p) {
+        InsertSymbolTail(dst, p->sym);
+        p = p->next;
+    }
+    return dst;
+}
+
+// @ 0x101c8d00 open regalloc: original saves src in ECX on the stack and re-reads fields after getmem
+_tag_NSYMLIST *ReverseList(_tag_NSYMLIST *src)
+{
+    _tag_NSYMLIST *dst = (_tag_NSYMLIST *)getmem(src->pool, 16);
+    dst->count = 0;
+    dst->head = 0;
+    dst->tail = 0;
+    dst->pool = src->pool;
+    for (tagSYMLIST *p = src->head; p; p = p->next)
+        InsertSymbol(dst, p->sym);
+    return dst;
+}

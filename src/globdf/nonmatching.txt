@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101c2c50  open  other: one byte differs in the TLS base/branch encoding; the two flag stores and their order match

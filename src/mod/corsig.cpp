@@ -1,0 +1,59 @@
+// The table of CLR signatures attached to a module.
+#include "mod.h"
+
+// Look up the signature of `sym` in `mod`, and return one of its two values.
+// @ 0x101d76d0 exact
+tagCORSIG *ModGetCorSigInTable(tagSYMBOL *sym, int insert, tagMOD *mod)
+{
+    tagCORSIG **table = mod->corSigTable;
+    if (!table)
+        return 0;
+    int signature = sym->signatureIndex;
+    tagCORSIG *cs;
+    for (cs = table[signature & 0x7f]; cs; cs = cs->next) {
+        if (signature == cs->signatureIndex)
+            break;
+    }
+    if (!cs)
+        return 0;
+    return insert ? cs->field_c : cs->field_8;
+}
+
+// Register the CLR signature of `sym` with its module.
+// @ 0x101d7130 exact
+void ModAddCorSig(tagSYMBOL *sym)
+{
+    if (sym->kind == 1) {
+        if (sym->flags3f & 0x20)
+            ModAddCorSigToMod(sym, sym->managed.split.managedSignature, (tagCORSIG *)sym->field_6c, sym->module);
+        else
+            ModAddCorSigToMod(sym, sym->managed.split.managedSignature, 0, sym->module);
+    } else if (sym->kind == 4) {
+        ModAddCorSigToMod(sym, sym->managed.corSigPtr54->field_8, 0, sym->module);
+    }
+}
+
+// Add the signature of `sym` to the table kept in `mod`.
+// @ 0x101d7160 open regalloc: cs2 goes in ecx (hoisted above the store of cs) and the native-branch temporaries use eax; the original swaps those choices.
+void ModAddCorSigToMod(tagSYMBOL *sym, tagCORSIG *cs, tagCORSIG *cs2, tagMOD *mod)
+{
+    if (!(sym->flags & 0x2000000))
+        return;
+    if (!mod->corSigTable)
+        mod->corSigTable = (tagCORSIG **)getmem(4, 0x200);
+    if (ModGetCorSigInTable(sym, 0, mod))
+        return;
+    int index = sym->signatureIndex & 0x7f;
+    tagCORSIG *node;
+    if (sym->kind == 1 && (sym->flags3f & 0x20)) {
+        node = (tagCORSIG *)getmem(4, 0x10);
+        node->field_8 = cs;
+        node->field_c = cs2;
+    } else {
+        node = (tagCORSIG *)getmem(4, 0xc);
+        node->field_8 = cs;
+        node->signatureIndex = sym->signatureIndex;
+        node->next = mod->corSigTable[index];
+    }
+    mod->corSigTable[index] = node;
+}

@@ -1,5 +1,5 @@
 // Main coloring and register choice.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101b7110 open other: assigns physical registers to symbols by walking conflict bit-vectors with cost heuristics; source shape not yet found
 void __fastcall ChoosePhysReg(tagSYM *sym, GLOBREGLASS_ENUM cls, tagBV *bv)

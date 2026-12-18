@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+util_watson/watson.cpp  ?ErrorReportingDisabled@@YI_NXZ  10223c30

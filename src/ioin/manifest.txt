@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ioin/io.cpp  ?ilmap_error@@YIXPAGI@Z  101ede70
+ioin/io.cpp  ?lsskip@@YIFPAUtagILMAP@@@Z  101edf90

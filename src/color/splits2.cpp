@@ -1,5 +1,5 @@
 // Split-point insertion and subsumption.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101b9240 open other: computes initial split points across a function with a large nested loop structure; source shape not yet found
 tagBV *__fastcall InitialSplitPoints(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *a, int b)

@@ -1,0 +1,3 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+102209b0  open  other: the SSA definition-chain walk and the exception-tuple rewrite sequence are not reproduced
+10220d60  open  regalloc: the original keeps three locals and the constant one in ebx, and keeps the two mask tests apart; the build folds them

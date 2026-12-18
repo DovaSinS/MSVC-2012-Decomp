@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101ebca0  open  other: the original reads TLS with the fs:[2c] baked-offset model, the build uses fs:[0]

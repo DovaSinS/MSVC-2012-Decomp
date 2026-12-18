@@ -1,0 +1,6 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+unwindmd/unwind.cpp  ??$MscRevList@UtagUWLIST@@@@YIPAUtagUWLIST@@PAU0@@Z  10254220
+unwindmd/unwind.cpp  ?UWFindEmittedParent@@YIPAUtagWRAPRGN@@PAU1@@Z  10254490
+unwindmd/unwind.cpp  ?UWGetNextEpilogStart@@YIPAVTuple@@PAV1@0@Z  102544b0
+unwindmd/unwind.cpp  ?UWGetSegNum@@YIHPAUtagSEGDSCR@@@Z  102544e0
+unwindmd/unwind.cpp  ?UWGetTupleOffset@@YIHPAVTuple@@@Z  10254500

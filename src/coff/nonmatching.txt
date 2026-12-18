@@ -1,0 +1,3 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101b61e0  open  frame: the original reserves a dead 4-byte stack slot (push ecx / pop ecx, no [ebp-4] use); no source construct found that keeps the slot without extra code
+101b6300  open  other: with __assume(0) in the default, all code bytes match except the jump table contents/order

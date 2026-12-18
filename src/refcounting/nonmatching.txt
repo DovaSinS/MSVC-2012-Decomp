@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e26e0  open  other: a 122-instruction tree rewrite with many conditionally taken branches; not reproduced

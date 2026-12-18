@@ -1,0 +1,25 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10224230  open  other: same SEH scope-table mismatch
+10224410  open  other: same SEH scope-table mismatch
+10224460  open  other: SEH scope table has no public counterpart; filter funclet is g_10224470
+102244d0  open  other: same SEH scope-table mismatch
+10224520  open  other: call to SEH_epilog4 is scheduled before mov eax; a direct
+10224560  open  other: same SEH scope-table mismatch
+102245b0  open  other: same SEH scope-table mismatch
+10224640  open  other: same SEH scope-table mismatch; COMDAT-folded with CLineNo/CRelocs/ImgAuxSym
+102246d0  open  other: same SEH scope-table mismatch
+10224740  open  other: same SEH scope-table mismatch
+102247b0  open  regalloc: the original uses ecx for this and edx for the this-slot address
+10224aa0  open  schedule: compiler hoists the out pointer into edi and materialises the vtable addresses into eax; original uses direct relocations
+10224b10  open  other: same SEH scope-table mismatch
+10224b70  open  regalloc: same code, but the compiler puts n in edx/this in ecx/i in eax; the original has n in ecx/this in eax/i in edx
+10224bd0  open  other: same SEH scope-table mismatch
+10224c20  open  schedule: same allocation prologue mismatch as RgLineNo
+10224c90  open  other: same SEH scope-table mismatch
+10224d40  open  other: same SEH scope-table mismatch
+10224db0  open  other: same SEH scope-table mismatch
+10224e10  open  other: same SEH scope-table mismatch
+10224e80  open  other: same SEH scope-table mismatch
+10224ef0  open  other: the original reserves 12 bytes of stack with sub esp,0xc for
+10224f10  open  other: see UtcCOMReportError1
+10224f30  open  other: see UtcCOMReportError1

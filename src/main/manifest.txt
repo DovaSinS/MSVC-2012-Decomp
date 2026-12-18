@@ -1,0 +1,4 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+main/list.cpp  ??$MscListUnlink@UtagMOD@@@@YIXPAUtagMOD@@PAPAU0@0@Z  101d42c0
+main/list.cpp  ??$MscListUnlink@UtagMOD@@@@YIXPAUtagMOD@@PAPAU0@@Z  101d42e0
+main/exception.cpp  ?GetDllName@@YIXPAU_EXCEPTION_POINTERS@@PAG@Z  101d4570

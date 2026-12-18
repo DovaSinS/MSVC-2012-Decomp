@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e62c0  open  other: a two-pivot partition over a sorted color array with TLS state; not reproduced

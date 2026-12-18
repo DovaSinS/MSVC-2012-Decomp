@@ -1,0 +1,7 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+rgn/rgn.cpp  ?RgnFindContainingFunclet@@YIPAUtagREGION@@PAU1@@Z  101e4270
+rgn/rgn.cpp  ?RgnFindContainingHandler@@YIPAUtagREGION@@PAU1@@Z  101e42a0
+rgn/rgn.cpp  ?RgnFindParentKind@@YIPAUtagREGION@@PAU1@W4REGIONKIND@@@Z  101e42c0
+rgn/rgn.cpp  ?RgnIs1DominatedBy2@@YIHPAUtagREGION@@0@Z  101e42e0
+rgn/rgn.cpp  ?RgnMovTupsToParentRegion@@YIXPAUtagREGION@@@Z  101e4500
+rgn/rgn.cpp  ?RgnPopFinally@@YIXPAVTuple@@@Z  101e4520

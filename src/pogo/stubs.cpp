@@ -1,7 +1,7 @@
 // Pogo (profile-guided optimisation) entry points. The bodies below are placeholders: the real functions walk the
 // compiler's tuple graph, its basic blocks and its profile database. Reconstructing each one needs the internal
 // structs of tagFUNC, tagBLOCK, tagPROBEINFO and the Pogo database interface, which are not in the public symbols.
-#include "pogo.h"
+#include "fleet/pogo_main.h"
 
 // @ 0x102019c0 open other: needs the tuple flag/opcode predicates of a zero-trip test; not reconstructed
 int PogoAllowZeroTripTest(Tuple *) { return 0; }

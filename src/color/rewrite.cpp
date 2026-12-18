@@ -1,5 +1,5 @@
 // Rewriting pseudo-registers and split global registers.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101baf40 open other: walks symbol lists rewriting pseudo-registers into real ones with per-type dispatch; source shape not yet found
 void __fastcall RewriteAsReal(tagFUNC *func)

@@ -1,0 +1,5 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101c2440  open  other: not attempted; 222-byte function with seven helpers
+101c2520  open  other: not attempted; 602-byte function with many branches
+101c2780  open  other: the build merges the two similar search loops into one
+101c27c0  open  other: not attempted; 203-byte function with four pointer arguments

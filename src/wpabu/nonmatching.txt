@@ -1,0 +1,6 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101ecbf0  open  -
+101ecce0  open  -
+101ecf00  open  -
+101ecfe0  open  -
+101ed050  open  -

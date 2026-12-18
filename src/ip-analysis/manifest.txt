@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ip-analysis/wpa.cpp  ?CreateWpaAnalysis@@YIPAU_WPAANALYSIS@@XZ  101cd050
+ip-analysis/wpa.cpp  ?FreeWpaAnalysis@@YIXPAU_WPAANALYSIS@@@Z  101cd070

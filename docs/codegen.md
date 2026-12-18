@@ -20,7 +20,9 @@ shows it.
 ## Loops and conditions
 
 * A recursive call at the end becomes a jump to just after the prologue. When a loop in the original reads its state
-  again through the pointer at the top, try recursion before a `while`.
+  again through the pointer at the top, try recursion before a `while`. But a short `jmp` back to the very first instruction of a
+  function with no prologue (`eb xx` to the entry) is a `while`: there the call at the end compiles to a 5-byte `jmp`
+  to the function's own name, with a relocation, which no block order shortens (`LurDeriveBlock`, 0x101d20f0).
 * Load a member into a local when the original reads it once and compares it twice (`NColUsesInWindow`).
 * `for (t = t->next; t; t = t->next)` for lists: the test goes to the bottom in functions that never ran, to the top
   in profiled ones. The second is block placement: `LAYOUT`, not a mistake.

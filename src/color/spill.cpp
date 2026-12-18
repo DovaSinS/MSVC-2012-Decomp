@@ -1,5 +1,5 @@
 // Decisions about spilling or deferring a pseudo-register.
-#include "color.h"
+#include "fleet/color_main.h"
 
 // @ 0x101bb570 open other: the second decision folds two equal reads of a field into one, and the loop lands in the middle of the defer path, not at its top; also CorrectDeadBits' unused second argument needs the whole-program link, which changes the TLS access model
 tagBV *SpillOrDefer(tagSYM *sym, tagFUNC *func, GLOBREGLASS_ENUM regclass)

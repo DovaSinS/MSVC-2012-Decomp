@@ -1,6 +1,6 @@
 // Uncolouring of locals on exit and on the stack.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 struct tagSYM;
 
 // @ 0x101c90b0 open other: needs the alloca uncolour walk

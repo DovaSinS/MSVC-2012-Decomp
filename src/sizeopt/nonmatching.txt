@@ -1,0 +1,3 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e4990  open  other: not attempted; 579-byte rewrite with many helper calls
+101e4be0  open  frame: a volatile local reproduces the frame but adds a read; without it there is no frame

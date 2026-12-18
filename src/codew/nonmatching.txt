@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101f2210  open  other: walks exception scopes and emits EIT records; not reproduced

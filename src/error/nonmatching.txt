@@ -1,0 +1,12 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101ed780  open  type: the STL map operator[] and TLS layout fix a register/frame shape ours does not reproduce
+101ed860  open  frame: the original reserves a 4-byte push ecx slot and clears it with two pop ecx; LTCG drops it
+101ed880  open  regalloc: the get_err dead argument, message argument order and pop esi placement differ
+101ed900  open  frame: the original realigns the stack with and esp,-8; our frame is 5 bytes shorter
+101ed920  open  regalloc: the original pushes ebx and picks different registers inside the helper body
+101ed970  open  frame: the push ecx local slot of the original wrapper is not emitted by our LTCG build
+101ed990  open  frame: the push ecx local slot of the original wrapper is not emitted by our LTCG build
+101ed9b0  open  regalloc: the original uses ebx/esi where ours reloads through esi
+101eda00  open  regalloc: the aulldvrm divide and digit-table registers differ from the original
+101edab0  open  other: do_format argument passing and the stack slot for the formatted buffer differ
+101edba0  open  schedule: the original loads ecx before lea/push; ours loads it after the two pushes

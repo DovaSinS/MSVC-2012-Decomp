@@ -1,5 +1,5 @@
 // Buffer guard initialization.
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 // Helpers in other objects.
 bool __fastcall CompileTargetsClr();

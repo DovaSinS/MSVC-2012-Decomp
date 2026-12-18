@@ -1,0 +1,4 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+p2symtab-accessors/symtab.cpp  ?SSGetClosedListerBuffer@@YIPAVLISTER_BUFFER@@PAUtagSYMBOL@@@Z  101e0b10
+p2symtab-accessors/symtab.cpp  ?SSMarkIsPogoLive@@YI_NPAUtagSYMBOL@@@Z  101e0b70
+p2symtab-accessors/wpa.cpp  ?SSSetWpaAnalysis@@YIPAU_WPAANALYSIS@@PAUtagSYMBOL@@PAU1@@Z  101e0b80  ltcg

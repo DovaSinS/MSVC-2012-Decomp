@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ssapeepscommon/propgback.cpp  ?PpCanPropagateBackwardStep@@YIHPAVTuple@@PAUtagBLOCK@@P6IPAV1@000@Z@Z  1021f0d0

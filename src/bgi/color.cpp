@@ -1,6 +1,6 @@
 // Colouring and uncolouring of unsafe locals.
 // build: ltcg
-#include "bgi.h"
+#include "fleet/bgi_main.h"
 
 struct tagSYM;
 

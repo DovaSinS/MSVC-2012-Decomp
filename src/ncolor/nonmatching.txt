@@ -1,0 +1,18 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1009cbb0  open  -
+100c8770  open  regalloc: the original reuses ecx (root) for a length, the build keeps it and takes edi
+101874a0  open  other: the original sets eax to 0 again before the last ret, the build knows it is 0
+10220ea0  open  -
+10220fd0  open  other: not yet implemented; the original is a 518-byte walk through blocks and instr lists with airlock insertion
+102211e0  open  other: not yet implemented; the original is a 710-byte two-pass walk over blocks with SbvMinus/SbvOr and merging
+102214b0  open  other: not yet implemented; the original is a 215-byte walk of the spill list, bitvector and symbol fields
+10221590  open  regalloc: the original keeps life in edx, the position in ebx and the previous region in ecx; the build keeps them in edx/ecx/edi
+10221640  open  other: not yet implemented; the original is a 2950-byte fixed-point liveness walk
+10222230  open  frame: the original reserves 0xc bytes of spills with sub esp,0xc; the build reserves two dwords with push ecx/push ecx
+102222b0  open  other: not yet implemented; the original is a 148-byte walk through operand and symbol fields whose meaning is not yet known
+10222350  open  other: the register allocation keeps the selected register in edi and the region fields in esi; the build spreads them across ebx/edi/exx
+102223e0  open  frame: the original reserves 0xc bytes of spills with sub esp,0xc; the build reserves two dwords with push ecx/push ecx
+102224a0  open  other: partial implementation; the original walks a linked tree of zones and unlinks problematic ones, updating back-pointers through tls_f6ac
+10222550  open  schedule: the original subtracts the use position from the def position, then adds 1
+10222580  open  other: not yet implemented; the original is a 615-byte two-pass search over overlapping regions
+10222a20  open  regalloc: the original keeps reg in ebx, the block bit in esi and the TLS base in edi; the build keeps reg in edi, the bit in eax and the TLS base in esi

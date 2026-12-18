@@ -1,0 +1,9 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+cg/edges.cpp  ??DEdgeIterator@CallGraph@@QBEPAUtagCALLGRAPHEDGE@@XZ  101b5ee0
+cg/edges2.cpp  ?CgAllocCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6040
+cg/edges.cpp  ?CgFindCalleeEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b6090
+cg/edges.cpp  ?CgFindCallerEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b60b0
+cg/edges.cpp  ?CgFindNode@@YIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  101b60d0
+cg/build.cpp  ?CgRemoveCallerEdge@@YIXPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6190
+cg/edges2.cpp  ?CgRemoveOneCallSite@@YIXPAUtagCALLGRAPHCALLSITE@@@Z  101b61b0
+cg/edges2.cpp  ?CgRemoveOneCallee@@YIXPAUtagCALLGRAPHEDGE@@@Z  101b61c0

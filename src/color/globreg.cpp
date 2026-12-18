@@ -1,5 +1,5 @@
 // Updating the global registers affected by a split.
-#include "color.h"
+#include "fleet/color_main.h"
 
 __declspec(thread) void *tls_115e0[4];
 

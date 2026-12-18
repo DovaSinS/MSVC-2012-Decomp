@@ -1,0 +1,10 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+pogoinline/inline5.cpp  ?PogoInlineBusyTest@@YIH_J0N@Z  1020fb20
+pogoinline/inline.cpp  ?PogoInlineGetParamNumber@@YIHPAVTuple@@0PAUtagSYM@@@Z  10210a40
+pogoinline/inline.cpp  ?PogoInlineGetSymParamNumber@@YIHPAVTuple@@PAUtagSYM@@1@Z  10210a50
+pogoinline/inline.cpp  ?PogoInlineMarkPtInlSuccs@@YIXPAUtagBLOCK@@@Z  10210d30
+pogoinline/inline.cpp  ?PogoInlineOverhead@@YIHPAUtagCALLGRAPHNODE@@0@Z  10210eb0
+pogoinline/inline2.cpp  ?PogoInlinePickFromWorklist@@YIPAUtagBLOCK@@PAPAUtagBLOCKLIST@@@Z  10210ee0
+pogoinline/inline2.cpp  ?PogoInlinePtInlTest@@YIXPAUtagSYMBOL@@@Z  10211400
+pogoinline/inline3.cpp  ?PogoInlineReadPartialInlinee@@YIPAUtagPGDPARTIALINLINEESRECORD@@PAUtagSYMBOL@@K@Z  10211440
+pogoinline/inline4.cpp  ?PogoInlineSetParamMapping@@YIXPAUtagCALLGRAPHNODE@@KKKK@Z  10211500

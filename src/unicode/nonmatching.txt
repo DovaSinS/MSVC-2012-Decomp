@@ -1,0 +1,2 @@
+# whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+101e7c30  open  other: one byte: the build writes the stack temp with mov, the original with xchg

@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+globdf/kill.cpp  ?GdfKillSymList@@YIXPAUtagSYM@@@Z  101c2c30
