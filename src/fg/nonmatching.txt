@@ -1,4 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10106a70  open  other: the build delays the next arc load until after the comparison and keeps the target in eax rather than esi
+1017e5b0  open  frame: the original reserves a stack word and calls FgDeleteBlock; the build tail-jumps
 101c1f00  open  regalloc: the build needs an extra mov ecx to pass the list tail to GetListTail
 101c1f30  open  other: not attempted; needs the TLS pass flag at 0xdd28
 101c1f80  open  other: the build rotates the label-skipping loop to a bottom test; the original has a top test

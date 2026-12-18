@@ -1,0 +1,4 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+fg/queries.cpp  ?FgFindBlock2@@YIPAUtagBLOCK@@HPAU1@@Z  10084760  0,4,5,1,7,9,2,6,8,3
+fg/queries.cpp  ?FgFindLastTuple@@YIPAVTuple@@PAUtagBLOCK@@@Z  10107210  0,2,1,3
+fg/queries.cpp  ?FgTakenNotTaken@@YIXPAUtagBLOCK@@PAPAUtagARC@@1@Z  1017df80  0,2,1
