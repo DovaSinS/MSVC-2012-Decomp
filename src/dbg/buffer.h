@@ -1,6 +1,5 @@
 // Pool allocator and growable buffer from dbg.obj.
 #pragma once
-#include "dbg.h"
 
 enum tagMEMPOOL;
 
@@ -22,10 +21,22 @@ template <int N>
 class PooledMemoryAllocator {
 public:
     static PooledMemoryAllocatorFreelist *GetFreeListInstance(tagMEMPOOL);
+    static void Reset();
 protected:
     static void *__fastcall AllocBytes(unsigned size);
     friend struct GrowableBuffer<PooledMemoryAllocator<N> >;
 };
+
+extern __declspec(thread) PooledMemoryAllocatorFreelist tls_690;
+extern __declspec(thread) PooledMemoryAllocatorFreelist tls_698;
+
+// Keep the body visible to the LTCG build of Reset: the pool argument is unused.
+template<int N>
+PooledMemoryAllocatorFreelist *PooledMemoryAllocator<N>::GetFreeListInstance(tagMEMPOOL)
+{
+    static_assert(N == 0 || N == 4, "unknown debug allocator pool");
+    return N == 0 ? &tls_690 : &tls_698;
+}
 
 // A contiguous buffer that grows on demand.
 template <class Alloc>
@@ -43,9 +54,29 @@ public:
     void Append(const void *src, unsigned len, void **out);
 };
 
+template<int Bytes, class Alloc>
+class Buffer : public GrowableBuffer<Alloc> {
+    unsigned char storage[Bytes];
+public:
+    Buffer();
+};
+
+template<class T, int N, class Alloc>
+class Array : public Buffer<N * sizeof(T), Alloc> {
+    unsigned count;
+public:
+    void Append(const T &item)
+    {
+        GrowableBuffer<Alloc>::Append(&item, sizeof(T), 0);
+        ++count;
+    }
+    void Append(const T items[], unsigned n);
+};
+
 }
 
 void *__fastcall getmem(unsigned pool, unsigned size);
 
 typedef CPPCollectionClasses::PooledMemoryAllocator<4> PoolAlloc4;
+typedef CPPCollectionClasses::PooledMemoryAllocator<0> PoolAlloc0;
 typedef CPPCollectionClasses::GrowableBuffer<PoolAlloc4> DbgGrowableBuffer;
