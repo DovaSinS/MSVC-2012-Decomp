@@ -1,6 +1,37 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10047e30  open  layout: the zero-align branch is placed cold in the original and the aligned/base values use different registers here
+1006c270  open  other: register-class walks and save scheduling not reproduced byte-exactly
+1006caa0  open  layout: profiled placement of the two rare store blocks; induction variables stay in edi/ebx
+1006cef0  open  schedule: the two register-class loops and their TLS base loads are ordered differently
+10086410  open  schedule: the XMM fallback and the two register-class tests are ordered differently
+100864f0  open  schedule: the XMM fallback and the two register-class tests are ordered differently
+1008fa80  open  other: the operand-chain walk and the two return blocks are placed differently in the original
+1008fb20  open  other: the name/symbol construction sequence and its temporary stack arguments differ
+100b27d0  open  other: interleaved clamp/TLS arithmetic not reproduced byte-exactly
+100e0170  open  regalloc: bits/base land in the opposite registers and the final test uses setcc instead of a branch
+100f6960  open  regalloc: delta in esi and useSym in eax only with a short-circuit &&; room stays in eax, not edi, and the and-6 idiom is missed
+100fe0b0  open  other: TLS block address split and the kind/sym register choice not reproduced
+101046e0  open  layout: the cold repair path and the 0x59f search were moved away by the profile
+10105020  open  other: the original's ud_link walk, spilled func and multi-entry cold area do not come out of the structured loop
 101173d0  layout  -
+101191a0  open  other: flag blocks are emitted after the return in the original, and its TLS-index reference is absolute where this build has a reloc
+1011a7f0  open  frame: the stack cookie and the TLS test shape differ, and rare opcodes moved to a cold block
+1011b7e0  open  regalloc: the 64-bit displacement test and the many early exits use different registers
+1011d730  open  other: the cold libname call and the flags tests are ordered differently in the original
+1013e8c0  open  schedule: the profile reorders the opcode dispatch and the two-level operand checks
+10141630  open  layout: the can-replace test branches the other way, and the sym load is hoisted before it in this build
+101416a0  open  other: opcode range/jump-table decisions and TLS register test not reproduced
+10141850  open  schedule: the 64-bit range test and the reg-class checks use different branch shapes
+10178310  open  regalloc: flags e4/e8 land in esi/eax instead of eax/esi, and the two final returns are merged into arithmetic
+1018f410  open  layout: the rare opcode windows were moved to a cold block by the profile
+10191030  open  other: the modulo/sign-correction sequence and the list walk are not reproduced byte-for-byte
+101988d0  open  schedule: the last test is a shared branch in the original, a setcc in the build
+1019ce10  open  frame: the original builds an 8-byte-aligned ebp frame; the build has none and hoists xor eax,eax above the prologue
+101a0b20  open  regalloc: the compiler picks ebx for t and edi/ecx for the two range tests, not edi/ecx/edx as in the original
 101aa340  layout  -
+101aa4d0  open  regalloc: the original keeps an index in ecx and reloads it into esi with mov esi,[edi+ecx*4]; the build strength-reduces the index into a moving edi and loses the xor ecx,ecx and the trailing jmp
+101aef20  open  layout: the split profile moves the range and complex blocks to the cold area; the build keeps them inline and uses setge where the original branches on cmp 0x10
+101b1ab0  open  regalloc: opcode sits in edx in the original but eax here, and the hot/cold block order differs
 10252b20  open  schedule: zeroing of edx for the constant 1 hoisted above the save of this
 10252b50  open  other: TLS reads, libname and several tuple constructors not yet reconstructed
 10252be0  open  other: symbol walk not yet reconstructed

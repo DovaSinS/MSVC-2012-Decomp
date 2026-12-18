@@ -1,7 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 1020f6e0  open  regalloc: node is kept in esi by /O1 instead of ecx, and the memset epilogue differs
 10210360  open  schedule: /O1 coalesces the 64-bit count accumulation differently and caches the entry list pointer
-10210a00  open  regalloc: /O1 puts the count in edx and index in ecx, the original has them swapped regalloc: /O1 keeps the index in ecx and the count in edx, opposite of the original
 10210a80  open  regalloc: /O1 omits the dead push/pop ecx that the 2005/2008 compiler emitted, and keeps the first pgd load in ecx rather than edx
 10211050  open  regalloc: /O1 spills bv to a stack frame and keeps the block in ebx, the original uses edi and no frame
 10211320  open  schedule: /O1 merges the two list passes into one loop and spills the bv differently

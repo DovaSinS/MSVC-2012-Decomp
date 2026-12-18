@@ -1,0 +1,38 @@
+// Retyping a temporary variable, SSA peepholes.
+#include "tuple.h"
+
+struct tagSYM;
+
+struct tagSYMBOL {
+    char pad_0[0x38];
+    int field_38;                                   // 0x38
+    int field_3c;                                   // 0x3c
+    int field_40;                                   // 0x40
+    int field_44;                                   // 0x44
+    int field_48;                                   // 0x48
+};
+
+struct tagSYM {
+    char pad_0[0xc];
+    tagSYMBOL *sym;                                 // 0x0c
+};
+
+extern Tuple *__fastcall SzoRetypeLeaf(Tuple *t, TupleType type, int);
+
+// @ 0x1019bfa0 open regalloc: the original assigns f44->ecx, f38->esi, f40->ebx, f3c->edi before the call; the build assigns f40->ecx, f3c->ebx, f44->esi, f38->edi (same instructions, four registers moved)
+void __fastcall PpRetypeTmpVar(Tuple *t, TupleType type)
+{
+    tagSYMBOL *old = ((tagSYM *)t->field_24)->sym;
+    int f38 = old->field_38;
+    int f3c = old->field_3c;
+    int f40 = old->field_40;
+    int f44 = old->field_44;
+    int f48 = old->field_48;
+    SzoRetypeLeaf(t, type, 0);
+    tagSYMBOL *now = ((tagSYM *)t->field_24)->sym;
+    now->field_38 = f38;
+    now->field_3c = f3c;
+    now->field_44 = f44;
+    now->field_40 = f40;
+    now->field_48 = f48;
+}

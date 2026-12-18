@@ -1,0 +1,5 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+sizeopt/hizero_t170.cpp  ?SzoBaseLeafHiZeros@@YIHPAVTuple@@@Z  10141ec0
+sizeopt/block.cpp  ?SizeOptBlock@@YIXPAUtagBLOCK@@@Z  101431d0
+sizeopt/widen.cpp  ?SzoWidenImmediates@@YIXPAUtagBLOCK@@@Z  10144c30
+sizeopt/hizero_t170.cpp  ?SzoFindHighZero@@YIHPAUtagSYM@@I@Z  101aa670

@@ -2,8 +2,7 @@
 #include "fleet/lowerw_s007.h"
 #include <string.h>
 
-unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *p);     // corsig_next.cpp
-
+unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *);
 extern "C" void *__fastcall WvmCorsigSkipCMod(unsigned char *);
 extern "C" void __fastcall WvmWriteCEEType(char *sig, void *data);
 extern "C" tagCORSIG *__fastcall ModGetCorSig(void *mod);
@@ -35,6 +34,8 @@ struct tagSYM {
     char pad2[0x18];
     unsigned token_4d;
 };
+
+unsigned char *__fastcall WvmCorsigGetNextElement(unsigned char *p);   // corsig_next.cpp
 
 // @ 0x101f2f60 open frame: the original has two ECX home slots and EBP locals; plain source differs in stack layout
 tagCORSIG *__fastcall WvmGetAddrOfSig(tagCORSIG *sig, int flag)

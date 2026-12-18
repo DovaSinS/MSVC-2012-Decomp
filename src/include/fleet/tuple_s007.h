@@ -6,6 +6,8 @@ struct tagSYM;
 struct tagSYMBOL;
 struct tagBLOCK;
 struct tagFUNC;
+struct tagCALLSIGNATURE;
+enum tagCALLSIGNATURETYPE { CST_NONE = 0 };
 
 // Tuple::kind
 enum {
@@ -23,6 +25,7 @@ public:
     unsigned bits;                                  // bits 12..16: the base type
     unsigned BaseType() const { return (bits >> 12) & 0x1f; }
     int GetIndex() const;                           // ?GetIndex@TupleType@@QBEHXZ
+    static bool __fastcall EquivType(const TupleType &, const TupleType &);
 };
 
 class Tuple {
@@ -53,4 +56,20 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static void __fastcall FreeList(Tuple *list);
+
+    // Appended for lowerw.obj
+    static void RemoveDst(Tuple *a, Tuple *b);
+    static void RemoveSrc(Tuple *a, Tuple *b);
+    static Tuple *ReplaceSrc(Tuple *a, Tuple *b, Tuple *c);
+    static Tuple *AppendSrc(Tuple *a, Tuple *b);
+    static Tuple *MakeIntConst(TupleType type, __int64 value);
+    static Tuple *FindPrevInstrBB(Tuple *t);
+    static Tuple *MakeTmpVar(TupleType type);
+    static Tuple *ChangeLeafType(Tuple *t, TupleType type);
+    static Tuple *ChangeToExtract(Tuple *t);
+    static void RemoveSwitch(Tuple *t);
+    static Tuple *ChangeToCall(Tuple *t, unsigned, Tuple *, unsigned char);
+    static Tuple *FindUse(Tuple *t, Tuple **found);
+    static tagCALLSIGNATURE *EnterCallSignature(unsigned char, int, tagCALLSIGNATURETYPE, tagCALLSIGNATURE *);
 };

@@ -28,11 +28,27 @@ def cut(text, va):
     while start > 0 and lines[start - 1].lstrip().startswith("//"):
         start -= 1
     end = next((j for j in range(i + 1, len(lines)) if lines[j] in ("}", "};")), None)
+    nxt = next((j for j in range(i + 1, len(lines)) if lines[j].strip() and not lines[j].lstrip().startswith("//")), None)
+    if nxt is not None and "{" in lines[nxt] and lines[nxt].rstrip().endswith("}") and \
+            lines[nxt].count("{") == lines[nxt].count("}"):
+        end = nxt                                         # a one-line body: `int F(int a) { return 0; }`
     if end is None or any(markers.LINE.match(l) for l in lines[i + 1:end]):
         return None
     if start > 0 and end + 1 < len(lines) and not lines[start - 1].strip() and not lines[end + 1].strip():
         end += 1                                          # one of the two blank lines around it goes too
     return "\n".join(lines[:start] + lines[end + 1:])
+
+
+def defined_names(text, va):
+    """The identifiers the definition under the marker for va declares (`F` in `int __fastcall F(...)`, `C::F` -> F)."""
+    lines = text.split("\n")
+    at = [i for i, l in enumerate(lines) if re.match(r"\s*//\s*@\s*0x%08x\b" % va, l, re.I)]
+    for l in lines[at[0] + 1:at[0] + 6] if at else []:
+        if l.strip().startswith("//"):
+            continue
+        m = re.search(r"([A-Za-z_]\w*)\s*\(", l)
+        return [m.group(1)] if m else []
+    return []
 
 
 def main():
@@ -49,8 +65,10 @@ def main():
         text = open(full, encoding="utf-8").read()
         new = cut(text, va)
         name = (names.get(va) or "").split("::")[-1]
+        ids = {name} | set(defined_names(text, va))   # the list's name may be decorated (?F@@YI..): the source's too
+        used = sorted(n for n in ids if n and new is not None and re.search(r"\b%s\b" % re.escape(n), new))
         why = ("cannot tell where its body ends" if new is None else
-               "the rest of the file still names %s" % name if name and re.search(r"\b%s\b" % re.escape(name), new) else "")
+               "the rest of the file still names %s" % used[0] if used else "")
         if why:
             print("kept    0x%08x %s in %s: %s" % (va, state, path, why))
             continue

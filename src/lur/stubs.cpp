@@ -19,8 +19,6 @@ int __fastcall LurDefPulled(Tuple *t) { return 0; }
 Tuple *__fastcall LurDeriveInitial(tagLOOP *l, Tuple *t, __int64 *q, Tuple **r, int *s, int h) { return 0; }
 // @ 0x101d2380 open  other: not attempted yet
 int __fastcall LurDominatingCycle(tagLOOP *loop, Tuple *a, Tuple *b) { return 0; }
-// @ 0x101d25b0 open  other: not attempted yet
-Tuple *__fastcall LurFindSdsuUseInstr(tagBLOCK *b, Tuple *c, Tuple **d) { return 0; }
 // @ 0x101d2640 open  other: not attempted yet
 __int64 __fastcall LurFixedTripCount(tagLOOP *loop, tagLUR *lur) { return 0; }
 // @ 0x101d26d0 open  other: not attempted yet
@@ -33,12 +31,8 @@ Tuple *__fastcall LurInsertPrefetch(Tuple *a, Tuple *b, unsigned d, int e, int f
 void __fastcall LurInvertBackEdge(tagLOOP *loop, tagFUNC *fn, Tuple *a, Tuple *b, tagBLOCK *c) {}
 // @ 0x101d2e70 open  other: not attempted yet
 int __fastcall LurLoopTailIsTrivial(tagLOOP *loop) { return 0; }
-// @ 0x101d2f60 open  other: not attempted yet
-tagBLOCK *__fastcall LurMultiExitSingleTarget(tagLOOP *loop) { return 0; }
 // @ 0x101d2fa0 open  other: not attempted yet
 void __fastcall LurOptimizeBlock(tagLOOP *loop, tagBLOCK *block) {}
-// @ 0x101d3160 open  other: not attempted yet
-void __fastcall LurPeelLoop(tagFUNC *fn, tagLOOP *loop, int a) {}
 // @ 0x101d31a0 open  other: not attempted yet
 __int64 __fastcall LurPogoBasedTripCount(tagLOOP *loop, __int64 *p) { return 0; }
 // @ 0x101d3220 open  other: not attempted yet
@@ -55,7 +49,5 @@ Tuple *__fastcall LurUndoBackEdge(tagLOOP *l, tagFUNC *f, tagBLOCK **b, int *p) 
 int __fastcall LurUnrollDoWhileLoop(tagLOOP *loop, tagFUNC *fn) { return 0; }
 // @ 0x101d3f30 open  other: not attempted yet
 Tuple *__fastcall LurWhileGenFinalValues(tagLOOP *l, Tuple *b, Tuple *c, int d) { return 0; }
-// @ 0x101d4180 open  other: not attempted yet
-int __fastcall LurWorthMoving(Tuple *t) { return 0; }
 // @ 0x101d4210 open  other: not attempted yet
 int __fastcall SsaInvariantDst(tagLOOP *loop, Tuple *a, Tuple *b) { return 0; }

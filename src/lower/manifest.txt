@@ -1,6 +1,9 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lower/correctbranch.cpp  ?LoCorrectCBranch@@YIXPAVTuple@@E@Z  10081d20
+lower/pushpop.cpp  ?LoMakePushReg@@YIPAVTuple@@HPAV1@@Z  100b1760
 lower/callsrc.cpp  ?LoAddCallSrcDst@@YIXPAVTuple@@@Z  100e8c80
 lower/mdcopy.cpp  ?LoMdAddCopy@@YIXPAVTuple@@00@Z  101429c0
 lower/negate.cpp  ?LoNegate@@YIPAVTuple@@PAV1@@Z  1014e9e0
 lower/args.cpp  ?LoFindArgReg@@YIHXZ  10199060
 lower/warnbv.cpp  ?LoClearWarnBVs@@YIXXZ  101ae360
+lower/warnbv_t141.cpp  ?LoInitWarnBVs@@YIXXZ  101b0210
