@@ -1,2 +1,6 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+lur/small.cpp  ?LurIsInstrInLoop@@YIHPAUtagLOOP@@PAVTuple@@@Z  1004ab30  0,2,3,1
+lur/small.cpp  ?LurCanRenameSecondaryIV@@YIHPAUtagSEC@@@Z  1008a5c0  0,1,3,4,2
+lur/small.cpp  ?LurSymsEqual@@YIHPAUtagSYM@@0@Z  1008ab20  0,3,4,1,2
+lur/small.cpp  ?LurTieDupToOriginal@@YIXPAVTuple@@0@Z  101730c0  0,4,1,2,3,5
 lur/blocks.cpp  ?LurDeriveBlock@@YIPAUtagBLOCK@@PAVTuple@@@Z  101d20f0  0,2,1,3

@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lur/small.cpp  ?LurLinearTest@@YIHPAUtagLOOP@@PAVTuple@@PA_J@Z  10088850
 lur/unrollnests.cpp  ?LurUnrollNests@@YIHPAUtagFUNC@@PAUtagLOOP@@@Z  1015b8c0
 lur/loops.cpp  ?LurContainedInNests@@YIHPAUtagLOOP@@0@Z  101d2070
 lur/simple.cpp  ?LurFindTuple@@YIHPAVTuple@@PAPAV1@H@Z  101d2620

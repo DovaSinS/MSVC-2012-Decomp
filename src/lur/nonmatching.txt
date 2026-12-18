@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10087150  open  other: same code, but after the loop the original sets eax to 0 again although the loop just found it 0 (the open item in docs/codegen.md); a while loop, a flag and a break did not keep it
 10173130  layout  -
 101d1c90  open  other: not attempted yet
 101d1d30  open  other: not attempted yet

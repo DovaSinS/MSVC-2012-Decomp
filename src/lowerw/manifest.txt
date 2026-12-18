@@ -1,2 +1,3 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+lowerw/sig.cpp  ?WvmSigIsET@@YIHPAUtagCORSIG@@W4CorElementType@@@Z  101b0ee0
 lowerw/wvm.cpp  ?WvmGetNativeIntSig@@YIPAUtagCORSIG@@H@Z  101f3100

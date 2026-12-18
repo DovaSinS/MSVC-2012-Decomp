@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+mdmisc/pushpop.cpp  ?MdmMakePopReg@@YIPAVTuple@@HPAV1@@Z  101ac370
+mdmisc/pushpop.cpp  ?MdmMakePushReg@@YIPAVTuple@@HPAV1@@Z  101ac390

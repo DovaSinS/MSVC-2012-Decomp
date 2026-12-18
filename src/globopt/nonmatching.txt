@@ -1,5 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10160c40  layout  -
+1019fbc0  open  regalloc: the original copies list to edx and keeps l in eax, next in ecx (loading next before item); forcing reg:*=eax plus a block order comes within a few bytes, not exact
 101a7ba0  open  layout: same calls and operands; the original places the unique-use block and the use loop in the cold area and pushes esi in the prologue, ours falls into the unique block and pushes esi later; not proven with c2force
 101c3140  open  other: the build simplifies the opcode range test and keeps the tuple argument in a different register
 101c32a0  open  other: the original is a 359-byte loop with copyprop bookkeeping; reproducing its stack layout byte-for-byte is impractical
