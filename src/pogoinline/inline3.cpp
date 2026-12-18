@@ -21,14 +21,10 @@ unsigned __fastcall PogoInlineFoldableNum(tagCALLGRAPHNODE *node, short a, short
     return (unsigned)-1;
 }
 
-// @ 0x1020f770 open    schedule: /O1 loads weight_hi into eax and shares the return blocks, the original compares memory and keeps three separate returns
+// @ 0x1020f770 exact
 int __fastcall PogoInlineBadRmdrBlock(tagBLOCK *b)
 {
-    if (b->weight_hi < 0)
-        return 0;
-    if (b->weight_hi > 0)
-        return 1;
-    if (b->weight_lo > 0)
+    if (*( __int64 *)((char *)b + 0xd0) > 0)
         return 1;
     tagFUNC *f = (tagFUNC *)b->field_24;
     void *e = *(void **)((char *)f + 8);

@@ -1,14 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10226760  open  other: the original inlines the constant pool/size into registers and writes back the zero for its readback, this build uses a stack frame
-102267a0  open  other: the original stores the handler's vftable pointer, this build writes zero and uses a different push/pop order for the pool and size
-102267c0  open  other: the original copies the 20-byte record with rep movsd, this build copies each field separately
 102268d0  open  frame: the original calls a nested map allocator while this build only zeroes the field
-10226900  open  frame: the original constructs the map in place with no exception handler, this build sets up an SEH frame and calls the constructor
 10226920  open  other: the original uses an overflow-checking multiply (or 0x80000000 into the size), this build just shifts n
 10226940  open  inline: the build expands the array-constructor loop; the original calls the ??_H helper
 10226980  open  regalloc: the build loads the count into ebx and uses edx as the element size; the original uses edi and ebx
-102269c0  open  other: the original uses an overflow-checking multiply (or 0x80000000 into the size), this build just shifts n
-102269e0  open  other: the original uses an overflow-checking multiply (or 0x80000000 into the size), this build just scales n
 10226a00  open  regalloc: frame 0x30 vs 0x34; otherwise identical structure.
 10226a70  open  regalloc: frame and register choices differ; logic and offsets match.
 10226ad0  open  regalloc: stack alignment and slot offsets differ; logic matches.
@@ -102,7 +96,6 @@
 102341a0  open  regalloc: the original keeps the opcode in edx, this build spills it to esi across both calls
 102341d0  open  regalloc: original uses ecx/edx for the inline strlen loop; this build uses edx/eax. 90 bytes both, all else matches.
 10234330  open  other: the original keeps idiv for the divide by 4, this compiler always strength-reduces it to shifts
-10234420  open  regalloc: the original loads the COM-style vtable into edx; the build picks ecx for the same two bytes
 10234920  open  regalloc: the build picks different registers for the result and the operand of the wrapped-intrinsic test
 10234ac0  open  regalloc: the original keeps this in edi, a in edx, b in ecx, i in esi and factors a-b; the build assigns other registers
 10234c90  open  other: large intrinsic switch with exact opcode constants

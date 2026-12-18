@@ -19,12 +19,10 @@ int PogoInlineGetSymParamNumber(Tuple *a, tagSYM *b, tagSYM *s)
     return Tuple::GetParameterNumberFromSym(a, b) - 1;
 }
 
-// @ 0x1020fb50 open    schedule: /O1 turns the boolean result of SbvAnyCommon into setne/mov instead of the original's xor/inc branch
+// @ 0x1020fb50 exact
 int PogoInlineCantDirectSubstParams(tagPOGODATASET *ds, tagBV *bv)
 {
-    if (bv == 0 || ds->field_48 == 0)
-        return 0;
-    if (SbvAnyCommon(ds->field_48, bv))
+    if (bv && ds->field_48 && SbvAnyCommon(ds->field_48, bv))
         return 1;
     return 0;
 }

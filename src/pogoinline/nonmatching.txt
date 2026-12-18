@@ -1,8 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 1020f6e0  open  regalloc: node is kept in esi by /O1 instead of ecx, and the memset epilogue differs
-1020f710  open  regalloc: /O1 writes the new node through eax, the original copies it into ecx first
-1020f770  open  schedule: /O1 loads weight_hi into eax and shares the return blocks, the original compares memory and keeps three separate returns
-1020fb50  open  schedule: /O1 turns the boolean result of SbvAnyCommon into setne/mov instead of the original's xor/inc branch
 10210360  open  schedule: /O1 coalesces the 64-bit count accumulation differently and caches the entry list pointer
 10210a00  open  regalloc: /O1 puts the count in edx and index in ecx, the original has them swapped regalloc: /O1 keeps the index in ecx and the count in edx, opposite of the original
 10210a80  open  regalloc: /O1 omits the dead push/pop ecx that the 2005/2008 compiler emitted, and keeps the first pgd load in ecx rather than edx
