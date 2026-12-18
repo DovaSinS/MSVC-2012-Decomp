@@ -175,7 +175,10 @@ void __fastcall LtcgPromoteObj(tagOBJMAPLIST *map)
 struct tagFILEMAPLIST {
     tagFILEMAPLIST *next;   // 0
     tagFILEMAPLIST *prev;   // 4
-    char field_8[0x9c];
+    char field_8[0xc];
+    void *view;
+    unsigned size;
+    char field_1c[0x88];
 };
 extern LockedAccess<tagFILEMAPLIST *, global_symtab_lock> FileMapList;
 extern LockedAccess<tagFILEMAPLIST *, global_symtab_lock> FileMapListEnd;
@@ -199,7 +202,28 @@ void __fastcall LtcgPromoteFile(tagFILEMAPLIST *map)
     FileMapList.ptr = map;
 }
 
-int __fastcall LtcgUnmapAFile(tagFILEMAPLIST *) throw();
+extern "C" __declspec(dllimport) int __stdcall UnmapViewOfFile(const void *);
+extern unsigned g_103e7f9c; // mapped IL bytes
+unsigned roundUp(unsigned) throw();
+
+// @ 0x100f2210 forced 0,2,3,1
+int LtcgUnmapAFile(tagFILEMAPLIST *file) throw()
+{
+    if (!file->view)
+        return 0;
+    UnmapViewOfFile(file->view);
+    g_103e7f9c -= roundUp(file->size);
+    file->view = 0;
+    return 1;
+}
+
+// @ 0x100fd7c0 open frame: the original reserves an extra word and leaves the lock constructor's file and line arguments uninitialized
+void LtcgAddToMappedILByteCount(unsigned bytes)
+{
+    AutoWriteLock lock(global_symtab_lock, 0, 0);
+    g_103e7f9c += roundUp(bytes);
+}
+
 int __fastcall LtcgUnmapAnObj(tagOBJMAPLIST *, int) throw();
 
 // @ 0x101d1c10 open schedule: the original pushes uninitialised ecx as the lock ctor's file/line, duplicates the

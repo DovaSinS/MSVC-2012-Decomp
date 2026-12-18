@@ -1,4 +1,14 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ltcg/module.cpp  ?LtcgBuildSegments@@YIXXZ  100f2be0  /Ob1
+ltcg/contributions.cpp  ?LtcgGetContribSectionName@@YIXPAX0@Z  100f5b20  /Ob1 /Oi
+ltcg/contributions.cpp  ?LtcgGetSymName@@YIXPAUtagSYMBOL@@PAX@Z  100f65d0  /Ob1 /Oi
+ltcg/contributions.cpp  ?LtcgGetSymDefaultName@@YIXPAUtagSYMBOL@@PAX@Z  100f7040  /Ob1 /Oi
+ltcg/module.cpp  ?LtcgCleanupPreviousModule@@YIXXZ  100f80a0  /Ob1
+ltcg/builder.cpp  ??$Allocate@$03VBuilder@TypeSystem@@@@YIPAVBuilder@TypeSystem@@XZ  100f8110  /Ob1
+ltcg/builder.cpp  ??0Builder@TypeSystem@@QAE@XZ  100f8130  /Ob1
+ltcg/module.cpp  ?roundUp@@YIII@Z  100fda20  /Ob1
+ltcg/contributions.cpp  ?LtcgGetExternalFilenames@@YIXPAX@Z  101947d0  /Ob1 /Oi
+ltcg/module.cpp  ?LtcgInitCodegen@@YIXXZ  101a7570  /Ob1
 ltcg/support.cpp  ?LtcgAddToDifferentSizeSymbolList@@YIXPAUtagSYMBOL@@0@Z  101d1690
 ltcg/support.cpp  ?LtcgGenerateWinMDOnly@@YIXXZ  101d1700
 ltcg/support.cpp  ?LtcgGetCOFFFileName@@YIHPAX0@Z  101d1760
