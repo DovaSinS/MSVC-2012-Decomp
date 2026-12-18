@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ip-except/updateinflight.cpp  ?UpdateInFlightThrowInfoSymbols@CppEHRegionNode@InterProceduralExceptionOptimization@@QAE_NPAUtagBV@@@Z  10137ab0
 ip-except/regions.cpp  ?InitializeBottomUp@ThrownExceptionSolver@InterProceduralExceptionOptimization@@UAE_NPAUtagCALLGRAPHNODE@@@Z  10138770  /Ob1 /EHs-c-
 ip-except/regions.cpp  ?VisitRoot@PropagateThrownTypesVisitor@InterProceduralExceptionOptimization@@UAEXPAVCppEHRegionNode@2@@Z  10138840  /Ob1 /EHs-c-
 ip-except/regions.cpp  ?VisitNodeHelperWithChange@PropagateThrownTypesVisitor@InterProceduralExceptionOptimization@@QAEXPAVCppEHRegionNode@2@@Z  10138850  /Ob1 /EHs-c-

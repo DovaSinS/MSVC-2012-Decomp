@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+mtdependency/edgecompleted.cpp  ?MarkEdgeCompleted@MTDependencyGraph@@AAEHPAUtagSYMBOL@@0@Z  100f1940

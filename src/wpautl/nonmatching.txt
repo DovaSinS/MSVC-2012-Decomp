@@ -1,5 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100cf4c0  layout  -
+100cf8e0  layout  -
+1010dab0  open  layout: the plain build drops an xor ecx, ecx where one block falls into the next; byte-exact with the block order 0,1,2,3,4,6,7,5,8 forced
+1010e1a0  layout  -
 1012dde0  open  frame: missing the stack word before saving ebx; the loop test follows the flags update
 10138a30  open  regalloc: forcing the index into bl still saves ebx before the early returns and merges the failed lookup exit
 101561b0  layout  -

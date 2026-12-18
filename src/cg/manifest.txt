@@ -8,6 +8,7 @@ cg/pools.cpp  ?CgAddCallSite@@YIPAUtagCALLGRAPHCALLSITE@@PAUtagCALLGRAPHEDGE@@PA
 cg/recursion.cpp  ?CgIdentifyRecursion@@YIXXZ  1013ac80  /Ob1
 cg/recursion.cpp  ?CgIdentifyRecursionInScc@@YIXPAUtagCGNSCC@@@Z  1013acb0  /Ob1
 cg/recursion.cpp  ?CgNodeStackInit@@YIXPAUtagCGNLIST@@K@Z  1013ace0  /Ob1
+cg/addscc.cpp  ?CgAddNewCgnScc@@YIPAUtagCGNSCC@@XZ  1013b060
 cg/order.cpp  ?CgAddToOrderList@@YIXPAUtagSYMBOL@@@Z  10197330
 cg/unlink.cpp  ?CgRemoveNode@@YIXPAUtagCALLGRAPHNODE@@@Z  101b1c90  ltcg /Ob1
 cg/allocation.cpp  ??$Allocate@$0BC@VCallGraph@@AAI@@YIPAVCallGraph@@AAI@Z  101b2330  /Ob1 /EHs-c-

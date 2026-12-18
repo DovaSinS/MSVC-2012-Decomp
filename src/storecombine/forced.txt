@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+storecombine/memleaf.cpp  ?PpSsaHasMemLeaf@@YIPAVTuple@@PAV1@PAJ@Z  1007d8a0  0,1,9,2,5,6,3,4,7,8
