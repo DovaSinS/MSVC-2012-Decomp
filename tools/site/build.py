@@ -22,12 +22,12 @@ p{max-width:70ch;margin:8px 0}.soft{color:var(--soft)}.card{background:var(--car
 table{border-collapse:collapse;width:100%}th,td{padding:5px 10px 5px 0;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500;font-size:13px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.bar{width:34%;min-width:140px}
 .track{display:flex;gap:2px;height:10px;background:var(--rest);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;min-width:2px}
-.e{background:var(--exact)}.f{background:var(--forced)}.l{background:var(--layout)}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:4px 0 10px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.e{background:var(--exact)}.f{background:var(--forced)}.l{background:var(--layout)}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:4px 0 10px}.key span[style]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
 svg text{fill:var(--soft);font-size:12px}a{color:inherit}.links{margin:12px 0 0;font-size:14px}.links a{color:var(--exact)}details summary{cursor:pointer;margin:8px 0}
 """
 DONE = ("exact", "forced")     # what counts (docs/acceptance.md)
 KEY = ('<div class="key"><span style="--c:var(--exact)">byte-exact</span><span style="--c:var(--forced)">byte-exact with the '
-       'profile\'s choices forced</span><span style="--c:var(--layout)">exact but for block placement: not proven, not counted</span><span style="--c:var(--rest)">not yet</span></div>')
+       'profile\'s choices forced</span><span style="--c:var(--layout)">exact but for block placement: not proven, not counted</span><span style="--c:var(--rest)">not yet</span><span>bars are by bytes</span></div>')
 
 
 def git(*a, raw=False):
@@ -52,11 +52,12 @@ def states(commit, cache={}):
 
 
 def track(e, p, l, total):
+    """One bar, each part as wide as the bytes of the functions in it (e, p, l and total are byte counts)."""
     if not total:
         return ""
     part = lambda n, c: '<i class="%s" style="width:%.3f%%"></i>' % (c, 100 * n / total) if n else ""
-    return '<div class="track" title="%d byte-exact, %d with the profile&#39;s choices forced, %d unproven, of %d">%s%s%s</div>' % (
-        e, p, l, total, part(e, "e"), part(p, "f"), part(l, "l"))
+    return '<div class="track" title="bytes: %s byte-exact, %s with the profile&#39;s choices forced, %s unproven, of %s">%s%s%s</div>' % (
+        f"{e:,}", f"{p:,}", f"{l:,}", f"{total:,}", part(e, "e"), part(p, "f"), part(l, "l"))
 
 
 def table(rows, first):
@@ -64,8 +65,9 @@ def table(rows, first):
     for name, fs, done in rows:
         e, p, l = (sum(1 for f in fs if done.get(f.va) == s) for s in ("exact", "forced", "layout"))
         b, t = sum(f.total for f in fs if done.get(f.va) in DONE), sum(f.total for f in fs)
+        eb, pb, lb = (sum(f.total for f in fs if done.get(f.va) == s) for s in ("exact", "forced", "layout"))
         out += '<tr><td>%s</td><td class="n">%d</td><td class="n">%d</td><td class="n">%d</td><td class="n">%d</td><td class="bar">%s</td><td class="n">%.2f%%</td></tr>' % (
-            html.escape(name), len(fs), e, p, l, track(e, p, l, len(fs)), 100 * b / t if t else 0)
+            html.escape(name), len(fs), e, p, l, track(eb, pb, lb, t), 100 * b / t if t else 0)
     return out + "</table>"
 
 
