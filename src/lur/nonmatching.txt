@@ -53,7 +53,6 @@
 10172e60  open  other: source matches all but the compiler's choice of `test reg,reg` here where the original uses `cmp reg,esi` against the returned zero value, and one `mov eax,esi` scheduling
 10172e90  open  other: the copy chain, SSA list walks and frame shape are
 101730e0  open  other: profile-moved cold blocks plus idiv-by-64 (build emits shift strength reduction) and an early push edi; candidate scan and SduRemoveTree paths are complete
-10173130  layout  -
 101731a0  open  other: both secondary-IV chains are walked, but the prologue and block order differ
 10173250  open  layout: the build shares the two CopyUniqueList paths and reserves the wrong frame
 10173320  open  other: the tuple-construction sequence and its cold blocks
