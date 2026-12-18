@@ -28,11 +28,21 @@ struct tagCOFF_VIRTSECT {
 template<int Pool, class T> class BTree {
     void *root;
     unsigned count;
-    char field_8[0x18];
+    int field_8;
+    unsigned height;
+    unsigned leafSize, nodeSize;
+    unsigned leafBits, nodeBits;
     void Add(unsigned index, T *item);
     T **FindCore(unsigned index);
 public:
     unsigned limit; // upper bound used by CoffGetSym
+    char field_24[12];
+    struct BNodeStack {
+        BNodeStack *next;
+        void *node;
+        unsigned index;
+    };
+    BTree(unsigned leafBits, unsigned nodeBits, int initialCount = 0) throw();
     unsigned Append(T *item);
     T *Find(unsigned index);
     T *Foreach(bool restart);

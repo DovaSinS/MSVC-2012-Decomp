@@ -1,6 +1,7 @@
 // build: /Ob1
 // A section's in-memory file is backed by a ring of buffers.
 #include "coffemit.h"
+extern "C" __declspec(dllimport) void *__cdecl memcpy(void *, const void *, unsigned);
 extern "C" __declspec(dllimport) void __cdecl free(void *);
 
 struct FileBuffer {
@@ -18,6 +19,40 @@ struct tagIFILE {
 
 void IfilePutNbytes(const char *, unsigned, int);
 void IfileCopyToBufferOrFile(int, tagIFILE *, char *, unsigned);
+
+class ValidateNoWorkerWrite;
+template<class T, class V> class AccessControlled {
+public:
+    T value;
+    AccessControlled() : value(0) {}
+};
+// @ 0x100ec980 exact
+template AccessControlled<char, ValidateNoWorkerWrite>::AccessControlled();
+
+extern AccessControlled<int, ValidateNoWorkerWrite> Ltcg;
+extern unsigned g_103e6fe8;
+void CoffSpillIfilesToTmpFiles();
+
+// @ 0x1011cb60 forced 0,2,1; speed on
+void IFileUpdateCurUsed(tagIFILE *file, unsigned bytes)
+{
+    file->size += bytes;
+    g_103e6fe8 += bytes;
+    if (!Ltcg.value)
+        return;
+    if (g_103e6fe8 > 150000000)
+        CoffSpillIfilesToTmpFiles();
+}
+
+// @ 0x10119820 forced 0,1,5,2,3,4
+void CoffSmallMemcpy(char *dest, const char *src, unsigned bytes)
+{
+    if (bytes > 8)
+        memcpy(dest, src, bytes);
+    else
+        while (bytes--)
+            *dest++ = *src++;
+}
 
 // @ 0x10100a80 exact
 void CoffWriteMbyte(const char *data, unsigned length)
