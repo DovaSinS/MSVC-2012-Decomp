@@ -2,17 +2,20 @@
 """Bring a pull request's source files into a checkout of main, for the check.
 
 The check runs main's tools (pull_request_target), so a pull request cannot change what checks it. Only files under
-src/ with a source or header extension are taken from it. Anything else (tools/, data/, .github/, docs/, ...) fails
-the check with a message for a maintainer; with --maintainer (the `maintainer-change` label) those files are listed
-and left out, and the sources are checked as usual.
+src/ with a source or header extension are taken from it. Documentation (docs/, and the .md files at the top) is
+listed for the maintainer who merges and left out; a pull request with nothing else passes with nothing compiled
+(--docs-only-out names a file written then, for the workflow to skip the compile). Anything else (tools/, data/,
+.github/, ...) fails the check with a message for a maintainer; with --maintainer (the `maintainer-change` label)
+those files are listed and left out too, and the sources are checked as usual.
 
-usage: pr_files.py BASE_REF HEAD_REF [--changed-out FILE] [--maintainer]
+usage: pr_files.py BASE_REF HEAD_REF [--changed-out FILE] [--docs-only-out FILE] [--maintainer]
 
 What is taken is the three-way merge of the two, not the pull request's own copy: that is what would land on main, and
 a branch cut from an older main would otherwise undo later work in the files it touches. Symbolic links are refused.
 """
 import argparse, os, re, subprocess, sys
 
+DOCS = re.compile(r"docs/[A-Za-z0-9_./-]+\.(md|txt|png|svg|jpg)|[A-Za-z0-9_-]+\.md")
 ALLOWED = re.compile(r"src/[A-Za-z0-9_./-]+\.(cpp|c|h|hpp|inl)|src/[A-Za-z0-9_./-]+/(manifest|forced|nonmatching|partial)\.txt")
 
 
@@ -25,12 +28,18 @@ def main():
     ap.add_argument("base")
     ap.add_argument("head")
     ap.add_argument("--changed-out")
+    ap.add_argument("--docs-only-out")
     ap.add_argument("--maintainer", action="store_true")
     a = ap.parse_args()
     mb = git("merge-base", a.base, a.head).strip()
     paths = [p for p in git("diff", "--name-only", "--no-renames", "-z", mb, a.head).split("\0") if p]
     fine = [p for p in paths if ALLOWED.fullmatch(p) and ".." not in p]
-    other = [p for p in paths if p not in fine]
+    docs = [p for p in paths if p not in fine and DOCS.fullmatch(p) and ".." not in p]
+    other = [p for p in paths if p not in fine and p not in docs]
+    if docs:
+        print("Documentation, for the maintainer who merges to read (not compiled):")
+        for p in docs:
+            print("  " + p)
     if other:
         print("Files outside src/ (only sources and headers there are a contribution):")
         for p in other:
@@ -44,6 +53,13 @@ def main():
         print("\n".join("  " + p for p in m.stdout.splitlines()[1:] if p.strip()))
         return 1
     tree = m.stdout.split()[0]
+    if docs and not fine and not other:
+        print("Documentation only: nothing to compile")
+        if a.docs_only_out:
+            open(a.docs_only_out, "w").close()
+        if a.changed_out:
+            open(a.changed_out, "w").close()
+        return 0
     for p in fine:
         entry = git("ls-tree", tree, "--", p).split()
         if not entry:                                   # deleted by the pull request
