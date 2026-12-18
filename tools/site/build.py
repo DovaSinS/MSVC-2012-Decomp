@@ -153,13 +153,16 @@ def main():
 
     pulls = json.load(open(a.pulls)) if a.pulls else []
     merges = {(p.get("mergeCommit") or {}).get("oid", "") for p in pulls}
-    credit = collections.Counter()
+    credit, credit_bytes = collections.Counter(), collections.Counter()
+    size = {f.va: f.total for f in every}
     for p in pulls:
         c = (p.get("mergeCommit") or {}).get("oid", "")
         if re.fullmatch(r"[0-9a-f]{40}", c) and git("cat-file", "-t", c).strip() == "commit":
             now, was = states(c), states(base_of(c, merges))
-            credit[(p.get("author") or {}).get("login") or "unknown"] += sum(
-                1 for va, s in now.items() if s in DONE and was.get(va) not in DONE)
+            who = (p.get("author") or {}).get("login") or "unknown"
+            new = [va for va, s in now.items() if s in DONE and was.get(va) not in DONE]
+            credit[who] += len(new)
+            credit_bytes[who] += sum(size.get(va, 0) for va in new)
     e, p, l = (sum(1 for f in own if done.get(f.va) == s) for s in ("exact", "forced", "layout"))
     total, bytes_all = len(own), sum(f.total for f in own)
     bytes_done = sum(f.total for f in own if done.get(f.va) in DONE)
@@ -184,8 +187,10 @@ def main():
             "Functions it never ran can match byte for byte; for the others the profile placed the blocks, and such a function counts once it is byte-exact with the profile's choices (block order, registers and the like) forced inside the compiler.</p>"
             "<div class=\"card\">%s%s</div>" % (KEY, table(kinds, "kind"))]
     if credit:
-        page.append("<h2>Contributors</h2><div class=\"card\"><table><tr><th>name</th><th class=\"n\">functions</th></tr>%s</table></div>" % "".join(
-            "<tr><td>%s</td><td class=\"n\">%d</td></tr>" % (html.escape(n), k) for n, k in credit.most_common() if k))
+        page.append("<h2>Contributors</h2><div class=\"card\"><table><tr><th>name</th><th class=\"n\">functions</th>"
+                    "<th class=\"n\">bytes</th></tr>%s</table></div>" % "".join(
+            "<tr><td>%s</td><td class=\"n\">%d</td><td class=\"n\">{:,}</td></tr>".format(credit_bytes[n]) % (html.escape(n), k)
+            for n, k in sorted(credit.items(), key=lambda kv: (-credit_bytes[kv[0]], -kv[1])) if k))
     rows = sorted(((o, fs, done) for o, fs in by_obj.items()), key=lambda r: (-sum(1 for f in r[1] if done.get(f.va) in DONE), -len(r[1])))
     page.append("<h2>Object files</h2><details><summary>All %d</summary><div class=\"card\">%s</div></details></main></html>" % (len(rows), table(rows, "object file")))
     os.makedirs(a.out, exist_ok=True)
