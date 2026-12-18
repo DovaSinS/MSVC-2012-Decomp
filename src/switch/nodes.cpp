@@ -14,6 +14,14 @@ struct casenode_st {
     int rest[11];           // +1c .. +47
 };
 
+// @ 0x10166540 exact
+casenode_st *SwCaseIndex(casenode_st *node, long index)
+{
+    while (index--)
+        node = node->next;
+    return node;
+}
+
 // @ 0x101e6420 exact
 casenode_st *SwCopyNodeList(casenode_st *list, Tuple *t)
 {

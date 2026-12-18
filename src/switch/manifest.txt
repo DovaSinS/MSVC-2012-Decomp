@@ -1,2 +1,3 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+switch/nodes.cpp  ?SwCaseIndex@@YIPAUcasenode_st@@PAU1@J@Z  10166540
 switch/nodes.cpp  ?SwCopyNodeList@@YIPAUcasenode_st@@PAU1@PAVTuple@@@Z  101e6420

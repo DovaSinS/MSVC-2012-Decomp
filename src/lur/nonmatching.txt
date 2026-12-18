@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10173130  layout  -
 101d1c90  open  other: not attempted yet
 101d1d30  open  other: not attempted yet
 101d1dd0  open  other: not attempted yet
