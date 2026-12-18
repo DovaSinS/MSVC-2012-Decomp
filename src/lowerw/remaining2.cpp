@@ -73,19 +73,6 @@ struct CBranchTuple {
     unsigned short cond;    // +0x44
 };
 
-// @ 0x101f2c10 open frame: the original uses an EBP frame and compares signature bytes directly
-int __fastcall WvmCorsigsAreSame(tagCORSIG *a, tagCORSIG *b)
-{
-    if (a == b)
-        return 1;
-    if (!a || !b)
-        return 0;
-    int la = *(int *)a, lb = *(int *)b;
-    if (la != lb)
-        return 0;
-    return memcmp(a, b, la) == 0;
-}
-
 // @ 0x101f3220 open regalloc: the original passes the condition on the stack (EDX is held live at 0x628)
 void __fastcall WvmLoCorrectCBranch(Tuple *t)
 {
@@ -109,24 +96,6 @@ void __fastcall WvmReplaceIntrinsic(Tuple *t, Tuple *sym)
         return;
     Tuple *replacement = WvmMakeInstr(0x6a5, sym, 0);
     ReplaceSrc(t, t->src, replacement);
-}
-
-// @ 0x101f39c0 open frame: the original uses push/pop to home ECX and has 104 bytes of straight-line code
-tagSYMBOL *__fastcall WvmLoVaIntrinConvertName(tagSYMBOL *s)
-{
-    tagSYMBOL *n = newsym(4);
-    *(unsigned char *)((char *)n + 0x34) = 4;
-    SSSetKey(n, newkey());
-    n->field_4 = (tagSYMBOL *)pstrdup((char *)s->field_4, 4);
-    *(int *)((char *)n + 0x20) = *(int *)((char *)s + 0x20);
-    int *np = (int *)((char *)n + 0x3b);
-    *np = (*np & 0xfffffe87) | 0x4087;
-    void *dest = *(void **)((char *)n + 0x54);
-    *(int *)((char *)dest + 0xc) = *(int *)((char *)s + 0x51);
-    *(int *)((char *)dest + 0x10) = *(int *)((char *)s + 0x4d);
-    *(unsigned char *)((char *)s + 0x36) |= 2;
-    SsrTryAddEntryPredefinedInfo(n);
-    return n;
 }
 
 // @ 0x101f3270 open frame: the original uses TLS and several globals to look up a function descriptor symbol
@@ -266,21 +235,4 @@ void __fastcall WvmCanonLiveness(tagFUNC *func, tagBV *bv)
 {
     (void)func;
     BitSetInit(bv, 0x54b);
-}
-
-// @ 0x101f4280 open regalloc: the original uses EAX for the stack argument and EDX for the pointer; register order differs
-unsigned char __fastcall WvmTypeIsSmallMbEquivBase(TupleType type, tagSYM *sym)
-{
-    unsigned base = type.BaseType();
-    unsigned pbase = ((TupleType &)sym->field_4).BaseType();
-    if (base == 6 || (base == 7 && pbase != 6 && pbase != 7)) {
-        int inner = *(int *)((char *)sym + 0xc);
-        unsigned k = inner ? *(unsigned *)((char *)inner + 0x3b) & 0x1f : 0;
-        if (inner && k == 6) {
-            unsigned low = type.bits & 0xfff;
-            if (low == *(unsigned *)((char *)inner + 0x1c) || !low)
-                return 1;
-        }
-    }
-    return 0;
 }

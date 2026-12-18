@@ -19,8 +19,6 @@ int __fastcall LurDefPulled(Tuple *t) { return 0; }
 Tuple *__fastcall LurDeriveInitial(tagLOOP *l, Tuple *t, __int64 *q, Tuple **r, int *s, int h) { return 0; }
 // @ 0x101d2380 open  other: not attempted yet
 int __fastcall LurDominatingCycle(tagLOOP *loop, Tuple *a, Tuple *b) { return 0; }
-// @ 0x101d25b0 open  other: not attempted yet
-Tuple *__fastcall LurFindSdsuUseInstr(tagBLOCK *b, Tuple *c, Tuple **d) { return 0; }
 // @ 0x101d2640 open  other: not attempted yet
 __int64 __fastcall LurFixedTripCount(tagLOOP *loop, tagLUR *lur) { return 0; }
 // @ 0x101d26d0 open  other: not attempted yet
