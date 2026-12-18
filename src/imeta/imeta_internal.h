@@ -16,15 +16,17 @@ struct IMDInternalImport {
 #define VS(n) virtual void __stdcall vf##n() = 0;
     VS(0)  VS(1)  VS(2)  VS(3)  VS(4)  VS(5)  VS(6)  VS(7)
     VS(8)  VS(9)  VS(10) VS(11)
-    // slot 12 (0x30): FindTypeRef-ish call used by IMetaGetTypeRefToken
-    virtual int __stdcall md_0x30(unsigned long *, const unsigned short *, unsigned short, unsigned long) = 0;
+    virtual int __stdcall GetTypeDefProps(unsigned token, wchar_t *name, unsigned long capacity,
+        unsigned long *length, unsigned long *flags, unsigned *extends) = 0;
     VS(13) VS(14) VS(15) VS(16) VS(17) VS(18) VS(19)
     VS(20) VS(21) VS(22) VS(23) VS(24) VS(25) VS(26) VS(27) VS(28) VS(29)
     // slot 30 (0x78): get method properties
-    virtual int __stdcall md_0x78(unsigned long token, unsigned long *flags, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) = 0;
+    virtual int __stdcall GetMethodProps(unsigned token, unsigned *owner, wchar_t *name, unsigned long capacity,
+        unsigned long *length, unsigned long *flags, const unsigned char **signature,
+        unsigned long *size, unsigned long *rva, unsigned long *implFlags) = 0;
     VS(31) VS(32) VS(33) VS(34) VS(35) VS(36) VS(37) VS(38)
     // slot 39 (0x9c): get field RVA
-    virtual int __stdcall md_0x9c(unsigned long token, unsigned long *rva, unsigned long) = 0;
+    virtual int __stdcall GetRVA(unsigned token, unsigned long *rva, unsigned long *implFlags) = 0;
     VS(40)
     // slot 41 (0xa4): get signature from token
     virtual void __stdcall GetSigFromToken(unsigned long, const unsigned char **, unsigned long *) = 0;
@@ -41,8 +43,16 @@ struct IMDInternalImport {
 #undef VS
 };
 
+struct MetadataEmit {
+    struct Methods {
+        MDMethod0 field_0[48];
+        int (__stdcall *SetMethodImplFlags)(MetadataEmit *, unsigned, unsigned long);
+    } *methods;
+};
+
 struct tagCILMETASCOPE {
     unsigned char field_0[0x18];
     IMDInternalImport *p18;
-    void *p1c;
+    MetadataEmit *p1c;
+    char field_20[0x18];
 };

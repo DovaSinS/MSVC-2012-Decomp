@@ -1,0 +1,6 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+imeta/queries.cpp  ?IMetaIsPtrOrByRef@@YIHPAUtagCORSIG@@@Z  100eefb0  swap 3
+imeta/assembly.cpp  ?IMetaFindAssemblyByToken@@YIPAUtagCILMETASCOPE@@I@Z  1013d360  0,3,1,2,5,7,4,6; speed off
+imeta/holders.cpp  ?Lock@ZeroInitGlobalSpinLock@Util@LegacyActivationShim@@CIXAAPAV123@@Z  1013dd00  0,2,3,1
+imeta/holders.cpp  ?Release@?$Holder@PAUICLRMetaHost@@$1??$DoNothingHelper@PAUICLRMetaHost@@@Util@LegacyActivationShim@@YIXAAPAU1@@Z$1??$ReleaseHelper@PAUICLRMetaHost@@@23@YIX0@Z@Util@LegacyActivationShim@@QAEXXZ  1013e3e0  0,1,3,4,2
+imeta/holders.cpp  ?Release@?$Holder@PAUHINSTANCE__@@$1??$DoNothingHelper@PAUHINSTANCE__@@@Util@LegacyActivationShim@@YIXAAPAU1@@Z$1?FreeLibraryHelper@23@YIX0@Z@Util@LegacyActivationShim@@QAEXXZ  1013e680  0,1,3,4,2
