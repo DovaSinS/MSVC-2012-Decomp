@@ -144,10 +144,12 @@ unsigned char AnnotateDetectedOpenTypes(tagBV *types)
     return SbvOrWithChange(closenessExceptions, types);
 }
 
-// @ 0x1018e510 open type: the build zero-extends the kind byte instead of loading a word and masking with 0xff
+// @ 0x1018e510 exact
 int IsAggregateType(tagRICHTYPE *type)
 {
-    unsigned kind = type->kind;
+    // The original loads the whole word at +4 and masks it; a volatile
+    // read keeps the compiler from narrowing that to a byte load.
+    unsigned kind = *(volatile unsigned *)((char *)type + 4) & 0xff;
     return kind == 4 || kind == 3 || kind == 9;
 }
 

@@ -65,12 +65,15 @@ void DPCDebugSSymbols::db_inlineSiteEnd()
     UpdateOffset();
 }
 
-// @ 0x102404f0 open schedule: the build subtracts field_538 before loading field_534, the original loads field_534 first
+// @ 0x102404f0 exact
 void DPCDebugSSymbols::UpdateOffset()
 {
-    unsigned delta = field_418 - field_538;
-    field_534 = (field_534 + 3 + delta) & ~3u;
-    field_538 = field_418;
+    unsigned *current = &field_418;
+    unsigned delta = *current - field_538;
+    field_534 += 3;
+    field_534 += delta;
+    field_534 &= ~3u;
+    field_538 = *current;
 }
 
 } // namespace DebugInfoClasses

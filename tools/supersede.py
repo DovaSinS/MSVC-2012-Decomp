@@ -6,8 +6,9 @@
 
 When two files mark one function, the better marker counts (exact > forced > layout > open; tools/lib/markers.py) and
 CI lets the better one merge beside the old one. This removes the old one: its marker, the comment lines right above
-it, and its body down to the first `}` at the start of a line. It leaves a copy in place, and says so, when the rest
-of its file still names the function (a caller), or when it cannot find where the body ends. A file left with no
+it, and its body down to the first `}` at the start of a line (or a one-line body). When the rest of its file still
+calls the function, its declaration takes the body's place; when it cannot find where the body ends, it leaves the copy
+and says so. A file left with no
 marker at all is deleted. The superseded workflow runs this after every merge into main.
 """
 import argparse, os, re, sys
@@ -17,8 +18,9 @@ import markers, target
 from target import ROOT
 
 
-def cut(text, va):
-    """text without the function marked as va, or None when its extent is unclear."""
+def cut(text, va, declare=False):
+    """text without the function marked as va, or None when its extent is unclear. declare: leave the function's
+    declaration in its place (the rest of the file calls it)."""
     lines = text.split("\n")
     at = [i for i, l in enumerate(lines) if re.match(r"\s*//\s*@\s*0x%08x\b" % va, l, re.I)]
     if len(at) != 1:
@@ -36,7 +38,23 @@ def cut(text, va):
         return None
     if start > 0 and end + 1 < len(lines) and not lines[start - 1].strip() and not lines[end + 1].strip():
         end += 1                                          # one of the two blank lines around it goes too
-    return "\n".join(lines[:start] + lines[end + 1:])
+    keep = []
+    if declare:
+        head = []
+        for l in lines[nxt:end + 1]:
+            head.append(l.split("{")[0])
+            if "{" in l:
+                break
+        decl = " ".join(x.strip() for x in head).strip()
+        if not decl or "(" not in decl:
+            return None
+        keep = [decl + ";"]
+    return "\n".join(lines[:start] + keep + lines[end + 1:])
+
+
+def code_only(text):
+    """text without its comments (a name in a comment calls nothing)."""
+    return re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.S)
 
 
 def defined_names(text, va):
@@ -66,9 +84,10 @@ def main():
         new = cut(text, va)
         name = (names.get(va) or "").split("::")[-1]
         ids = {name} | set(defined_names(text, va))   # the list's name may be decorated (?F@@YI..): the source's too
-        used = sorted(n for n in ids if n and new is not None and re.search(r"\b%s\b" % re.escape(n), new))
-        why = ("cannot tell where its body ends" if new is None else
-               "the rest of the file still names %s" % used[0] if used else "")
+        used = sorted(n for n in ids if n and new is not None and re.search(r"\b%s\b" % re.escape(n), code_only(new)))
+        if used:                                          # called in this file: its declaration stays
+            new = cut(text, va, declare=True)
+        why = "cannot tell where its body ends" if new is None else ""
         if why:
             print("kept    0x%08x %s in %s: %s" % (va, state, path, why))
             continue

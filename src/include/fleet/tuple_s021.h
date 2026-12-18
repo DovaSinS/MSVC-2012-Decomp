@@ -6,6 +6,8 @@ struct tagSYM;
 struct tagSYMBOL;
 struct tagBLOCK;
 struct tagFUNC;
+struct tagREGION;
+struct tagPROBEINFO;
 
 // Tuple::kind
 enum {
@@ -53,4 +55,8 @@ public:
     static void InsertBefore(Tuple *where, Tuple *t);
     static Tuple *InsertSrc2(Tuple *instr, Tuple *leaf);
     static void ClearLinenumbers(Tuple *first, Tuple *end);
+    static tagSYMBOL *GetCallFeSym(Tuple *t);
+    static Tuple *MakeProbeWithInfo(tagPROBEINFO *info);
+    static tagREGION *GetRegion(Tuple *t);
+    void set_region(tagREGION *region);
 };

@@ -15,6 +15,7 @@ typeSysBuild/records.cpp  ??$Allocate@$0CF@VPdbTRP@TypeSystem@@@@YIPAVPdbTRP@Typ
 typeSysBuild/guidne.cpp  @!=@8  101b3f80
 typeSysBuild/guid.cpp  @==@8  101b3f90
 typeSysBuild/records.cpp  ?Delete@PdbTRP@TypeSystem@@QAEXXZ  101b42b0
+typeSysBuild/mapping.cpp  ??$WalkDependenciesOfBaseSymbol@USYMTYPE@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUSYMTYPE@@AAVTIMappingVisitor@0@@Z  101e6bd0
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfClassRecord@UlfClass@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfClass@@AAVTIMappingVisitor@0@@Z  101e6c00
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfFunctionArgumentList@UlfArgList@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfArgList@@AAVTIMappingVisitor@0@@Z  101e6c70
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfMemberFunctionRecord@UlfMFunc@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfMFunc@@AAVTIMappingVisitor@0@@Z  101e6ce0

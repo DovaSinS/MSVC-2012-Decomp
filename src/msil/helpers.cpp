@@ -35,11 +35,12 @@ Tuple *__fastcall MakeTmpUnary(unsigned, TupleType, Tuple *, PFN, Tuple *);
 Tuple *__fastcall MakeExcept(unsigned, TupleType);
 Tuple *__fastcall MakeIntConst(TupleType, __int64);
 Tuple *__fastcall Copy(Tuple *, tagMEMPOOL);
+Tuple *__fastcall sub_100dacf0(Tuple *, int);  // Tuple::Copy (its tagMEMPOOL parameter is an enum)
 Tuple *__fastcall AppendSrc(Tuple *, Tuple *, Tuple *);
 void __fastcall Free(Tuple *);
 // InsertBefore is Tuple::InsertBefore from tuple.h
 extern "C" __declspec(dllimport) void __stdcall UnmapViewOfFile(void *);
-__declspec(noreturn) void __fastcall assert(const char *, unsigned);
+__declspec(noreturn) void __fastcall assert(const unsigned short *, int);
 int __fastcall MSILRvaToSection(void *, void *, void *, unsigned, void **);
 
 void __fastcall set_isGcPtrRef(Tuple *t, unsigned char v);
@@ -74,27 +75,27 @@ struct tagLABELOFFSETLIST {
     unsigned offset;
 };
 
-// @ 0x101fdad0 open
+// @ 0x101fdad0 exact
 Tuple *__fastcall MSILGetTargetLabel(tagLABELOFFSETLIST *list, unsigned off)
 {
     for (tagLABELOFFSETLIST *p = list; ; p = p->next) {
         if (!p) {
             unsigned line = 0x864;
-            const char *msg = (const char *)g_1003be00;
-            assert(msg, line);
+            const unsigned short *msg = (const unsigned short *)&g_1003be00;
+            assert(msg, (int)line);
         }
         if (p->offset == off)
             return p->label;
     }
 }
 
-// @ 0x101fc1a0 open schedule: the original loads the TupleType early and reserves its stack slot with push/mov, the build pushes it directly
+// @ 0x101fc1a0 exact
 Tuple *__fastcall MSILCkfinite(Tuple *t, Tuple *b)
 {
     Tuple *old = t->prev;
     TupleType ty = t->type;
     Tuple *r = Tuple::MakeTmpUnary(0x51c, ty, t, (PFN)&Tuple::InsertBefore, b);
-    Tuple *c = Tuple::Copy(r->dst, 0);
+    Tuple *c = sub_100dacf0(r->dst, 0);
     c->prev = old;
     return c;
 }

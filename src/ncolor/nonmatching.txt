@@ -56,7 +56,6 @@
 1017af00  open  other: all checks and calls match, but the final nonzero test re-reads [ecx+0x38] in the original while the build keeps the value in ecx and uses test ecx,ecx; the return blocks are also laid out differently
 101850c0  open  regalloc: the original keeps the new range in ecx; the build spills it to [ebp-4]
 10186760  open  regalloc: the original keeps the tuple in ebx and the symbol in edi, shares one push of the tuple across both branches, and moves the rare MakeUnary/Volatilize blocks to a cold piece; the equivalent source does none of these under this compiler.
-10186f70  open  schedule: the build hoists the first link load before the loop and reloads at the bottom; the original loads once at the loop head
 10186fa0  open  regalloc: the original keeps the tls block in a stack local, the low index in esi, the running block in edx and the byte stride in ebx, and allocates a new region with a cold call; this compiler assigns these to different registers and needs a different frame, and lays the profile-selected blocks out differently.
 10187060  open  regalloc: the original loads the block-table base into ebx once; the build reloads it in the loop
 101870e0  open  regalloc: the original keeps the table in esi, a byte offset in ebx and the count in edi; the build folds base+offset into edi and keeps the count in esi

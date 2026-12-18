@@ -1,10 +1,12 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 pogoprepass/format.cpp  ??$swprintf_s@$0BP@@@YAHAAY0BP@GPBGZZ  10217470
 pogoprepass/access.cpp  ??Y?$AccessControlledBase@_JVValidateNoWorkerWrite@@@@QAE?B_J_J@Z  10217490
+pogoprepass/abort.cpp  ?PogoPrepAbort@@YIXPAUtagFUNC@@@Z  10217520
 pogoprepass/arc.cpp  ?PogoPrepAddArcToList@@YIXPAUtagBLOCK@@H@Z  10217560
 pogoprepass/flowgraph.cpp  ?PogoPrepAdvanceFG@@YIXXZ  10217970
 pogoprepass/alloc.cpp  ?PogoPrepAllocNodeArray@@YIXXZ  10217990
 pogoprepass/annotate.cpp  ?PogoPrepAnnotateBranches@@YIXPAUtagFLOWGRAPH@@@Z  10217d30
+pogoprepass/cache.cpp  ?PogoPrepCacheFG@@YIXPAUtagSYMBOL@@PAUtagPGDFUNCRECORD@@@Z  10218260
 pogoprepass/staticlive_s052.cpp  ?PogoPrepComputeStaticLiveInstCG@@YIXPAUtagCALLGRAPHNODE@@@Z  10218600
 pogoprepass/create.cpp  ?PogoPrepCreatePGDDataSet@@YIPAUtagPGDSIMPLECOUNTRECORD@@PAUtagCALLGRAPHNODE@@@Z  10218900
 pogoprepass/dataset.cpp  ?PogoPrepLocateDataSet@@YIPAUtagPOGODATASET@@PAUtagCALLGRAPHNODE@@K@Z  10218f50

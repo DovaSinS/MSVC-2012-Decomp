@@ -66,15 +66,6 @@ extern "C" int __fastcall sub_101f14c0(void *scope, unsigned token)
     (void)scope; (void)token; return 0;
 }
 
-// @ 0x101f01e0 open
-// regalloc: the interface pointer and the scope pointer live in different
-// registers than in the original.
-extern "C" unsigned __fastcall sub_101f01e0(void *scope, unsigned token);
-extern "C" unsigned __fastcall sub_101f01e0(void *scope, unsigned token)
-{
-    (void)scope; (void)token; return 0;
-}
-
 // @ 0x101ef2f0 open
 // regalloc: the three virtual calls use different argument registers.
 extern "C" void __fastcall sub_101ef2f0(void *scope, int a, int b);

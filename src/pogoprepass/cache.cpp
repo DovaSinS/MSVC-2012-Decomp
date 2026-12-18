@@ -25,11 +25,13 @@ struct tagSYMBOL {
 };
 #pragma pack(pop)
 
-// @ 0x10218260 open regalloc: the original's symbol lives in esi and its record in edi with no third callee-saved register; the build takes ebx, esi and edi and re-reads the pointer for the second store
+// @ 0x10218260 exact
 void __fastcall PogoPrepCacheFG(tagSYMBOL *sym, tagPGDFUNCRECORD *rec)
 {
+    // Copying rec into a local before the call keeps it in a callee-saved
+    // register (edi) across PogoDbGetLastFG, as the original does.
+    tagPGDFUNCRECORD *record = rec;
     PGDInfo *pgd = sym->pgd;
-    void *fg = PogoDbGetLastFG();
-    pgd->data->lastFG = fg;
-    sym->pgd->data->funcRecord = rec;
+    pgd->data->lastFG = PogoDbGetLastFG();
+    pgd->data->funcRecord = record;
 }

@@ -28,7 +28,6 @@
 10203d20  open  other: rewrites OPEXITGOTO tuples; not reconstructed
 10203ec0  open  other: not yet reconstructed byte-exact; the initialisation sequence still differs
 10204170  open  other: builds the profile entry tuple; not reconstructed
-10204210  open  other: not yet reconstructed
 10204260  open  other: builds a profile thunk; not reconstructed
 10204360  open  schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
 10204390  open  schedule: the build places xor eax,eax after the stores, the original places it before
@@ -94,7 +93,6 @@
 10207890  open  other: the original forms the TLS address with add eax,8 then [eax+0x10734], the build uses a single [eax+0x1073c]
 102078f0  open  other: needs the tuple predicates for a simple probe; not reconstructed
 102079e0  open  other: not yet reconstructed
-10207a40  open  other: not yet reconstructed
 10207a90  open  other: removes a branch tuple and fixes its neighbours; not reconstructed
 10207bb0  open  other: removes a call tuple and fixes its neighbours; not reconstructed
 10207ce0  open  frame: the original adds push ebp/ecx and reads the kind mask with and eax,6, the build uses test al,6
