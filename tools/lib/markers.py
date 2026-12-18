@@ -59,7 +59,7 @@ def read(root=ROOT):
         problems += ["%s: cannot read this marker: %s" % (p, b) for b in bad]
         for va, state, note in good:
             if va in out:
-                problems.append("%s: 0x%08x is already in %s" % (p, va, out[va][2]))
+                problems.append("%s: 0x%08x is already in %s (one function, one marker: if one of the two is better, delete the other)" % (p, va, out[va][2]))
             else:
                 out[va] = (state, note, p)
     return out, problems

@@ -4,7 +4,7 @@ name: Claims
 
 on:
   pull_request_target:
-    types: [opened, reopened, edited, closed, ready_for_review, converted_to_draft]
+    types: [opened, reopened, edited, synchronize, closed, ready_for_review, converted_to_draft]
   schedule:
     - cron: "41 * * * *"
   workflow_dispatch:
@@ -33,7 +33,11 @@ jobs:
       - name: List the functions in open pull requests
         run: |
           gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json number,title,body > "$RUNNER_TEMP/pulls.json"
-          python3 tools/ci/claims.py "$RUNNER_TEMP/pulls.json" "$RUNNER_TEMP/claims.txt"
+          mkdir "$RUNNER_TEMP/diffs"
+          for n in $(python3 -c 'import json,sys; print(*[p["number"] for p in json.load(open(sys.argv[1]))])' "$RUNNER_TEMP/pulls.json"); do
+            gh pr diff "$n" --repo "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/diffs/$n.diff" || true
+          done
+          python3 tools/ci/claims.py "$RUNNER_TEMP/pulls.json" "$RUNNER_TEMP/claims.txt" "$RUNNER_TEMP/diffs"
       - name: Publish to the claims branch
         run: |
           mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
