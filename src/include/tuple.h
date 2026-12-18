@@ -40,7 +40,7 @@ public:
     TupleType type;
     int field_14;
     union { Tuple *prev; Tuple *ud_link; };
-    tagBLOCK *block;
+    union { tagBLOCK *block; unsigned operandFlags; };
     unsigned short line;
     unsigned short field_22;
     union { int field_24; tagSYM *sym; };
