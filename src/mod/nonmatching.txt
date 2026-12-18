@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100f45d0  layout  -
 100f4ea0  open  frame: the build tail-jumps to GetL2Key instead of reserving a stack word across both calls
 1018e790  open  frame: the original reserves a stack word on entry and leaves the unused GetL2Ssr argument uninitialized
 101d7160  open  regalloc: cs2 goes in ecx (hoisted above the store of cs) and the native-branch temporaries use eax; the original swaps those choices.

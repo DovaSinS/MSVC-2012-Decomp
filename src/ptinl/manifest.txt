@@ -1,3 +1,4 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ptinl/clroverlapped.cpp  ?PtInlClrOverlappedSyms@@YIHPAUtagSYM@@PAUtagBV@@@Z  101808f0
 ptinl/properties.cpp  ?get_ipPtlInlineeNoReturn@BottomUpInformation@@QAE_NXZ  101812e0
 ptinl/inline.cpp  ?set_ipPtlInlineeNoReturn@BottomUpInformation@@QAEX_N@Z  101e0be0
