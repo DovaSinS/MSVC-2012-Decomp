@@ -1,0 +1,13 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+bitvect/operations.cpp  ?FbvCopy@@YIXPAUtagBV@@0@Z  1006f6e0
+bitvect/operations.cpp  ?FbvSetBit@@YIXPAUtagBV@@K@Z  10070ba0
+bitvect/operations.cpp  ?FbvOr@@YIXPAUtagBV@@0@Z  10070bd0
+bitvect/operations.cpp  ?FbvTestBit@@YIEPAUtagBV@@K@Z  10073080
+bitvect/operations.cpp  ?FbvAnd@@YIXPAUtagBV@@0@Z  100860e0
+bitvect/operations.cpp  ?FbvUnionMinus@@YIXPAUtagBV@@000@Z  100c9640
+bitvect/operations.cpp  ?FbvMinus@@YIXPAUtagBV@@0@Z  100c9670
+bitvect/operations.cpp  ?SbvCreateFrom@@YIPAUtagBV@@PAU1@@Z  100d43a0
+bitvect/operations.cpp  ?SbvCreate@@YIPAUtagBV@@W4tagMEMPOOL@@@Z  10126700
+bitvect/operations.cpp  ?FbvIsEmpty@@YIEPAUtagBV@@@Z  10137970
+bitvect/operations.cpp  ?FbvClrBit@@YIXPAUtagBV@@K@Z  10137f20
+bitvect/operations.cpp  ?SbvChunkCount@@YIKPAUtagBV@@@Z  101b0850
