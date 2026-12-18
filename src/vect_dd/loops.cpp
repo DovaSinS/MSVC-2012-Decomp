@@ -19,7 +19,8 @@ struct tagBLOCK {
 struct tagDDReference {
     char field_0[8];
     Tuple *statement;
-    char field_c[0x10];
+    tagBLOCK *block;
+    char field_10[0xc];
 };
 extern __declspec(thread) unsigned tls_f5c0; // reference count
 
@@ -34,7 +35,34 @@ struct tagDD_SCC {
     StatementLink *statements;
 };
 
+struct tagDDEdge {
+    tagDDEdge *next;
+    char field_4[0x1c];
+    int count;
+    char field_24[0x10];
+};
+extern __declspec(thread) tagDDEdge *tls_f5b8;
+struct DVLIST {
+    DVLIST *next;
+    unsigned *directions;
+};
+bool VECT_IsInvariantStructAccess(Tuple *, Tuple *);
+
 class DataDependence {
+    static tagDDEdge *DD_AllocateEdge();
+    static void DD_SetSepDirection(int, DVLIST *, int);
+    static bool DD_LoopNotCanonical(Tuple *);
+    static void DD_AddReferenceToLoopNest(Tuple *, Tuple *, tagBLOCK *);
+    static void DD_AddUnParsableLoopReference(Tuple *, Tuple *, tagBLOCK *);
+    static void DD_TrapezoidalAnalysisHelper(tagFUNC *, Tuple *, Tuple *, Coefficient **);
+    static Tuple *DD_TrapezoidalAnalysis(tagFUNC *, Tuple *);
+    static int DD_ExtractLoopBound(Tuple *, bool, int, int);
+    static int DD_ExtractLoopBoundCoeff(int, int, bool, int, Tuple *[], tagDDReference *, tagDDReference *);
+    static int DD_ExtractLoopBoundCoeff_ForRef(int, int, bool, int, Tuple *[], tagDDReference *);
+    static Subscript *DD_SortSubscriptList(Subscript *);
+    static bool DD_SimpleIVExpression(Tuple *);
+    static Coefficient *DD_GetCoefficientNode(Tuple *, Tuple *, Coefficient *, int *, Subscript **);
+    static Coefficient *DD_GetCoefficientNodeDoubleIV(Tuple *, Tuple *, Coefficient *, int *, Subscript **);
     static int DD_DeriveRequiredVectorSize(int count, char levels[]);
     static bool DD_SubscriptsFromCommonLoops(int count, char levels[], int common, Tuple *loops[]);
     static Tuple *DD_DeriveDoLoopStrideFromIv(Tuple *iv);
@@ -54,6 +82,142 @@ public:
 static __forceinline VectInfo *LoopInfo(Tuple *loop)
 {
     return (VectInfo *)loop->field_3c;
+}
+
+// The first edge holds the allocation count; link the preceding slot to the new one.
+// @ 0x100ed540 exact
+tagDDEdge *DataDependence::DD_AllocateEdge()
+{
+    int index = tls_f5b8->count;
+    tls_f5b8[index - 1].next = &tls_f5b8[index];
+    tls_f5b8->count = index + 1;
+    return &tls_f5b8[index];
+}
+
+// @ 0x101606a0 exact
+void DataDependence::DD_AddUnParsableLoopReference(Tuple *, Tuple *ref, tagBLOCK *block)
+{
+    ref->field_14 = 0;
+    Tuple *loop = block->loop;
+    if (!VECT_IsInvariantStructAccess(ref, loop)) {
+        DD_MarkNestWithBadDD(loop);
+        DD_AddReferenceToLoopNest(0, ref, block);
+    }
+}
+
+// @ 0x101647f0 open inline: the linked helper ignores its first two arguments; this build saves and reloads them for the second call
+Tuple *DataDependence::DD_TrapezoidalAnalysis(tagFUNC *func, Tuple *loop)
+{
+    VectInfo *info = LoopInfo(loop);
+    DD_TrapezoidalAnalysisHelper(func, loop, info->lowerBound, &info->lowerCoefficients);
+    info = LoopInfo(loop);
+    DD_TrapezoidalAnalysisHelper(func, loop, info->upperBound, &info->upperCoefficients);
+    return LoopInfo(loop)->sibling;
+}
+
+// @ 0x101a4570 open regalloc: the original loads kind into al and reloads stride after the comparison instead of keeping it in eax
+bool DataDependence::DD_LoopNotCanonical(Tuple *loop)
+{
+    VectInfo *info = LoopInfo(loop);
+    if (!info->lowerCoefficients || !info->upperCoefficients || info->stride->kind != 7 ||
+        info->stride->field_28 != 1 || info->stride->field_2c != 0)
+        return true;
+    return false;
+}
+
+// @ 0x100edbd0 open regalloc: the build keeps the doubled level in edi rather than reusing ecx after testing distance
+void DataDependence::DD_SetSepDirection(int distance, DVLIST *list, int level)
+{
+    unsigned *directions = list->directions;
+    int shift = 2 * level;
+    if (distance > 0)
+        *directions = (*directions & ~(3u << shift)) | (1u << shift);
+    else if (distance < 0)
+        *directions = (*directions & ~(3u << shift)) | (2u << shift);
+    else
+        *directions = (*directions & ~(3u << shift)) | (3u << shift);
+}
+
+// @ 0x100eaea0 forced 0,2,3/1; prio level first
+int DataDependence::DD_ExtractLoopBoundCoeff(int level, int index, bool upper, int common,
+                                            Tuple *loops[], tagDDReference *, tagDDReference *)
+{
+    if (level > common)
+        return upper ? 0x7fffffff : (int)0x80000000;
+    return DD_ExtractLoopBound(loops[level], upper, level, index);
+}
+
+// @ 0x100eae70 open regalloc: forcing level to esi and loop to edi still pushes esi rather than ecx and uses eax for the outer-loop walk
+int DataDependence::DD_ExtractLoopBoundCoeff_ForRef(int level, int index, bool upper, int common,
+                                                   Tuple *loops[], tagDDReference *ref)
+{
+    Tuple *loop;
+    if (level <= common) {
+        loop = loops[level];
+    } else {
+        loop = ref->block->loop;
+        if (LoopInfo(loop)->level != level) {
+            for (Tuple *p = loop; p; p = LoopInfo(p)->outer) {
+                if (LoopInfo(p)->level == level) {
+                    loop = p;
+                    break;
+                }
+            }
+        }
+    }
+    return DD_ExtractLoopBound(loop, upper, level, index);
+}
+
+// @ 0x100ed0d0 open frame: the build omits the second stack slot holding the initial predecessor of the scan
+Subscript *DataDependence::DD_SortSubscriptList(Subscript *head)
+{
+    Subscript *sorted = 0;
+    while (head) {
+        Subscript *largest = head, *before = 0;
+        Subscript *prev = 0;
+        for (Subscript *s = head; s; s = s->next) {
+            if (s->number > largest->number) {
+                largest = s;
+                before = prev;
+            }
+            prev = s;
+        }
+        if (before)
+            before->next = largest->next;
+        else
+            head = head->next;
+        largest->next = sorted;
+        sorted = largest;
+    }
+    return sorted;
+}
+
+// @ 0x101a1150 open frame: the build omits the stack word before saving esi and reloads edx for DD_CreateNPushCoeff
+Coefficient *DataDependence::DD_GetCoefficientNode(Tuple *owner, Tuple *expr, Coefficient *current,
+                                                   int *count, Subscript **sub)
+{
+    if (!*sub) {
+        *sub = DD_CreateNPushSubscript(owner);
+        (*sub)->number = ++*count;
+    }
+    if ((unsigned char)expr->field_24 || !(*sub)->coefficients || DD_SimpleIVExpression(expr))
+        return DD_CreateNPushCoeff(*sub, expr);
+    return current;
+}
+
+// @ 0x101a0fb0 open frame: missing the stack word at entry; both coefficient calls still receive the unused expression argument
+Coefficient *DataDependence::DD_GetCoefficientNodeDoubleIV(Tuple *owner, Tuple *expr, Coefficient *current,
+                                                           int *count, Subscript **sub)
+{
+    if (!*sub) {
+        *sub = DD_CreateNPushSubscript(owner);
+        (*sub)->number = ++*count;
+    }
+    if (expr->opcode == 0x52c || expr->opcode == 0x52d) {
+        DD_CreateNPushCoeff(*sub, expr);
+        return DD_CreateNPushCoeff(*sub, expr);
+    }
+    return current;
 }
 
 static __forceinline VectInfo *LoopForIv(Tuple *iv)
