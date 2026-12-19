@@ -174,9 +174,11 @@ static __forceinline int FavorSpeed()
 static __forceinline tagNCOLTUPRGN *FirstOverlapping(tagSYM *reg, unsigned first, unsigned last)
 {
     unsigned block = tls_f650[first];
-    tagNCOLTUPRGN *avail = tls_f65c[block * NUM_REGS + reg->index];
+    unsigned row = block * NUM_REGS + reg->index;
+    tagNCOLTUPRGN *avail = tls_f65c[row];
     for (++block; block < tls_f690; ++block) {
-        tagNCOLTUPRGN *later = tls_f65c[block * NUM_REGS + reg->index];
+        row += NUM_REGS;
+        tagNCOLTUPRGN *later = tls_f65c[row];
         if (later && first <= later->end) {
             if (first > (later->end + avail->start) / 2) {
                 tagNCOLTUPRGN *found = 0;
@@ -219,7 +221,7 @@ static __forceinline int CanUseAtEnd(unsigned position, tagSYM *reg, tagNCOLLIFE
 // For each register of the candidate's order that is usable, the blocks in which it is free grow into clusters from the
 // places where the candidate appears. The register whose best cluster saves the most wins, the first one on a tie; that
 // cluster's pieces go to tls_f668, their number to *pieces.
-// @ 0x1006a030 open 74% layout: whole body; 80% when compiled for speed (c2force speed:on). Left: block order, the 64-bit bit tests that load the words twice, position * 4 kept as a shared value, and a frame 0x1c bytes larger
+// @ 0x1006a030 open 74% layout: whole body; 86% with a profile replayed (c2force counts entry=1000 fill, c2scope 4aeed656 or later). Left: block order, the 64-bit bit tests that load the words twice, position * 4 kept as a shared value
 tagSYM *NColBestCoverage(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagBV *useable, unsigned first, unsigned last,
                          int *pieces)
 {
@@ -243,8 +245,7 @@ tagSYM *NColBestCoverage(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagBV *us
     unsigned count = 0;
     int bestScore = 0x80000000;
     const unsigned long *order = NColMdGetRegOrder(life->sym);
-    for (int i = 0; order[i]; ++i) {
-        unsigned number = order[i];
+    for (unsigned i = 0, number; (number = order[i]) != 0; ++i) {
         if (!TestSparse(useable, number))
             continue;
         tagSYM *reg = &tls_113f4[number];
