@@ -36,6 +36,7 @@ public:
 };
 
 class DebugSSymbols : public DebugSSubsection {
+    void db_blockstart(tagSYMBOL *, long, long);
     void db_framecookie(tagSYMBOL *, long);
     void db_typedef(tagSYMBOL *);
     void db_callsiteinfo(tagSYMBOL *, unsigned long, int);
@@ -48,6 +49,7 @@ public:
 template<class T>
 class LineBuffer : public Array<T, 256, PoolAlloc0> {
 public:
+    unsigned Count() const { return this->count; }
     void Reset() { this->length = 0; this->count = 0; }
 };
 class DebugSLines : public DebugSSubsection {
@@ -59,6 +61,7 @@ class DebugSLines : public DebugSSubsection {
     unsigned field_1170, field_1174, field_1178;
 protected:
     void ResetFileBlock(unsigned long);
+    void StartNewFileBlock(const unsigned short *, unsigned char, unsigned char, unsigned char *);
     virtual void FlushFileBlock();
 public:
     DebugSLines();
