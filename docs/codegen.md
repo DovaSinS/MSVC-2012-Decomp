@@ -24,6 +24,11 @@ shows it.
 
 ## Loops and conditions
 
+* `IsSegmentType` (`0x10191570`): `return !name[length] || name[length] == '$';` tested the suffix in
+  `al` and branched to a shared true result. Saving the character in a local, returning 1 for a null
+  character and then returning `suffix == '$'` gave the original `test cl, cl` and `sete al`.
+  The remaining difference was the cold split, proven with `0,1,2,3,7/4,5,6`.
+
 * A recursive call at the end becomes a jump to just after the prologue. When a loop in the original reads its state
   again through the pointer at the top, try recursion before a `while`. But a short `jmp` back to the very first instruction of a
   function with no prologue (`eb xx` to the entry) is a `while`: there the call at the end compiles to a 5-byte `jmp`
