@@ -29,6 +29,7 @@
 100c70b0  open  regalloc: the profiled build keeps the point in edx across NColTupInRegion (lea ecx,[edx+1]) and spills
 100c7120  open  76% regalloc: the original keeps last in ebx, moves first to esi only inside the loop, and has the clamping after the return
 100c7470  open  other: the reload of the per-physical-register table and the overlap test decide the loop shape; the range record's fields are not fully known
+100c7580  open  88% frame: every instruction is there; the original pads the frame by 4 bytes for 8-byte alignment (docs/codegen.md), which moves the locals, and has other block order
 100c7f00  open  regalloc: the statements, their order and every load and store compare equal with registers and slots left out; what differs is NColor's region allocation, which the profile's zone weights steer: the original keeps i in edi and p in ebx, spills the TLS base to [ebp-0x14] and lends esi to lo, has 14 frame slots to our 12, and forms no lea of f68c+b*16 in the two fixpoint loops; forcing reg i=edi / p=ebx is refused past their first region (partial covers). The blocks also stand in profile order (rare arms moved after the return).
 100c86c0  open  regalloc: the loop's `res` and `levels[res]` live in edi/ebx in the original, in esi/edi here; every instruction and the 0x34 block stride are otherwise the same.
 100c8710  open  regalloc: the original keeps the region in edx, the constant zero in esi and &life->tree in edi; the build keeps the region in esi, the zero in edi and needs an extra push ebx for &life->tree
@@ -50,6 +51,8 @@
 100ca3b0  open  other: only 415 of 646 bytes reproduced; the def-scan and fold epilogue blocks are missing, and the build spreads life/bv/region across different registers
 100ca640  open  regalloc: the original walks the source chain with the candidate in ecx and the matching tuple in edx, then falls into a shared removal path; this compiler keeps these in different registers and splits the blocks differently under the profile.
 100ca950  open  other: the two scans over the candidate table and the recalculation test need their exact signatures before the register choices settle
+100cab20  open  92% regalloc: position is stored on the stack where the original reads use->position again, and sym is not copied to edi for the second loop; block order
+100dd150  open  94% regalloc: memory is in ebx from the start in the original; get_kind is known to keep ecx there, so t->dst is not read again; block order
 101080a0  open  regalloc: the original uses ecx as the zero register for the two lock arguments and compares the global with an immediate; this build uses esi for that value. The lazy-init flow and the two loads of the volatile global agree.
 1017a350  open  other: the two passes over the function's symbol chains and the counters kept in the out-parameters need the exact record fields before the register choices settle
 1017a600  open  regalloc: the original holds the candidate in esi, the gen and kill sets in ecx and ebx and the symbol walk in edi across the nested loops, with four stack locals; this compiler assigns these to different registers and needs a different frame, and lays the profile-selected blocks out in a different order.
