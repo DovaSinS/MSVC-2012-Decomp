@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+dll/cleanup.cpp  _OurAtExit  101a60e0  0,1,3/2; reg index edx
