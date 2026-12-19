@@ -32,3 +32,12 @@ wpautl/possymlist.cpp  ?WpaAddSymToPosSymList@@YIPAUtagPOSSYMLIST@@PAU1@PAUtagSY
 wpautl/params.cpp  ?WpaClearEntryConstParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3db0
 wpautl/params.cpp  ?WpaClearEntryMemRefAlignParamInfo@@YIXPAUtagSYMBOL@@@Z  101b3dd0
 wpautl/tautology.cpp  ?WpaMakeCmpTautology@@YIXPAVTuple@@E@Z  101ed3a0
+wpautl/initializers.cpp  sub_102952d0  102952d0
+wpautl/initializers.cpp  sub_102952e0  102952e0
+wpautl/initializers.cpp  sub_102952f0  102952f0
+wpautl/initializers.cpp  sub_10295300  10295300
+wpautl/initializers.cpp  sub_10295310  10295310
+wpautl/initializers.cpp  sub_10295320  10295320
+wpautl/initializers.cpp  sub_10295330  10295330
+wpautl/initializers.cpp  sub_10295340  10295340
+wpautl/initializers.cpp  sub_10295350  10295350
