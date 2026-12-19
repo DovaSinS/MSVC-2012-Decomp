@@ -197,9 +197,6 @@ T *MscRevList(T *head)
     return prev;
 }
 
-// @ 0x101ae2a0 open layout: forcing 0,2,3,4,5,1 gives exact bytes, but the layout checker rejects the omitted xor eax,eax on the null return
-template _eh_list *MscRevList<_eh_list>(_eh_list *);
-
 // @ 0x10099750 exact
 Tuple *EhFuncletTuples(Tuple *t)
 {
