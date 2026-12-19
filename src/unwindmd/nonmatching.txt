@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10114da0  open  87% schedule: folds the TLS base adjustment into the separated flag load instead of adding 8 first
 10114ea0  open  frame: with inlining disabled the loop matches but the original additionally aligns esp to eight bytes
 10114f60  open  85% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot that also prevents tail-calling put_init
 10114fb0  open  91% regalloc: whole body; every instruction matches except original keeps pp in ebx and desc in ecx across UWIsSepSeg under LTCG, avoiding one spill slot

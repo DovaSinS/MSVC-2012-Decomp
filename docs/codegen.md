@@ -212,8 +212,8 @@ The check compares mangled names, so a callee declared with other types is a dif
   only use. It stays when something stops that:
   * `char *state = tls_8; __assume(state != 0); ... state->field` (`extern __declspec(thread) char tls_8[];`, or a struct
     of that name). Any `__assume` between the pointer and its use will do. `PogoGetCallCount`, `PogoSetBranchCount`,
-    `PogoTupInvertCBranch` and `CgiReadBarrier` became exact with it, `GSMarkPtrSym` a layout match; ten others came 2 to
-    9 points closer.
+    `PogoTupInvertCBranch` and `CgiReadBarrier` became exact with it, `MdmDebugCookieInfo` and
+    `UWAttachPogoSeparatedCodeChain` forced matches; ten others came 2 to 9 points closer.
   * a second use of the pointer, a loop around its use, or a join between the two (`NColTerminateAvailability`);
   * a class argument with a copy constructor that is built before another argument (`MSILGenConst0` to `8`,
     `MSILReadU4`).

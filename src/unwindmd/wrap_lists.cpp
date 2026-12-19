@@ -115,10 +115,13 @@ struct UnwindState {
 };
 extern __declspec(thread) UnwindState tls_8;
 
-// @ 0x10114da0 open 87% schedule: folds the TLS base adjustment into the separated flag load instead of adding 8 first
+// @ 0x10114da0 forced 0,7/1,2,3,4,5,6
 void UWAttachPogoSeparatedCodeChain(tagFUNC *func)
 {
-    if (!tls_8.separated)
+    // The assumption keeps the pointer in a register of its own (docs/codegen.md, "Thread-local state").
+    decltype(tls_8) *state = &tls_8;
+    __assume(state != 0);
+    if (!state->separated)
         return;
     tagWRAPLST *root = func->regions;
     if (!root || !root->next)
