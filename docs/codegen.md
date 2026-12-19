@@ -14,6 +14,18 @@ shows it.
 
 ## Calls and the whole-program link
 
+* With `ltcg /Ob1`, check which arguments are constant across **all** the callers in the file. With only
+  `InsertBefore` callers of `MakeTmpIntrinsic`, the call at `0x10175e70` pushed `ecx` for the callback.
+  Adding `MdmGetTlsArrayBase`, which passes `InsertListAfter`, restored `push InsertBefore`. Likewise,
+  including the four-source call shape from `LoMBAssign` restored `push 0` for the fourth source at
+  `0x10178ed0`. Both wrappers then matched exactly.
+* In `MdmGetTlsArrayBase` (`0x10252ff0`), keep the choice between `0xb9f` and `0xb9e` in an `unsigned`
+  until the call, even though the parameter is `unsigned short`. A short local added `movzx eax, ax`
+  between `add eax, 0xb9e` and `push eax`; the wider local matched.
+* In `Tuple::MakeUserVar` (`0x10103340`), passing `SymExtractOpcode[s->storage]` directly to `MakeSym`
+  copied the type through `edx` before the opcode lookup. Naming the opcode in a local put the lookup
+  first and made the compiler save `esi` for the stack copy, matching the original.
+
 * `push ecx` where an argument belongs (nothing was computed for it): the whole-program link knows that the callee does
   not read it. Needs `// build: ltcg` and the callee in the same file.
 * With `ltcg /Ob1 /EHs-c-`, defining `_Tree_alloc`'s constructor inside the class inlined it into
