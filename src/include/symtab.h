@@ -7,7 +7,8 @@ struct tagSYMTAB;
 struct tagMOD;
 struct tagSYMLIST;
 struct tagFUNC {
-    char field_0[0x18];
+    tagSYMBOL *symbol;
+    char field_4[0x14];
     tagSYMTAB *symbols;
     char field_1c[0x28];
     char *name_short;   // 0x44
@@ -81,7 +82,7 @@ struct tagSYMBOL {
     char field_2c[8];
     unsigned char field_34;
     char field_35[2];
-    union { initil *initializer; unsigned long aliasKey; };
+    union { initil *initializer; unsigned long aliasKey; tagSYMBOL *nextSegment; };
     unsigned long flags_3b; // 0x3b
     unsigned char storageFlags;
     union {
@@ -91,7 +92,9 @@ struct tagSYMBOL {
             unsigned char alignmentLog2 : 4;
         };
     };
-    char field_41[3];
+    char field_41;
+    unsigned char flags42;
+    char field_43;
     void *field_44;
 };
 #pragma pack(pop)
@@ -114,7 +117,9 @@ struct initil {
 struct tagMOD {
     char field_0[0x10];
     initil *initlist;       // 0x10
-    char field_14[0x380];
+    char field_14[0x214];
+    tagSYMBOL *segments, *lastSegment;
+    char field_230[0x164];
     unsigned char charflags; // 0x394
     char field_395[3];
     unsigned char flags_398; // 0x398
@@ -139,7 +144,9 @@ struct tagGLOBALSTATE {
     tagSYMLIST *dynamicInit;
     char field_24[0x2bc];
     tagILPDB *pdb;          // 0x2e0
-    char field_2e4[0xb0];
+    char field_2e4[0xa8];
+    unsigned maxSharedName;
+    int field_390;
     unsigned char charflags; // 0x394
     char field_395[3];
     unsigned char flags_398; // 0x398
