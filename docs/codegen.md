@@ -14,6 +14,10 @@ shows it.
 
 ## Calls and the whole-program link
 
+* `UtcCOMReportWarning` (`0x10194460`) and the three wrappers at `0x10224ef0` through `0x10224f30`
+  reserve twelve bytes with `sub esp, 0xc`. With `ltcg /Ob1`, keeping both `UtcCOMReportError` and
+  `CLinkError::Set` in the file gives that sequence even when passing literal zeros. The second 64-bit
+  value and the final 32-bit value are forwarded to `Set`, which reads neither.
 * With `ltcg /Ob1`, check which arguments are constant across **all** the callers in the file. With only
   `InsertBefore` callers of `MakeTmpIntrinsic`, the call at `0x10175e70` pushed `ecx` for the callback.
   Adding `MdmGetTlsArrayBase`, which passes `InsertListAfter`, restored `push InsertBefore`. Likewise,
@@ -44,11 +48,12 @@ shows it.
 
 ## Loops and conditions
 
-* `RgnDeleteTryRegion` (`0x1019f310`): searching with `while (*link && (*link)->region != region)`
-  and assigning `old = *link` afterwards reloaded the old entry. Assigning `old` in the condition
-  and advancing through `&old->next` kept it in `edi`. In the splice loop, carrying `p` across
-  iterations and reading its successor before clearing the link left only block placement to force.
-
+* `InterProceduralCrossPointer::IsEnabled` (`0x101354e0`) ends a series of tests with a conversion from `int`.
+  `return Ltcg.value != 0;` gave `xor eax, eax / cmp [Ltcg], eax / setne al`. `return bool(Ltcg.value);`
+  gave the original `cmp [Ltcg], 0 / setne al`.
+* In `SymbolRestrictnessNode::SetRestrictness` (`0x101379f0`), saving `symtablook`'s result in a local
+  before calling `SSSetIsWpaNoRestrict` changed a mismatch to `layout` under `ltcg /Ob1`. Forcing `0,2/1`
+  still left 53 bytes in the hot range there. With the same body in a default build, `0,2/1` proved exact.
 * For a `bool` result, `return (a || b) && c;` gave `xor eax, eax / inc eax` for true in
   `VECT_CgMdUseSetIntrinsic` (`0x10174fe0`). Writing `if ((a || b) && c) return true; return false;`
   gave `mov al, 1` and `xor al, al`. Only block order then differed.
@@ -147,6 +152,11 @@ The check compares mangled names, so a callee declared with other types is a dif
   compiler's version of the pass also takes a per-function value from the profile and weights from the call graph of
   the whole link; that is the likely source here, and a build of one file does not reproduce it (not shown: a callee
   with doubles, called from one place in a loop, did not align its caller in a one-file `ltcg` build).
+* The same `and esp, -8` frame from a local declared 8-byte aligned (`__declspec(align(8))`), with the locals then
+  addressed from `esp` instead of `[ebp - N]`: the local `CollectDeadCatchesVisitor` in
+  `ThrownExceptionSolver::FinalizeNode` (`0x10138780`, `ltcg /Ob1`) and the 16-byte relocation record in
+  `GenerateReloc` (`0x10119b10`, `/Oy`: `and esp, -8; sub esp, 0x14`, the record at `[esp + 4]`). With `/Oy-` the
+  same local saves the stack pointer in `ebx` instead (`GenerateReloc`).
 * `sub esp, 0xc`: an out-parameter that is the second field of an 8-byte local struct
   (`ItfAddRestrictUserVarDerefSideEffectBarrier`).
 
