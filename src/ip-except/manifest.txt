@@ -19,3 +19,4 @@ ip-except/descriptors.cpp  ?GetTypeDescriptorName@InterProceduralExceptionOptimi
 ip-except/regions.cpp  ?VisitCatch@DeleteDeadCatchesVisitor@InterProceduralExceptionOptimization@@UAEXPAVCppEHRegionNode@2@@Z  1013a570  /Ob1 /EHs-c-
 ip-except/summary.cpp  ?enop_ul_psym_us@@YIXKPAUtagSYMBOL@@G@Z  1013a5a0  ltcg /Ob1
 ip-except/visitors.cpp  ??0ThrownExceptionSolver@InterProceduralExceptionOptimization@@QAE@XZ  1013be30  ltcg /Ob1 /EHs-c- /GR-
+ip-except/initializers.cpp  sub_10283d40  10283d40

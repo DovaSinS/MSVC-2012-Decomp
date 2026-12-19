@@ -8,3 +8,15 @@ mdmisc/cleanup.cpp  ?MdmInitClean@@YIXXZ  10141600
 mdmisc/pushpop.cpp  ?MdmMakePopReg@@YIPAVTuple@@HPAV1@@Z  101ac370
 mdmisc/pushpop.cpp  ?MdmMakePushReg@@YIPAVTuple@@HPAV1@@Z  101ac390
 mdmisc/tlsbase.cpp  ?MdmGetTlsArrayBase@@YIPAVTuple@@PAPAV1@@Z  10252ff0  ltcg /Ob1
+mdmisc/initializers.cpp  sub_102972a0  102972a0
+mdmisc/initializers.cpp  sub_102972b0  102972b0
+mdmisc/initializers.cpp  sub_102972c0  102972c0
+mdmisc/initializers.cpp  sub_102972d0  102972d0
+mdmisc/initializers.cpp  sub_102972e0  102972e0
+mdmisc/initializers.cpp  sub_102972f0  102972f0
+mdmisc/initializers.cpp  sub_10297300  10297300
+mdmisc/initializers.cpp  sub_10297310  10297310
+mdmisc/initializers.cpp  sub_10297320  10297320
+mdmisc/initializers.cpp  sub_10297330  10297330
+mdmisc/initializers.cpp  sub_10297340  10297340
+mdmisc/initializers.cpp  sub_10297350  10297350
