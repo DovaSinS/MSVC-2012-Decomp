@@ -162,11 +162,6 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## Inlining and tail calls
 
-* `SbvFree` (`0x100d6b40`) called `SbvFreeList` in a default build. Sharing the list and vector
-  recycling bodies through `__forceinline` helpers put both operations in the caller, including the
-  second TLS lookup with the earlier TLS index still in `ebx`. Only block order then differed.
-  The standalone `BvFreePbv` (`0x100d71c0`) still matched exactly.
-
 * A `static inline` helper called twice is not inlined at `/O1`; `__forceinline` gives the original's reuse of one
   constant register (`SchmdAgiStall`).
 * `jmp Callee` at the end: `if (...) return Callee(a, b);` as the first statement (`SchmdAgiStall`).
