@@ -23,7 +23,7 @@ int __fastcall PogoMdIntrinIsCall(unsigned short op)
         || (opcode > 0x150 && opcode <= 0x152);
 }
 
-// @ 0x1021d980 open other: the original keeps the argument in ecx across the call to PogoIsLocalUnwind (whole-program knowledge).
+// @ 0x1021d980 open other: the original keeps the argument in ecx across the call to PogoIsLocalUnwind (whole-program knowledge): with that callee's body in a `// build: ltcg` file ecx is kept, and what is left is that this build returns t->prev through the shared `mov eax, ecx` (c2force: `headmerge L2#1`, declined); with a profile replayed (c2force `counts entry=1000 fill`, not a line the project counts) the build is byte-exact
 Tuple *__fastcall PogoMdExceptProbeLoc(Tuple *t)
 {
     return PogoIsLocalUnwind(t) ? t->prev : t;
