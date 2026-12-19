@@ -62,7 +62,7 @@
 101874c0  open  frame: the original reserves a dead 4-byte stack slot (push ecx / pop ecx) that this build leaves out; every other byte and branch already agrees, with only block placement and condition direction differing.
 10187560  open  layout: the original has two copies of the getmem/insert block (one for the middle-of-list case and one for the append case) and rotates the loop so the null test is shared; the build merges them into one block and tests edi only once at entry
 10188ac0  open  other: the cluster-index table walk and the order in which the low and high bounds are merged need the exact slot layout before the register choices settle
-1018a120  open  other: byte-exact with the original's block order forced (0,1,3,2), but not a layout function unforced: with its own order c2 drops the xor esi, esi the original has before inc esi
+1018a510  open  frame: with the original's block order forced (layout 0,1,2,6,7,8,3,4,5) the only difference left is `push esi`: the original pushes it in the prologue, this build delays it past the empty-list exit and gives that exit a `ret` of its own. The call of Remove passes nothing for its int argument only in a whole-program build that sees the callee (GdfRemoveArtificialAssigns and ItfAddBvToPasBvPairs delay a push the same way)
 10190d10  open  other: the original's 113-byte walk over the hot-zone list and block data is not captured by this body
 101925c0  open  other: the original reads the block table with add eax,8 / mov eax,[eax+0xf64c]; the build folds the +8 into the load's displacement
 10199090  open  other: not yet reproduced; walks a lifetime's regions, removing uses and making new candidate regions, with a cold allocation path
