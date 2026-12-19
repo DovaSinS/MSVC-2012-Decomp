@@ -7,6 +7,7 @@
 1006b660  open  86% frame: the original reserves 0x10 bytes and spills life; it keeps the tuple in edx and the destination in esi, the build the other way round
 1006b7b0  open  frame: the original keeps a 0x10-byte frame with [ebp-4], [ebp-8] and an AutoWriteLock at [ebp-0xc]; the build uses push ecx and a different loop shape
 1006cfa0  open  regalloc: the original aligns esp to 8 and pushes ecx in the prologue, keeps the loop index in esi as a byte offset into the symbol table and the register number in edi, and splits the cold register-name block out of the function; this compiler uses a plain prologue, recomputes the offset by an imul each iteration, and keeps the block inline.
+10071950  open  88% regalloc: the whole body; left are the registers (the original keeps reg in ebx and life in edi over the tests), the walk over the window's tuples through a pointer, and the block order of the profile
 10082040  open  other: not yet reproduced; a walk over the function's blocks that enters and leaves loop and hot zones, with a cold path that scales pogo counts
 10082120  layout  -
 10082290  open  frame: the original has an ebp frame with `and esp, -8` and a dead 4-byte slot; every instruction in the loop already matches, but this build uses a plain prologue without the frame and slot.
