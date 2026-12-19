@@ -8,7 +8,7 @@ struct tagSYMBOL {
 };
 #pragma pack(pop)
 
-// @ 0x101173d0 layout
+// @ 0x101173d0 forced 0,2,6,7,8,1/3,4,5
 unsigned long __fastcall MdmParamAlignment(tagSYMBOL *sym)
 {
     unsigned t = sym->field_3b & 0x1f;

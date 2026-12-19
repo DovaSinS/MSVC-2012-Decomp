@@ -29,7 +29,7 @@ unsigned __fastcall ItfGetValueNum(unsigned pas)
     return 0;
 }
 
-// @ 0x100d1b90 layout
+// @ 0x100d1b90 forced 0,1,3,4,2
 int __fastcall ItfIsAggregatePasIndex(unsigned pas)
 {
     if (tls_ecdc) {

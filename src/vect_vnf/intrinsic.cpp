@@ -13,7 +13,7 @@ public:
     unsigned short opcode;
 };
 
-// @ 0x10177600 layout
+// @ 0x10177600 forced 0,3,4/1,2
 bool __fastcall VNF_IsAllowableStmtFormIntrinsic(Tuple *t)
 {
     if (tls_1073c) {

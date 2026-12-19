@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-100a3000  layout  -
 100a4ae0  open  other: register allocation around the HshGetLeafVal/HshFindEntry calls differs (the original keeps the source list in edx and the hash slot in ebx)
 100a57e0  open  regalloc: the original keeps the running sum in edx, the index in esi and the TLS base in edi; this build keeps the sum in esi, uses edi as the index and needs ebx for the TLS base.
 100cea80  open  layout: with the real _Buyheadnode name and ltcg the body matches; the original moves the null return into a cold block with a redundant xor esi,esi, which cl 17 omits.
@@ -16,6 +15,5 @@
 1019e8e0  open  other: the branches around the argument kinds and the assert block do not match; the large number of spilled temporaries prevents a byte-exact frame
 101a0020  open  other: the original's call sequence around FindUse/ReplaceDst/ReplaceSrc and the spilled hash entry pointer differ from this source
 101a0110  open  frame: the original reserves a dword with push ecx/pop ecx; it also keeps t in edi and the TLS base in esi, and calls SbvSetBit instead of tail-jumping to it.
-101ad580  layout  -
 101adca0  open  frame: the original reserves a dword with push ecx/pop ecx; it also tests al after CmpLeafs and keeps the recursive loop's null test at the top.
 101aee10  open  frame: the original reserves a dword with push ecx/pop ecx; with that aside, the only other difference is the profile moving the entry->sym load into a cold block.

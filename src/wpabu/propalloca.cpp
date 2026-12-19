@@ -27,7 +27,7 @@ struct tagCALLGRAPHNODE {
 };
 #pragma pack(pop)
 
-// @ 0x1019d1f0 layout
+// @ 0x1019d1f0 forced 0,6,1,2,5,7,9/3,4,8; codemotion L7#1 off
 void __fastcall WpaBUPropagateAlloca(tagCALLGRAPHNODE *node)
 {
     for (CallEdge *e = node->edges; e; e = e->next) {

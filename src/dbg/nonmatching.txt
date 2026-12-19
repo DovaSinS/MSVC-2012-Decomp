@@ -1,6 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100fe570  open  frame: the build omits the stack word before saving esi and restoring it at exit
-100fecb0  layout  -
 100fefe0  open  frame: the build tail-jumps to the constructor instead of reserving a stack word and calling it
 100ffa70  open  92% regalloc: old flags reloaded from the symbol instead of ecx, and esi saved only on the patch path
 100ffbb0  open  frame: the build omits the stack word at entry and tail-jumps to assert instead of calling it in the cold block

@@ -7,6 +7,7 @@ imeta/compressed.cpp  ?CorSigUncompressData@@YIJPBEKPAK1@Z  100eed50  0,1,7,2,3/
 imeta/compressed.cpp  ?CorSigCompressData@@YIKKPAX@Z  100eedb0  0,1/2,3,5,6,4,7,8
 imeta/queries.cpp  ?IMetaIsPtrOrByRef@@YIHPAUtagCORSIG@@@Z  100eefb0  swap 3
 imeta/members.cpp  ?IMetaEmitSig@@YIIPAUtagCILMETASCOPE@@PAEI@Z  100f1980  0,2/1
+imeta/isstaticfield.cpp  ?IMetaIsStaticField@@YIHPAUtagCILMETASCOPE@@I@Z  1013c3c0  0,2,3,1
 imeta/members.cpp  ?IMetaGetClassFromMember@@YIIPAUtagCILMETASCOPE@@I@Z  1013c480  0,3,4,1,2
 imeta/assembly.cpp  ?IMetaFindAssemblyByToken@@YIPAUtagCILMETASCOPE@@I@Z  1013d360  0,3,1,2,5,7,4,6; speed off
 imeta/holders.cpp  ?Lock@ZeroInitGlobalSpinLock@Util@LegacyActivationShim@@CIXAAPAV123@@Z  1013dd00  0,2,3,1

@@ -12,7 +12,7 @@ struct DomBlock {
     unsigned long field_b8;       // 0xb8: this block's bit number
 };
 
-// @ 0x1007da90 layout
+// @ 0x1007da90 forced 0,2,5,3,4,7,6,8,9/1
 int PpSsaTup1Dominates2(Tuple *t1, Tuple *t2)
 {
     DomBlock *a = (DomBlock *)t1->field_2c;

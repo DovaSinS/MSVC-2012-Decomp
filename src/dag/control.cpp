@@ -12,7 +12,7 @@ extern const unsigned short g_10027830[];
 void __declspec(noreturn) __fastcall assert(const unsigned short *text, int line);
 
 // Walk forwards from a node until an instruction marked as a control branch is found.
-// @ 0x100e7200 layout
+// @ 0x100e7200 forced 0,1,2,3,4,5,7/6
 void __fastcall DagMakeForwardControlDep(tagDAGNODE *node)
 {
     for (tagDAGNODE *p = node->forward; p; p = p->forward) {
@@ -25,7 +25,7 @@ void __fastcall DagMakeForwardControlDep(tagDAGNODE *node)
 }
 
 // Walk backwards from a node until an instruction marked as a control branch is found.
-// @ 0x100e71d0 layout
+// @ 0x100e71d0 forced 0,1,2,3,4,5,7/6
 void __fastcall DagMakeBackwardControlDep(tagDAGNODE *node)
 {
     for (tagDAGNODE *p = node->backward; p; p = p->backward) {

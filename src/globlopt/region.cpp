@@ -15,7 +15,7 @@ public:
 };
 unsigned char __fastcall LoptIsRegionConstant(Tuple *t);
 
-// @ 0x101595a0 layout
+// @ 0x101595a0 forced 0,2,3,4,5,7,6,1,8,9
 unsigned char __fastcall LoptIsTreeRegionConstant(Tuple *t)
 {
     if (LoptIsRegionConstant(t))

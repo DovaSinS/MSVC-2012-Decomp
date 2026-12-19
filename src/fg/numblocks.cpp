@@ -6,7 +6,7 @@ extern __declspec(thread) int tls_dc50;
 unsigned short *__fastcall SSGetUnameW(tagSYMBOL *);
 __declspec(noreturn) void __cdecl fatal(int, ...);
 
-// @ 0x101087a0 layout
+// @ 0x101087a0 forced 0,2,3,1,4,5,6,8/7
 void __fastcall FgNumberBlocksDFO(tagFUNC *func)
 {
     int count = 0;

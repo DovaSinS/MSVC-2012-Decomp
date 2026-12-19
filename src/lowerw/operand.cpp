@@ -49,7 +49,7 @@ Tuple *__fastcall WvmGetIntrinArg(Tuple *t)
     return result;
 }
 
-// @ 0x10184140 layout
+// @ 0x10184140 forced 0,1,6,8,7/2,5,3,4
 void __fastcall WvmLoAddr(tagFUNC *func, Tuple *t)
 {
     unsigned char kind = t->kind;

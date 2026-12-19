@@ -3,6 +3,7 @@ mdmisc/alignment.cpp  ?align_base@@YIJJJJ@Z  10047e90  0,3,5,6,4,1,2
 mdmisc/matches.cpp  ?MdTmpregIsColored@@YIHPAVTuple@@@Z  1008cd90  0,2,3,1,4,5
 mdmisc/matches.cpp  ?coff_GetFixOffsetType@@YIGPAUtagSYMBOL@@G@Z  100c4110  0,3,1/2
 mdmisc/debug.cpp  ?MdmDebugCookieInfo@@YI?AW4CV_cookietype_e@@PAUtagSYMBOL@@PAJPAG@Z  100fe0b0  0,1,3/2
+mdmisc/paramalign.cpp  ?MdmParamAlignment@@YIKPAUtagSYMBOL@@@Z  101173d0  0,2,6,7,8,1/3,4,5
 mdmisc/jumptable.cpp  ?MdmRemoveJumpTableCode@@YIXPAVTuple@@@Z  10184d50  0,6,1,5,7/2,3,4
 mdmisc/frame.cpp  ?MdmIsOneOfFrameRegs@@YIHPAUtagFUNC@@K@Z  101917e0  0,1,2,3,5,6,7,4
 mdmisc/alignment.cpp  ?allocate@@YIXPAUtagSYMBOL@@@Z  10196790  0,2,1
@@ -10,3 +11,4 @@ mdmisc/matches.cpp  ?MdmIsFirstInstruction@@YIHPAVTuple@@@Z  10196b10  0,4,5,1,2
 mdmisc/alignment.cpp  ?MdmSizeBasedAlignment@@YIHHH@Z  10197f60  0,3,7,10,4,5,6,8,9,1,2
 mdmisc/matches.cpp  ?MdmRegsEqual@@YIHPAUtagSYM@@0@Z  10198db0  0,2,5,6,3,4,1
 mdmisc/matches.cpp  ?MdmPutShorteningConverts@@YIHXZ  1019a720  0,2,3,1
+mdmisc/matches.cpp  ?alloalign@@YIJJ@Z  101aa340  0,3,4,5,1,2,8,6,7

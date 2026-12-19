@@ -76,7 +76,7 @@ template <int Pool, class T> T *__fastcall Allocate();
 
 void __fastcall HshAddToKillList(tagSYM *sym, tagSYM *kill);
 
-// @ 0x101ad580 layout
+// @ 0x101ad580 forced 0,1,2,6,8,5,3,4,7
 void __fastcall HshRemoveFromAssignList(tagSYM *sym, tagSYM *kill)
 {
     AssignNode *p = sym->field_44;
@@ -117,7 +117,7 @@ unsigned __fastcall HshGetLeafVal(Tuple *t)
 
 unsigned __fastcall HshGetKey(unsigned long key, TupleType type);
 
-// @ 0x100a3000 layout
+// @ 0x100a3000 forced 0,2,3,4,5,6,7/1
 void __cdecl HshMakeSrcList(unsigned count, ...)
 {
     if (count >= 0x200)

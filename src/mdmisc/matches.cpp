@@ -35,7 +35,7 @@ int __fastcall MdmNeedChkstk(unsigned __int64 size)
     return size >= (unsigned long)StackThreshold.value;
 }
 
-// @ 0x101aa340 layout
+// @ 0x101aa340 forced 0,3,4,5,1,2,8,6,7
 long __fastcall alloalign(long n)
 {
     if (n < 0) return 8;

@@ -29,7 +29,7 @@ public:
 tagFUNCLOC *UWGetFuncLoc(Tuple *t);
 
 // Notes where the handler of a __try region begins.
-// @ 0x101b40a0 layout
+// @ 0x101b40a0 forced 0,2,4,5,6,3,7,1
 void RgnMdOpenSehRegion(Tuple *t, tagREGION *region)
 {
     if (!(t->flags & 1))
