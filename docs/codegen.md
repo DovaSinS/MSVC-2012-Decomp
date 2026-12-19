@@ -152,6 +152,11 @@ The check compares mangled names, so a callee declared with other types is a dif
   compiler's version of the pass also takes a per-function value from the profile and weights from the call graph of
   the whole link; that is the likely source here, and a build of one file does not reproduce it (not shown: a callee
   with doubles, called from one place in a loop, did not align its caller in a one-file `ltcg` build).
+* The same `and esp, -8` frame from a local declared 8-byte aligned (`__declspec(align(8))`), with the locals then
+  addressed from `esp` instead of `[ebp - N]`: the local `CollectDeadCatchesVisitor` in
+  `ThrownExceptionSolver::FinalizeNode` (`0x10138780`, `ltcg /Ob1`) and the 16-byte relocation record in
+  `GenerateReloc` (`0x10119b10`, `/Oy`: `and esp, -8; sub esp, 0x14`, the record at `[esp + 4]`). With `/Oy-` the
+  same local saves the stack pointer in `ebx` instead (`GenerateReloc`).
 * `sub esp, 0xc`: an out-parameter that is the second field of an 8-byte local struct
   (`ItfAddRestrictUserVarDerefSideEffectBarrier`).
 
