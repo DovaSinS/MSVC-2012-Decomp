@@ -14,6 +14,13 @@ shows it.
 
 ## Calls and the whole-program link
 
+* If LTCG turns a virtual `__stdcall` method's `ret 8` into a plain `ret`, give the owner of the
+  embedded interface an out-of-line constructor in the same file. In `utccom/link_factories.cpp`,
+  removing just the definitions of `CObjectContrib::CObjectContrib` and `CC2::CC2` lost the stack
+  convention in `PbContentsRO`, `SzSectionName` and `EnumExternalFilenames`. With them, all three
+  matched with block order alone forced. Emitting the interface vtables appears to be what keeps
+  LTCG from changing how callers pass the arguments.
+
 * `UtcCOMReportWarning` (`0x10194460`) and the three wrappers at `0x10224ef0` through `0x10224f30`
   reserve twelve bytes with `sub esp, 0xc`. With `ltcg /Ob1`, keeping both `UtcCOMReportError` and
   `CLinkError::Set` in the file gives that sequence even when passing literal zeros. The second 64-bit

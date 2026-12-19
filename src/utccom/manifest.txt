@@ -11,6 +11,7 @@ utccom/com_interfaces.cpp  ?EnumCOFFSymRO@XCOFFSymTabRO@CCOFF@@UAGJPAPAUIEnumCOF
 utccom/com_interfaces.cpp  ?QueryInterface@XCOFFSymTabRO@CCOFF@@UAGJABU_GUID@@PAPAX@Z  100f7440
 utccom/com_interfaces.cpp  ?GetSymbolTableRW@XCOFFObj@CC2@@UAGJPAPAUICOFFSymTabRW@@@Z  100f7730
 utccom/com_interfaces.cpp  ??2CCOFF@@SIPAXI@Z  100f7b00
+utccom/token_hash.cpp  ?TkHashAdd@@YIX_KPAX@Z  100f7d30
 utccom/com_interfaces.cpp  ?QueryInterface@XObjHandler6@CC2@@UAGJABU_GUID@@PAPAX@Z  100f8160
 utccom/com_interfaces.cpp  ?EnumPublics@XObjFile2@CC2@@UAGJPAPAUIEnumPublics@@_K@Z  100f8180
 utccom/com_interfaces.cpp  ?QueryInterface@XObjFile2@CC2@@UAGJABU_GUID@@PAPAX@Z  100f8200
