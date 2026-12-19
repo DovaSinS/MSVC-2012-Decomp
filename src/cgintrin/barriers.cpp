@@ -33,7 +33,7 @@ Tuple *CgiReadBarrier(Tuple *instr)
     return instr->next;
 }
 
-// @ 0x1024fcb0 open 78% frame: every instruction is there; the original also reserves a stack slot that it never uses
+// @ 0x1024fcb0 open 78% frame: every instruction is there; the original also pads the frame by 4 bytes for 8-byte alignment (docs/codegen.md)
 Tuple *CgiWriteBarrier(Tuple *instr)
 {
     ThreadState *state = &tls_8;
