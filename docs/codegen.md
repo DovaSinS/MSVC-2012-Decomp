@@ -14,6 +14,10 @@ shows it.
 
 ## Calls and the whole-program link
 
+* `UtcCOMReportWarning` (`0x10194460`) and the three wrappers at `0x10224ef0` through `0x10224f30`
+  reserve twelve bytes with `sub esp, 0xc`. With `ltcg /Ob1`, keeping both `UtcCOMReportError` and
+  `CLinkError::Set` in the file gives that sequence even when passing literal zeros. The second 64-bit
+  value and the final 32-bit value are forwarded to `Set`, which reads neither.
 * With `ltcg /Ob1`, check which arguments are constant across **all** the callers in the file. With only
   `InsertBefore` callers of `MakeTmpIntrinsic`, the call at `0x10175e70` pushed `ecx` for the callback.
   Adding `MdmGetTlsArrayBase`, which passes `InsertListAfter`, restored `push InsertBefore`. Likewise,
