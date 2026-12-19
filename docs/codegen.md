@@ -24,6 +24,10 @@ shows it.
 
 ## Loops and conditions
 
+* `CorSigCompressData` (`0x100eedb0`, `ltcg /Ob1`): returning 2 and 4 directly from the two multibyte
+  cases gave separate returns. Assigning those sizes to one local and returning it after the cases
+  gave a shared `pop eax`, with `push 2` jumping to it. The order `0,1/2,3,5,6,4,7,8` then proved exact.
+
 * A recursive call at the end becomes a jump to just after the prologue. When a loop in the original reads its state
   again through the pointer at the top, try recursion before a `while`. But a short `jmp` back to the very first instruction of a
   function with no prologue (`eb xx` to the entry) is a `while`: there the call at the end compiles to a 5-byte `jmp`

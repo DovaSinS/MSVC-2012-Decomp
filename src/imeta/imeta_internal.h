@@ -19,12 +19,17 @@ struct IMDInternalImport {
     virtual int __stdcall GetTypeDefProps(unsigned token, wchar_t *name, unsigned long capacity,
         unsigned long *length, unsigned long *flags, unsigned *extends) = 0;
     VS(13) VS(14) VS(15) VS(16) VS(17) VS(18) VS(19)
-    VS(20) VS(21) VS(22) VS(23) VS(24) VS(25) VS(26) VS(27) VS(28) VS(29)
+    VS(20) VS(21) VS(22) VS(23) VS(24) VS(25) VS(26)
+    virtual long __stdcall FindMethod(unsigned, const unsigned short *, const unsigned char *,
+                                      unsigned long, unsigned *) = 0;
+    VS(28) VS(29)
     // slot 30 (0x78): get method properties
     virtual int __stdcall GetMethodProps(unsigned token, unsigned *owner, wchar_t *name, unsigned long capacity,
         unsigned long *length, unsigned long *flags, const unsigned char **signature,
         unsigned long *size, unsigned long *rva, unsigned long *implFlags) = 0;
-    VS(31) VS(32) VS(33) VS(34) VS(35) VS(36) VS(37) VS(38)
+    virtual long __stdcall GetMemberRefProps(unsigned, unsigned *, unsigned short *, unsigned long,
+                                              unsigned long *, const unsigned char **, unsigned long *) = 0;
+    VS(32) VS(33) VS(34) VS(35) VS(36) VS(37) VS(38)
     // slot 39 (0x9c): get field RVA
     virtual int __stdcall GetRVA(unsigned token, unsigned long *rva, unsigned long *implFlags) = 0;
     VS(40)
@@ -36,23 +41,35 @@ struct IMDInternalImport {
     VS(53) VS(54)
     // slot 55 (0xdc): find type ref in a scope
     virtual int __stdcall md_0xdc(unsigned long *, const unsigned short *, unsigned short, unsigned long) = 0;
-    // slot 56 (0xe0): get member def flags
-    virtual int __stdcall md_0xe0(unsigned long token, unsigned long *flags, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) = 0;
+    virtual long __stdcall GetMemberProps(unsigned, unsigned *, unsigned short *, unsigned long,
+        unsigned long *, unsigned long *, const unsigned char **, unsigned long *, unsigned long *,
+        unsigned long *, unsigned long *, const void **, unsigned long *) = 0;
     // slot 57 (0xe4): get field RVA by token
     virtual int __stdcall md_0xe4(unsigned long token, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) = 0;
+    VS(58) VS(59) VS(60) VS(61) VS(62) VS(63) VS(64) VS(65) VS(66)
+    virtual long __stdcall GetMethodSpecProps(unsigned, unsigned *, const unsigned char **, unsigned long *) = 0;
 #undef VS
 };
 
-struct MetadataEmit {
+struct IMetaDataEmit {
     struct Methods {
-        MDMethod0 field_0[48];
-        int (__stdcall *SetMethodImplFlags)(MetadataEmit *, unsigned, unsigned long);
+        MDMethod0 field_0[12];
+        long (__stdcall *DefineTypeRefByName)(IMetaDataEmit *, unsigned, const unsigned short *, unsigned *);
+        MDMethod0 field_34;
+        long (__stdcall *DefineMemberRef)(IMetaDataEmit *, unsigned, const unsigned short *, const void *, unsigned, unsigned *);
+        MDMethod0 field_3c[8];
+        long (__stdcall *GetTokenFromSig)(IMetaDataEmit *, const unsigned char *, unsigned, unsigned *);
+        MDMethod0 field_60[24];
+        int (__stdcall *SetMethodImplFlags)(IMetaDataEmit *, unsigned, unsigned long);
     } *methods;
 };
+typedef IMetaDataEmit MetadataEmit;
 
 struct tagCILMETASCOPE {
     unsigned char field_0[0x18];
     IMDInternalImport *p18;
     MetadataEmit *p1c;
-    char field_20[0x18];
+    char field_20[0xc];
+    unsigned mscorlib;
+    char field_30[8];
 };
