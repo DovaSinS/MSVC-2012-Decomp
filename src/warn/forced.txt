@@ -1,4 +1,7 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+warn/visited.cpp  ?WrnVirtualConstantFoldComparePropagateVisited@@YIXPAUtagFUNC@@@Z  10101250  0,1,2,3,4,5,6,10,11,12,7,8,9
 warn/findsym.cpp  ?WrnFindOnSymList@@YIPAUWRNSYMLIST@@PAU1@PAUtagSYM@@@Z  10104f50  0,3,4,1,2
 warn/prepareflowgraph.cpp  ?WrnPrepareFlowGraph@@YIXPAUtagFUNC@@@Z  101085e0  0,2,1
+warn/visited.cpp  ?WrnFixWVMEhFlow@@YIXPAUtagFUNC@@@Z  101ab880  0,1,2,3,10,11,12,4,8,9/5,6,7
+warn/wvm_flow.cpp  ?WrnRemoveFalseWVMFlow@@YIXPAUtagFUNC@@PAVTuple@@@Z  101ab8d0  0,1,2,3,4,6,7,8,9,5
 warn/properties.cpp  ?set_ipRecursive@BottomUpInformation@@QAEX_N@Z  101af800  0,2,1

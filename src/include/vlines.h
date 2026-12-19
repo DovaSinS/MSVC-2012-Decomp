@@ -15,7 +15,10 @@ struct tagLINERANGE {
     unsigned start;                                 // +8  first virtual line
     unsigned end;                                   // +c  last virtual line
     unsigned physical;                              // +10 physical line of `start`
-    int field_14[4];                                // to 0x24
+    unsigned short *filename;
+    struct tagSOURCEHASH *sourceHash;
+    struct InlinedFrame *frame;
+    struct tagCANDIDATES *candidate;
 };
 
 extern __declspec(thread) tagLINERANGE *tls_11538;  // head of the line map

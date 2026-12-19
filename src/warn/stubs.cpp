@@ -9,7 +9,7 @@ void __fastcall Emit4701_or_4703(tagFUNC *f, tagBV *bv, unsigned long bit)
 {
 }
 
-// @ 0x101ec6b0 open other: fixes up return/goto labels, not byte-exact
+// @ 0x101ec6b0 open other: fixes up return and jump labels, not byte-exact
 void __fastcall WrnFixUpReturnGotoLabels(tagFUNC *f, tagBV *bv, Tuple *t)
 {
 }
