@@ -46,13 +46,12 @@ struct BranchTargetSym {     // the symbol of a branch's target operand (src +0x
 // The thread's compiler state; +0x10734 here is tls_1073c, the profile mode (1: the profile is being collected). The
 // original reads it at +8 through this block, not through the variable's own address.
 extern __declspec(thread) char tls_8[0x13000];
-#define PROFILE_MODE (*(int *)&tls_8[0x10734])
 
 int __fastcall FgDoCommonTailMerge(tagFUNC *f, Tuple *j1, Tuple *j2, unsigned long pass, int *swappedOut);
 
-// @ 0x10197990 open 87% regalloc: whole body; with `reg t esi` forced the code is the original's but for its block order
-// (three cold opcode-range tails) and the constant 0x54d, which the original keeps in ebx over the whole function and
-// ours compares as an immediate (c2's constant webs here are partial covers; forcing them does not move it)
+// @ 0x10197990 open 87% regalloc: whole body; with 7 registers forced (hops edx, p edi, t esi, t338 esi, t339 ecx, t342 ecx,
+// t349 edx) every register is the original's. Left: its block order (three cold opcode-range tails) and the constant
+// 0x54d, which the original keeps in ebx over the whole function and ours compares as an immediate
 int __fastcall FgTailMergeWithoutCheck(Tuple *t, Tuple *p)
 {
     if (IS_GOTO(t) || t->kind == KIND_RETURN)
@@ -79,9 +78,9 @@ int __fastcall FgTailMergeWithoutCheck(Tuple *t, Tuple *p)
     return 0;
 }
 
-// @ 0x100b4d10 open 91% regalloc: whole body; ours shrink-wraps the pushes past the profile-mode exit, rotates the scan for
-// a live reference, keeps `pass` on the stack and `merged` in ebx where the original keeps `pass` in ebx (its zero
-// doubling as the constant 0) and `merged` on the stack with a copy in edi; the profile's cold opcode tail
+// @ 0x100b4d10 open 93% regalloc: whole body, all but one jmp of the original's instructions. Left: ours pushes ebx and edi
+// after the profile-mode exit, has a zero of its own where the original uses pass's register, keeps `merged` in edi,
+// and the profile's cold opcode tail
 int __fastcall FgTryCommonTailMerge(tagFUNC *f, Tuple *label)
 {
     unsigned long pass;
@@ -91,8 +90,11 @@ int __fastcall FgTryCommonTailMerge(tagFUNC *f, Tuple *label)
     Tuple *base;
     int swapped;
 
-    if (PROFILE_MODE == 1)
+    char *state = tls_8;
+    __assume(state != 0);                 // keeps the original's `add eax, 8` (docs/codegen.md, Thread-local state)
+    if (*(int *)&state[0x10734] == 1)
         return 0;
+    merged = 0;
     pass = 0;
     for (a = REFS(label); a; a = a->next) {
         Tuple *j = a->branch;
@@ -102,13 +104,13 @@ int __fastcall FgTryCommonTailMerge(tagFUNC *f, Tuple *label)
         } else
             a->mark = (unsigned)-1;
     }
-    merged = 0;
     for (;;) {
-        for (a = REFS(label); a; a = a->next)
+        for (a = REFS(label);; a = a->next) {
+            if (!a)
+                return merged;
             if (a->mark != (unsigned)-1)
                 break;
-        if (!a)
-            return merged;
+        }
         base = a->branch;
         pass++;
         b = a->next;
