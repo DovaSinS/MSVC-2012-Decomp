@@ -30,6 +30,9 @@ shows it.
 * In `SymbolRestrictnessNode::SetRestrictness` (`0x101379f0`), saving `symtablook`'s result in a local
   before calling `SSSetIsWpaNoRestrict` changed a mismatch to `layout` under `ltcg /Ob1`. Forcing `0,2/1`
   still left 53 bytes in the hot range there. With the same body in a default build, `0,2/1` proved exact.
+* For a `bool` result, `return (a || b) && c;` gave `xor eax, eax / inc eax` for true in
+  `VECT_CgMdUseSetIntrinsic` (`0x10174fe0`). Writing `if ((a || b) && c) return true; return false;`
+  gave `mov al, 1` and `xor al, al`. Only block order then differed.
 
 * A recursive call at the end becomes a jump to just after the prologue. When a loop in the original reads its state
   again through the pointer at the top, try recursion before a `while`. But a short `jmp` back to the very first instruction of a

@@ -1,4 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1014e820  open  regalloc: the build compares kind in memory instead of using al and reloading the operand through ecx
+1014e870  open  regalloc: the low remainder stays in esi instead of edi and the last two additions regroup
+101aecb0  open  frame: even with /Oy- the constant return omits the original ebp frame
 10240e50  open  other: 32 KB static data initializer; not attempted
 10248d80  open  regalloc: the original keeps the argument array and the tuple in different registers around CgiIncAddGS
 10248dc0  open  other: the compiler clears the flags byte of the symbol differently

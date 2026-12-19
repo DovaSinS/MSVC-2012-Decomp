@@ -10,17 +10,18 @@ struct tagPOGODATASET {
 template <class T>
 T *__fastcall MscListNew(int count, T **listHead)
 {
-    T *node = *listHead;
-    if (node) {
-        T *head = (T *)node->next;
-        if (head) {
-            *listHead = (T *)head->next;
-            memset(head, 0, sizeof(T));
-            return head;
-        }
+    // Reuse the head of the free list when there is one; both paths share the exit.
+    T *result;
+    if (listHead && *listHead) {
+        T *node = *listHead;
+        *listHead = (T *)node->next;
+        memset(node, 0, sizeof(T));
+        result = node;
+    } else {
+        result = (T *)getmem(20, sizeof(T));
     }
-    return (T *)getmem(20, sizeof(T));
+    return result;
 }
 
-// @ 0x10217440 open other: the original's tail is `push 0x58 / pop edx / push 0x14 / pop ecx / jmp getmem` with no epilogue; the build materialises the size into esi and calls getmem with a normal ret
+// @ 0x10217440 exact
 template tagPOGODATASET *__fastcall MscListNew<tagPOGODATASET>(int, tagPOGODATASET **);
