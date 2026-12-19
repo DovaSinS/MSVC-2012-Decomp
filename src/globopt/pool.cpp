@@ -37,15 +37,14 @@ tagGOPTLIST *__fastcall GoptListPop(tagGOPTLIST *list, void **item)
     return rest;
 }
 
-// @ 0x1010e160 open regalloc: the original keeps last in edx and next in eax in the scan loop; ours keeps both in eax and differs by a mov and two bytes
+// @ 0x1010e160 exact
 void __fastcall GoptListFree(tagGOPTLIST **list)
 {
     tagGOPTLIST *last = *list;
     if (!last)
         return;
-    tagGOPTLIST *next;
-    while ((next = last->next) != 0)
-        last = next;
+    for (; last->next; last = last->next) {
+    }
     last->next = tls_de70;
     tls_de70 = *list;
     *list = 0;
