@@ -15,6 +15,7 @@ ncolor/addload.cpp  ?NColAddLoad@@YIXPAUtagNCOLREGION@@IIII@Z  100c9960  0,1,3,2
 ncolor/compare.cpp  ?NColTupInOtherRegion@@YIHPAUtagNCOLREGION@@I@Z  100c9b40  0,7,8,10,11,1,5,2,3,4,6,9
 ncolor/tupregion.cpp  ?NColInsertTupRegion@@YIXPAUtagNCOLREGION@@II@Z  100c9b70  0,2,3,4,5,6,1
 ncolor/pointreaches.cpp  ?NColPointReachesPoint@@YIHII@Z  100c9ff0  0,1,2,3,5,4
+ncolor/killpoints.cpp  ?NColSetKillPoints@@YIXPAUtagNCOLLIFETIME@@II@Z  100ca260  0,4,1,2,3,5; reg node edx
 ncolor/check.cpp  ?NColCheckForUncolored@@YIHIH@Z  100ca350  0,7,8,1,6,10,11,2,3,4,5,9
 ncolor/ddsflags.cpp  ?NColDdsGetSymBits@@YIIPAUtagSYM@@@Z  1017a780  0,6,1,2,3,5,4,7
 ncolor/uses.cpp  ?NColDdsDeleteCand@@YIXPAUtagSYM@@@Z  1017ad50  0,2,1
@@ -27,6 +28,7 @@ ncolor/walks.cpp  ?NColBlIsSucc@@YIHPAUtagBLOCK@@0@Z  10187420  0,3,4,1,2,6,7,5;
 ncolor/walks.cpp  ?NColFindNearestRange@@YIPAUtagNCOLTUPRGN@@PAU1@I@Z  10187480  0,3,1,2,4
 ncolor/cluster.cpp  ?NColAddingLoopBodyToCluster@@YIHPAUtagBLOCK@@I@Z  1018a120  0,1,3,2; speed off
 ncolor/compare.cpp  ?NColColPriorityCompare@@YAHPBX0@Z  1018e350  0,2,1
+ncolor/deepest.cpp  ?NColFindDeepestRange@@YIPAUtagLOOP@@H@Z  10190d10  0,1,2,5,6,7,3,4
 ncolor/blocks.cpp  ?NColGetBlockLoadPosition@@YIPAVTuple@@PAUtagBLOCK@@@Z  1019dbb0  0,3,1,4,2
 ncolor/recalc_t042.cpp  ?NColEasyRecalc@@YIHI@Z  101a1300  0,4,5,1,6,2,3,7,8
 ncolor/hotenter.cpp  ?NColEnterHotZone@@YIPAUtagHOTZONE@@PAU1@PAUtagBLOCK@@J@Z  101a4120  0,2,3,1
@@ -35,3 +37,4 @@ ncolor/recalc_t042.cpp  ?NColHasRecalc@@YIHI@Z  101a7140  0,1,4,5,6,9,2,3,7,8
 ncolor/walks.cpp  ?NColOnlySingletonTupRgns@@YIHPAUtagNCOLREGION@@@Z  101a7e50  0,3,4,1,5,2,6,7
 ncolor/uses.cpp  ?NColDefContainsNoMem@@YIHPAVTuple@@@Z  101a9d60  0,4,5,1,2,3,7,8,6; blockmove L0#2 off
 ncolor/appear.cpp  ?NColUpdateRegionFirstAppear@@YIXPAUtagNCOLREGION@@I@Z  101b44d0  0,1,2,8,3/4,5,7,6
+ncolor/physreg.cpp  ?NColMakePhysregAvail@@YIPAUtagSYM@@PAU1@PAUtagNCOLREGION@@PAUtagBV@@@Z  10222350  reg t240 ecx

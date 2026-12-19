@@ -9,39 +9,39 @@ struct RgnLink {
     unsigned end;                                   // 0xc
 };
 
+struct tagNCOLTUPNUMLIST;
 struct tagNCOLLIFETIME {
-    int field_0;                                    // 0x0
+    char pad[0x1c];
+    tagNCOLTUPNUMLIST *appears;                     // 0x1c: the positions at which the value appears
+};
+
+struct tagNCOLRANGE {
+    unsigned start;                                 // 0x0
+    unsigned end;                                   // 0x4
     char pad[0xc];
-    RgnLink *field_10;                              // 0x10
+    int field_14;                                   // 0x14
 };
 
-struct WindowEntry {
-    unsigned first;                                 // 0x0
-    unsigned second;                                // 0x4
-    char pad[0x10];                                 // total 0x18
-};
+extern __declspec(thread) tagNCOLRANGE *tls_f668;
+unsigned NColFillInRangesAppears(tagNCOLTUPNUMLIST *, tagNCOLRANGE *, int);
 
-extern __declspec(thread) WindowEntry *tls_f668;
-extern __declspec(thread) tagNCOLBLOCKDATA *tls_f650[64];
-void NColFillInRangesAppears(tagNCOLBLOCKDATA *, unsigned, int *, unsigned);
-
-// @ 0x100c7120 open frame: the original reserves 0xc bytes with sub esp,0xc where the build uses push ecx
+// @ 0x100c7120 open 76% regalloc: the original keeps last in ebx, moves first to esi only inside the loop, and has the clamping after the return
 void NColNewTupleRangesFromWindow(unsigned first, unsigned last,
         tagNCOLLIFETIME *life, tagNCOLREGION *rgn, int *count)
 {
-    WindowEntry *out = tls_f668;
-    unsigned n = 0;
-    for (RgnLink *r = (RgnLink *)life->field_10; r; r = r->next) {
+    tagNCOLRANGE *out = tls_f668;
+    int n = 0;
+    for (RgnLink *r = (RgnLink *)rgn->field_10; r; r = r->next) {
         if (r->start > last)
             break;
-        unsigned a = r->start < first ? first : r->start;
-        unsigned b = r->end > last ? last : r->end;
-        out[n].first = a;
-        out[n].second = b;
-        out[n].pad[0] = 0;
-        out += 1;
+        if (r->end < first)
+            continue;
+        out->start = r->start > first ? r->start : first;
+        out->end = r->end < last ? r->end : last;
+        out->field_14 = 0;
+        out++;
         n++;
     }
-    *count = (int)n;
-    NColFillInRangesAppears(tls_f650[life->field_0], n, count, 0);
+    *count = n;
+    NColFillInRangesAppears(life->appears, tls_f668, n);
 }

@@ -3,48 +3,36 @@
 #include "fleet/ncolor_s003.h"
 
 struct tagSYM {
-    char pad[4];
-    int field_4;
-    char pad2[4];
-    void *field_c;
+    char pad[0xc];
+    tagSYM *home;                                   // 0xc
 };
 
 struct tagNCOLLIFETIME {
-    char pad[0x54];
+    int field_0;
+    tagSYM *sym;                                    // 0x4
+    char pad[0x48];
+    int field_50;                                   // 0x50
 };
 
-extern __declspec(thread) tagBV *tls_f654[64];
-extern "C" int NColMdIsCopyInstr(tagSYM *, unsigned);
+int NColMdIsCopyInstr(Tuple *);
 
-// @ 0x101a4af0 open regalloc: the original keeps the sym in ecx and uses byte compares; the build uses movsx and a spill
+// @ 0x101a4af0 open 94% regalloc: the original reads the tuple from ecx after NColMdIsCopyInstr, which the whole-program link knows leaves it alone; the build saves it in esi
 int NColIgnoreSubsumptionPoint(tagNCOLLIFETIME *life, tagNCOLLIFETIME *other, unsigned position)
 {
-    tagSYM *sym = (tagSYM *)tls_f654[position];
-    if (!NColMdIsCopyInstr(sym, position))
+    Tuple *t = tls_f654[position];
+    if (!NColMdIsCopyInstr(t))
         return 0;
-    Tuple *t = *(Tuple **)((char *)sym + 0x34);
-    if (*(int *)((char *)t + 4))
+    Tuple *dst = t->dst;
+    if (dst->next)
         return 0;
-    tagSYM *src = *(tagSYM **)((char *)t + 0x24);
-    tagSYM *kind = (tagSYM *)*((char *)src + 0xc);
-    if (kind != src)
+    tagSYM *sym = (tagSYM *)dst->field_24;
+    if (sym->home != sym || sym->home != life->sym || dst->kind != KIND_REG || dst->field_28)
         return 0;
-    if (kind != *(tagSYM **)((char *)life + 4))
+    Tuple *src = t->src;
+    if (src->kind != KIND_REG || src->field_28)
         return 0;
-    if (*(unsigned char *)((char *)t + 0xc) != 1)
+    sym = (tagSYM *)src->field_24;
+    if (sym->home != sym || sym->home != other->sym)
         return 0;
-    if (*(unsigned *)((char *)t + 0x28))
-        return 0;
-    Tuple *srcTup = *(Tuple **)((char *)sym + 0x30);
-    if (*(unsigned char *)((char *)srcTup + 0xc) != 1)
-        return 0;
-    if (*(unsigned *)((char *)srcTup + 0x28))
-        return 0;
-    tagSYM *k2 = *(tagSYM **)((char *)srcTup + 0x24);
-    tagSYM *kind2 = (tagSYM *)*((char *)k2 + 0xc);
-    if (kind2 != k2)
-        return 0;
-    if (kind2 != *(tagSYM **)((char *)other + 4))
-        return 0;
-    return *(unsigned *)((char *)life + 0x50) >= *(unsigned *)((char *)other + 0x50);
+    return life->field_50 == other->field_50;
 }

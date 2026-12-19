@@ -2,42 +2,41 @@
 #include "fleet/ncolor_internal_s003.h"
 #include "fleet/ncolor_s003.h"
 
+struct tagSYM {
+    char pad[0xc];
+    tagSYM *home;                                   // 0xc
+    char pad2[0x28];
+    unsigned candidate;                             // 0x38
+};
+
 struct tagNCOLLOAD {
     char pad[0x14];
-    void *field_14;                                 // 0x14
+    unsigned position;                              // 0x14
 };
 
 struct tagNCOLLIFETIME {
-    char pad[0x14];
-    int field_14;                                   // 0x14
+    char pad[0x5c];
 };
 
-struct LoadNode {
-    char pad[0x2c];
-    void *field_2c;                                 // 0x2c
-};
+extern __declspec(thread) tagNCOLLIFETIME *tls_f640;    // one per candidate
 
-extern __declspec(thread) tagBV *tls_f654[64];
-
-int NColRegionPrior(tagNCOLLIFETIME *, unsigned *, unsigned);
+tagNCOLREGION *NColRegionPrior(tagNCOLLIFETIME *, unsigned, unsigned *);
 int NColPhysregUseInRange(tagNCOLLIFETIME *, tagSYM *, unsigned, unsigned);
 
-// @ 0x100ca2d0 open other: the original's 128 bytes include a region walk this body omits
+// @ 0x100ca2d0 open 84% regalloc: the original spills life and keeps the load position in edi and the operand in esi; the build keeps life in edi and the operand in eax
 int NColPhysregLoadInterf(tagNCOLLIFETIME *life, tagNCOLLOAD *load, unsigned position)
 {
-    LoadNode *n = (LoadNode *)tls_f654[position]->nodes;
-    while (n) {
-        if (n->field_2c) {
-            tagNCOLREGION *prior = (tagNCOLREGION *)NColRegionPrior(life, &position,
-                (unsigned)load->field_14);
-            if (!prior || !prior->field_1c[0])
-                return 0;
-            if (!NColPhysregUseInRange(life, (tagSYM *)prior->field_1c[0],
-                    (unsigned)load->field_14, position))
-                return 0;
-            return 1;
+    unsigned at = load->position;
+    for (Tuple *t = tls_f654[position]->src; t; t = t->next) {
+        if (t->kind == KIND_REG) {
+            tagNCOLREGION *prior = NColRegionPrior(&tls_f640[((tagSYM *)t->field_24)->home->candidate], at, &position);
+            if (prior) {
+                tagSYM *physreg = (tagSYM *)prior->field_1c[0];
+                if (physreg && NColPhysregUseInRange(life, physreg, position, at))
+                    return 1;
+            }
+            return 0;
         }
-        n = (LoadNode *)((char *)n + 4);
     }
     return 0;
 }

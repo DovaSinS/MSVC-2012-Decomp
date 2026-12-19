@@ -1,7 +1,7 @@
 // Where each physical register is killed in a lifetime.
 #include "fleet/ncolor_internal_s003.h"
 
-extern "C" void *memset(void *, int, size_t);
+extern "C" void *__cdecl memset(void *, int, size_t);
 
 struct KillNode {
     KillNode *next;                                 // 0x0
@@ -21,18 +21,15 @@ struct KillEntry {
 
 extern __declspec(thread) KillEntry *tls_f68c;
 
-// @ 0x100ca260 open regalloc: the original holds the TLS base in ebx and the lifetime in edi across memset; the build spills the base to [ebp-4] and reserves an extra word
+// @ 0x100ca260 forced 0,4,1,2,3,5; reg node edx
 void NColSetKillPoints(tagNCOLLIFETIME *life, unsigned start, unsigned end)
 {
-    KillEntry *table = tls_f68c;
-    memset(table + start, 0, (end - start + 1) * sizeof(KillEntry));
-    KillNode *node = life->kills;
-    while (node) {
-        unsigned index = (unsigned)tls_f650[node->block];
-        if (!table[index].first) {
-            table[index].first = node->block;
-            table[index].last = node->block;
-        }
-        node = node->next;
+    memset(&tls_f68c[start], 0, (end - start + 1) * sizeof(KillEntry));
+    for (KillNode *node = life->kills; node; node = node->next) {
+        int position = node->block;
+        unsigned block = tls_f650[position];
+        if (!tls_f68c[block].first)
+            tls_f68c[block].first = position;
+        tls_f68c[block].last = position;
     }
 }
