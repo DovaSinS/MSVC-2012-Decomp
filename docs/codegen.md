@@ -48,6 +48,12 @@ shows it.
 
 ## Loops and conditions
 
+* When a list walk tests the head instead of the cursor copied from it, keep both names in the
+  source and check copy propagation at the first test with `flowlog:`. In `freelst` (`0x10060090`),
+  holding layout and speed fixed, `copyprop L6#1 off` changed `test edi, edi` to `test eax, eax`
+  and moved the cursor copy before the zeroing of the previous pointer. That resolved the last five
+  differing bytes. The site number depends on the function.
+
 * For a `bool` result, `return (a || b) && c;` gave `xor eax, eax / inc eax` for true in
   `VECT_CgMdUseSetIntrinsic` (`0x10174fe0`). Writing `if ((a || b) && c) return true; return false;`
   gave `mov al, 1` and `xor al, al`. Only block order then differed.
