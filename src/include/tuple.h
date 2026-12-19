@@ -101,6 +101,7 @@ public:
     static int HasVolatilePASSrc(Tuple *);
     static int HasVolatilePASDst(Tuple *);
     static Tuple *FindLeafPrev(Tuple *list, Tuple *leaf);
+    static Tuple *InsertAfterLeaf(Tuple *instr, Tuple *after, Tuple *leaf);
     static Tuple *FindPrevLabelOrInstr(Tuple *t);
     static Tuple *FindPrevLabelOrInstrBB(Tuple *t);
     static Tuple *FindNextInstrSegment(Tuple *t);
