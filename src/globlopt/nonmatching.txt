@@ -20,7 +20,6 @@
 101595a0  layout  -
 101596a0  open  regalloc: the original keeps the region in ebp-4 and the candidate tuple in esi and uses a top-tested loop; this build recomputes the type from the tuple and the compiler emitted a bottom-tested loop in different registers
 101597f0  open  regalloc: the original computes the TLS pointer in ecx with add ecx,8 and reloads loop->info into eax; the build keeps it in esi and uses edx as the TLS pointer.
-10159a80  open  other: the original keeps func in edx across the first helper call (whole-program knowledge that the callee preserves edx); plain source reloads both ecx and edx
 10159ab0  open  regalloc: the build keeps the two operands in edi/esi with a different spill set; the original rereads the combine data and the candidate through its frame slots
 10159d70  open  schedule: the original computes the two condition flags with sete and pushes them in the opposite order, and moves the candidate search into a cold block.
 1015a080  open  layout: the original swaps the two operands in a late block and uses a different block order
