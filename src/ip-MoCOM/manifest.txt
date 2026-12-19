@@ -1,0 +1,2 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+ip-MoCOM/optimize.cpp  ?enop_v@@YIXXZ  101367f0
