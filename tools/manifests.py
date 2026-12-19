@@ -48,7 +48,7 @@ def wanted():
             kind, row = "manifest.txt", "%s  %s  %08x%s" % (rel, sym, va, "  " + opts[path] if opts[path] else "")
         elif state == "forced":
             kind, row = "forced.txt", "%s  %s  %08x  %s" % (rel, sym, va, note)
-        elif state == "open" and PARTIAL.match(note):
+        elif state == "open" and PARTIAL.match(markers.without_percent(note)):
             kind, row = "partial.txt", "%08x  -  %s" % (va, note)
         else:
             kind, row = "nonmatching.txt", "%08x  %s  %s" % (va, state, note or "-")
