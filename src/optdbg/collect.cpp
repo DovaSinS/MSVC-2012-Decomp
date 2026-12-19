@@ -3,16 +3,16 @@
 
 namespace OptDbg {
 
-static void ClearBytes(CodeViewInfo::BinaryAnnotation *b)
-{
-    ((std::vector<unsigned char, UTCPoolAllocator<8, unsigned char> > *)((char *)b + 0x20))->clear();
-}
+// vector<unsigned char, UTCPoolAllocator<8, unsigned char>>::clear, called by
+// address: the header definition inlines to a single store in this build, but
+// the original calls it out of line.
+void __fastcall sub_100f2350(void *vec);
 
-// @ 0x101db1f0 open inline: vector::clear is inlined here, but the original calls it out of line
+// @ 0x101db1f0 exact
 void BinaryAnnotationEmitter::CollectBinaryAnnotation(bool flag)
 {
     if (!emit) {
-        ClearBytes(this);
+        sub_100f2350(&bytes);
     } else {
         if (field_54 != field_58)
             CodeViewInfo::BinaryAnnotation::AddLine(field_48, field_54, field_58);

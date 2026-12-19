@@ -9,3 +9,10 @@ pogocg/order.cpp  ?PogoCgMapPogoSymIdToSsr@@YIPAUtagSYMBOL@@K@Z  102096c0
 pogocg/callgraph.cpp  ?PogoCgMarkRecursiveCallee@@YIXPAUtagCALLGRAPHEDGE@@@Z  102096e0
 pogocg/misc.cpp  ?PogoCgPrePassNoLTCG@@YIXPAUtagSYMBOL@@@Z  10209900
 pogocg/order.cpp  ?PogoCgTrackImportEntry@@YIXPAUtagSYMBOL@@@Z  10209c10
+pogocg/initializers.cpp  sub_10295fa0  10295fa0
+pogocg/initializers.cpp  sub_10295fb0  10295fb0
+pogocg/initializers.cpp  sub_10295fc0  10295fc0
+pogocg/initializers.cpp  sub_10295fd0  10295fd0
+pogocg/initializers.cpp  sub_10295fe0  10295fe0
+pogocg/initializers.cpp  sub_10296000  10296000
+pogocg/initializers.cpp  sub_10296010  10296010

@@ -46,3 +46,23 @@ pogo/pogo.cpp  ?PogoShouldNormalInline@@YIHPAUtagSYMBOL@@PAUtagPROBEINFO@@PAH@Z 
 pogo/removes.cpp  ?PogoTupRemove@@YIXPAVTuple@@@Z  10207a40
 pogo/pogo.cpp  ?PogoWriteLog@@YAHPBDZZ  10207eb0
 pogo/branches.cpp  ?PogoZTripBranchIsDead@@YIHPAVTuple@@@Z  10207ee0  ltcg
+pogo/initializers.cpp  sub_10295e60  10295e60
+pogo/initializers.cpp  sub_10295e70  10295e70
+pogo/initializers.cpp  sub_10295e80  10295e80
+pogo/initializers.cpp  sub_10295e90  10295e90
+pogo/initializers.cpp  sub_10295ea0  10295ea0
+pogo/initializers.cpp  sub_10295eb0  10295eb0
+pogo/initializers.cpp  sub_10295ec0  10295ec0
+pogo/initializers.cpp  sub_10295ed0  10295ed0
+pogo/initializers.cpp  sub_10295ee0  10295ee0
+pogo/initializers.cpp  sub_10295ef0  10295ef0
+pogo/initializers.cpp  sub_10295f00  10295f00
+pogo/initializers.cpp  sub_10295f10  10295f10
+pogo/initializers.cpp  sub_10295f20  10295f20
+pogo/initializers.cpp  sub_10295f30  10295f30
+pogo/initializers.cpp  sub_10295f40  10295f40
+pogo/initializers.cpp  sub_10295f50  10295f50
+pogo/initializers.cpp  sub_10295f60  10295f60
+pogo/initializers.cpp  sub_10295f70  10295f70
+pogo/initializers.cpp  sub_10295f80  10295f80
+pogo/initializers.cpp  sub_10295f90  10295f90

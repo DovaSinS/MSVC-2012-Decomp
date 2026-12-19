@@ -1,7 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 101d7b20  open  schedule: the original pre-pushes the outer call's stack arguments around the inner call
 101d7b70  open  other: TLS helper table and MakeDataAddr chain not yet reproduced
-101d7be0  open  regalloc: the original keeps t in ebx and sym in edi; the build uses edi and esi
 101d7c20  open  other: atomic kind lookup through g_1001cc68 not yet reproduced
 101d7cc0  open  other: the original leaves edx untouched into Remove and saves ecx; the build zeroes edx and drops the save
 101d7cf0  open  other: copyin expression rewrite not yet reproduced
@@ -20,7 +19,6 @@
 101d9800  open  other: the build emits a relocatable __tls_index reference and a different helper-info addressing mode
 101d9890  open  other: MakeCall/MakeIntrinsic sequence not yet reproduced
 101d9920  open  other: except/question construction not yet reproduced
-101d9a00  open  other: builds a nested user/temporary variable expression; the field chain is not settled
 101d9a50  open  other: static schedule expression tree not yet reproduced
 101da080  open  other: static schedule (chunk size one) expression tree not yet reproduced
 101da4d0  open  other: static schedule (no chunk size) expression tree not yet reproduced

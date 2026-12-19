@@ -115,7 +115,7 @@ struct BinaryAnnotation {
     BinaryAnnotation();
     bool SwitchFile(unsigned long file);
     void Finish(bool emit);
-    void AddLine(unsigned a, unsigned b, unsigned c);
+    void AddLine(unsigned long a, unsigned long b, unsigned long c);
 private:
     void Encode(unsigned long value);
     void EncodeOneLine(bool emit);
@@ -197,6 +197,7 @@ protected:
     void MergeSymList(tagLOCBLK *blk, struct LocBlkList *list);
     void RepairIsParam();
     void GenerateOnStackFullRangeRecord(long offset);
+    void GenerateLocalSym(unsigned long, CV_LVARFLAGS, char const *);
     void ExposeImplicitDefinition();
     void ExposeImplicitDefinition(Tuple *t);
 };

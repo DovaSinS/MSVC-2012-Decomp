@@ -35,13 +35,11 @@
 1020dd20  open  -
 1020dea0  open  -
 1020e020  open  -
-1020e0a0  open  -
 1020e120  open  -
 1020e260  open  -
 1020e320  open  -
 1020e4b0  open  -
 1020e5d0  open  other: region scaling with x87 arithmetic; register allocation differs
-1020e990  open  -
 1020e9f0  open  other: SEH flow simulation; many distinct branches, register allocation differs
 1020ec70  open  -
 1020ed70  open  other: threshold computation over buckets; stack layout differs

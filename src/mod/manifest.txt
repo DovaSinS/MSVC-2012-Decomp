@@ -15,3 +15,10 @@ mod/corsig.cpp  ?ModGetCorSigInTable@@YIPAUtagCORSIG@@PAUtagSYMBOL@@HPAUtagMOD@@
 mod/merge.cpp  ?ModManagedGlobalRefLinkWithNativeOnlyGlobalDef@@YIHPAUtagSYMBOL@@@Z  101d77d0
 mod/ssr.cpp  ?ModRemoveFromSsrList@@YIXPAUtagSYMBOL@@@Z  101d7830
 mod/symlist.cpp  ?ModWalkToBeEmittedSyms@@YIXP6IXPAUtagSYMBOL@@@Z@Z  101d79e0
+mod/initializers.cpp  sub_10284820  10284820
+mod/initializers.cpp  sub_10284830  10284830
+mod/initializers.cpp  sub_10284840  10284840
+mod/initializers.cpp  sub_10284850  10284850
+mod/initializers.cpp  sub_10284860  10284860
+mod/initializers.cpp  sub_10284870  10284870
+mod/initializers.cpp  sub_10284880  10284880
