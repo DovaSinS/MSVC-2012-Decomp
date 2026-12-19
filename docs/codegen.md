@@ -168,11 +168,15 @@ The check compares mangled names, so a callee declared with other types is a dif
   functions with such a local, 623 fit the sum; the other 98 were not looked at (a spill that was removed later leaves
   one too: `RgnMakeRegion`). `and esp, -8` at the start (477 functions) is the other form of the same alignment.
 
-  No source of the function itself gives it. The whole-program link hands it along the call graph, from functions that
-  work with `double`. Measured: under `// build: ltcg`, `AppendSdsuDst` between a callee and a caller with loops over
-  `double` comes out byte-exact with its padding; with `double` in only one of the two it has none. Don't add such
-  neighbours to a file to get it: they are not in the original. Note `frame: 8-byte alignment` in the marker and leave
-  it open. c2force's `frame FUNC align on` gives the `and esp, -8` form; the project does not count that line yet.
+  No source of the function itself gives it. The whole-program link decides it (`CgFinalDoubleAlignDecision` of the x86
+  compiler, read by c2scope): a function is kept aligned when all its callers already are, and padded when it has 8-byte
+  data or calls a function that counts on the alignment. Measured: under `// build: ltcg`, `AppendSdsuDst` between a
+  callee and a caller with loops over `double` comes out byte-exact with its padding. Don't add such neighbours to a file
+  to get it: they are not in the original. Note `frame: 8-byte alignment` in the marker and leave it open.
+
+  c2force forces both forms: `frame:align=pad` (c2scope 4d5054d or later) and `frame:align=on`. Of 366 open functions with
+  such a local, 117 are byte-exact with `pad` alone and 18 more with the block order forced too
+  (`prove_layout.py ADDRESS --with frame:align=pad`). The project does not count `frame` lines yet.
 * In `ThrownExceptionSolver::FinalizeNode` (`0x10138780`), aligning the local `CollectDeadCatchesVisitor`
   to eight bytes produced `and esp, -8` and esp-relative accesses instead of `[ebp - 8]` and `[ebp - 4]`.
   The ordinary `ltcg /Ob1` build then matched.
