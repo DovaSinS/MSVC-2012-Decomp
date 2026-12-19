@@ -1,4 +1,3 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-101983c0  open  87% layout: the original keeps the loop's test at its top and jumps back to it (a loop the
-10189a50  open  96% frame: whole body; with layout:0,1,2,4,6,7,8,9,5,3 every instruction matches except push edi shrink-wrapped inside the loop instead of in the prologue
 10189a50  open  100% frame: the original saves edi in the prologue and pops it on the null path; this build pushes it after the null test, with every option of tools/check.py --try
+101983c0  open  87% layout: the original keeps the loop's test at its top and jumps back to it (a loop the

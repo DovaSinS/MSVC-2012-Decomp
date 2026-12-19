@@ -7,4 +7,3 @@ gs/properties.cpp  ?get_ipParamPtrGSInfo@BottomUpInformation@@QAEPAUtagPARAMPTRG
 gs/properties.cpp  ?get_ipParamPtrGSInfoCount@BottomUpInformation@@QAEEXZ  1009b340
 gs/properties.cpp  ?get_ipReturnedParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  1009b360
 gs/makearraypad.cpp  ?GSMakeArrayPad@@YIXPAUtagFUNC@@@Z  101a49c0
-gs/arraypad.cpp  ?GSMakeArrayPad@@YIXPAUtagFUNC@@@Z  101a49c0
