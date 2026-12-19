@@ -1,0 +1,66 @@
+#pragma once
+#include "buffer.h"
+
+struct tagSYMBOL;
+struct CV_Line_t { unsigned long offset, flags; };
+struct CV_Column_t { unsigned short start, end; };
+
+namespace CPPCollectionClasses {
+template<> void Array<unsigned char, 1024, PoolAlloc0>::Append(const unsigned char &);
+}
+
+namespace DebugInfoClasses {
+using CPPCollectionClasses::Array;
+template<int N>
+class SymbolBuffer : public Array<unsigned char, N, PoolAlloc0> {
+public:
+    void AppendWord(unsigned short);
+    void AppendDWord(unsigned long);
+    unsigned Count() const { return this->count; }
+};
+
+struct Relocation {
+    int kind;
+    unsigned offset;
+    tagSYMBOL *symbol, *target;
+};
+
+class DebugSSubsection {
+    int kind;
+protected:
+    SymbolBuffer<1024> bytes;
+    Array<Relocation, 16, PoolAlloc0> relocations;
+    void GenerateReloc(int, tagSYMBOL *, tagSYMBOL *);
+public:
+    DebugSSubsection(int);
+};
+
+class DebugSSymbols : public DebugSSubsection {
+    void db_framecookie(tagSYMBOL *, long);
+    void db_typedef(tagSYMBOL *);
+    void db_callsiteinfo(tagSYMBOL *, unsigned long, int);
+    void db_frameproc_update(tagSYMBOL *);
+public:
+    DebugSSymbols();
+    virtual void db_inlineSiteEnd();
+};
+
+template<class T>
+class LineBuffer : public Array<T, 256, PoolAlloc0> {
+public:
+    void Reset() { this->length = 0; this->count = 0; }
+};
+class DebugSLines : public DebugSSubsection {
+    char field_530[12];
+    unsigned long file;
+    unsigned lineCount, blockSize;
+    LineBuffer<CV_Line_t> lines;
+    LineBuffer<CV_Column_t> columns;
+    unsigned field_1170, field_1174, field_1178;
+protected:
+    void ResetFileBlock(unsigned long);
+    virtual void FlushFileBlock();
+public:
+    DebugSLines();
+};
+}
