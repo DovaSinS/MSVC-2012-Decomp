@@ -13,7 +13,6 @@
 100f6960  open  regalloc: delta in esi and useSym in eax only with a short-circuit &&; room stays in eax, not edi, and the and-6 idiom is missed
 101046e0  open  layout: the cold repair path and the 0x59f search were moved away by the profile
 10105020  open  other: the original's ud_link walk, spilled func and multi-entry cold area do not come out of the structured loop
-101173d0  layout  -
 101191a0  open  other: flag blocks are emitted after the return in the original, and its TLS-index reference is absolute where this build has a reloc
 1011a7f0  open  frame: the stack cookie and the TLS test shape differ, and rare opcodes moved to a cold block
 1011b7e0  open  regalloc: the 64-bit displacement test and the many early exits use different registers
@@ -28,7 +27,6 @@
 101988d0  open  schedule: the last test is a shared branch in the original, a setcc in the build
 1019ce10  open  frame: the original builds an 8-byte-aligned ebp frame; the build has none and hoists xor eax,eax above the prologue
 101a0b20  open  regalloc: the compiler picks ebx for t and edi/ecx for the two range tests, not edi/ecx/edx as in the original
-101aa340  layout  -
 101aa4d0  open  regalloc: the original keeps an index in ecx and reloads it into esi with mov esi,[edi+ecx*4]; the build strength-reduces the index into a moving edi and loses the xor ecx,ecx and the trailing jmp
 101aef20  open  layout: the split profile moves the range and complex blocks to the cold area; the build keeps them inline and uses setge where the original branches on cmp 0x10
 101b1ab0  open  regalloc: opcode sits in edx in the original but eax here, and the hot/cold block order differs

@@ -1,7 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100cf4c0  layout  -
 100cf8e0  layout  -
-1010e1a0  layout  -
 1012dde0  open  frame: missing the stack word before saving ebx; the loop test follows the flags update
 10138a30  open  regalloc: forcing the index into bl still saves ebx before the early returns and merges the failed lookup exit
 101561b0  layout  -
