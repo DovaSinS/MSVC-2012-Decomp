@@ -1,0 +1,55 @@
+// build: /GS
+#include "buffer.h"
+
+namespace CPPCollectionClasses {
+template<class T, int N, class Hash, class Alloc>
+class HashedArray {
+    struct Row {
+        unsigned state, field_4;
+        T item;
+    };
+    Buffer<N * sizeof(Row), Alloc> rows;
+    unsigned capacity, count;
+    void ExtendTable(unsigned);
+    void Add(const T &, unsigned *);
+public:
+    bool Find(const T &, T *, unsigned *) const;
+};
+
+template<class K, class V, int N, class Alloc>
+struct Map {
+    struct Pair { K key; V value; unsigned field_c; };
+    struct PairHash {};
+    HashedArray<Pair, N, PairHash, Alloc> table;
+    bool Find(const K &, V *) const;
+};
+typedef Map<unsigned __int64, unsigned long, 256, PoolAlloc4> TheMap;
+typedef TheMap::Pair ThePair;
+typedef HashedArray<ThePair, 256, TheMap::PairHash, PoolAlloc4> TheArray;
+
+// @ 0x1018d220 open 91% frame: pair begins at ebp-20 instead of ebp-24 and the frame is eight bytes smaller
+bool TheMap::Find(const unsigned __int64 &key, unsigned long *value) const
+{
+    Pair pair;
+    pair.key = key;
+    pair.value = 0;
+    pair.field_c = 0;
+    if (table.Find(pair, &pair, 0)) {
+        *value = pair.value;
+        return true;
+    }
+    return false;
+}
+
+// @ 0x1018d550 open 89% frame: omits the spare word and reuses twice the capacity instead of recomputing it on the growth path
+void TheArray::Add(const ThePair &pair, unsigned *index)
+{
+    if (count >= capacity * 2 / 3) {
+        ExtendTable(capacity * 2);
+        Find(pair, 0, index);
+    }
+    ((Row *)rows.data)[*index].item = pair;
+    ((Row *)rows.data)[*index].state = 0x55555555;
+    ++count;
+}
+}

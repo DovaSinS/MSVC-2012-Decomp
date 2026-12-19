@@ -4,6 +4,7 @@ dbg/arrays.cpp  ?Append@?$Array@D$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollecti
 dbg/hashed.cpp  ??0?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAE@XZ  100fe540  ltcg /Ob1 /EHs-c- /GS
 dbg/hashed.cpp  ?ZeroAll@?$FixedSizeArray@URow@?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@$0BAA@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAEXXZ  100fe5a0  ltcg /Ob1 /EHs-c- /GS
 dbg/records.cpp  ?db_framecookie@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@J@Z  100fea30  /Ob1 /EHs-c- /Oi
+dbg/file_blocks.cpp  ?db_blockstart@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@JJ@Z  100fed00  /GS /Zc:wchar_t-
 dbg/arrays.cpp  ?Append@?$Array@E$0EAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABE@Z  100feee0
 dbg/blockend.cpp  ?db_blockend@DebugSSymbols@DebugInfoClasses@@AAEXXZ  100fef00
 dbg/arrays.cpp  ??0?$Buffer@$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  100fefc0
@@ -21,6 +22,7 @@ dbg/symbols.cpp  ?db_funcend@DebugSSymbols@DebugInfoClasses@@MAEXXZ  10119a40
 dbg/words.cpp  ?AppendWord@?$SymbolBuffer@$0BAAA@@DebugInfoClasses@@QAEXG@Z  10119a70
 dbg/records.cpp  ?db_callsiteinfo@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@KH@Z  10119ab0  /Ob1 /EHs-c- /Oi
 dbg/record_reloc.cpp  ?GenerateReloc@DebugSSubsection@DebugInfoClasses@@IAEXHPAUtagSYMBOL@@0@Z  10119b10  /Oy
+dbg/section_writer.cpp  ?AppendDWord@?$SymbolBuffer@$0EAA@@DebugInfoClasses@@QAEXK@Z  10119cf0
 dbg/words.cpp  ?AppendWord@?$SymbolBuffer@$0EAA@@DebugInfoClasses@@QAEXG@Z  1011a540
 dbg/freelist.cpp  ?GetFreeListInstance@?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@SIPAUPooledMemoryAllocatorFreelist@@W4tagMEMPOOL@@@Z  1011da80
 dbg/arrays.cpp  ?Append@?$Array@E$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABE@Z  1018d370
