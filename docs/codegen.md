@@ -45,6 +45,19 @@ shows it.
   `unsigned bits = (unsigned)loop >> 5; return flag && (bits & 1) != 0 && ...`. The same in `NColRemovePlaceholders`
   (0x1018a510): a `Tuple::Remove` that frees the tuple (it calls `Free`) makes the build keep `next` in esi over the
   call; one that keeps ecx made the walk run in eax.
+* The same for a caller that relies on a register its callee only reads: put a body for the callee into the caller's
+  `// build: ltcg` file, under the callee's own name and access, kept a call (`__declspec(noinline)`). `BpLoopBranchHeuristic`
+  (0x100830a0) calls `BpIsExitBlock` twice without reloading ecx, `PtInlFindInlineeTail` (0x1017f5b0) reads `blk` from edx
+  after `GrInitUnvisited2`, `MsOpmul` (0x1004da60) jumps to its second call of `MsGenMulShift` after `Tuple::SwapSrcs`,
+  and `CallGraph::EdgeIterator::operator++` (0x101b5ef0) calls `SetLast` after `increment` with no `mov ecx` in between.
+  What the body does decides it, so write it to leave the register alone: a range test (`op >= 0x5b9 && op <= 0x5c0`)
+  took ecx as its scratch and the caller copied its argument to edx (`SzoInstrSrc2HiGarb`); one compare did not. The
+  caller relies only on what the callee does not write: a `FindSrcSym` that uses ecx and leaves edx gives `PpDstUsedInAddr`
+  (0x100e8610) its esi and edx. `increment` is private in the original (`?increment@EdgeIterator@CallGraph@@AAEXXZ`);
+  declared public it is another function, and the check says so. With the registers right the first three are layout
+  functions, which `prove_layout.py` proves (`0,8,9,1,3,6,7,2,4,5`, `0,6,1,2,3,4,5,7`, `0,1,2,3,7,8,4,5,6`). A
+  conditional tail jump out of the function is refused by the check (`tools/lib/compare.py`), to an extern as to the
+  stand-in, so `ECGIsCopyInstruction` (0x101ae420) and `SzoInstrSrc2HiGarb` (0x101430e0) stay open.
 
 ## Loops and conditions
 
@@ -199,8 +212,13 @@ The check compares mangled names, so a callee declared with other types is a dif
   `ItfManagedParseObjectField`; `||` gives it inline, `case 3: case 2:` gives `sub al, 2 / cmp al, 1 / ja`.
 * The original pushes a callee-saved register in its prologue where this build delays the push past an early exit and
   ends that exit with a `ret` of its own: `NColRemovePlaceholders` (0x1018a510), `GdfRemoveArtificialAssigns`
-  (0x1009c020), `ItfAddBvToPasBvPairs` (0x101cc7d0). With the block order forced it is the only difference in the
-  first. `speed:on` changes nothing there, and no spelling of the loop changed it.
+  (0x1009c020), `ItfAddBvToPasBvPairs` (0x101cc7d0), and the same in `FactUseCounts` (0x10189a50), `RgnAddErrorTargets`
+  (0x101a2e70) and `GoptSingleUseCpropDef` (0x101a7ba0). With the block order forced it is the only difference in the
+  first. `speed:on` changes nothing there, and no spelling of the loop changed it. It is the profile's doing: c2force's
+  `counts` line replays one (c2scope after its pin), and `counts entry=1000 fill L2=1/999` on `GoptSingleUseCpropDef`
+  puts `push esi` and `push edi` back in the prologue (registers and block order still differ after it). The merge of two
+  returns is the profile's too: `PogoMdExceptProbeLoc` (0x1021d980) is byte-exact with `counts entry=1000 fill`. The
+  project does not count that line yet.
 * An unused local of 4 bytes (`push ecx` after the prologue, `pop ecx` before the end): `ItfMakeSymSet`,
   `AddPasToPas`, `NColFoldAppearOnList`, `HshAddToKillList`, `LoptGetIVInitialValue` and others. A scan of the
   public functions finds 32 that pass a stack argument on and keep one, against 185 that pass one on and keep none;
