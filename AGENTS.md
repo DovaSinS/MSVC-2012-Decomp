@@ -27,9 +27,9 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
    mangled name; `work/vc11/bin/undname.exe` under wine reads it out). Free functions are `__fastcall` by default.
 5. **Compare.** `python3 tools/check.py 0x100c6910`. `DIFFERS` is followed by the first difference and both listings,
    the original on the left. Look up the difference in [`docs/codegen.md`](docs/codegen.md). Experiments can stay
-   outside `src/`: `--file work/scratch/a.cpp`. `--try` runs the other ways to compile. When you find a lever that
-   is not there yet (a source shape that changes the code, or a difference that forcing traced to one decision),
-   add it to `docs/codegen.md`: see *Documentation* below.
+   outside `src/`: `--file work/scratch/a.cpp`. `--try` runs the other ways to compile. What you learn about one
+   function goes in its marker note or your pull request's description, not in `docs/codegen.md` (*Documentation*
+   below says what belongs there).
 6. **Record.** `--record` writes the result into the marker (`exact` or `layout`; for one that still differs, how
    close it is: `open 86% frame: ...`, see *Closer counts* below).
    A `layout` function can be proven and then counts: see *Forcing* below.
@@ -195,10 +195,20 @@ does better when its callees are in the same file.
 ## Documentation
 
 Changes to `docs/` and to the `.md` files at the top (this file, `README.md`) are accepted, alone or in the same
-pull request as your functions. New levers for [`docs/codegen.md`](docs/codegen.md) are the most useful: what you
-changed in the source, what it did to the code, and the function where you saw it, so the next person finds it. Say
-what you measured and what you only suspect. The check does not compile documentation: a pull request that changes
-nothing else passes at once, and a maintainer reads it before it is merged.
+pull request as your functions. The check does not compile documentation: a pull request that changes nothing else
+passes at once, and a maintainer reads it before it is merged.
+
+[`docs/codegen.md`](docs/codegen.md) is a reference of **general rules**, not a log. Adding to it is optional, and an
+entry has to be one of:
+
+* a source change that did the same thing to the code in **two or more functions** (name them), or
+* a difference that **forcing proved** comes from one compiler decision (give the force line).
+
+Write it as a rule (when you see this in the code, write that in the source), in the section it belongs to, not at the
+end of the file; if a rule there already covers it, add your function to its examples instead of a new entry. Say
+what you measured and what you only suspect. Something seen in one function only belongs in that function's marker
+note or your pull request's description; a maintainer folds repeated ones into rules. Entries that don't fit are
+taken out before merging.
 
 ## What the check does
 

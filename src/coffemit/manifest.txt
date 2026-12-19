@@ -1,5 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 coffemit/coffemit.cpp  ?CoffEmitRelocation@DATABUF@@QAEXPAUtagSYMBOL@@KKG@Z  100c3ff0  /Ob1
+coffemit/checksum.cpp  ?Write@DATABUF@@QAEXPBDI@Z  100c4910  /Zc:wchar_t-
 coffemit/buffers.cpp  ??0?$AccessControlled@DVValidateNoWorkerWrite@@@@QAE@XZ  100ec980  /Ob1
 coffemit/tables.cpp  ?Append@?$BTree@$09UtagCOFF_SYM@@@@QAEIPAUtagCOFF_SYM@@@Z  100f4c00
 coffemit/tables.cpp  ??0AutoReadLock@@QAE@PAVrwlock@@PADH@Z  100f5240

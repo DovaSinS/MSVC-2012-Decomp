@@ -14,6 +14,22 @@ shows it.
 
 ## Calls and the whole-program link
 
+* `UtcCOMReportWarning` (`0x10194460`) and the three wrappers at `0x10224ef0` through `0x10224f30`
+  reserve twelve bytes with `sub esp, 0xc`. With `ltcg /Ob1`, keeping both `UtcCOMReportError` and
+  `CLinkError::Set` in the file gives that sequence even when passing literal zeros. The second 64-bit
+  value and the final 32-bit value are forwarded to `Set`, which reads neither.
+* With `ltcg /Ob1`, check which arguments are constant across **all** the callers in the file. With only
+  `InsertBefore` callers of `MakeTmpIntrinsic`, the call at `0x10175e70` pushed `ecx` for the callback.
+  Adding `MdmGetTlsArrayBase`, which passes `InsertListAfter`, restored `push InsertBefore`. Likewise,
+  including the four-source call shape from `LoMBAssign` restored `push 0` for the fourth source at
+  `0x10178ed0`. Both wrappers then matched exactly.
+* In `MdmGetTlsArrayBase` (`0x10252ff0`), keep the choice between `0xb9f` and `0xb9e` in an `unsigned`
+  until the call, even though the parameter is `unsigned short`. A short local added `movzx eax, ax`
+  between `add eax, 0xb9e` and `push eax`; the wider local matched.
+* In `Tuple::MakeUserVar` (`0x10103340`), passing `SymExtractOpcode[s->storage]` directly to `MakeSym`
+  copied the type through `edx` before the opcode lookup. Naming the opcode in a local put the lookup
+  first and made the compiler save `esi` for the stack copy, matching the original.
+
 * `push ecx` where an argument belongs (nothing was computed for it): the whole-program link knows that the callee does
   not read it. Needs `// build: ltcg` and the callee in the same file.
 * With `ltcg /Ob1 /EHs-c-`, defining `_Tree_alloc`'s constructor inside the class inlined it into
@@ -22,12 +38,22 @@ shows it.
 * `call dword ptr [...]` straight to an imported function such as `free`: the whole-program link does that; a plain
   compile calls a thunk.
 
+* Which registers a callee leaves alone decides its caller's code, and a stand-in callee in the `// build: ltcg` file
+  sets them (`LoptCombineInductionVariables`, 0x10159a80). The original saves `loop` in esi over the first call and
+  reloads ecx, but not edx, for the second. A stand-in that touched neither register let the build tail-jump to the
+  second callee (25 bytes, not 45). One that works on its first parameter and leaves edx alone gives the original:
+  `unsigned bits = (unsigned)loop >> 5; return flag && (bits & 1) != 0 && ...`. The same in `NColRemovePlaceholders`
+  (0x1018a510): a `Tuple::Remove` that frees the tuple (it calls `Free`) makes the build keep `next` in esi over the
+  call; one that keeps ecx made the walk run in eax.
+
 ## Loops and conditions
 
-* `IsSegmentType` (`0x10191570`): `return !name[length] || name[length] == '$';` tested the suffix in
-  `al` and branched to a shared true result. Saving the character in a local, returning 1 for a null
-  character and then returning `suffix == '$'` gave the original `test cl, cl` and `sete al`.
-  The remaining difference was the cold split, proven with `0,1,2,3,7/4,5,6`.
+* `InterProceduralCrossPointer::IsEnabled` (`0x101354e0`) ends a series of tests with a conversion from `int`.
+  `return Ltcg.value != 0;` gave `xor eax, eax / cmp [Ltcg], eax / setne al`. `return bool(Ltcg.value);`
+  gave the original `cmp [Ltcg], 0 / setne al`.
+* In `SymbolRestrictnessNode::SetRestrictness` (`0x101379f0`), saving `symtablook`'s result in a local
+  before calling `SSSetIsWpaNoRestrict` changed a mismatch to `layout` under `ltcg /Ob1`. Forcing `0,2/1`
+  still left 53 bytes in the hot range there. With the same body in a default build, `0,2/1` proved exact.
 * For a `bool` result, `return (a || b) && c;` gave `xor eax, eax / inc eax` for true in
   `VECT_CgMdUseSetIntrinsic` (`0x10174fe0`). Writing `if ((a || b) && c) return true; return false;`
   gave `mov al, 1` and `xor al, al`. Only block order then differed.
@@ -68,6 +94,11 @@ shows it.
 * **Two branches that end in one shared epilogue in the original** (`jmp` to a single `pop ebp / ret 8`) where ours
   copies the epilogue into the branch: c2's code motion copies tails of 20 bytes or less. Not a source difference:
   force `codemotion FUNC Ln off` for the copied block (SetAddrOf, CalcOffset in p2dpc).
+
+* A block that the profile kept after the return holds other code than the same block in line: `result = 1` is
+  `xor esi, esi / inc esi` there and `inc esi` alone here (`NColAddingLoopBodyToCluster`, 0x1018a120). So the check
+  does not call the function a layout one and `prove_layout.py` will not start on it. Give it the order instead,
+  `--force 'layout:0,1,3,2' --record`: the forced build is byte-exact and that is what the marker says.
 
 ## Names and types
 
@@ -110,6 +141,13 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## The frame
 
+* In `ThrownExceptionSolver::FinalizeNode` (`0x10138780`), aligning the local `CollectDeadCatchesVisitor`
+  to eight bytes produced `and esp, -8` and esp-relative accesses instead of `[ebp - 8]` and `[ebp - 4]`.
+  The ordinary `ltcg /Ob1` build then matched.
+* In both propagation methods (`0x10138260`, `0x10137be0`), clearing the embedded visitor's flags directly
+  used solver-relative addresses. Moving the stores into inline `Reset` methods made the compiler reuse
+  the visitor pointer passed to `PostOrderTraversal` for the stores. Only block order then differed.
+
 * Two `push ecx` where one local is used: `int slots[2]; int &count = slots[1];` and pass `&count` (`GetUserVars`).
 * `push ebp / mov ebp, esp / and esp, 0xfffffff8` with the locals addressed from `esp`: the double-aligned frame
   (475 functions of the DLL have it). The compiler only ever makes it when frame pointers may be omitted, so it needs
@@ -121,10 +159,24 @@ The check compares mangled names, so a callee declared with other types is a dif
   compiler's version of the pass also takes a per-function value from the profile and weights from the call graph of
   the whole link; that is the likely source here, and a build of one file does not reproduce it (not shown: a callee
   with doubles, called from one place in a loop, did not align its caller in a one-file `ltcg` build).
+* The same `and esp, -8` frame from a local declared 8-byte aligned (`__declspec(align(8))`), with the locals then
+  addressed from `esp` instead of `[ebp - N]`: the local `CollectDeadCatchesVisitor` in
+  `ThrownExceptionSolver::FinalizeNode` (`0x10138780`, `ltcg /Ob1`) and the 16-byte relocation record in
+  `GenerateReloc` (`0x10119b10`, `/Oy`: `and esp, -8; sub esp, 0x14`, the record at `[esp + 4]`). With `/Oy-` the
+  same local saves the stack pointer in `ebx` instead (`GenerateReloc`).
 * `sub esp, 0xc`: an out-parameter that is the second field of an 8-byte local struct
   (`ItfAddRestrictUserVarDerefSideEffectBarrier`).
 
 ## Inlining and tail calls
+
+* The checksum checks in `coffemit.obj` have two different endings. At `0x100f6920` declaring
+  `assert` as `__declspec(noreturn)` gave `call assert; int3`. With a plain declaration and
+  `__assume(0)` after the call it became `jmp assert`, as needed at `0x1011b530` and `0x1011d7f0`.
+  The two declarations are in separate translation units.
+* In `CoffCopySymName` (`0x100f7190`) `/Oi` with `#pragma function(memcpy)` still gave a direct call
+  to `memcpy`. Enabling just `#pragma intrinsic(strlen)` and declaring `memcpy` with `dllimport`
+  before the CRT headers gave the indirect import call while retaining the inline length scan in
+  `CoffGetAuxSymCount` (`0x1018a4f0`).
 
 * A `static inline` helper called twice is not inlined at `/O1`; `__forceinline` gives the original's reuse of one
   constant register (`SchmdAgiStall`).
@@ -145,3 +197,15 @@ The check compares mangled names, so a callee declared with other types is a dif
   `ecx`. An extern declaration under `// build: ltcg` did not do it.
 * Not reproduced: a `kind == 3 || kind == 2` test whose second compare sits in a cold block (`cmp al, 2`) in
   `ItfManagedParseObjectField`; `||` gives it inline, `case 3: case 2:` gives `sub al, 2 / cmp al, 1 / ja`.
+* The original pushes a callee-saved register in its prologue where this build delays the push past an early exit and
+  ends that exit with a `ret` of its own: `NColRemovePlaceholders` (0x1018a510), `GdfRemoveArtificialAssigns`
+  (0x1009c020), `ItfAddBvToPasBvPairs` (0x101cc7d0). With the block order forced it is the only difference in the
+  first. `speed:on` changes nothing there, and no spelling of the loop changed it.
+* An unused local of 4 bytes (`push ecx` after the prologue, `pop ecx` before the end): `ItfMakeSymSet`,
+  `AddPasToPas`, `NColFoldAppearOnList`, `HshAddToKillList`, `LoptGetIVInitialValue` and others. A scan of the
+  public functions finds 32 that pass a stack argument on and keep one, against 185 that pass one on and keep none;
+  `coff_fixup` (0x100c4130) has it and `DATABUF::Fixup` (0x100c3fc0), the same body, has not. Measured: a named
+  local of a class with a copy constructor, passed by value to a call that stays a call, keeps such a home (under
+  `// build: ltcg`); a temporary, a by-value argument to an inlined helper, a trivially copyable struct and an
+  unused local of any class leave none. None of the 32 calls anything with a class by value, so that is not their
+  cause. `spill:` forced makes a real slot that stores and reloads.

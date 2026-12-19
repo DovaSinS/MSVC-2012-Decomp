@@ -8,6 +8,7 @@ tuple/changetosym.cpp  ?ChangeToSym@Tuple@@SIPAV1@PAV1@@Z  100ce350
 tuple/sideeffectdst.cpp  ?QuerySideEffectDst@Tuple@@SIEPAV1@@Z  100d1d40
 tuple/splice.cpp  ?InsertAfter@Tuple@@SIXPAV1@0@Z  100db600  /Ob1
 tuple/sameargs.cpp  ?SameArgsInCallSignature@Tuple@@SIHHPAUtagCALLSIGNATURETYPE@@0@Z  100eddb0
+tuple/symbol_makers.cpp  ?MakeUserVar@Tuple@@SIPAV1@PAUtagSYMBOL@@@Z  10103340
 tuple/list_edits.cpp  ?UnlinkList@Tuple@@SIXPAV1@0@Z  10103e10  ltcg /Ob1
 tuple/list.cpp  ?InsertBefore@Tuple@@SIXPAV1@0@Z  10111510
 tuple/splice.cpp  ?MoveBefore@Tuple@@SIXPAV1@0@Z  10112700  /Ob1
@@ -19,7 +20,12 @@ tuple/operands.cpp  ?ChangeToAddress@Tuple@@SIXPAV1@@Z  1015a940
 tuple/instrblock.cpp  ?FindBlock@Tuple@@SIPAUtagBLOCK@@PAV1@@Z  1015f850
 tuple/makesymsimple.cpp  ?MakeSymSimple@Tuple@@SIPAV1@PAUtagSYM@@@Z  1016c050
 tuple/sdsutosdmu.cpp  ?ChangeSDSUtoSDMU@Tuple@@SIXPAV1@@Z  1016c6a0
+tuple/intrinsic_makers.cpp  ?MakeIntrinsicNoDst@Tuple@@SIPAV1@GVTupleType@@P6IXPAV1@1@Z1@Z  10175640  ltcg /Ob1 /EHs-c-
+tuple/intrinsic_makers.cpp  ?MakeTmpIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@1P6IX11@Z1@Z  10175e70  ltcg /Ob1 /EHs-c-
+tuple/intrinsic_makers.cpp  ?MakeIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@1P6IX11@Z1@Z  101769b0  ltcg /Ob1 /EHs-c-
+tuple/intrinsic_makers.cpp  ?MakeTmpIntrinsic@Tuple@@SIPAV1@GVTupleType@@P6IXPAV1@1@Z1@Z  10176a90  ltcg /Ob1 /EHs-c-
 tuple/splice.cpp  ?GetListTail@Tuple@@SIPAV1@PAV1@@Z  10178970  /Ob1
+tuple/intrinsic_makers.cpp  ?MakeIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@111P6IX11@Z1@Z  10178ed0  ltcg /Ob1 /EHs-c-
 tuple/instrblock.cpp  ?SetInstrBlock@Tuple@@SIXPAUtagFUNC@@@Z  1017c9a0
 tuple/navigation.cpp  ?ListUsesReg@Tuple@@SIHPAV1@PAUtagSYM@@@Z  10185ee0
 tuple/splice.cpp  ?SwapSrcs@Tuple@@SIXPAV1@@Z  10186340  /Ob1

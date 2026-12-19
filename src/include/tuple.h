@@ -247,6 +247,7 @@ public:
     // no change to the layout above.
     static int CmpInstrs(Tuple *a, Tuple *b);
     static Tuple *MakeUserVar(tagSYMBOL *sym);
+    static Tuple *MakeHshSym(unsigned long op, TupleType type, Tuple *a, Tuple *b);
     static Tuple *FindSrcRegInterf(Tuple *t, tagSYM *sym);
     static Tuple *FindDstRegInterf(Tuple *t, tagSYM *sym);
     static Tuple *FindUseSym(Tuple *t, tagSYM *sym, Tuple **out);
