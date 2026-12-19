@@ -66,8 +66,8 @@ In code order:
    handler can see alive.
 4. `GoptReverseCopyProp` (`0x1015dd70`): `t = e; x = t` becomes `x = e`.
 5. Dead stores (`GoptDeadStores` `0x1009cb80`) and `GoptSingleUseCopyProp` (`0x1010c770`).
-6. `GoptFuncIsHuge` (`0x1009c250`): a function over the limit at `tls_dc50` (9999 tuples) stops here: no sweeps, no CSE,
-   no loop work.
+6. `GoptFuncIsHuge` (`0x1009c250`): a function with 10,000 or more basic blocks (the count is in `tls_dc50`) stops here:
+   no sweeps, no CSE, no loop work.
 7. Decisions for unrolling (`LurWorthIt` `0x1009b6f0`), cmov search (`SsaSearchCmovs` `0x1009bd50`) and vectorising;
    then the SSA round (`SsaOptimize` `0x10065b40` with `GoptCanonicalizeMinMaxOpquestion` `0x1018af30` around it);
    then `LurUnroll` (`0x100866b0`). Unrolling happens before the sweeps.
@@ -423,7 +423,7 @@ table only says what the passes above use it for.
 | TLS | `tls_dcf4` | global optimisation on | read |
 | TLS | `tls_dd08` | read as "favour speed": immediates, early tail copies, tail-merge stop at a conditional branch, power-of-two division | inferred from its uses |
 | TLS | `tls_1073c` | PGO mode: 1 instrumenting, 2 optimising with a profile | read |
-| TLS | `tls_dc50` | size limit for `GoptFuncIsHuge` (9999) | read |
+| TLS | `tls_dc50` | number of basic blocks in the function, set when the blocks are numbered (`FgNumberBlocksDFO`); `GoptFuncIsHuge` compares it with 10,000 | read |
 | TLS | `tls_de48`, `tls_de58`, `tls_de59` | `GlobalOptimize` phase, CSE on, compares only | read |
 
 ## 12. Not settled
