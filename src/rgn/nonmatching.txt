@@ -2,7 +2,6 @@
 10098e40  open  96% frame: even with layout 0,1,2,6,7,8,3,4,5 the build saves esi only after the empty graph check
 101036f0  layout  -
 10103d20  open  81% frame: esi is saved only on the traversal path and the root loads before the TLS store
-101878b0  open  layout: forcing 0,1,4,2,3 gives exact bytes, but the layout checker rejects the conditional tail jump to RgnDeadCatch
 101a2e70  open  100% frame: push edi follows the null check instead of joining the other saves at entry
 101a7c60  open  72% frame: missing a stack word and the first-try check precedes the current-region store
 101b4210  open  90% regalloc: the build shifts the flag in eax and folds its mask into the xor update instead of masking edx first

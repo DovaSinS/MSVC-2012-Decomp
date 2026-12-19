@@ -8,6 +8,7 @@ wpautl/params.cpp  ?WpaCodeGenParamIsRestrict@@YIHPAUtagFUNC@@PAUtagSYMBOL@@@Z  
 wpautl/params.cpp  ?WpaFindMemorizedParamInfo@@YIPAUtagWPAPARAMINFO@@PAUtagFUNC@@PAUtagSYMBOL@@@Z  101016f0  0,3,4,1,2
 wpautl/symbols.cpp  ?WpaTupCanBeRestrictSym@@YIHPAVTuple@@@Z  10101bc0  0,3,4,1,2
 wpautl/symbols.cpp  ?WpaTupCanConsiderRestrictSym@@YIHPAVTuple@@@Z  10101be0  0,3,4,1,2
+wpautl/restrictparam.cpp  ?WpaSymIsUserRestrict@@YIHPAUtagSYM@@@Z  1010dab0  0,1,2,3,4,6,7,5,8; speed off
 wpautl/params.cpp  ?WpaEntryRestrictParamInfo@@YIPAUtagBV@@PAUtagSYMBOL@@@Z  10138700  0,1,3,4,2
 wpautl/paramisconst.cpp  ?WpaParamIsConstProped@@YIHIPAUtagCONSTPARAMINFO@@@Z  1013bd50  0,1,2,8,9,3,6,4,5,7
 wpautl/entries.cpp  ?WpaSymCanBeGlobConst@@YIHPAUtagSYM@@@Z  10156180  0,1,2,4,3; speed off

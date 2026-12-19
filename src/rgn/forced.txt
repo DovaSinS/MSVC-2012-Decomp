@@ -2,6 +2,7 @@
 rgn/create.cpp  ?RgnMakeRegion@@YIPAUtagREGION@@W4REGIONKIND@@PAVTuple@@HPAU1@@Z  10097120  0,2,1
 rgn/rgn.cpp  ?RgnFindContainingKind@@YIPAUtagREGION@@PAU1@W4REGIONKIND@@@Z  10104ff0  0,7,1,2,6,8,3,4,5
 rgn/walkpath.cpp  ?RgnWalkRegionPath@@YIXPAVTuple@@PAUtagREGION@@1P6IX01@Z@Z  10106030  0,7,1,2,6,8,3,4,5
+rgn/handleregion.cpp  ?RgnDREHandleRegion@@YIXPAUtagREGION@@@Z  101878b0  0,1,4,2,3; speed off
 rgn/rgn.cpp  ?RgnKillDeadRegionsInList@@YIXPAPAUtagREGIONLIST@@@Z  101878e0  0,1,2,3,5,6,4
 rgn/cleanup.cpp  ?RgnCxxEhOptConstraints@@YIXPAUtagFUNC@@@Z  10188610  0,1,3,4,2
 rgn/translate.cpp  ?RgnDeleteTryRegion@@YIXPAUtagREGION@@@Z  1019f310  0,1,2,3,6,4,5,8,9,7,11,12/10
