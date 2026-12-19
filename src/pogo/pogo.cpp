@@ -329,12 +329,20 @@ int __fastcall PogoBranchInverted(Tuple *t)
     return mine != theirs;
 }
 
-// @ 0x10204360 open schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
+// The function whose counts are being read. Below it is reached through the address of the thread's state, which the
+// assumption keeps in a register of its own (docs/codegen.md, "Thread-local state").
+struct PogoState {
+    char pad_0[0x107b8];
+    tagPOGOFUNCTION *function;                      // 0x107c0 of the thread's block
+};
+extern __declspec(thread) PogoState tls_8;
+// @ 0x10204360 exact
 int __fastcall PogoGetCallCount(Tuple *t, POGOCALLPROBETYPES type, __int64 *count)
 {
     tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
-    tagPOGOFUNCTION **source = (tagPOGOFUNCTION **)info->function;
-    tls_107c0 = *source;
+    PogoState *state = &tls_8;
+    __assume(state != 0);
+    state->function = (tagPOGOFUNCTION *)info->function;
     return PogoGetCallInfoCount(info, POGOCALLPROBE_FIRST, count);
 }
 
@@ -348,11 +356,13 @@ int __fastcall PogoCollectStatistics()
     return 1;
 }
 
-// @ 0x10207270 open schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
+// @ 0x10207270 exact
 void __fastcall PogoSetBranchCount(Tuple *t, POGOARCTYPES arc, __int64 count)
 {
     tagPROBEINFO *info = (tagPROBEINFO *)t->field_28;
-    tls_107c0 = *(tagPOGOFUNCTION **)info->function;
+    PogoState *state = &tls_8;
+    __assume(state != 0);
+    state->function = (tagPOGOFUNCTION *)info->function;
     PogoSetBranchInfoCount(info, (POGOARCTYPES)0, 0);
 }
 

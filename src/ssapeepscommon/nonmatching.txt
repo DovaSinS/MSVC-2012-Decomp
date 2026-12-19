@@ -31,7 +31,7 @@
 1008f170  open  other: the opcode dispatch and both matching paths are profile-cold blocks at 0x102cd667 and 0x102cd6ee; the source form of the second path is not recovered.
 100a3060  open  frame: the original keeps a frame pointer and a stack slot and orders the four operand walks differently; the build folds them and uses different registers
 100dd970  open  other: the opcode jump table and the reordered interf/range tests are not reproduced
-100e5300  open  other: the loop limit comes from a chain of TLS structures whose exact types are not known
+100e5300  open  93% other: the loop limit comes from a chain of TLS structures whose exact types are not known
 100e7220  open  regalloc: the original keeps the argument in ebx, the new tuple in esi and the probe offset in edi, and stores MakePhysReg's TupleType through a pushed scratch slot
 100e7fc0  open  other: the opcode dispatch, 64-bit range tests and MakeEa rewrite sequence are not reproduced
 100e8cb0  open  other: reconstructed body is ~380 bytes shorter than the original; the retyping rewrite sequence differs

@@ -2,7 +2,7 @@
 1014e820  open  regalloc: the build compares kind in memory instead of using al and reloading the operand through ecx
 1014e870  open  regalloc: the low remainder stays in esi instead of edi and the last two additions regroup
 101537b0  open  65% layout: whole body; original duplicates the kind==7 check across both op<=0x97 branches and keeps ebx/edi saves
-101ac950  open  54% other: whole body; original reads tls_dcf4 via add eax, 8 TLS struct offset and keeps two separate comparisons for 0xb6a..0xb73 instead of unsigned range fold
+101ac950  open  59% other: whole body; original keeps two separate comparisons for 0xb6a..0xb73 instead of unsigned range fold
 101aecb0  open  frame: even with /Oy- the constant return omits the original ebp frame
 10240e50  open  other: 32 KB static data initializer; not attempted
 10248d80  open  regalloc: the original keeps the argument array and the tuple in different registers around CgiIncAddGS
@@ -57,7 +57,6 @@
 1024da40  open  other: the compiler uses a different register for the timeout value
 1024dad0  open  other: 384-byte expansion; frame layout and helper-call argument interleaving differ
 1024dc50  open  layout: the loop's branch order differs; block placement needs c2force to prove.
-1024dfa0  open  other: the original uses a TLS block offset with an extra +8 that an extern thread variable cannot express
 1024e010  open  other: the compiler reuses a register for the physical register number and the tuple
 1024e0a0  open  other: large intrinsic expansion; the build spills ecx/edx in the prologue and sets up the
 1024e1f0  open  regalloc: the build chooses a different register for the result across the ReadEflags chain.
@@ -82,7 +81,7 @@
 1024f8c0  open  regalloc: the original keeps the two constants in ebx and edi
 1024f950  open  other: 430-byte expansion; the build's register assignment differs
 1024fb80  open  schedule: the original interleaves the global loads with the argument pushes
-1024fcb0  open  other: the original uses a TLS block offset with an extra +8 that an extern thread variable cannot express
+1024fcb0  open  78% frame: every instruction is there; the original also reserves a stack slot that it never uses
 1024fd10  open  type: the first Tuple* is `const`, which changes the mangled name; address-based name used.
 1024fdd0  open  regalloc: the original keeps the argument array in edi across the loop
 1024fe30  open  regalloc: the build picks different registers for the WriteEflags operands.

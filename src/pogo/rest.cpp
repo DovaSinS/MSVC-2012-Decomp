@@ -170,10 +170,21 @@ void __fastcall PogoTupCopy(Tuple *a, Tuple *b, int flag)
 {
 }
 
-// @ 0x10207890 open other: the original forms the TLS address with add eax,8 then [eax+0x10734], the build uses a single [eax+0x1073c]
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_1073c) &State_1073c()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_1073c) *)(state + 0x10734);
+}
+
+// @ 0x10207890 exact
 void __fastcall PogoTupInvertCBranch(Tuple *t)
 {
-    if (tls_1073c != 2)
+    if (State_1073c() != 2)
         return;
     PogoProbeData *p = (PogoProbeData *)t->field_28;
     if (!p)

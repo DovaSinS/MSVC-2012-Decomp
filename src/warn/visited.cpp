@@ -61,10 +61,21 @@ void WrnReturnEmitWarning(tagFUNC *func, int number)
 extern __declspec(thread) int tls_1073c;
 void FgChangeSink(tagARC *, tagBLOCK *, tagFUNC *);
 
-// @ 0x10108570 open 84% schedule: folds the TLS base adjustment into the mode test and delays the ebx save
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_1073c) &State_1073c()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_1073c) *)(state + 0x10734);
+}
+
+// @ 0x10108570 open 87% schedule: folds the TLS base adjustment into the mode test and delays the ebx save
 void WrnFixExitGotoArcs(tagFUNC *func)
 {
-    if (tls_1073c != 2)
+    if (State_1073c() != 2)
         return;
     tagBLOCK *sink = func->graph->last->incoming->source;
     for (tagBLOCK *b = func->graph->first; b; b = b->next)

@@ -206,6 +206,20 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 * `mov eax, fs:[0x2c] / mov ecx, [__tls_index] / mov eax, [eax+ecx*4] / mov eax, [eax+0x1073c]` is one read of a
   `__declspec(thread)` variable, here `tls_1073c`.
+* `mov eax, [eax+ecx*4] / add eax, 8 / mov eax, [eax+0x10734]` is the same variable (8 + 0x10734) reached through a
+  pointer to the thread's state at offset 8. 469 functions have it, some only for one of their reads. Naming the variable,
+  or a pointer that is used once, gives the folded `[eax+0x1073c]`: `GoptSingleUseCopyProp` forwards the pointer into its
+  only use. It stays when something stops that:
+  * `char *state = tls_8; __assume(state != 0); ... state->field` (`extern __declspec(thread) char tls_8[];`, or a struct
+    of that name). Any `__assume` between the pointer and its use will do. `PogoGetCallCount`, `PogoSetBranchCount`,
+    `PogoTupInvertCBranch` and `CgiReadBarrier` became exact with it, `GSMarkPtrSym` a layout match; ten others came 2 to
+    9 points closer.
+  * a second use of the pointer, a loop around its use, or a join between the two (`NColTerminateAvailability`);
+  * a class argument with a copy constructor that is built before another argument (`MSILGenConst0` to `8`,
+    `MSILReadU4`).
+
+  Some of these functions also reserve 4 bytes of stack that nothing uses (`CgiWriteBarrier`, `NColDetermineCovered`);
+  what does that is open. Which of these the original had is not known; asserts that are `__assume` in a release build would explain all of them.
 
 ## Open
 

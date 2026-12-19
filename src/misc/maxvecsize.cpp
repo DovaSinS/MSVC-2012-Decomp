@@ -7,10 +7,21 @@ struct TagModule {
 
 extern __declspec(thread) TagModule *tls_850;
 
-// @ 0x1004f480 open 71% other: whole body; original accesses tls_850 via add eax,8 / mov eax,[eax+0x848] (inlined TLS struct helper) and places the non-float branch first
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_850) &State_850()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_850) *)(state + 0x848);
+}
+
+// @ 0x1004f480 open 80% other: whole body; original places the non-float branch first
 int __fastcall MscGetMaximumVectorSize(int isFloat)
 {
     if (isFloat)
-        return tls_850->hasAvx ? 0x20 : 0x10;
-    return tls_850->hasSse ? 0x10 : 0;
+        return State_850()->hasAvx ? 0x20 : 0x10;
+    return State_850()->hasSse ? 0x10 : 0;
 }

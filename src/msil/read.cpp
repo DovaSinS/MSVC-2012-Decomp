@@ -17,27 +17,25 @@ struct TlsState {
 };
 extern __declspec(thread) unsigned char tls_0[0x129b0];
 
-// @ 0x10200650 open
-// frame: original accesses TLS as `add eax,8; cmp [eax+0x129a8]`; ours emits a single `cmp [eax+0x129b0]`.
+// @ 0x10200650 exact
 Tuple *__fastcall MSILReadU4(tagCILMETASCOPE *scope, unsigned char **pp, unsigned int *counter)
 {
-    if (tls_wrapper.flags.field != 0)
-        return 0;
-    unsigned value = *(unsigned *)*pp;
-    Tuple *t = Tuple::MakeIntConst(g_103fa1a4.type, value);
+    TlsState *state = (TlsState *)(tls_0 + 8);
+    Tuple *t = 0;
+    if (!state->constCache)
+        t = Tuple::MakeIntConst(g_103fa1a4.type, *(unsigned *)*pp);
     *counter -= 4;
     *pp += 4;
     return t;
 }
 
-// @ 0x101ffa90 open
-// frame: same TLS access difference as 0x10200650.
+// @ 0x101ffa90 exact
 Tuple *__fastcall MSILReadI1(tagCILMETASCOPE *scope, unsigned char **pp, unsigned int *counter)
 {
-    if (tls_wrapper.flags.field != 0)
-        return 0;
-    signed char value = *(signed char *)*pp;
-    Tuple *t = Tuple::MakeIntConst(g_103fa184.type, value);
+    TlsState *state = (TlsState *)(tls_0 + 8);
+    Tuple *t = 0;
+    if (!state->constCache)
+        t = Tuple::MakeIntConst(g_103fa184.type, *(signed char *)*pp);
     *counter -= 1;
     *pp += 1;
     return t;

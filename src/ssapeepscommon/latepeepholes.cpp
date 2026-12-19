@@ -81,12 +81,23 @@ struct DefUseHead { char pad[8]; DefUseChain *head; };
 struct DefUseInner { char pad[0x20]; DefUseChain *field_20; };
 struct DefUseLink { char pad[4]; DefUseInner *field_4; };
 
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_dccc) &State_dccc()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_dccc) *)(state + 0xdcc4);
+}
+
 // Walk the chain of nested tuples until the limit computed from the current
 // function's SSA state.
-// @ 0x100e5300 open other: the loop limit comes from a chain of TLS structures whose exact types are not known
+// @ 0x100e5300 open 93% other: the loop limit comes from a chain of TLS structures whose exact types are not known
 int __fastcall PpSsaOperandTupleIsLive(Tuple *t, Tuple *other)
 {
-    DefUseHead *root = (DefUseHead *)tls_dccc;
+    DefUseHead *root = (DefUseHead *)State_dccc();
     DefUseChain *chain = root->head;
     DefUseLink *link = (DefUseLink *)((char *)chain + 4);
     Tuple *limit = (Tuple *)((DefUseInner *)link->field_4)->field_20->next;

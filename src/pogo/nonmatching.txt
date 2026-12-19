@@ -25,7 +25,6 @@
 10203ec0  open  other: not yet reconstructed byte-exact; the initialisation sequence still differs
 10204170  open  other: builds the profile entry tuple; not reconstructed
 10204260  open  other: builds a profile thunk; not reconstructed
-10204360  open  schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
 10204390  open  schedule: the build places xor eax,eax after the stores, the original places it before
 10204420  open  other: needs tagPROBEINFO late-intrinsic fields; not reconstructed
 102044b0  open  other: needs tagARC struct and arc probe enums; not reconstructed
@@ -71,7 +70,6 @@
 10207140  open  frame: the original saves ecx, esi, edi in that order (stack alignment), the build saves only edi and esi
 10207180  open  other: not yet reconstructed
 102071f0  open  other: needs the tuple-remove predicates and TLS flags; not reconstructed
-10207270  open  schedule: TLS base setup ordered after the info->function load, and no add edx,8/base+0x107b8
 102072a0  open  other: not yet reconstructed
 10207380  open  frame: the original adds a push/pop ecx pair for stack alignment, the build does not
 10207400  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
@@ -81,7 +79,6 @@
 102076e0  open  schedule: compiler stores *notTaken before loading other->field_c; the original loads first
 10207720  open  other: rewrites a conditional tuple to an unconditional branch; not reconstructed
 10207830  open  other: not yet reconstructed
-10207890  open  other: the original forms the TLS address with add eax,8 then [eax+0x10734], the build uses a single [eax+0x1073c]
 102078f0  open  other: needs the tuple predicates for a simple probe; not reconstructed
 102079e0  open  other: not yet reconstructed
 10207a90  open  other: removes a branch tuple and fixes its neighbours; not reconstructed
