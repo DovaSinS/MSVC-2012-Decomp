@@ -27,8 +27,8 @@ enum tagMEMPOOL { MEMPOOL_ZERO = 0 };
 struct FESYMMAP {
     // An entry of the front-end map: a symbol plus its flags byte.
     struct MapEntry {
+        MapEntry *next;
         tagSYMBOL *sym;
-        unsigned field_4;
         tagSYM *beSym;
         union {
             unsigned pasIndex;
@@ -44,7 +44,7 @@ struct FESYMMAP {
         unsigned isVisited : 1;
     };
 
-    MapEntry **buckets;  // 0x00: hash table of 0x400 pointers to entries
+    MapEntry *buckets[0x400];
     // MapEntry::flags is at offset 0x10 of an entry.
 private:
     MapEntry *GetEntry(tagSYMBOL *sym, bool insert, bool expanding);
@@ -73,17 +73,25 @@ struct tagSYMBOL {
     tagSYMBOL *next;        // 0x00
     char *name;             // 0x04
     union { tagINITINFO *initinfo; tagMOD *module; };
-    char field_c[0x14];
+    unsigned field_c;
+    char field_10[0x10];
     unsigned flags;
     char field_24[4];
     unsigned hash;          // 0x28
     char field_2c[8];
     unsigned char field_34;
     char field_35[2];
-    initil *initializer;
+    union { initil *initializer; unsigned long aliasKey; };
     unsigned long flags_3b; // 0x3b
     unsigned char storageFlags;
-    char field_40[4];
+    union {
+        unsigned char flags_40;
+        struct {
+            unsigned char : 4;
+            unsigned char alignmentLog2 : 4;
+        };
+    };
+    char field_41[3];
     void *field_44;
 };
 #pragma pack(pop)
@@ -92,13 +100,16 @@ struct tagSYMTAB {
     tagSYMBOL *buckets[0x400];
 };
 
+#pragma pack(push, 1)
 struct initil {
     int kind;
     initil *subrecord;
     union { initil *next; unsigned long symbolKey; };
     char field_c[4];
     unsigned long value;    // 0x10
+    char field_14[0xa];
 };
+#pragma pack(pop)
 
 struct tagMOD {
     char field_0[0x10];
@@ -138,6 +149,8 @@ struct tagGLOBALSTATE {
 struct tagTLS8 {
     char field_0[0x6e4];
     int field_6e4;
+    char field_6e8[0x168];
+    FESYMMAP symbols;
 };
 
 // Calls into p2symtab.obj and friends; the signatures give the public decorated names.
