@@ -8,3 +8,6 @@ ioin/skipindex.cpp  ?tiskip@@YIXPAUtagILMAP@@@Z  10198900
 ioin/io.cpp  ?ilmap_error@@YIXPAGI@Z  101ede70
 ioin/io.cpp  ?int64read_return@@YI_JPAUtagILMAP@@@Z  101edeb0
 ioin/io.cpp  ?lsskip@@YIFPAUtagILMAP@@@Z  101edf90
+ioin/initializers.cpp  sub_102953c0  102953c0
+ioin/initializers.cpp  sub_102953d0  102953d0
+ioin/initializers.cpp  sub_102953e0  102953e0

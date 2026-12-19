@@ -5,6 +5,7 @@ globopt/rebuildsdsu.cpp  ?GoptRebuildSdsu@@YIXPAUtagFUNC@@@Z  1009b970
 globopt/small.cpp  ?GoptListInit@@YIXXZ  1009c210
 globopt/small.cpp  ?GoptListTerm@@YIXXZ  1009c230
 globopt/blocks.cpp  ?GoptFuncIsHuge@@YIHXZ  1009c250  /Ob1
+globopt/pool.cpp  ?GoptListFree@@YIXPAPAUtagGOPTLIST@@@Z  1010e160
 globopt/arguments.cpp  ?GoptGenerateConvert@@YIPAVTuple@@VTupleType@@PAV1@1@Z  101580d0
 globopt/limitcses.cpp  ?GoptLimitCsesFromLoop@@YIXPAUtagLOOP@@@Z  1015c2f0
 globopt/loops.cpp  ?GoptCalcLoopAltered@@YIXPAUtagLOOP@@@Z  1015ce40
