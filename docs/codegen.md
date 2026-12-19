@@ -44,6 +44,11 @@ shows it.
 
 ## Loops and conditions
 
+* `RgnDeleteTryRegion` (`0x1019f310`): searching with `while (*link && (*link)->region != region)`
+  and assigning `old = *link` afterwards reloaded the old entry. Assigning `old` in the condition
+  and advancing through `&old->next` kept it in `edi`. In the splice loop, carrying `p` across
+  iterations and reading its successor before clearing the link left only block placement to force.
+
 * For a `bool` result, `return (a || b) && c;` gave `xor eax, eax / inc eax` for true in
   `VECT_CgMdUseSetIntrinsic` (`0x10174fe0`). Writing `if ((a || b) && c) return true; return false;`
   gave `mov al, 1` and `xor al, al`. Only block order then differed.
