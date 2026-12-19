@@ -94,11 +94,6 @@ extern "C" unsigned __fastcall sub_101ef260(void *scope, char *name,
     (void)scope; (void)name; (void)a; (void)b; (void)c; return 0;
 }
 
-// @ 0x101efc10 open
-// regalloc: the wcsrchr/GetCurrentDirectoryW results live in different registers.
-extern "C" wchar_t * __fastcall sub_101efc10(wchar_t *name);
-extern "C" wchar_t * __fastcall sub_101efc10(wchar_t *name) { (void)name; return 0; }
-
 // @ 0x101ef1c0 open
 // regalloc: the builder calls use different argument registers.
 extern "C" unsigned __fastcall sub_101ef1c0(void *scope, char *name,
@@ -108,11 +103,6 @@ extern "C" unsigned __fastcall sub_101ef1c0(void *scope, char *name,
 {
     (void)scope; (void)name; (void)a; (void)sig; (void)b; (void)c; return 0;
 }
-
-// @ 0x101f20c0 open
-// regalloc: the original keeps its pointers in ebx/esi after the call.
-extern "C" void __fastcall sub_101f20c0(void *a, void *b);
-extern "C" void __fastcall sub_101f20c0(void *a, void *b) { (void)a; (void)b; }
 
 // @ 0x101ee6e0 open
 // regalloc: the two interface pointers are assigned to different registers.
