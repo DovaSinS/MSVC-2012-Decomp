@@ -131,6 +131,13 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## The frame
 
+* In `ThrownExceptionSolver::FinalizeNode` (`0x10138780`), aligning the local `CollectDeadCatchesVisitor`
+  to eight bytes produced `and esp, -8` and esp-relative accesses instead of `[ebp - 8]` and `[ebp - 4]`.
+  The ordinary `ltcg /Ob1` build then matched.
+* In both propagation methods (`0x10138260`, `0x10137be0`), clearing the embedded visitor's flags directly
+  used solver-relative addresses. Moving the stores into inline `Reset` methods made the compiler reuse
+  the visitor pointer passed to `PostOrderTraversal` for the stores. Only block order then differed.
+
 * Two `push ecx` where one local is used: `int slots[2]; int &count = slots[1];` and pass `&count` (`GetUserVars`).
 * `push ebp / mov ebp, esp / and esp, 0xfffffff8` with the locals addressed from `esp`: the double-aligned frame
   (475 functions of the DLL have it). The compiler only ever makes it when frame pointers may be omitted, so it needs
