@@ -1,20 +1,17 @@
-// Returns nonzero if the given CRT stream refers to a Windows console handle.
-struct _iobuf;
+struct _iobuf {
+    char field_0[0x20];
+};
+extern "C" __declspec(dllimport) _iobuf *__cdecl __iob_func();
+int IsStdoutConsole();
+int IsStderrConsole();
 
-extern "C" {
-__declspec(dllimport) int __cdecl _fileno(_iobuf *stream);
-__declspec(dllimport) long __cdecl _get_osfhandle(int fd);
-__declspec(dllimport) unsigned long __stdcall GetFileType(void *handle);
-__declspec(dllimport) int __stdcall GetConsoleMode(void *handle, unsigned long *mode);
-}
-
-// @ 0x10194be0 forced 0,2,3/1
-int __fastcall IsConsoleInternal(_iobuf *stream)
+// Whether stdout or stderr is a console.
+// @ 0x10194430 open layout: the plain build drops an xor eax, eax where one block falls into the next; byte-exact with the block order 0,2,1,3 forced
+int IsConsole(_iobuf *file)
 {
-    void *h = (void *)_get_osfhandle(_fileno(stream));
-    if ((GetFileType(h) & 0xffff7fffu) == 2) {
-        unsigned long mode;
-        return GetConsoleMode(h, &mode) != 0;
-    }
+    if (file == &__iob_func()[1])
+        return IsStdoutConsole();
+    if (file == &__iob_func()[2])
+        return IsStderrConsole();
     return 0;
 }
