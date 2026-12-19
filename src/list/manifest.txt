@@ -22,6 +22,7 @@ list/liprintpublic_101cfed0.cpp  ?LiPrintPublic@@YIXPAUtagSYMBOL@@@Z  101cfed0
 list/segment.cpp  ?LiPrintSegDef@@YIPAUtagSYMBOL@@PAU1@H@Z  101d00b0
 list/segment.cpp  ?LiPrintSegEnd@@YIPAUtagSYMBOL@@PAU1@@Z  101d00f0
 list/switch.cpp  ?LiSizeToMasmSz@@YIPADIH@Z  101d0890
+list/spillbuffer_ltcg.cpp  ?LiSpillBuffer@@YIXPAUtagSYMBOL@@@Z  101d0900  ltcg
 list/comment.cpp  ?LiStartComment@@YIXXZ  101d0930
 list/free.cpp  ?MdGetSegName@@YIPADPAUtagSYMBOL@@@Z  101d0a20
 list/methods.cpp  ?Print@LISTER_BUFFER@@QBEXPAU_iobuf@@@Z  101d0a50

@@ -2,3 +2,5 @@
 cgintrin/memblocktype.cpp  ?CgiGcpuClassifyMemBlockType@@YIH_K@Z  10153800  0,2,3,4,5,16,1,15,6,7,8,10,11,12,13,9,14
 cgintrin/blkmovtocall.cpp  ?CgiBlkMovToCallLegal@@YIHPAVTuple@@QAPAV1@@Z  10155420  0,2,4,5,6,1,3
 cgintrin/copycost.cpp  ?CgiGcpuMemcpyToLoopWorthIt@@YIHPAVTuple@@QAPAV1@H_KHH@Z  101af0e0  0,1,3,2
+cgintrin/slwpcb.cpp  ?CgiExpandSLWPCB@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a040  reg _result$1 ebx
+cgintrin/geteflags.cpp  ?CgiGetEflags@@YIPAVTuple@@PAV1@@Z  1024a9f0  reg _fn$1 ecx

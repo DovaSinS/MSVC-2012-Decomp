@@ -2,10 +2,13 @@
 cgintrin/anyconstantarg.cpp  ?CgiHasAnyConstantArg@@YIHPAVTuple@@HQAPAV1@@Z  1014d010
 cgintrin/constantargset.cpp  ?CgiHasConstantArgSet@@YIHPAVTuple@@HQAPAV1@@Z  10150cf0
 cgintrin/shift.cpp  ?CgiShift@@YIPAVTuple@@PAV1@PAPAV1@K@Z  10155ad0
+cgintrin/allocatouch.cpp  ?CgiAllocaTouch@@YIXPAVTuple@@0@Z  10248f00
 cgintrin/simple.cpp  ?CgiExpandXabort@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a170
 cgintrin/simple.cpp  ?CgiExpandXend@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a2e0
 cgintrin/misc.cpp  ?CgiExpandXtest@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a350
 cgintrin/pas.cpp  ?CgiIntrinProducesFlow@@YIHG@Z  1024b120
+cgintrin/movs.cpp  ?CgiMovs@@YIPAVTuple@@VTupleType@@PAV1@PAPAV1@@Z  1024d7d0  ltcg
+cgintrin/returna.cpp  ?CgiReturnA@@YIPAVTuple@@PAV1@@Z  1024eb10
 cgintrin/pas.cpp  ?CgiReverseArgs@@YIXQAPAVTuple@@H@Z  1024ec00
 cgintrin/misc.cpp  ?CgiSegmentLimit@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024ec20
 cgintrin/misc.cpp  ?CgiSimpleIntrinsicMemoryBarrier@@YIPAVTuple@@PAV1@VTupleType@@K@Z  1024ee90

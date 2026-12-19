@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+globlopt/lastblock_ltcg.cpp  ?LoptGetLastBlock@@YIPAUtagBLOCK@@PAUtagLOOP@@@Z  10106a00  0,2,3,4,6,1,5; reg _b$1 esi
 globlopt/cleariv.cpp  ?LoptClearInductionVariable@@YIHPAVTuple@@@Z  101116b0  0,2,3,4,5,6,1
 globlopt/initinfo.cpp  ?LoptGetInitInfo@@YIPAVTuple@@PAV1@PAUtagLOOP@@@Z  10158e70  0,3,4,1,2,6,7,5
 globlopt/nonincuse.cpp  ?LoptHasNonIncUse@@YIHPAUtagSYM@@@Z  10159680  0,3,4,6,7,1,2,5
