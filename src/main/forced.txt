@@ -1,3 +1,7 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+main/pass_lifecycle.cpp  ?dop2_PostCodegenFlowOpts@@YIXPAUtagFUNC@@@Z  10091c10  0,2,5,6,7,3,4,1
+main/pass_lifecycle.cpp  ?startproc@@YIXPAUtagSYMBOL@@@Z  100938d0  0,2,4,5,1,3
+main/pass_lifecycle.cpp  ?dop2_InsertProfileProbes@@YIXPAUtagFUNC@@@Z  10097ca0  0,4/1,2,3
 main/startup.cpp  ?BuildInitialWorklist@@YIHXZ  100f2ce0  0,4,1,3,2,5
+main/finalize.cpp  ?FinalizeWorkerThreadCount@@YIXXZ  100f2d20  0,1,4,5,6,8,9,2,3,7
 main/startup.cpp  ?IlClose@@YIXPAUtagILMAP@@@Z  100faeb0  0,1,3,4,5,2

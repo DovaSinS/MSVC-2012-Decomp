@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+main/pass_lifecycle.cpp  ?endproc@@YIXXZ  10065ee0
 main/workers.cpp  ?ProcessFunction@@YIXPAUtagFUNC@@@Z  10095cf0  /EHs-c-
 main/timing.cpp  ?EndTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e60
 main/timing.cpp  ?StartTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e80

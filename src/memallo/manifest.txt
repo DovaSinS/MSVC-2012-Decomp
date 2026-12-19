@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+memallo/pool_cleanup.cpp  ?pstrconcatdup@@YIPADPBD0H@Z  100ee4a0
 memallo/p2wcsdup.cpp  ?p2wcsdup@@YIPAGPBG@Z  100f7ac0
 memallo/pwcsdup.cpp  ?pwcsdup@@YIPAGPBGH@Z  100ff8e0
 memallo/pstrdup.cpp  ?pstrdup@@YIPADPBDW4tagMEMPOOL@@@Z  101167b0

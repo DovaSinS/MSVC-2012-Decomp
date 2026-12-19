@@ -2,6 +2,7 @@
 100f23a0  open  frame: the original reserves a stack word and calls the constructor; the build tail-jumps
 100f29c0  open  frame: the original reserves an extra stack word around resize
 100f9a20  open  frame: the build omits the stack word at entry and tail-jumps to RegisterAllocator instead of calling it
+100f9a50  open  72% other: SEH filter at 0x102a9212 lacks a public counterpart; ExitCleanup takes zero in ecx in the linked original
 100faac0  open  frame: the six allocations and stores match, but the original reserves a stack word around them
 100fab30  open  frame: the original reserves an extra stack word before saving esi and places main-thread setup after the return
 101d43f0  open  other: switch over exception codes with fatalnoexit calls; source shape not recovered
