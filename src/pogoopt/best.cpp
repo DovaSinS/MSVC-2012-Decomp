@@ -29,7 +29,10 @@ struct tagBLOCK {
     tagARC *preds;                  // 8
     tagARC *succs;                  // c
     char pad_10[0x18 - 0x10];
-    unsigned flags;                 // 18
+    union {
+        unsigned flags;             // 18
+        unsigned char flags0;       // 18: its low byte
+    };
     char pad_1c[0x9c - 0x1c];
     tagBV *dom;                     // 9c: the blocks that dominate this one, by number
     char pad_a0[0xb8 - 0xa0];
@@ -53,13 +56,13 @@ __declspec(noinline) unsigned char __fastcall FbvTestBit(tagBV *bv, unsigned lon
 // heavier arc from another unused block that is not a back arc into it; a block with exactly two successors and no
 // back arc keeps it only when the arc carries minPct percent of its count. Without a count, a never-run successor
 // with b as its only predecessor, reached by a forward arc: the one that follows b if it qualifies, else the last.
-// @ 0x10214590 open 98% regalloc: the shape is the original's; with `reg bestArc ebx` forced only nsucc differs: the original gives it edx inside the loop with a home at [ebp-0x18], c2 here a full cover elsewhere (prio and spill lines do not move it)
+// @ 0x10214590 forced prio s#1 5; prio a 6; prio nsucc 26
 tagBLOCK *__fastcall PogoOptFindBestSuccessorFull(tagBLOCK *b, tagBLOCK *first, tagBLOCK *last, unsigned minPct)
 {
     int sawBack = 0;
-    __int64 count = b->count;
     tagARC *bestArc = 0;
     int nsucc = 0;
+    __int64 count = b->count;
     tagARC *a;
     if (count == 0) {
         for (a = b->succs; a; a = a->nextSucc) {
@@ -116,7 +119,7 @@ tagBLOCK *__fastcall PogoOptFindBestSuccessorFull(tagBLOCK *b, tagBLOCK *first, 
 // The block that continues b's trace backwards, or 0: the mirror of PogoOptFindBestSuccessorFull over b's
 // predecessors, where a qualifying predecessor that closes a loop is taken at once, and the share is of the
 // predecessor's count.
-// @ 0x10214310 open 98% regalloc: the original reads the predecessor's flags again for the loop-closing test (`mov eax, [esi+8] / test [eax+0x18], 0x100000`); this build keeps them from the used test in a slot of its own (a cse line does not undo it)
+// @ 0x10214310 exact
 tagBLOCK *__fastcall PogoOptFindBestPredecessorFull(tagBLOCK *b, tagBLOCK *first, tagBLOCK *last, unsigned minPct)
 {
     int sawBack = 0;
@@ -144,7 +147,8 @@ tagBLOCK *__fastcall PogoOptFindBestPredecessorFull(tagBLOCK *b, tagBLOCK *first
             sawBack = 1;
             continue;
         }
-        if ((a->src->flags & BLK_USED) || num < first->number || num > last->number)
+        // the used bit read as a byte: the dword read of the loop-closing test below is then made again, not reused
+        if ((a->src->flags0 & BLK_USED) || num < first->number || num > last->number)
             continue;
         __int64 arcCount = a->count;
         if (arcCount <= 0)
