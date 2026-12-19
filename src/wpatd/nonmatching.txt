@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-1007a2c0  open  frame: the original reserves a stack word and places the unchanged return before the kind checks
 1007ad00  open  schedule: the compiler rotates the second loop and reloads the exponent through al instead of directly into bl
 1007afc0  open  regalloc: the original reads the operand type first and reuses edx for 0x5000, avoiding the ebx save
 101384e0  open  regalloc: the original keeps entry and almost in ecx and edx across calls instead of saving them in esi and ebx

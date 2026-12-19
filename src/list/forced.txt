@@ -1,2 +1,4 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+list/closefunc.cpp  ?LiCloseFunc@@YIXPAUtagFUNC@@@Z  10064570  0,2,3,5,1,4; frame align pad
 list/listsymbols.cpp  ?LiListSymbols@@YIXXZ  1019ef20  0,2/1
+list/comment.cpp  ?LiPrintFeSym@@YIXPAUtagSYMBOL@@@Z  101cf270  frame align pad

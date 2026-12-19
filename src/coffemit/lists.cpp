@@ -73,7 +73,7 @@ T *MscListNew(int, T **freeList)
 
 typedef BTree<10, tagCOFF_PHYSSECT>::BNodeStack SectionStack;
 typedef BTree<10, tagCOFF_SYM>::BNodeStack SymbolStack;
-// @ 0x100f6610 open frame: the build saves edi only when reusing a node, while the original saves it on entry
+// @ 0x100f6610 forced 0,1,2,4,3; frame align pad
 template SectionStack *MscListNew(int, SectionStack **);
-// @ 0x100f6e50 open frame: the build saves edi only when clearing a node and places the allocation path last
+// @ 0x100f6e50 forced 0,1,3,4,2; frame align pad
 template SymbolStack *MscListNew(int, SymbolStack **);

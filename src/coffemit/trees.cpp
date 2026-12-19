@@ -41,5 +41,5 @@ T *Allocate(A &&a, B &&b)
 
 // @ 0x10100210 forced 0,1,3,2; frame align pad
 template BTree<10, tagCOFF_PHYSSECT> *Allocate<10, BTree<10, tagCOFF_PHYSSECT>, int, int, int>(int &&, int &&, int &&);
-// @ 0x10100550 open frame: LTCG drops the default count as expected but omits the extra stack word at entry
+// @ 0x10100550 forced 0,1,3,2; frame align pad
 template BTree<10, tagCOFF_SYM> *Allocate<10, BTree<10, tagCOFF_SYM>, int, int>(int &&, int &&);

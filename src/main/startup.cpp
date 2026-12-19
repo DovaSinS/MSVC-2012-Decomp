@@ -171,7 +171,7 @@ struct MEMALLO {
 };
 
 // Slot zero belongs to the main thread, whose worker number is -1.
-// @ 0x100fab30 open frame: the original reserves an extra stack word before saving esi and places main-thread setup after the return
+// @ 0x100fab30 forced 0,2,1; frame align pad
 void MEMALLO::RegisterAllocator(MEMALLO *allocator, unsigned long worker)
 {
     allocator->worker = worker;

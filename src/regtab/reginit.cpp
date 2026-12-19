@@ -14,7 +14,7 @@ struct tagSYMBOL {
 tagSYM *__fastcall RegCreateRegTable();
 extern __declspec(thread) tagSYM *tls_113f4;
 
-// @ 0x10093bb0 open 56% frame: whole body; original reserves a dead push ecx/pop ecx frame slot and moves the info->regTable read to a cold block
+// @ 0x10093bb0 forced 0,2,3/1; frame align pad
 void __fastcall RegInit(tagSYMBOL *sym)
 {
     tagSYM *info = sym->regInfo;

@@ -9,7 +9,7 @@ extern InterlockedCounter<long> Nerrors;
 
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl exit(int);
 
-// @ 0x101d4550 open frame: the original does `push ecx` to save the unused fastcall argument; the build omits it
+// @ 0x101d4550 forced frame align pad
 __declspec(noreturn) void __fastcall ExitP2(int code)
 {
     exit(_InterlockedIncrement(&Nerrors.value));

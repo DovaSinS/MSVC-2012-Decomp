@@ -63,7 +63,6 @@
 1022f9f0  open  -
 102301d0  open  regalloc: original keeps this in edi and uses several stack saves; this build uses different registers.
 10230250  open  schedule: original tails with a jmp to NewLine and keeps this in ebx; this build uses a call.
-102302e0  open  87% frame: whole body; every instruction matches except a dead extra push ecx and leave epilogue in the original
 102303e0  open  regalloc: original keeps this in ebx and walks a TLS list; this build uses different registers.
 10230460  open  other: opcode switch with string globals; exact method table not rebuilt
 102306f0  open  other: needs GenInterlockedMethodForInterface and the operand helpers

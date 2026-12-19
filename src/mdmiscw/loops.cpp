@@ -50,7 +50,7 @@ unsigned long WvmGetCorsigFromTupleList(tagCORSIGBUILDER *b, Tuple *list, unsign
     return n;
 }
 
-// @ 0x101f7240 open frame: the original pushes ebx, esi, edi (not ebx, edi, esi) after the frame
+// @ 0x101f7240 forced frame align pad
 tagCORSIG **WvmEncodeOmpParams(char *str, unsigned long n)
 {
     if (!n)

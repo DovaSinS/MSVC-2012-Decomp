@@ -25,7 +25,7 @@ static __forceinline tagBV *NewSet(tagMEMPOOL pool)
     return set;
 }
 
-// @ 0x10136800 open 80% frame: ebx is saved only after DoTypeOptimizations succeeds rather than on entry
+// @ 0x10136800 forced frame align pad
 void ECGInitializeBeforeWpaPrePass()
 {
     if (!TypeSystem::DoTypeOptimizations())
@@ -38,7 +38,7 @@ void ECGInitializeBeforeWpaPrePass()
     TypeSystem::ComputeTypeDerivedSizes();
 }
 
-// @ 0x10053610 open 86% frame: reserves one word for set rather than two words in the original prologue
+// @ 0x10053610 forced frame align pad
 tagRICHTYPE *ECGInvasionAnalysisGetEscapingTypeClosure(tagRICHTYPE *type, tagBV *types, int flags)
 {
     tagBV *set = NewSet(GraphPool);

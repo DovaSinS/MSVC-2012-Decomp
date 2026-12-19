@@ -39,7 +39,7 @@ int Builder::ShouldBuildTypes(tagMOD *mod)
     return 1;
 }
 
-// @ 0x10134e80 open 100% frame: saves esi and edi after the enabled check instead of around it
+// @ 0x10134e80 forced 0,1,2,4,5,3; frame align pad
 void Builder::BuildTypesForModule(tagMOD *mod)
 {
     if (!field_0)

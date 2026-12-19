@@ -49,7 +49,6 @@
 10160ba0  open  other: the whole-program link drops Remove's unused second argument and puts its call in a cold block; a plain build zeroes edx and calls it inline
 10160be0  open  schedule: the original keeps the node in edx across the call to GoptIsOnList and places the zero-return block in the cold area
 10160e20  open  layout: the original moves the seven SbvTestBit/SbvSetBit cases into a cold piece; the build keeps them in line with a different loop rotation
-101887e0  open  frame: the original reserves a dead word with push ecx/pop ecx around the body (no source form keeps it); its inner-loop test block is also rotated
 101935a0  open  schedule: the original walks the two instruction chains with edi/esi and keeps the bit-vector state in stack slots; the build differs in register allocation.
 10193a60  open  regalloc: the original keeps t in edx, one in ebx and src in esi; the build uses esi, edx and edi and merges the second kind test into a block.
 10193ae0  open  schedule: only push esi differs - the original saves it at entry, the build shrink-wraps it into the loop block. for/while/do-while, hoisting next, and /O/ltcg variants did not move it.

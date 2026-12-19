@@ -24,7 +24,7 @@ void __fastcall LiSpillBuffers();
 extern __declspec(thread) int tls_9890;
 extern __declspec(thread) LiSrc *tls_9894;
 
-// @ 0x10064570 open 52% frame: whole body; original reserves a dead push ecx/pop ecx frame slot and places the tls_9894 write and Close call out-of-line instead of tail-calling LiSpillBuffers
+// @ 0x10064570 forced 0,2,3,5,1,4; frame align pad
 void __fastcall LiCloseFunc(tagFUNC *fn)
 {
     if (tls_9894)

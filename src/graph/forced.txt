@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+graph/links.cpp  ?GrInsertNode@@YIPAUtagGRAPHNODE@@PAUtagGRAPH@@PAU1@@Z  100458b0  0,1,6,2,3,5,4; frame align pad
 graph/links.cpp  ?GrAddNode@@YIPAUtagGRAPHNODE@@PAUtagGRAPH@@@Z  100458e0  0,1,3,2
 graph/links.cpp  ?GrAllocNode@@YIPAUtagGRAPHNODE@@PAUtagGRAPH@@@Z  10045910  0,2,3,1
 graph/links.cpp  ?GrDeleteEdge@@YIXPAUtagGRAPH@@PAUtagGRAPHEDGE@@@Z  100b7340  0,3,1,4,7,5,8,6,2

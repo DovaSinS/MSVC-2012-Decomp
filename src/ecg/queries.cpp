@@ -105,7 +105,7 @@ void ECGAddUnknownVirtualCallee(tagCALLGRAPHNODE *node, unsigned short site)
     entry->flags |= 1;
 }
 
-// @ 0x100fcc40 open frame: the original reserves a stack word and saves edi before testing the virtual call flag
+// @ 0x100fcc40 forced 0,4,1,2,3; frame align pad
 void ECGUniqueizeVirtualCallees(tagCALLGRAPHNODE *node)
 {
     if (node->flags & 2)
@@ -177,7 +177,7 @@ int ECGTypeIsPointerOrReferenceType(tagRICHTYPE *type)
     return type->kind == 7;
 }
 
-// @ 0x10053420 open frame: the original reserves a stack word and places type synthesis after the return
+// @ 0x10053420 forced 0,2,1; frame align pad
 int EntryFilterFunction(tagSYMBOL *function, tagRICHTYPE *type)
 {
     if (!function->type)

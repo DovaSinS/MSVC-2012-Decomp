@@ -202,7 +202,7 @@ struct SsaIndirEntry {
 int __fastcall SsaCmpTupleTrees(Tuple *a, Tuple *b);
 int __fastcall SsaOptLookupIndir(Tuple *t, int hash);
 
-// @ 0x1017bdb0 open frame: the original reserves a dead 4-byte slot with push ecx/pop ecx, the build needs no slot
+// @ 0x1017bdb0 forced 0,4,5,1,2,3,7,8,6; frame align pad
 int __fastcall SsaOptLookupIndir(Tuple *t, int hash)
 {
     SsaIndirEntry *e = (SsaIndirEntry *)tls_1148c[hash];

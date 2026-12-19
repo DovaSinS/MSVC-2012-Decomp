@@ -3,7 +3,7 @@
 
 extern __declspec(thread) tagNCOLBLOCKDATA *tls_f648;
 
-// @ 0x102223e0 open frame: the original reserves 0xc bytes of spills with sub esp,0xc; the build reserves two dwords with push ecx/push ecx
+// @ 0x102223e0 forced frame align pad
 void NColMergeTraces(int a, int b)
 {
     int sa = a, sb = b;

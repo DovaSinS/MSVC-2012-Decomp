@@ -1,6 +1,6 @@
 #include "decls.h"
 
-// @ 0x101b2e80 open  frame: every instruction matches except that the original reserves an extra unused 4-byte local (a second push ecx); no source form was found that keeps the slot without adding a store
+// @ 0x101b2e80 forced frame align pad
 tagBLOCK *__fastcall LurNewBlock(tagFUNC *fn, tagBLOCK *b, tagBLOCK *c)
 {
     tagBLOCK *saved = b;

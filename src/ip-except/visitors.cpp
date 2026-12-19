@@ -60,7 +60,7 @@ public:
     virtual void VisitTry(CppEHRegionNode *);
 };
 
-// @ 0x10138aa0 open 76% frame: only the push ecx and pop ecx around the constructor body are missing
+// @ 0x10138aa0 forced frame align pad
 CollectDeadCatchesVisitor::CollectDeadCatchesVisitor(tagMEMPOOL pool)
 {
     tagBV *bv = BvAllocPbv(pool);
@@ -88,7 +88,7 @@ public:
     virtual void VisitTry(CppEHRegionNode *);
 };
 
-// @ 0x1013be70 open 86% frame: the two allocations match but the compiler reserves no stack word around them
+// @ 0x1013be70 forced frame align pad
 PropagateThrownTypesVisitor::PropagateThrownTypesVisitor(tagMEMPOOL pool)
 {
     tagBV *bv = BvAllocPbv(pool);

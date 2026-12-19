@@ -36,7 +36,7 @@ T *BTree<Pool, T>::Find(unsigned index)
     return *slot;
 }
 
-// @ 0x100f4ec0 open frame: the symbol lookup uses a 16-byte frame with guard at -12 instead of the string lookup's 8 bytes
+// @ 0x100f4ec0 forced frame align pad
 template tagCOFF_SYM *BTree<10, tagCOFF_SYM>::Find(unsigned);
 // @ 0x100f71d0 exact
 template tagSTRINGTABLEITEM *BTree<10, tagSTRINGTABLEITEM>::Find(unsigned);

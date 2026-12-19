@@ -11,7 +11,7 @@ void ECGGetVirtualMemberFunctions(tagBV *, tagBV *, int (*)(tagSYMBOL *, tagRICH
 tagSYMBOL *ModL2SymLook(unsigned long);
 void ECGAddExternalOutParameter(tagSYMBOL *, int, tagCALLGRAPHNODE *, unsigned short);
 
-// @ 0x10052e00 open 87% frame: reserves 12 bytes for the iterator instead of 16 and delays saving esi
+// @ 0x10052e00 forced 0,5,1,2,4,6,3; frame align pad
 void ECGGetInvadingTypesFromEntryPoints(tagBV *symbols, tagBV *types)
 {
     tagSBVNEXTPOS pos;

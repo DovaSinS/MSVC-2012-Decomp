@@ -29,7 +29,7 @@ template void BTree<10, tagSTRINGTABLEITEM>::Walk(void (*)(tagSTRINGTABLEITEM *)
 // @ 0x100f5e00 forced 0,2,1,3; frame align pad
 template void BTree<10, tagCOFF_VIRTSECT>::Walk(void (*)(tagCOFF_VIRTSECT *));
 
-// @ 0x100f8380 open frame: LTCG drops the callback value but omits the stack word and merges the returns
+// @ 0x100f8380 forced 0,1,3,2; frame align pad
 void CoffDeleteSections()
 {
     typedef BTree<10, tagCOFF_VIRTSECT> Sections;

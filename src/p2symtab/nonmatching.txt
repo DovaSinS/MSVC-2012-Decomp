@@ -9,10 +9,8 @@
 101173a0  open  100% regalloc: saves sym in edi instead of keeping ecx across MdmParamAlignment and SSGetBESym
 10120180  layout  -
 1012d3b0  open  63% frame: missing a local word and the lookup result stays in eax instead of ecx
-1019b140  open  frame: the build saves edi only on the free-list path; the original saves it on entry
 101a4a10  open  frame: the original aligns esp to eight bytes before forwarding and restores it from ebp
 101ab7b0  open  regalloc: the build reuses zero in ebx across MdmDataAlignment instead of clearing ecx after the call
-101ac040  open  frame: the build saves edi only when clearing a reused node, and places allocation last
 101e0630  open  other: 326-byte name-shortener; the build's loop and register allocation differ from the original
 101e07e0  open  regalloc: the original keeps 'this' in ebx and the comparison in [ebp+0xc]; the build uses other registers
 101e0930  open  regalloc: the original uses ebx=0, esi=TLS block, edi=size; the build allocates other registers
