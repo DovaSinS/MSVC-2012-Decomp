@@ -13,6 +13,7 @@ p2symtab/lookup.cpp  ?SsrIsInConst@@YIHPAUtagSYMBOL@@@Z  101562c0
 p2symtab/symbols.cpp  ?GetIsLocalWpaNoConst@FESYMMAP@@QAEHPAUtagSYMBOL@@@Z  10156320
 p2symtab/map.cpp  ?GetIsBottomUpSafe@FESYMMAP@@QAEHPAUtagSYMBOL@@@Z  10197ed0
 p2symtab/map.cpp  ?SetIsVisited@FESYMMAP@@QAEXPAUtagSYMBOL@@H@Z  1019b240
+p2symtab/sprintf.cpp  ??$sprintf_s@$0BACA@@@YAHAAY0BACA@DPBDZZ  1019b7e0
 p2symtab/allocate.cpp  ?undname_freemem@@YAXPAX@Z  1019d840
 p2symtab/allocate.cpp  ?undname_getmem@@YAPAXI@Z  101a2970
 p2symtab/lookup.cpp  ?putsym@@YIPAUtagSYMBOL@@PAUtagSYMTAB@@PAU1@@Z  101a77a0
