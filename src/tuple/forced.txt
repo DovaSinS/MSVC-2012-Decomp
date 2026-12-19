@@ -20,6 +20,7 @@ tuple/search.cpp  ?FindNextInstr@Tuple@@SIPAV1@PAV1@@Z  100b29e0  0,3,1,2,4,5; s
 tuple/navigation.cpp  ?HasBranchLabel@Tuple@@SIHPAV1@@Z  100b33d0  reg found ecx; reg src edx
 tuple/search.cpp  ?FindPrevInstr@Tuple@@SIPAV1@PAV1@@Z  100b5780  0,3,1,5,2,4; speed off
 tuple/navigation.cpp  ?FindPrevLabelOrInstrBB@Tuple@@SIPAV1@PAV1@@Z  100b57a0  0,5,1,7,2,3,4,6
+tuple/operand_lists.cpp  ?UnlinkMemRefRegs@Tuple@@SIXPAV1@0@Z  100b8140  0,1,2,3,6,4,5
 tuple/def_lookup.cpp  ?RemoveEx@Tuple@@SIXPAV1@@Z  100b9800  0,2,1
 tuple/search.cpp  ?FindNextLabelOrInstr@Tuple@@SIPAV1@PAV1@@Z  100de920  0,4,1,6,2,3,5; speed off
 tuple/search.cpp  ?IsInBranchList@Tuple@@SIHPAV1@0@Z  101014a0  0,3,1,2,4,6,7,5; speed off
@@ -35,6 +36,7 @@ tuple/ranges.cpp  ?FindNextOpcode@Tuple@@SIPAV1@PAV1@KK@Z  1016d940  0,4,1,2,3,5
 tuple/ranges.cpp  ?GetParameter@Tuple@@SIPAUtagSYM@@PAV1@H@Z  1016da80  0,3,1,5,7,2,4,6
 tuple/list_edits.cpp  ?TransferDsts@Tuple@@SIXPAV1@0@Z  10177fc0  0,2,3,1
 tuple/instrblock.cpp  ?SetInstrBlockInRange@Tuple@@SIXPAV1@0@Z  1017c9c0  0,6,1,3,4,5,2,7; reg current esi
+tuple/operand_lists.cpp  ?TransferAnnotationsInRange@Tuple@@SIHPAV1@0P6IX00@Z0@Z  101817d0  0,1,2,4,5,6/3
 tuple/isannotation.cpp  ?IsAnnotation@Tuple@@SIHPAV1@@Z  10181810  0,2,6,7,1,5,3,4
 tuple/navigation.cpp  ?PrevLabelOrBranch@Tuple@@SIPAV1@PAV1@@Z  10188be0  0,1,5,2,3,4,6,7
 tuple/operands.cpp  ?SetSymbolTag@Tuple@@SIXPAV1@PAUtagSYM@@@Z  101899d0  0,2,1
