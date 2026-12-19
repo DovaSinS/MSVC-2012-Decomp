@@ -19,15 +19,6 @@ Tuple *__fastcall OmpDoBarrier(Tuple *t)
     return call->next;
 }
 
-// @ 0x101d7be0 open regalloc: the original keeps t in ebx and sym in edi; the build uses edi and esi
-void __fastcall OmpAddSymArg(Tuple *t, tagSYM *sym)
-{
-    Tuple *leaf = Tuple::MakeSymSimple(sym);
-    Tuple *tmp = Tuple::MakeTmpUnary(0x50d, sym->type, leaf, Tuple::InsertBefore, t);
-    Tuple *used = Tuple::UseLeaf(tmp->dst);
-    Tuple::InsertSrc2(t, used);
-}
-
 // @ 0x101d7b20 open schedule: the original pre-pushes the outer call's stack arguments around the inner call
 void __fastcall OmpAddIntConstArg(Tuple *t, TupleType type, __int64 value)
 {

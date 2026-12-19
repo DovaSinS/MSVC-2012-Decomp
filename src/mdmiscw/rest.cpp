@@ -201,13 +201,6 @@ tagSYMBOL *WvmMdMapSsrEntry(tagSYMBOL *a, tagFUNC *func)
     return a;
 }
 
-// @ 0x101f7df0 open other: the original computes liveness before overlaying
-tagWVMOVERLAY *WvmOverlayLocals(tagFUNC *func, tagSYM *sym)
-{
-    (void)func; (void)sym;
-    return 0;
-}
-
 // @ 0x101f7e60 open other: the original tests and merges bit vectors
 int WvmOverlayOneLocal(tagWVMOVERLAY *ov, tagSYM *sym)
 {

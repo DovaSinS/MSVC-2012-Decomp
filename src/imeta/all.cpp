@@ -74,15 +74,6 @@ extern "C" void __fastcall sub_101ef2f0(void *scope, int a, int b)
     (void)scope; (void)a; (void)b;
 }
 
-// @ 0x101f1bb0 open
-// frame: the original has a large stack buffer and a stack cookie; the local
-// buffers here are assigned different slots.
-extern "C" unsigned __fastcall sub_101f1bb0(void *a, unsigned token, void *b);
-extern "C" unsigned __fastcall sub_101f1bb0(void *a, unsigned token, void *b)
-{
-    (void)a; (void)token; (void)b; return 0;
-}
-
 // @ 0x101eeae0 open
 // regalloc: virtual-call argument registers differ.
 extern "C" unsigned __fastcall sub_101eeae0(void *a, void *b, const unsigned char *sig,
@@ -101,14 +92,6 @@ extern "C" unsigned __fastcall sub_101ef260(void *scope, char *name,
     unsigned short *a, unsigned b, unsigned c)
 {
     (void)scope; (void)name; (void)a; (void)b; (void)c; return 0;
-}
-
-// @ 0x101efb80 open
-// frame: the large stack buffer and stack cookie use different slots.
-extern "C" unsigned __fastcall sub_101efb80(void *a, void *b, unsigned token);
-extern "C" unsigned __fastcall sub_101efb80(void *a, void *b, unsigned token)
-{
-    (void)a; (void)b; (void)token; return 0;
 }
 
 // @ 0x101efc10 open
@@ -137,15 +120,6 @@ extern "C" int __fastcall sub_101ee6e0(void *a, unsigned b, void *c, unsigned d)
 extern "C" int __fastcall sub_101ee6e0(void *a, unsigned b, void *c, unsigned d)
 {
     (void)a; (void)b; (void)c; (void)d; return 0;
-}
-
-// @ 0x101eff50 open
-// frame: the original uses an ebp frame with a saved argument at [ebp-4]; the
-// compiler here omits the frame.
-extern "C" unsigned __fastcall sub_101eff50(char *out, char *data);
-extern "C" unsigned __fastcall sub_101eff50(char *out, char *data)
-{
-    (void)out; (void)data; return 0;
 }
 
 // @ 0x101f1700 open

@@ -2,9 +2,6 @@
 // as open stubs; each is named by its address until its signature is settled.
 #include "fleet/omp_s060.h"
 
-// @ 0x101d9a00 open other: builds a nested user/temporary variable expression; the field chain is not settled
-void sub_101d9a00() {}
-
 // @ 0x101d7b70 open other: TLS helper table and MakeDataAddr chain not yet reproduced
 void sub_101d7b70() {}
 

@@ -77,17 +77,6 @@ void RgnDeadTry(tagREGION *region)
     RgnPreOrderTraversal(region, RgnSetAsKilled);
 }
 
-// @ 0x101878b0 open layout: forcing 0,1,4,2,3 gives exact bytes, but the layout checker rejects the conditional tail jump to RgnDeadCatch
-void RgnDREHandleRegion(tagREGION *region)
-{
-    if (!region->replacement && !(region->state & 3)) {
-        if (region->kind != RK_TRY)
-            RgnDeadCatch(region);
-        else
-            RgnDeadTry(region);
-    }
-}
-
 // @ 0x101878e0 forced 0,1,2,3,5,6,4
 void RgnKillDeadRegionsInList(tagREGIONLIST **link)
 {

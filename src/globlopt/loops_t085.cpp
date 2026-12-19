@@ -55,19 +55,3 @@ unsigned char LoptBlockDominatesAllExits(tagBLOCK *block, tagLOOP *loop)
     }
     return 1;
 }
-
-// @ 0x10106a00 open  other: needs the whole-program link to know GrFindEdge, FgOutArcCount and FgInArcCount leave ecx/edx alone; a plain build spills next through edi and reloads ecx
-tagBLOCK *LoptGetLastBlock(tagLOOP *loop)
-{
-    tagBLOCK *b = loop->field_1c;
-    if (!b)
-        b = (tagBLOCK *)loop->field_18;
-    tagBLOCK *next = (tagBLOCK *)b->field_0;
-    if (!GrFindEdge((tagGRAPHNODE *)b, (tagGRAPHNODE *)next))
-        return b;
-    if (FgOutArcCount(b) != 1)
-        return b;
-    if (FgInArcCount(next) == 1)
-        return next;
-    return b;
-}

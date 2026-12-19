@@ -109,26 +109,7 @@ int __fastcall PogoFgExpandFlow(tagFUNC *func)
     return seh;
 }
 
-// Simulate exception-handler flow through the graph.
-// @ 0x1020e990 open
-// regalloc: the original walks the arcs in ecx with extra null checks omitted; ours uses esi.
-void __fastcall PogoFgSimulateEHFlow(tagFUNC *func)
-{
-    if (tls_dc54)
-        return;
-    tagBLOCK *b = (tagBLOCK *)func->graph->first;
-    for (; b; b = b->next) {
-        if (*(void **)&b->count && **(void ***)&b->count) {
-            PogoTuple *t = b->last;
-            if (t && t->prev && t->prev->opcode == 0x54d) {
-                tagARC *taken, *notTaken;
-                FgTakenNotTaken(b, &taken, &notTaken);
-                *(int *)&notTaken->field_10 |= 0x40;
-            }
-        }
-    }
-}
-
+void __fastcall PogoFgSimulateEHFlow(tagFUNC *func);
 // Find or create a count bucket for the given (low, high) pair.
 // @ 0x1020ce90 open
 // other: source outline; the count pair is passed by value and hashed by its low byte.
