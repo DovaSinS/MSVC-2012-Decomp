@@ -19,31 +19,6 @@ tagBV *__fastcall HandleCurrUncolorable(tagSYM *sym, GLOBREGLASS_ENUM cls)
     return result;
 }
 
-// @ 0x101baec0 open regalloc: prologue push order and BV register differ.
-int __fastcall RestrictToReg(tagSYM *sym)
-{
-    int cost = CmdLoadCost((tagSYM *)sym->def) + sym->benefit;
-    if (cost <= 0)
-        return 0;
-    int bestCount = 0;
-    tagBV *bv = (tagBV *)sym->field_24;
-    tagSYM *best = 0;
-    for (tagPref *p = sym->prefs; p; p = p->next) {
-        if (!SbvTestBit(bv, p->sym->globalRegno))
-            continue;
-        if (best && p->count <= bestCount)
-            continue;
-        best = p->sym;
-        bestCount = p->count;
-    }
-    if (!best)
-        return 0;
-    SbvFreeList((tagBV *)sym->field_24);
-    SbvSetBit((tagBV *)sym->field_24, best->globalRegno);
-    sym->benefit = 1;
-    return 1;
-}
-
 // @ 0x101b7520 open regalloc: bv spilled instead of t; extra callee-saved push.
 Tuple *__fastcall ColMakeSplitPoint(Tuple *t, tagBV *a, tagBV *b, tagBV *c)
 {
@@ -127,33 +102,6 @@ tagSYM *__fastcall InsertByBenefit(tagSYM *list, tagSYM *sym)
         p->prevList = sym;
     }
     return head;
-}
-
-// @ 0x101bad50 open other: global register ordering walk not reconstructed.
-tagBV *__fastcall OrderGlobregs(tagFUNC *, GLOBREGLASS_ENUM cls, tagBV *list)
-{
-    char *tls = (char *)tls_ca18;
-    tagBV *pred = 0;
-    tagSYM *head = (tagSYM *)list;
-    for (unsigned long off = 0xca18; off < 0xda18; off += 4) {
-        tagSYM *sym = *(tagSYM **)(tls + off + 8);
-        if (!sym)
-            continue;
-        if ((int)RegClass[(sym->def->type >> 0xc) & 0x1f] != (int)cls)
-            continue;
-        if (sym->bv40 && *(int *)sym->bv40)
-            continue;
-        sym->flags |= 2;
-        if (!pred) {
-            pred = BvAllocPbv((tagMEMPOOL)9);
-            ((unsigned char *)pred)[4] = 9;
-        }
-        SbvSetBit(pred, sym->globalRegno);
-        InsertAdditionalSplitsOne(sym, tls_115e0[cls]);
-        head = InsertInList(head, sym);
-    }
-    tls_da20 = head;
-    return pred;
 }
 
 // @ 0x101bb490 open other: obvious spill scan not reconstructed.

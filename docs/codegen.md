@@ -141,6 +141,13 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## The frame
 
+* In `ThrownExceptionSolver::FinalizeNode` (`0x10138780`), aligning the local `CollectDeadCatchesVisitor`
+  to eight bytes produced `and esp, -8` and esp-relative accesses instead of `[ebp - 8]` and `[ebp - 4]`.
+  The ordinary `ltcg /Ob1` build then matched.
+* In both propagation methods (`0x10138260`, `0x10137be0`), clearing the embedded visitor's flags directly
+  used solver-relative addresses. Moving the stores into inline `Reset` methods made the compiler reuse
+  the visitor pointer passed to `PostOrderTraversal` for the stores. Only block order then differed.
+
 * Two `push ecx` where one local is used: `int slots[2]; int &count = slots[1];` and pass `&count` (`GetUserVars`).
 * `push ebp / mov ebp, esp / and esp, 0xfffffff8` with the locals addressed from `esp`: the double-aligned frame
   (475 functions of the DLL have it). The compiler only ever makes it when frame pointers may be omitted, so it needs
@@ -161,6 +168,15 @@ The check compares mangled names, so a callee declared with other types is a dif
   (`ItfAddRestrictUserVarDerefSideEffectBarrier`).
 
 ## Inlining and tail calls
+
+* The checksum checks in `coffemit.obj` have two different endings. At `0x100f6920` declaring
+  `assert` as `__declspec(noreturn)` gave `call assert; int3`. With a plain declaration and
+  `__assume(0)` after the call it became `jmp assert`, as needed at `0x1011b530` and `0x1011d7f0`.
+  The two declarations are in separate translation units.
+* In `CoffCopySymName` (`0x100f7190`) `/Oi` with `#pragma function(memcpy)` still gave a direct call
+  to `memcpy`. Enabling just `#pragma intrinsic(strlen)` and declaring `memcpy` with `dllimport`
+  before the CRT headers gave the indirect import call while retaining the inline length scan in
+  `CoffGetAuxSymCount` (`0x1018a4f0`).
 
 * A `static inline` helper called twice is not inlined at `/O1`; `__forceinline` gives the original's reuse of one
   constant register (`SchmdAgiStall`).

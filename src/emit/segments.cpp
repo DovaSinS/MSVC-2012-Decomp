@@ -1,0 +1,92 @@
+#pragma pack(push, 1)
+struct tagSYMBOL {
+    char field_0[0x34];
+    unsigned char kind;
+    char field_35[6];
+    unsigned flags;
+    char field_3f[4];
+    unsigned alignment;
+    char field_47[4];
+    unsigned char segmentKind;
+    unsigned char sectionType;
+    char field_4d[0x11];
+    tagSYMBOL *base;
+    unsigned char association;
+};
+#pragma pack(pop)
+struct tagMOD {
+    char field_0[0x2e8];
+    tagSYMBOL *symbols;
+    tagSYMBOL *types;
+};
+extern __declspec(thread) tagMOD *tls_850;
+tagSYMBOL *newseg(const char *, char *, unsigned long, int, int);
+tagSYMBOL *seginit(tagSYMBOL *);
+tagSYMBOL *symadd(tagSYMBOL *, int);
+tagSYMBOL *symlook(unsigned long, tagMOD *);
+tagSYMBOL *get_nonimport(tagSYMBOL *);
+
+// @ 0x100ffe00 open frame: only the push ecx and pop ecx around the segment construction are missing
+void build_Symbols_seg()
+{
+    tagSYMBOL *seg = newseg("$$SYMBOLS", "DEBSYM", 7, 0x13, 1);
+    seg->alignment = 1;
+    seg->segmentKind = 0;
+    tls_850->symbols = seg;
+}
+
+// @ 0x101b3aa0 open frame: only the push ecx and pop ecx around the segment construction are missing
+void build_Types_seg()
+{
+    tagSYMBOL *seg = newseg("$$TYPES", "DEBTYP", 8, 0x14, 1);
+    seg->alignment = 1;
+    seg->segmentKind = 0;
+    tls_850->types = seg;
+}
+
+// @ 0x10100d60 open frame: the build omits the stack word and tail-calls symadd after restoring edi and esi
+tagSYMBOL *build_XData_seg(tagSYMBOL *base, unsigned long key)
+{
+    tagSYMBOL *seg = newseg(".xdata", "XDATA", key, 0x10, 0);
+    seginit(seg);
+    seg->alignment = 4;
+    seg->base = base;
+    return symadd(seg, 0);
+}
+
+// @ 0x10100da0 open frame: the original reserves a stack word below ebp before saving esi and edi
+tagSYMBOL *build_PData_seg(tagSYMBOL *base, unsigned long key, int add)
+{
+    tagSYMBOL *seg = newseg(".pdata", "PDATA", key, 0xe, 0);
+    seginit(seg);
+    seg->alignment = 4;
+    seg->base = base;
+    if (add)
+        seg = symadd(seg, 0);
+    return seg;
+}
+
+// @ 0x10116930 open other: the original loads both segmentKind and the unused association byte into al
+tagSYMBOL *extract_base_text_segm(tagSYMBOL *seg)
+{
+    if (seg->segmentKind == 7)
+        return seg->base;
+    return seg;
+}
+
+// @ 0x1011c9b0 open regalloc: the first comparison uses the memory operand instead of loading segmentKind into al
+tagSYMBOL *GetSymbolSegment(tagSYMBOL *seg)
+{
+    if (seg->segmentKind == 7 && seg->association != 5 && seg->association != 8)
+        seg = seg->base;
+    return seg;
+}
+
+// @ 0x101b0a10 open layout: forcing sym into ecx and order 0,2,4,1,3 leaves the second kind branch inverted
+tagSYMBOL *EmitGetSsrFromKey(unsigned long key)
+{
+    tagSYMBOL *sym = symlook(key, tls_850);
+    if ((sym->kind == 4 || sym->kind == 1) && (sym->flags & 0x400))
+        sym = get_nonimport(sym);
+    return sym;
+}

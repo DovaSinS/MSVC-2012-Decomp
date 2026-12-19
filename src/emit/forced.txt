@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+emit/segmentname.cpp  ?IsSegmentType@@YIHPBD0@Z  10191570  0,1,2,3,7/4,5,6
