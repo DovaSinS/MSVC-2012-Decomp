@@ -1,6 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 cg/order.cpp  ?CgAddNode@@YIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@H@Z  100ee610
 cg/unlink.cpp  ?CgAllocNode@@YIPAUtagCALLGRAPHNODE@@XZ  100ee630  ltcg /Ob1
+cg/topological.cpp  ?AssignTopologicalNodeIndices@CallGraph@@QAEXXZ  10137520
 cg/edges.cpp  ?endRealCalleeEdge@CallGraph@@QAE?AUEdgeIterator@1@PAUtagCALLGRAPHNODE@@@Z  10137b70
 cg/edges.cpp  ??9EdgeIterator@CallGraph@@QBE_NABU01@@Z  10137d80
 cg/edges.cpp  ?IsEntryPoint@CallGraph@@QBE_NPAUtagCALLGRAPHNODE@@@Z  10138410
