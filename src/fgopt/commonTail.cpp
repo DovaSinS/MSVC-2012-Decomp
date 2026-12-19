@@ -66,15 +66,15 @@ __declspec(noinline) int __fastcall sub_10178a20(Tuple *a, Tuple *b, unsigned lo
                            (op) != 0x6ae && (op) != 0x6af))
 #define IS_UNCOND_BRANCH(t) (!(t)->field_3c && !IS_CBRANCH_OP((unsigned long)(t)->opcode))
 #define IS_LABEL(t) ((t)->kind == KIND_LABEL || (t)->opcode == OPUSERLABEL)
-#define IS_EH_LABEL(t) ((t)->kind == KIND_LABEL && ((LabelSym *)(t)->indirectSym)->isEHLabel)
-// The size limit: 20 bytes when optimizing for speed, 2 for size. The original reads the speed flag afresh at every
-// use (four reads after the walk), so the read is volatile here.
-#define LIMIT() (*(volatile int *)&tls_dd08 ? 20 : 2)
+// `? :` and not `&&`: the original reads the flag as a value (movzx, shr 3, and 1) before it tests it.
+#define IS_EH_LABEL(t) ((t)->kind == KIND_LABEL ? ((LabelSym *)(t)->indirectSym)->isEHLabel : 0)
+// The size limit: 20 bytes when optimizing for speed, 2 for size.
+#define LIMIT() (tls_dd08 ? 20 : 2)
 
-// @ 0x100b4e10 open 88% other: whole body; the walk, the size rule and the merge as the original. Left: the size
+// @ 0x100b4e10 open 91% other: whole body; the walk, the size rule and the merge as the original. Left: the size
 // loop is inverted in ours (not in the profiled original), the profile's block order (417 bytes cold), one stack slot
-// more in the original's frame, the register picks of a few values, the label symbol's flag read as a shifted value
-// there, and csize's first argument, which the whole-program link dropped (the original never loads ecx for it)
+// more in the original's frame, the register picks of a few values, one more read of the speed flag there, and
+// csize's first argument, which the whole-program link dropped (the original never loads ecx for it)
 int __fastcall FgDoCommonTailMerge(tagFUNC *f, Tuple *j1, Tuple *j2, unsigned long pass, int *swappedOut)
 {
     int swapped = 0;         // 1: J1's walk passed the jumps' label; 2: J2's did
