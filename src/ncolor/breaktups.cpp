@@ -1,7 +1,7 @@
 // Breaking a tuple region at points where flow does not fall through.
 #include "fleet/tuple_s003.h"
 
-extern __declspec(thread) unsigned tls_f650[1];
+extern __declspec(thread) unsigned *tls_f650;
 extern __declspec(thread) void *tls_f64c[1];
 extern __declspec(thread) char *tls_f648;
 

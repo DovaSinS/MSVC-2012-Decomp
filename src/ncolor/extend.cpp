@@ -35,8 +35,8 @@ int NColCanExtendAlreadyProcessed(unsigned pos, tagNCOLLIFETIME *life, Tuple *a,
     if (((unsigned short)a->type.bits & 0xfff) != ((unsigned short)region->field_10 & 0xfff))
         return 0;
     BlockData *bd = tls_f648 + pos;
-    unsigned regA = *(unsigned *)((char *)tls_f650 + priorPos * 4);
-    unsigned regB = *(unsigned *)((char *)tls_f650 + pos * 4);
+    unsigned regA = tls_f650[priorPos];
+    unsigned regB = tls_f650[pos];
     (void)regA; (void)regB;
     if (NColExternalFlowEntersRange(prior, priorPos, pos))
         return 0;

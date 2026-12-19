@@ -1,67 +1,84 @@
-// Whether a lifetime is a no-load def of a candidate's symbol.
-#include "fleet/tuple_s003.h"
+// Whether a lifetime's definition at a position needs no load.
+#include "fleet/ncolor_internal_s003.h"
 
-struct tagBV {
-    void *nodes;                                    // 0x0
-    char pad[0xd - 4];
-    unsigned char flags;                            // 0xd
-    char pad2[0x24 - 0xe];
-    Tuple *field_24;
-    char pad3[0x30 - 0x28];
-    Tuple *field_30;
-    Tuple *field_34;
+struct tagSYM {
+    char pad[0xc];
+    tagSYM *home;                                   // 0xc
+    char pad2[0x14];
+    int size;                                       // 0x24
+    int offset;                                     // 0x28: in the home symbol
+    char pad3[0xc];
+    unsigned candidate;                             // 0x38
+};
+
+struct tagNCOLTUPNUMLIST {
+    tagNCOLTUPNUMLIST *next;
+    unsigned position;                              // 0x4
 };
 
 struct tagNCOLLIFETIME {
-    int field_0, field_4;
-    char pad[0x28];
-    void *field_2c;
+    int field_0;
+    tagSYM *sym;                                    // 0x4
+    char pad[0xc];
+    tagNCOLTUPNUMLIST *field_14;                    // 0x14
+    char pad2[0x14];
+    tagBV *field_2c;                                // 0x2c
 };
 
-extern __declspec(thread) tagBV *tls_f654[64];
-extern __declspec(thread) unsigned char tls_state[0x11400];
-unsigned char SbvTestBit(tagBV *, unsigned);
-unsigned char FbvTestBit(tagBV *, unsigned);
+struct BlockLiveness {
+    tagBV *live;                                    // 0x0
+    char pad[0x30];
+};
+extern __declspec(thread) BlockLiveness *tls_f648;
 
-static int IsTupleKind(Tuple *t, unsigned mask)
+unsigned char SbvTestBit(tagBV *, unsigned long);
+
+static __forceinline int BytesOverlap(tagSYM *a, tagSYM *b)
 {
-    if (!t)
-        return 0;
-    return ((1u << t->kind) & mask) != 0;
+    return a->offset < b->size + b->offset && b->offset < a->size + a->offset;
 }
 
-// @ 0x1006b660 open other: the original walks two symbol chains and the lifetime's use list with bit tests at [sym+0xd]; not yet reduced to byte-exact source
-int NColIsNoLoadDef(tagNCOLLIFETIME *life, unsigned candidate)
+static __forceinline int IsRegOrMem(Tuple *t) { return (1 << t->kind) & 6; }
+
+// @ 0x1006b660 open 86% frame: the original reserves 0x10 bytes and spills life; it keeps the tuple in edx and the destination in esi, the build the other way round
+int NColIsNoLoadDef(tagNCOLLIFETIME *life, unsigned position)
 {
-    tagBV *sym = tls_f654[candidate];
-    if (!(sym->flags & 1))
+    Tuple *t = tls_f654[position];
+    if (!(t->flags & TUPLE_IS_INSTR))
         return 0;
-    Tuple *first = sym->field_34;
-    Tuple *target = (Tuple *)life->field_4;
-    for (Tuple *t = first; t; t = t->next) {
-        if (IsTupleKind(t, 6)) {
-            tagBV *def = (tagBV *)t->field_24;
-            if (def && def->field_24 == target)
-                continue;
-        }
-        if (t == target)
-            return 1;
-    }
-    for (Tuple *t = sym->field_30; t; t = t->next) {
-        if (IsTupleKind(t, 6)) {
-            tagBV *def = (tagBV *)t->field_24;
-            if (def && def->field_24 == target)
-                return 1;
-            if (def && def->field_30 == target)
-                return 1;
+    tagSYM *sym = life->sym;
+    Tuple *dst;
+    for (dst = t->dst; dst; dst = dst->next) {
+        if (IsRegOrMem(dst)) {
+            tagSYM *s = (tagSYM *)dst->field_24;
+            if (s->home == sym->home && (s == sym || BytesOverlap(s, sym)))
+                break;
         }
     }
-    if (first && (void *)first->field_24 == target)
+    if (!dst)
+        return 0;
+    Tuple *src;
+    for (src = t->src; src; src = src->next) {
+        if (IsRegOrMem(src)) {
+            tagSYM *s = (tagSYM *)src->field_24;
+            if (s == sym || (s->home == sym->home && BytesOverlap(s, sym)))
+                break;
+        }
+    }
+    if (src)
+        return 0;
+    if ((tagSYM *)dst->field_24 == sym)
         return 1;
-    if (life->field_2c) {
-        tagBV *b = (tagBV *)life->field_2c;
-        if (SbvTestBit(b, candidate))
+    if (life->field_2c && SbvTestBit(life->field_2c, position))
+        return 1;
+    unsigned block = tls_f650[position];
+    if (SbvTestBit(tls_f648[block].live, sym->candidate))
+        return 0;
+    for (tagNCOLTUPNUMLIST *use = life->field_14; use; use = use->next) {
+        if (use->position == position)
+            break;
+        if (tls_f650[use->position] == block)
             return 0;
     }
-    return 0;
+    return 1;
 }

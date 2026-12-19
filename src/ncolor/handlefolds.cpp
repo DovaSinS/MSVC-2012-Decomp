@@ -1,96 +1,118 @@
 // Handling the fold candidates of a lifetime.
 #include "fleet/ncolor_internal_s003.h"
-#include "fleet/tuple_s003.h"
 
-char *__fastcall getmem(unsigned pool, unsigned size);
-unsigned char SbvTestBit(tagBV *, unsigned);
-
-struct NCOLUSE {
-    NCOLUSE *next;
-    unsigned position;
+struct tagSYM {
+    char pad[0xc];
+    tagSYM *home;                                   // 0xc
+    char pad2[0x28];
+    unsigned candidate;                             // 0x38
 };
 
-// The region fields this function reads.
-struct FoldRegion {
-    FoldRegion *next;                               // 0x0
-    FoldRegion *shorter;                            // 0x4
-    int field_8;
-    FoldRegion *longer;
-    int field_10;
-    FoldRegion *field_14;                           // 0x14
-    unsigned flags;                                 // 0x18
-    int field_1c;
-    int field_20;
-    NCOLUSE *uses;                                  // 0x24
-    unsigned start;                                 // 0x28
-    unsigned end;                                   // 0x2c
-    int order;
+struct tagNCOLTUPRGN {
+    tagNCOLTUPRGN *next;
+    int field_4;
+    unsigned start;                                 // 0x8
+    unsigned end;                                   // 0xc
+};
+
+struct tagNCOLTUPNUMLIST {
+    tagNCOLTUPNUMLIST *next;
+    unsigned position;                              // 0x4
+};
+
+struct tagNCOLREGION {
+    tagNCOLREGION *next;
+    char pad[0xc];
+    tagNCOLTUPRGN *ranges;                          // 0x10
+    tagNCOLTUPNUMLIST *uses;                        // 0x14
+    tagNCOLTUPNUMLIST *defs;                        // 0x18
+    char pad2[8];
+    unsigned start;                                 // 0x24
+    unsigned end;                                   // 0x28
+    char pad3[0xc];
+    unsigned flags;                                 // 0x38
+    int field_3c;
 };
 
 struct tagNCOLLIFETIME {
-    int field_0;
-    int field_4;
-    FoldRegion *regions;                            // 0x8
-    int field_c;
-    void *defUse;                                   // 0x10
-    int field_14;
-    int field_18;
-    void *lastUse;                                  // 0x1c
-    int field_20;
-    unsigned flags;                                 // 0x24
-    int field_28;
-    FoldRegion *tree;                               // 0x2c
-    int field_30;
-    int field_34;
-    unsigned extra;                                 // 0x38
-    unsigned extra2;                                // 0x3c
-    char pad[0x10];
-    unsigned flags2;                                // 0x4c
+    char pad[8];
+    tagNCOLREGION *regions;                         // 0x8
+    char pad2[0x14];
+    tagBV *field_20;                                // 0x20
+    char pad3[0x28];
+    unsigned flags;                                 // 0x4c
+    char pad4[0xc];
 };
 
-void NColRemoveUse(tagNCOLLIFETIME *, unsigned);
-void NColProcessCandidateRegion(tagNCOLLIFETIME *, unsigned, unsigned, unsigned, unsigned);
+struct tagNCOLUSEBENEFITS;
+extern __declspec(thread) tagNCOLLIFETIME *tls_f640;    // one per candidate
 
-// @ 0x10199090 open other: not yet reproduced; walks a lifetime's regions, removing uses and making new candidate regions, with a cold allocation path
+char *getmem(unsigned pool, unsigned size);
+unsigned char SbvTestBit(tagBV *, unsigned long);
+void NColRemoveUse(tagNCOLLIFETIME *, unsigned);
+tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *, tagNCOLREGION *, tagNCOLREGION *, tagNCOLUSEBENEFITS *, Tuple *, int);
+
+// @ 0x10199090 open 86% frame: 0x28 bytes of locals against 0x20: the original keeps the position in edx across NColRemoveUse, which the whole-program link knows leaves it alone; the blocks also stand in profile order
 void NColHandleFolds(tagNCOLLIFETIME *life)
 {
-    FoldRegion *region = life->regions;
-    unsigned changed = 0;
-    while (region) {
-        FoldRegion *first = region->field_14;
-        unsigned position = region->start;
-        if (!first || !(region->flags & 1)) {
-            region = region->shorter;
-            continue;
-        }
-        unsigned bit = (unsigned)first->field_14;
-        if (!SbvTestBit((tagBV *)life->defUse, bit)) {
-            tagBV *bv = tls_f654[bit];
-            if (bv) {
-                Tuple *t = *(Tuple **)((char *)bv + 0x30);
-                if (t) {
-                    while (t && *(unsigned char *)((char *)t + 0xc) != 1)
-                        t = t->next;
-                    if (t) {
-                        unsigned idx = ((TupleType *)((char *)t + 0x24))->bits;
-                        NColRemoveUse(life, (char *)tls_state + idx * 0x5c + 0x38 - (char *)0);
+    tagNCOLREGION *prev = 0;
+    for (tagNCOLREGION *region = life->regions; region; region = region->next) {
+        tagNCOLREGION *cur = region;
+        tagNCOLTUPNUMLIST *use = region->uses;
+        if (use && (region->flags & 1)) {
+            tagNCOLREGION *folded = 0;
+            tagNCOLTUPRGN *last;
+            do {
+                unsigned position = use->position;
+                if (SbvTestBit(life->field_20, position)) {
+                    if (!folded) {
+                        if (!region->defs) {
+                            // Nothing defines the value here: the region itself becomes the folded one.
+                            region->flags = 0;
+                            folded = region;
+                            cur = prev;
+                            if (prev)
+                                prev->next = region->next;
+                            else
+                                life->regions = region->next;
+                        } else {
+                            folded = (tagNCOLREGION *)getmem(8, sizeof(tagNCOLREGION));
+                        }
+                        folded->start = ~0u;
+                        folded->end = 0;
+                        last = 0;
                     }
+                    tagNCOLTUPRGN *range = (tagNCOLTUPRGN *)getmem(8, sizeof(tagNCOLTUPRGN));
+                    if (last)
+                        last->next = range;
+                    else
+                        folded->ranges = range;
+                    range->next = 0;
+                    range->start = position;
+                    range->end = position;
+                    if (position < folded->start)
+                        folded->start = position;
+                    if (position > folded->end)
+                        folded->end = position;
+                    last = range;
+                } else {
+                    for (Tuple *t = tls_f654[position]->src; t; t = t->next)
+                        if (t->kind == KIND_REG)
+                            NColRemoveUse(&tls_f640[((tagSYM *)t->field_24)->home->candidate], position);
                 }
+                use = use->next;
+            } while (use);
+            if (folded) {
+                if (folded != region) {
+                    folded->uses = region->uses;
+                    region->uses = 0;
+                }
+                NColProcessCandidateRegion(life, folded, 0, 0, 0, 0);
+                folded->next = life->regions;
+                life->flags |= 0x100;
+                life->regions = folded;
             }
         }
-        if (!changed) {
-            if (region->end != changed) {
-                changed = 1;
-                FoldRegion *n = (FoldRegion *)getmem(8, 0x10);
-                n->uses = 0;
-                n->start = n->end = bit;
-                region->uses = (NCOLUSE *)-1;
-                region->field_20 = 0;
-                NColProcessCandidateRegion(life, 0, 0, 0, 0);
-                life->regions = (FoldRegion *)n;
-                life->flags2 |= 0x100;
-            }
-        }
-        region = region->shorter;
+        prev = cur;
     }
 }

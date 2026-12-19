@@ -23,7 +23,7 @@ enum tagMEMPOOL { MP_8 = 8, MP_9 = 9, MP_16 = 16, MP_64 = 64 };
 void SbvFree(tagBV *);
 void SbvSetBit(tagBV *, unsigned long);
 unsigned long SbvNextEx(tagBV *, tagSBVNEXTPOS *);
-unsigned SbvCount(tagBV *);
+unsigned long SbvCount(tagBV *);
 void SbvOr(tagBV *, tagBV *);
 void SbvMinus(tagBV *, tagBV *);
 void SbvAnd(tagBV *, tagBV *);
@@ -67,9 +67,10 @@ struct tagNCOLBLOCKDATA {
     };
 };
 
-// Tables of block data and physical-register bit vectors, at TLS offsets 0xf650 and 0xf654.
-extern __declspec(thread) tagNCOLBLOCKDATA *tls_f650[64];
-extern __declspec(thread) tagBV *tls_f654[64];
+// Pointers to two tables indexed by a tuple's position in the function. Every function that reads them loads the pointer
+// first and indexes the result; nothing indexes the thread's block itself.
+extern __declspec(thread) unsigned *tls_f650;       // the number of the block the tuple is in
+extern __declspec(thread) Tuple **tls_f654;         // the tuple
 
 // Lifetime ranges and the allocator's symbols and functions are defined in the files that use them.
 struct tagNCOLLIFETIME;
