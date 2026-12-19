@@ -28,6 +28,9 @@ shows it.
   `al` and branched to a shared true result. Saving the character in a local, returning 1 for a null
   character and then returning `suffix == '$'` gave the original `test cl, cl` and `sete al`.
   The remaining difference was the cold split, proven with `0,1,2,3,7/4,5,6`.
+* For a `bool` result, `return (a || b) && c;` gave `xor eax, eax / inc eax` for true in
+  `VECT_CgMdUseSetIntrinsic` (`0x10174fe0`). Writing `if ((a || b) && c) return true; return false;`
+  gave `mov al, 1` and `xor al, al`. Only block order then differed.
 
 * A recursive call at the end becomes a jump to just after the prologue. When a loop in the original reads its state
   again through the pointer at the top, try recursion before a `while`. But a short `jmp` back to the very first instruction of a

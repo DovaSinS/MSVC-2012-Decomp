@@ -61,13 +61,6 @@ int __fastcall sub_101ed2f0(Tuple *t)
 }
 
 // Replace a comparison's operands with constants so that it is always true or false.
-// @ 0x101ed3a0 open other: the MakeIntConst/ReplaceSrc argument order has not been reconstructed byte-exactly
-void __fastcall sub_101ed3a0(Tuple *t, unsigned char which)
-{
-    (void)t; (void)which;
-}
-
-// Normalize a range descriptor's condition and endpoints.
 // @ 0x101ed420 open other: the floating-point range negation and MinValForType/MaxValForType paths have not been reconstructed
 int __fastcall sub_101ed420(tagWPARANGEDESC *dst, tagWPARANGEDESC *src)
 {
