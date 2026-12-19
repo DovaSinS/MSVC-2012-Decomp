@@ -9,9 +9,6 @@ int PogoAllowZeroTripTest(Tuple *) { return 0; }
 // @ 0x10201a60 open other: the original computes func+0x50 with the 6-byte add ecx,0x50; the build emits lea ecx,[ecx+0x50]
 int PogoAlwaysInline(tagSYMBOL *) { return 0; }
 
-// @ 0x10201b30 open other: walks blocks and calls PogoAnnotateBranch; structs not reconstructed
-void PogoAnnotateBranches(tagFUNC *) {}
-
 // @ 0x10201cf0 open other: needs the catch-return tuple shape; not reconstructed
 void PogoAnnotateCatchRet(Tuple *) {}
 

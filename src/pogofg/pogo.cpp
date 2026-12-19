@@ -19,61 +19,6 @@ int  __fastcall PogoFgFixInfiniteLoops(tagBLOCK *, tagBLOCK *);
 void __fastcall PogoFgCreateScaledZeroCounts(tagFUNC *, tagBLOCK *, tagBLOCK *, __int64);
 void __fastcall PogoFgCreateZeroCountProbabilities(tagFUNC *, tagBLOCK *, tagBLOCK *, __int64);
 
-// @ 0x1020c280 open other: large switch-count walk; register allocation and block order differ from the original
-void __fastcall PogoFgGatherSwitchCounts(tagBLOCK *blk, Tuple *t, tagPROBEINFO *probe)
-{
-    int idx = blk->index;
-    do {
-        if (t->opcode == 0x103) {
-            t = (Tuple *)probe->field_28;
-            if (probe->field_20 == 4)
-                break;
-        }
-        tagPROBEINFO *e = (tagPROBEINFO *)t;
-        tagPROBEINFO *edge = (tagPROBEINFO *)e->field_3c;
-        if (edge) {
-            tagPROBEINFO *node = (tagPROBEINFO *)edge->field_18;
-            PogoEdge *found = (PogoEdge *)GrFindEdge(node, (void *)node->field_28);
-            if (found) {
-                *( __int64 *)&found->lo18 = *( __int64 *)&probe->lo30;
-                found->flag20 = 1;
-            }
-        }
-        int *wantPtr = (int *)probe->field_1c;
-        if (!blk->counted) {
-            blk->count = *(__int64 *)wantPtr;
-            blk->counted = 1;
-            if (pogo.f1086c[idx])
-                blk->count += pogo.f10878[idx];
-            break;
-        }
-        bool matched;
-        if (pogo.f10868[idx]) {
-            matched = pogo.f10874[idx] == *(__int64 *)wantPtr;
-        } else if (pogo.f1086c[idx]) {
-            matched = blk->count - pogo.f10878[idx] == *(__int64 *)wantPtr;
-        } else {
-            matched = blk->count == *(__int64 *)wantPtr;
-        }
-        if (matched)
-            break;
-        pogo.f10774 = 1;
-        for (tagPROBEINFO *dst = (tagPROBEINFO *)t->field_40; dst; dst = (tagPROBEINFO *)dst->field_4) {
-            tagPROBEINFO *node = (tagPROBEINFO *)dst->field_18;
-            PogoEdge *found = (PogoEdge *)GrFindEdge(node, (void *)node->field_28);
-            if (!found->flag20) {
-                *( __int64 *)&found->lo18 = 0;
-                found->flag20 = 1;
-                *( __int64 *)&found->lo18 += *( __int64 *)&dst->field_20;
-            }
-        }
-    } while (0);
-    for (PogoEdge *e = (PogoEdge *)blk->lastTuple; e && !e->flag20; e = e->next) {
-        *( __int64 *)&e->lo18 = 0;
-        e->flag20 = 1;
-    }
-}
-
 // @ 0x1020b0f0 open other: infinite-loop repair walk; register allocation differs
 int __fastcall PogoFgFixInfiniteLoops(tagBLOCK *blk, tagBLOCK *last)
 {
