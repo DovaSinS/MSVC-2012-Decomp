@@ -2,7 +2,13 @@
 101302c0  open  frame: the original reserves a stack word with push ecx and releases it after AddToWorkList
 101308c0  open  frame: the original reserves an extra stack word before saving esi and edi
 101335c0  open  frame: the original reserves a second stack word beside the pointer passed to push_back
+101349c0  open  96% layout: repeats the vector end comparison at the loop latch and delays saving ebx
+10134bd0  open  88% frame: lower_bound uses its own return slot instead of sharing the comparison iterator at -4
 10134c60  open  regalloc: the build keeps next in eax and copies it to edx at the loop head; the original keeps tail in eax and advances it after the null test
+10134e80  open  100% frame: saves esi and edi after the enabled check instead of around it
+101350a0  open  89% frame: no frame pointer or spare word; the original also drops this at AddEllipsisParameter
+10135110  open  85% regalloc: LTCG with AddEllipsisParameter visible spills this as expected but loses the L2Symtab end relocation
+1013b180  open  97% regalloc: builder in esi instead of edi and the iterator save is delayed past the null check
 101a5720  open  frame: the build omits the stack word reserved across AddToWorkList
 101acac0  open  frame: the build omits the push/pop ecx pair around the work list call
 101b3fa0  open  other: the build turns the memcmp result into a boolean with neg/sbb/inc rather than test/sete

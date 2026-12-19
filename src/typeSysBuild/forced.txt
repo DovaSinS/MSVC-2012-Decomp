@@ -7,6 +7,7 @@ typeSysBuild/vftablerecord.cpp  ?GetVftableRecord@ILTRP@TypeSystem@@UAEPBUlfVfta
 typeSysBuild/records.cpp  ?GetTypeRecord@PdbTRP@TypeSystem@@UAEPBUlfEasy@@IPAH@Z  101302d0  0,2/1
 typeSysBuild/records.cpp  ?GetTypeRecord@ILTRP@TypeSystem@@UAEPBUlfEasy@@IPAH@Z  10131d90  reg t135 esi
 typeSysBuild/appendparameter.cpp  ?AppendParameterToFuncType@LookupContext@TypeSystem@@SIXPAUtagRICHTYPE@@0W4PARAMETERKIND@@@Z  101326c0  0,1,2,3,4,6,5
+typeSysBuild/module_types.cpp  ?ShouldBuildTypes@Builder@TypeSystem@@QAEHPAUtagMOD@@@Z  10134fd0  0,12,13,1,2,3,4,5,6,7,8,9,11,10
 typeSysBuild/appendparameter.cpp  ?AddEllipsisParameter@Builder@TypeSystem@@QAEXPAUtagSYMBOL@@PAUtagRICHTYPE@@@Z  10135220  0,1,2,5,3/4
 typeSysBuild/records.cpp  ?EndReadingVftableRecords@ILTRP@TypeSystem@@UAEXXZ  10135d00  0,1,2,4,3
 typeSysBuild/records.cpp  ?ReadString@TRReader@TypeSystem@@QAEPAGXZ  1019da00  0,1,2,4,3
