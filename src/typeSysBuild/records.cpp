@@ -7,8 +7,23 @@ extern "C" unsigned __cdecl strlen(const char *);
 
 struct lfEasy;
 struct lfVftable;
+unsigned short *MscUtf8Decode(unsigned char *, int);
+__declspec(noreturn) void io_fatal(int, unsigned short *, unsigned short *);
 
 namespace TypeSystem {
+
+// @ 0x1019da00 forced 0,1,2,4,3
+unsigned short *TRReader::ReadString()
+{
+    unsigned bytes = strlen(cursor);
+    unsigned length = bytes + 1;
+    unsigned short *text = MscUtf8Decode((unsigned char *)cursor, bytes);
+    unsigned remaining = end - cursor;
+    if (remaining < length)
+        length = remaining;
+    cursor += length;
+    return text;
+}
 
 // @ 0x10130660 exact
 int TRReader::IsAtEndOfFile()
@@ -50,6 +65,9 @@ struct Tpi {
     virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
     virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
     virtual int Close();
+    virtual void slot9(); virtual void slot10(); virtual void slot11(); virtual void slot12();
+    virtual void slot13(); virtual void slot14(); virtual void slot15();
+    virtual int QueryRecord(unsigned, const unsigned short **);
 };
 
 struct Pdb {
@@ -68,6 +86,16 @@ public:
     virtual const lfEasy *GetTypeRecord(unsigned id, int *size);
     virtual const lfVftable *GetVftableRecord(unsigned id);
 };
+
+// @ 0x101302d0 forced 0,2/1
+const lfEasy *PdbTRP::GetTypeRecord(unsigned id, int *size)
+{
+    const unsigned short *record = 0;
+    if (!types->QueryRecord(id, &record))
+        io_fatal(83, (unsigned short *)L"Unable to read from PDB", (unsigned short *)L"file");
+    *size = *record;
+    return (const lfEasy *)(record + 1);
+}
 
 // @ 0x101b42b0 exact
 void PdbTRP::Delete()
