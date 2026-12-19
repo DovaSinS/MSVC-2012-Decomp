@@ -24,6 +24,8 @@
 1019b2d0  open  89% other: SEH table filter at 0x102d22d9 has no public counterpart
 101ad320  open  89% other: SEH table filter at 0x102d2325 has no public counterpart
 101ad370  open  89% other: SEH table filter at 0x102d27b2 has no public counterpart
+10199cb0  open  88% other: the filter and the handler are cold functions without names in the original; here they are funclets of this function, and the state is stored before this is read
+1019aba0  open  88% other: as VirtualAddress above
 10224230  open  other: same SEH scope-table mismatch
 10224410  open  other: same SEH scope-table mismatch
 10224460  open  other: SEH scope table has no public counterpart; filter funclet is g_10224470
