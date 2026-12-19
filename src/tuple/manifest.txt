@@ -13,6 +13,7 @@ tuple/symbol_makers.cpp  ?MakeUserVar@Tuple@@SIPAV1@PAUtagSYMBOL@@@Z  10103340
 tuple/list_edits.cpp  ?UnlinkList@Tuple@@SIXPAV1@0@Z  10103e10  ltcg /Ob1
 tuple/list.cpp  ?InsertBefore@Tuple@@SIXPAV1@0@Z  10111510
 tuple/splice.cpp  ?MoveBefore@Tuple@@SIXPAV1@0@Z  10112700  /Ob1
+tuple/builder_symbols.cpp  ?MakePhysRegTmpReg@Tuple@@SIPAV1@KVTupleType@@@Z  10150fa0
 tuple/splice.cpp  ?ReverseList@Tuple@@SIPAV1@PAV1@@Z  101516f0  /Ob1
 tuple/removeswitch.cpp  ?RemoveSwitch@Tuple@@SIXPAV1@@Z  10155870
 tuple/queries.cpp  ?IsOpcodeAssertion@Tuple@@SIEK@Z  10156d90
@@ -29,6 +30,7 @@ tuple/intrinsic_makers.cpp  ?MakeTmpIntrinsic@Tuple@@SIPAV1@GVTupleType@@P6IXPAV
 tuple/splice.cpp  ?GetListTail@Tuple@@SIPAV1@PAV1@@Z  10178970  /Ob1
 tuple/intrinsic_makers.cpp  ?MakeIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@111P6IX11@Z1@Z  10178ed0  ltcg /Ob1 /EHs-c-
 tuple/instrblock.cpp  ?SetInstrBlock@Tuple@@SIXPAUtagFUNC@@@Z  1017c9a0
+tuple/hash_builders.cpp  ?MakeHshUnary@Tuple@@SIPAV1@KVTupleType@@PAV1@P6IX11@Z1@Z  1017cf20
 tuple/navigation.cpp  ?ListUsesReg@Tuple@@SIHPAV1@PAUtagSYM@@@Z  10185ee0
 tuple/splice.cpp  ?SwapSrcs@Tuple@@SIXPAV1@@Z  10186340  /Ob1
 tuple/queries.cpp  ?FindPrevOpcodeBB@Tuple@@SIPAV1@PAV1@K@Z  10190720
