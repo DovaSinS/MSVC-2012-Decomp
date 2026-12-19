@@ -43,7 +43,18 @@ unsigned __fastcall MapOpcode(unsigned op);
 tagSYM *__fastcall RegGetSubReg(tagSYM *base, int subreg, int flag);
 void __fastcall SzoRetypeLeaf(Tuple *t, TupleType type, int flag);
 
-// @ 0x101add10 open frame: the original keeps t at [ebp-4] and the type at [ebp-8] with a 0xc frame; ours uses a push and 0x4
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_113f4) &State_113f4()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_113f4) *)(state + 0x113ec);
+}
+
+// @ 0x101add10 open 76% frame: the original keeps t at [ebp-4] and the type at [ebp-8] with a 0xc frame; ours uses a push and 0x4
 void __fastcall PpSsaExtendMov(Tuple *t)
 {
     unsigned align = 0x161;
@@ -54,7 +65,7 @@ void __fastcall PpSsaExtendMov(Tuple *t)
     t->type.bits = ty.bits;
     unsigned index = dst->reg->info->number;
     index *= 0x64;
-    index += (unsigned)tls_113f4;
+    index += (unsigned)State_113f4();
     dst->reg = RegGetSubReg((tagSYM *)index, 0x40, 0);
     SzoRetypeLeaf(dst, ty, 0);
 }

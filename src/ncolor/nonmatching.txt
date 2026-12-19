@@ -2,6 +2,8 @@
 1005e8b0  open  regalloc: the profiled build forms the TLS table address with `add eax,8; mov eax,[eax+0xf64c]`
 10066390  open  other: not matched; the original is a 738-byte driver (114 bytes cold) whose profile moves the hot-trace and subsumption blocks away and forces a different register allocation
 10068680  open  86% frame: the whole body. Forced with the double-aligned frame, for size and with an even profile (c2force frame align on, speed off, counts entry=1000 fill) it is 2,082 bytes against 2,054, 15 of the 606 instructions missing with registers left out and 5 of those jumps, and life, region and useable are in edi, esi and ebx as in the original. Left: 8 bytes of frame (the original puts last, the sum over the uses and the register list in one slot), the address of the list of extra registers taken as add eax, 8 first, and zeroes the original compares against a register
+10068d50  open  90% regalloc: the whole body; the first loop of the original reads the tuple table through the state pointer; registers and block order are the profile's
+10069570  open  92% regalloc: the whole body; the original reloads the block table and the number of blocks in each turn of the search for the first free range, and its frame is 4 bytes larger
 10069e00  open  88% other: the build merges the two tests of the region flags into one with 0x22; the original keeps two and stands in profile order; the fifth argument of NColUpdatePhysregAvail is one nobody reads
 10069f20  open  other: the saved record's fields and the order of the two table updates need the exact range-record layout before the loop can settle
 1006b660  open  86% frame: the original reserves 0x10 bytes and spills life; it keeps the tuple in edx and the destination in esi, the build the other way round
@@ -63,7 +65,8 @@
 10187560  open  layout: the original has two copies of the getmem/insert block (one for the middle-of-list case and one for the append case) and rotates the loop so the null test is shared; the build merges them into one block and tests edi only once at entry
 10188ac0  open  other: the cluster-index table walk and the order in which the low and high bounds are merged need the exact slot layout before the register choices settle
 1018a510  open  frame: with the original's block order forced (layout 0,1,2,6,7,8,3,4,5) the only difference left is `push esi`: the original pushes it in the prologue, this build delays it past the empty-list exit and gives that exit a `ret` of its own. The call of Remove passes nothing for its int argument only in a whole-program build that sees the callee (GdfRemoveArtificialAssigns and ItfAddBvToPasBvPairs delay a push the same way)
-101925c0  open  other: the original reads the block table with add eax,8 / mov eax,[eax+0xf64c]; the build folds the +8 into the load's displacement
+1018f620  open  91% frame: every instruction but two jumps of the block order; the original has one stack slot more (0x14 against 0x10)
+101925c0  open  80% regalloc: what is left are registers and the block order
 10199090  open  86% frame: 0x28 bytes of locals against 0x20: the original keeps the position in edx across NColRemoveUse, which the whole-program link knows leaves it alone; the blocks also stand in profile order
 1019db00  open  layout: the original tests the single-successor airlock case first and keeps the rare "no arc" path in a cold block at 0x102d0570; this compiler falls through into that path and keeps the candidate blocks in different registers.
 1019dc60  open  other: the original takes the thread block through add eax,8 before reading tls_f6cc (the build

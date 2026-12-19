@@ -8,6 +8,7 @@ cgintrin/simple.cpp  ?CgiExpandXend@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a2e0
 cgintrin/misc.cpp  ?CgiExpandXtest@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a350
 cgintrin/pas.cpp  ?CgiIntrinProducesFlow@@YIHG@Z  1024b120
 cgintrin/movs.cpp  ?CgiMovs@@YIPAVTuple@@VTupleType@@PAV1@PAPAV1@@Z  1024d7d0  ltcg
+cgintrin/barriers.cpp  ?CgiReadBarrier@@YIPAVTuple@@PAV1@@Z  1024dfa0
 cgintrin/returna.cpp  ?CgiReturnA@@YIPAVTuple@@PAV1@@Z  1024eb10
 cgintrin/pas.cpp  ?CgiReverseArgs@@YIXQAPAVTuple@@H@Z  1024ec00
 cgintrin/misc.cpp  ?CgiSegmentLimit@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024ec20

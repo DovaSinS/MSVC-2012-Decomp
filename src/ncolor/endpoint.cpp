@@ -21,10 +21,21 @@ struct Tuple {
 extern __declspec(thread) tagBLOCK **tls_f654;
 int NColPhysregInOprList(Tuple *t, unsigned block, tagSYM *sym);
 
-// @ 0x101925c0 open other: the original reads the block table with add eax,8 / mov eax,[eax+0xf64c]; the build folds the +8 into the load's displacement
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_f654) &State_f654()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_f654) *)(state + 0xf64c);
+}
+
+// @ 0x101925c0 open 80% regalloc: what is left are registers and the block order
 int NColCanUsePhysregAtEndPoint(unsigned block, tagSYM *sym, tagNCOLLIFETIME *life)
 {
-    tagBLOCK *b = tls_f654[block];
+    tagBLOCK *b = State_f654()[block];
     if (!(b->flags & 1))
         return 1;
     if (!NColPhysregInOprList((Tuple *)b->field_34, block, sym))

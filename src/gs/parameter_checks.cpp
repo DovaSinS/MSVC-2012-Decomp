@@ -92,7 +92,18 @@ void GSCleanupShadowParams()
     }
 }
 
-// @ 0x100519c0 open 74% schedule: folds the original TLS base adjustment of 8 into the load at 0xf5e8
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_f5e8) &State_f5e8()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_f5e8) *)(state + 0xf5e0);
+}
+
+// @ 0x100519c0 layout
 void GSMarkPtrSym(Tuple *t)
 {
     if (t->kind == KIND_REG && t->reg && t->reg->kind == 1)
@@ -100,7 +111,7 @@ void GSMarkPtrSym(Tuple *t)
     tagSYM *sym = Tuple::GetSymRef(t);
     if (sym && sym->equiv) {
         unsigned long bit = sym->equiv->number;
-        tagSBV *node = SbvGetOrAddNode(tls_f5e8, bit);
+        tagSBV *node = SbvGetOrAddNode(State_f5e8(), bit);
         node->bits |= BIT_masks[bit & 63];
     }
 }

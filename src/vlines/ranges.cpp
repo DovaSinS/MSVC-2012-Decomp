@@ -52,10 +52,21 @@ struct tagFUNC {
     InlineInfo *info;
 };
 
-// @ 0x10196b30 open 86% frame: delays saving esi and edi until after testing the module flags
+extern __declspec(thread) char tls_8[];
+
+// Reached through the address of the thread's state, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+static __forceinline decltype(tls_1154c) &State_1154c()
+{
+    char *state = tls_8;
+    __assume(state != 0);
+    return *(decltype(tls_1154c) *)(state + 0x11544);
+}
+
+// @ 0x10196b30 open 88% frame: delays saving esi and edi until after testing the module flags
 bool LinSetInlineeLineNumber(tagFUNC *func, tagCANDIDATES *candidate, unsigned long line)
 {
-    if (!(func->symbol->module->flags & 0x1000) || !tls_1154c)
+    if (!(func->symbol->module->flags & 0x1000) || !State_1154c())
         return false;
     InlinedFrame *frame = func->info->frame;
     tagLINERANGE *range = LinVirtualToLineRange(line + 1);
