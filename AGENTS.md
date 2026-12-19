@@ -107,8 +107,28 @@ byte-exact. The numbers in the marker are our blocks in the original's order; af
 The pull-request check runs the same command on every new or changed `forced` marker (c2scope at a fixed commit, set up
 from the compiler files it already has) and fails unless each one is byte-exact with its lines forced. Functions with rare blocks moved away work too: the comparison joins the cold piece.
 A marker may carry other c2force lines after the order (`forced 0,3,1,5,7,2/4,6; reg * ecx`): registers, spills,
-instruction order, inlining and the other choices the profile steers count; `fpreg` and `conv` do not
-(`docs/acceptance.md`). Files with `// build: ltcg` work the same way: the forcing happens in the traced link.
+instruction order, inlining and the other choices the profile steers count, and so does `frame align pad` (below);
+`fpreg`, `conv` and `frame align on` do not (`docs/acceptance.md`). Files with `// build: ltcg` work the same way: the forcing happens in the traced link.
+
+### The unused stack slot: padding
+
+Many originals have 4 bytes of stack that nothing uses: `push ecx` first and `pop ecx` last, or a frame 4 bytes larger
+than yours. That is padding which keeps the stack 8-aligned. The whole-program link decides it from the callers, so no
+source of the function gives it: don't look for a local, and don't add functions with `double` to the file. Force it:
+
+```sh
+uv run tools/prove_layout.py 0x101e07d0 --force frame:align=pad --record   # nothing else differs
+uv run tools/prove_layout.py 0x1011a580 --with frame:align=pad --record    # the block order differs too: it is searched
+```
+
+The marker becomes `forced frame align pad`, or `forced 0,2,1; frame align pad`, and counts. The first command needs the
+function to be byte-exact with the padding alone; `--with` is for one that becomes `layout` with it. It needs c2scope
+640bef0 or later (`git pull`, then `uv run tools/c2build.py setup --c2 17.00-x86` again). `refused` means that the
+function has no call and no 8-byte data, or an aligned frame already. If the function still differs with the padding,
+leave it `open` with a note `frame: padding, and ...` that says what else is wrong.
+
+`and esp, -8` after `mov ebp, esp` is the other form of the same alignment. `--force frame:align=on` gives it, to find
+out what else differs, but it does not count for a marker.
 
 ### Force anything in one function
 
@@ -136,6 +156,7 @@ before and after. `--force` can be repeated. Each line ends in one of:
 | stack slot; two swapped | `slot:VAR=-8`, `sswap:A=B` | a wrong name lists them, if the function has any |
 | order, width of stack slots | `corder:A<B`, `cwidth:VAR=8` | the same |
 | two variables in one slot, or not | `cjoin:A=B`, `csplit:VAR` | the same |
+| 4 bytes of padding; the 8-aligned frame | `frame:align=pad`, `frame:align=on` | |
 | instruction order | `order:0:5<3`, `hold:0:5<3` (region 0: node 5 before 3) | no list: count from 0 |
 | operands of an expression swapped | `swap:0` (the first sort) | no list: count from 0 |
 | shared values, copies, merged or moved code | `cse:SITE=off`, `copyprop:`, `ftail:`, `tailmerge:`, `headmerge:`, `crossjump:`, `codemotion:`, `blockmove:` | `flowlog:` prints the sites, such as `L3#2`; `call 0` there means the compiler declined it anyway |
