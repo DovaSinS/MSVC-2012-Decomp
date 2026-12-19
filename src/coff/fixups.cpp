@@ -34,13 +34,13 @@ void DATABUF::Fixup(unsigned long offset, tagSYMBOL *sym, unsigned short type)
     CoffEmitRelocation(sym, offset, coff_fixup_helper(sym, type, 0), type);
 }
 
-// @ 0x100c4130 open frame: only the extra push ecx and pop ecx around the body are missing
+// @ 0x100c4130 forced frame align pad
 void coff_fixup(unsigned long offset, tagSYMBOL *sym, unsigned short type)
 {
     CoffEmitRelocation(sym, offset, coff_fixup_helper(sym, type, 0), type);
 }
 
-// @ 0x100c45c0 open frame: the calls match, but the original reserves an extra stack word before saving esi
+// @ 0x100c45c0 forced frame align pad
 void coff_fixTokenOffset(unsigned long offset, tagSYMBOL *sym, unsigned char useCurrent)
 {
     unsigned short type = coff_tokenFixupType();

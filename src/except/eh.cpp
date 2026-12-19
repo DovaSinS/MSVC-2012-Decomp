@@ -9,7 +9,7 @@ void __fastcall SehSymPutSym(sehSymFilterDefTab *tab, tagSYM *sym);
 struct EhrVar { char pad[0xb]; unsigned char flags; };
 struct SymFlags { char pad[0xa]; unsigned char flags; };
 
-// @ 0x10225930 open
+// @ 0x10225930 forced frame align pad
 // frame: the original reserves a 4-byte stack slot (push ecx / pop ecx) which is
 // never read or written; no source form we tried emits the empty slot without
 // also emitting an ebp frame.

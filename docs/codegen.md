@@ -172,11 +172,12 @@ The check compares mangled names, so a callee declared with other types is a dif
   compiler, read by c2scope): a function is kept aligned when all its callers already are, and padded when it has 8-byte
   data or calls a function that counts on the alignment. Measured: under `// build: ltcg`, `AppendSdsuDst` between a
   callee and a caller with loops over `double` comes out byte-exact with its padding. Don't add such neighbours to a file
-  to get it: they are not in the original. Note `frame: 8-byte alignment` in the marker and leave it open.
+  to get it: they are not in the original. Force the padding instead.
 
   c2force forces both forms: `frame:align=pad` (c2scope 4d5054d or later) and `frame:align=on`. Of 366 open functions with
   such a local, 117 are byte-exact with `pad` alone and 18 more with the block order forced too
-  (`prove_layout.py ADDRESS --with frame:align=pad`). The project does not count `frame` lines yet.
+  (`prove_layout.py ADDRESS --with frame:align=pad`). `frame align pad` counts for a
+  `forced` marker, `frame align on` does not (AGENTS.md, *The unused stack slot*).
 * In `ThrownExceptionSolver::FinalizeNode` (`0x10138780`), aligning the local `CollectDeadCatchesVisitor`
   to eight bytes produced `and esp, -8` and esp-relative accesses instead of `[ebp - 8]` and `[ebp - 4]`.
   The ordinary `ltcg /Ob1` build then matched.

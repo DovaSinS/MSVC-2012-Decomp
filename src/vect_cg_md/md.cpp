@@ -49,7 +49,7 @@ unsigned short VECT_CgMdGetPermuteIntrinsic(TupleType t)
 
 void VECT_CgMdStoreNoncontiguous_i32xN(Tuple *, Tuple **, Tuple *, int);
 
-// @ 0x102553d0 open other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+// @ 0x102553d0 forced frame align pad
 void VECT_CgMdStoreNoncontiguous_i32x4(Tuple *t, Tuple **bases, Tuple *dst)
 {
     VECT_CgMdStoreNoncontiguous_i32xN(t, bases, dst, 4);

@@ -67,14 +67,10 @@
 10206f10  open  other: not yet reconstructed
 10206f70  open  other: reads simple probes from the profile database; not reconstructed
 10207090  open  other: not yet reconstructed
-10207140  open  frame: the original saves ecx, esi, edi in that order (stack alignment), the build saves only edi and esi
 10207180  open  other: not yet reconstructed
 102071f0  open  other: needs the tuple-remove predicates and TLS flags; not reconstructed
 102072a0  open  other: not yet reconstructed
-10207380  open  frame: the original adds a push/pop ecx pair for stack alignment, the build does not
-10207400  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
 102074a0  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
-10207540  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
 102075c0  open  other: needs tagCALLGRAPHNODE fields and symbol flags; not reconstructed
 102076e0  open  schedule: compiler stores *notTaken before loading other->field_c; the original loads first
 10207720  open  other: rewrites a conditional tuple to an unconditional branch; not reconstructed

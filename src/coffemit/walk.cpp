@@ -22,11 +22,11 @@ void BTree<Pool, T>::Walk(void (*)(T *))
         Visit(item);
 }
 
-// @ 0x100f6a50 open frame: missing the stack word before saving esi; the loop test follows SectionWrite
+// @ 0x100f6a50 forced 0,2,1,3; frame align pad
 template void BTree<10, tagCOFF_PHYSSECT>::Walk(void (*)(tagCOFF_PHYSSECT *));
-// @ 0x100f6cd0 open frame: missing the stack word before saving esi; the loop test follows StringWrite
+// @ 0x100f6cd0 forced 0,2,1,3; frame align pad
 template void BTree<10, tagSTRINGTABLEITEM>::Walk(void (*)(tagSTRINGTABLEITEM *));
-// @ 0x100f5e00 open frame: missing the stack word before saving esi; the loop test follows CoffDeleteSection
+// @ 0x100f5e00 forced 0,2,1,3; frame align pad
 template void BTree<10, tagCOFF_VIRTSECT>::Walk(void (*)(tagCOFF_VIRTSECT *));
 
 // @ 0x100f8380 open frame: LTCG drops the callback value but omits the stack word and merges the returns

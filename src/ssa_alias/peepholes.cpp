@@ -71,7 +71,7 @@ int SsaOptHshRegOrUnaliasedSym(tagSYM *sym);
 
 extern __declspec(thread) SsaKillObject **tls_11464;   // kill objects by symbol hash
 
-// @ 0x101e5f90 open frame: the original reserves a dead 4-byte slot with push ecx/pop ecx, the build needs no slot
+// @ 0x101e5f90 forced frame align pad
 void SsaOptKillRegSetElement(tagSYM *sym, Tuple *t1, Tuple *t2, tagBLOCK *block)
 {
     SsaKillObject *obj = tls_11464[SsaOptHshRegOrUnaliasedSym(sym)];

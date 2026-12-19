@@ -29,7 +29,7 @@ void __fastcall NColMdInsertPhysregStore(Tuple *instr, tagSYM *sym, tagSYM *phys
 // The other direction: a move put after `instr`, the register the destination and the symbol's place the source.
 // The original reserves a 4-byte stack slot it never uses (push ecx at the entry, pop ecx before the ret); no
 // source shape tried keeps it, under any of the other ways to compile. Otherwise byte-exact: 111 of 113 bytes.
-// @ 0x10222a80 open frame: reserves a dead 4-byte stack slot (push ecx / pop ecx), as six other open functions do
+// @ 0x10222a80 forced frame align pad
 void __fastcall NColMdInsertPhysregLoad(Tuple *instr, tagSYM *sym, tagSYM *physreg)
 {
     TupleType type = sym->field_0;

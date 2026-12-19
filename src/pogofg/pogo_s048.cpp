@@ -95,7 +95,7 @@ void __fastcall PogoFgConnectScaleBlock(tagFUNC *func, tagBLOCK *from, tagBLOCK 
 }
 
 // Expand the flow graph for scope-exit and exception flow.
-// @ 0x1020b0a0 open
+// @ 0x1020b0a0 forced frame align pad
 // regalloc: the original saves ecx on the stack; ours keeps func in esi.
 int __fastcall PogoFgExpandFlow(tagFUNC *func)
 {

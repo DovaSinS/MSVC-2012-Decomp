@@ -20,4 +20,3 @@
 1021d4f0  open  frame: the original loops over two tuple chains with a saved ecx and a TLS probe lookup
 1021d5f0  open  other: the original realigns esp to 8 bytes and uses a stack buffer for the result array; the build uses a leaf-style prologue
 1021d6f0  open  frame: the original walks probe info arrays with an ebp frame and stack slots
-1021d8d0  open  frame: the original saves and restores ecx around the loop; the build keeps it in esi and saves only esi and edi

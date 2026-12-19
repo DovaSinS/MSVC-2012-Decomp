@@ -71,7 +71,7 @@ int MscCanCollectInterProcRegInfo(tagFUNC *func)
     return 1;
 }
 
-// @ 0x1016d970 open 91% frame: missing a spare stack word and saves esi after the self-call check
+// @ 0x1016d970 forced 0,1,3,9,4,7,8,5,6,10,2; frame align pad
 void MscCollectRegsKilledByInstr(Tuple *instr, tagFUNC *func, tagBV *regs, int *)
 {
     if (instr->kind == 14 && instr->src->kind == 4 &&

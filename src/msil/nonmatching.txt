@@ -36,13 +36,11 @@
 101fe370  open  other: the RVA-map record layout and the global base pointer are not fully reconstructed
 101fe430  open  other: the initblk size/value expression is not fully reconstructed
 101fe530  open  -
-101fe5d0  open  frame: an extra push/pop ecx stack slot remains around the MakeBranch call
 101fe610  open  regalloc: the original keeps the sum in ecx, spills the target to [ebp+8] and uses ebx as the loop counter; this build keeps the target in edi and counts down in ecx
 101fe6c0  open  -
 101fe720  open  -
 101fe770  open  other: the element type and index conversion are not fully decoded
 101fe8f0  open  type: the field-symbol class test and GC-pointer flag are not fully reconstructed
-101feac0  open  frame: the original keeps one extra push/pop ecx slot around GenFieldAddress
 101feae0  open  -
 101feb60  open  other: the original reads a thread-local through add eax,8 and passes TupleType through a push/mov stack slot
 101feba0  open  other: the metadata token conversion for loadobj is not fully reconstructed
@@ -53,7 +51,6 @@
 101fef60  open  type: the virtual-function table lookup chain is not fully reconstructed
 101ff020  open  -
 101ff0c0  open  -
-101ff120  open  -
 101ff160  open  other: 577-byte call lowering; CIL scope/callsite struct layout and ~11 callees unknown
 101ff400  open  -
 101ff4a0  open  schedule: the original reserves a stack slot with push/mov for the TupleType argument, the build pushes it directly

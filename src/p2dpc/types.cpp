@@ -2,7 +2,7 @@
 
 extern const char g_10028750[];
 
-// @ 0x10232760 open regalloc: the original saves `this` with an extra push ecx / pop ecx prologue; the build keeps it in a register
+// @ 0x10232760 forced frame align pad
 void DPCCodeEmitter::GenShortVectorType(BASE_TYPE_ID_TYPE type, unsigned count)
 {
     DPCCodeEmitter *saved = this;

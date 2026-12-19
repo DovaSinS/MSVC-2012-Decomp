@@ -38,7 +38,7 @@ tagSSRTREE *SsrTreeAddSymToTree(tagSSRTREE *tree, tagBV *all, tagSYMBOL *sym, ta
     return tree;
 }
 
-// @ 0x101a99c0 open 96% frame: missing the word reserved with push ecx before saving ebx
+// @ 0x101a99c0 forced 0,1,4,5,7,9,2,3,8,6; frame align pad
 tagSSRTREE *SsrTreeAddTreeToTree(tagSSRTREE *tree, tagBV *all, tagSSRTREE *child, tagMEMPOOL)
 {
     if (!child)

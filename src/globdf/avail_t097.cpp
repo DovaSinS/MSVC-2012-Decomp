@@ -28,7 +28,7 @@ void GdfZeroGenKillForAvail()
     SbvFreeList(*(tagBV **)&tls_0[0xdd6c]);
 }
 
-// @ 0x10086230 open regalloc: the original spills the unused fastcall pool argument with push/pop ecx around the whole body; ours omits that pair (69 of 71 bytes identical)
+// @ 0x10086230 forced frame align pad
 tagBV *GdfCalcUserSyms(tagMEMPOOL pool)
 {
     tagBV *bv = BvAllocPbv((tagMEMPOOL)8);

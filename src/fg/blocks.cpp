@@ -5,7 +5,7 @@ struct tagGRAPH;
 struct tagGRAPHNODE;
 tagGRAPHNODE *__fastcall GrInsertNode(tagGRAPH *, tagGRAPHNODE *);
 
-// @ 0x10045860 open frame: the build omits the saved ecx slot and sinks the marker store past the number stores
+// @ 0x10045860 forced 0,2,1; frame align pad
 tagBLOCK *__fastcall FgInsertBlock(tagFUNC *func, tagBLOCK *block, Tuple *marker, Tuple *last)
 {
     tagBLOCK *b = (tagBLOCK *)GrInsertNode((tagGRAPH *)func->graph, (tagGRAPHNODE *)block);

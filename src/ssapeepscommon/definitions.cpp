@@ -22,7 +22,7 @@ Tuple *PpSsaFindDef(Tuple *use, Tuple **definition)
     return 0;
 }
 
-// @ 0x1008d490 open frame: the original reserves a stack word and calls SsaAddAllUses; the build tail-jumps
+// @ 0x1008d490 forced frame align pad
 void PpSsaTupAppendSrc(Tuple *instruction, Tuple *source)
 {
     SsaRemoveAllUses(instruction);
@@ -30,7 +30,7 @@ void PpSsaTupAppendSrc(Tuple *instruction, Tuple *source)
     SsaAddAllUses(instruction);
 }
 
-// @ 0x1019e5b0 open frame: the original reserves a stack word and calls SsaAddAllUses; the build tail-jumps
+// @ 0x1019e5b0 forced frame align pad
 void PpSsaTupRemoveSrc(Tuple *instruction, Tuple *source)
 {
     SsaRemoveAllUses(instruction);

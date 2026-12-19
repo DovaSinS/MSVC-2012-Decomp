@@ -47,7 +47,6 @@
 1009b6f0  open  layout: instructions and TLS stores match; the build saves esi in the prologue and falls through
 100dcea0  open  layout: the profile keeps the inner test at the loop top and all callee-saved pushes in the prologue; /O1 rotates the loop and sinks the ebx/esi saves into the loop entry block
 1015b780  open  other: case bodies and registers match, but c2 checks case 1 first with `dec` here while the original compares with 7 first and decrements; the profile chose the reverse comparison order
-10172840  open  frame: the closest body is byte-for-byte the same except that the original reserves one unused 4-byte local (push ecx / pop ecx); no source form was found that keeps that slot without adding stores
 101728a0  open  other: the guard/peel helper-call sequence and its cold blocks are not reproduced
 10172c20  open  frame: esi is saved at the start of the main block here, in the original's prologue; the rare block is also placed inline instead of in the cold area
 10172c90  open  regalloc: the branches, calls and TLS counters match; c2 keeps lur in esi and the complete-unroll count in edi, the original does the reverse, and the profile moves the peel block to a cold piece
@@ -93,7 +92,6 @@
 101d20a0  open  other: not attempted yet
 101d2100  open  other: not attempted yet
 101d2380  open  other: not attempted yet
-101d2530  open  frame: original saves ecx in prologue (extra push/pop pair) though the value is copied to edi
 101d2570  open  regalloc: header kept in ecx here, original keeps it in edx with the counter in ecx
 101d2640  open  other: not attempted yet
 101d26d0  open  other: not attempted yet
@@ -107,7 +105,6 @@
 101d31a0  open  other: not attempted yet
 101d3220  open  other: not attempted yet
 101d3270  open  other: not attempted yet
-101d3370  open  frame: original saves ecx across the call with an extra push/pop pair
 101d33a0  open  other: not attempted yet
 101d3480  open  other: not attempted yet
 101d3580  open  other: the block/induction-variable rewrite sequence is not reproduced

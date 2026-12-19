@@ -12,4 +12,3 @@
 10197f00  open  schedule: the original's je uses the ZF from `add esi,[temp]` with the null-case bv load in a block at the end; this build hoists that load and emits a separate `test esi,esi`, 96 bytes either way
 1019dbe0  open  schedule: the original loads the last tuple's kind first and tests the special opcode in a cold block; the plain build pairs the opcode and kind tests in one block, 51 bytes instead of 95
 101ab7e0  open  frame: the original reserves a dead 4-byte stack slot (push ecx / pop ecx) and keeps the volatile branch in a cold piece; this build has neither, 124 bytes instead of 119
-10222a80  open  frame: reserves a dead 4-byte stack slot (push ecx / pop ecx), as six other open functions do

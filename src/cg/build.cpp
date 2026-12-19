@@ -62,7 +62,7 @@ void CgAddVirtualCallee(tagCALLGRAPHNODE *node, tagSYMBOL *sym)
     e->callSites = MscListNew<tagCALLGRAPHCALLSITE>((int)e, &g_103e5f4c);
 }
 
-// @ 0x101b6060 open regalloc: the original preserves ecx across the loop, adding a push/pop pair
+// @ 0x101b6060 forced frame align pad
 void CgBottomUpVirtualCall(tagCALLGRAPHNODE *node)
 {
     for (tagCALLGRAPHEDGE *e = node->virtualCallees; e; e = e->calleeNext) {
@@ -86,15 +86,6 @@ tagCALLGRAPHEDGE *CgAddCalleeInteral(tagCALLGRAPHNODE *caller, tagSYMBOL *sym, i
     e->calleeNext = caller->callees;
     caller->callees = e;
     CgAddCallerEdge(e, (tagCALLGRAPHNODE *)id);
-    return e;
-}
-
-// @ 0x101b5f00 open regalloc: the original preserves ecx across both calls, adding a push/pop pair
-tagCALLGRAPHEDGE *CgAddCallee(tagCALLGRAPHNODE *node, tagSYMBOL *sym, unsigned position)
-{
-    tagCALLGRAPHEDGE *e = CgAddCalleeInteral(node, sym, (int)node);
-    if (e)
-        CgAddCallSite(e, sym, position);
     return e;
 }
 

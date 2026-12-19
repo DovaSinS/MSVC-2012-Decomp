@@ -4,7 +4,7 @@
 extern __declspec(thread) unsigned char tls_1243c;
 void __fastcall LoInitWarnBVs();
 
-// @ 0x101b01f0 open frame: original reserves a dead push ecx / pop ecx slot and makes a full call; build drops it and tail-calls.
+// @ 0x101b01f0 forced frame align pad
 void __fastcall WvmLoInit(tagFUNC *func)
 {
     (void)func;

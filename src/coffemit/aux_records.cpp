@@ -37,7 +37,7 @@ extern BTree<10, tagCOFF_SYM> *g_103e6fe4;
 extern void *(__fastcall *g_103e6fb4)(unsigned);
 unsigned long CoffEmitSymbol(char *, long, unsigned char, unsigned long, unsigned short, tagSYMBOL *);
 
-// @ 0x100f4b90 open 83% frame: only the push ecx and pop ecx reserving one local word are missing
+// @ 0x100f4b90 forced frame align pad
 unsigned long CoffEmitSymAndAux(char *name, long section, unsigned char storage, unsigned long value,
                                 unsigned short type, _IMAGE_AUX_SYMBOL **out, tagSYMBOL *symbol)
 {

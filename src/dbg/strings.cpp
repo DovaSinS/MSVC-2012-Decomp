@@ -34,7 +34,7 @@ bool StringTable<PoolAlloc4>::Find(const char *text, unsigned *offset) const
     return true;
 }
 
-// @ 0x1018d3b0 open frame: the inlined strlen matches but the build omits the push ecx and pop ecx around the body
+// @ 0x1018d3b0 forced frame align pad
 unsigned StringTable<PoolAlloc4>::Add(const char *text)
 {
     unsigned pos = count;
@@ -65,7 +65,7 @@ template<int Pool, class T> T *Allocate()
     return p ? new (p) T : 0;
 }
 
-// @ 0x100fefe0 open frame: the build tail-jumps to the constructor instead of reserving a stack word and calling it
+// @ 0x100fefe0 forced frame align pad
 template DebugStrings *Allocate<5, DebugStrings>();
 
 class rwlock {

@@ -28,7 +28,7 @@ protected:
     void GenDwordOffset(Tuple *t, unsigned int off);
 };
 
-// @ 0x1022fa50 open 83% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot in the original
+// @ 0x1022fa50 forced frame align pad
 void DPCCodeEmitter::GenDwordOffset(Tuple *t, unsigned int off)
 {
     if (off)

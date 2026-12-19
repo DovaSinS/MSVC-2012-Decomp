@@ -8,7 +8,7 @@ void __fastcall SbvSetBit(tagBV *bv, unsigned long bit);
 extern __declspec(thread) tagBV *tls_de08;
 extern __declspec(thread) tagBV *tls_de0c;
 
-// @ 0x1019d440 open regalloc: the original pushes ecx and loads the TLS base at entry; ours starts with the TLS base read and orders the two bit operations differently
+// @ 0x1019d440 forced frame align pad
 void __fastcall GoptKillExprSym(tagSYM *sym)
 {
     unsigned long bit = sym->field_20;

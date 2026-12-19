@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+pogocg/order.cpp  ?PogoCgWpaPostPass@@YIXXZ  10209c40  frame align pad

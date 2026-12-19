@@ -20,10 +20,7 @@
 101ef260  open  -
 101ef2f0  open  -
 101ef360  open  other: CStream construction and the emitter interface are not reproduced
-101ef3d0  open  regalloc: the original saves ecx as well as esi and edi
 101ef400  open  regalloc: the original keeps b in esi and the byte in ebx; the build uses edi
-101ef420  open  regalloc: the original saves ecx as well as esi and edi
-101ef450  open  regalloc: the original saves ecx as well as esi and edi
 101ef480  open  -
 101ef650  open  -
 101ef710  open  other: COM interface calls and security-cookie code need the exact source layout to match; this reconstruction differs in register allocation

@@ -17,14 +17,14 @@ Tuple *Tuple::MakeUserVar(tagSYMBOL *symbol)
     return MakeSym(opcode, s->type, s);
 }
 
-// @ 0x100cec10 open frame: only the stack word reserved across SymMakeTmpVar and MakeSym is missing
+// @ 0x100cec10 forced frame align pad
 Tuple *Tuple::MakeTmpVar(TupleType type)
 {
     tagSYM *s = SymMakeTmpVar(type);
     return MakeSym(0x4fc, type, s);
 }
 
-// @ 0x100cf2b0 open frame: the original reserves a stack word before saving esi and releases it after restoring esi
+// @ 0x100cf2b0 forced frame align pad
 Tuple *Tuple::MakeHshSym(unsigned long op, TupleType type, Tuple *a, Tuple *b)
 {
     tagSYM *s = HshEnter(op, type, a, b);

@@ -10,7 +10,7 @@ void FgFindDominatorsGraph(tagFLOWGRAPH *);
 void LgBuildLoopGraph(tagFUNC *, LG_OPTIONS);
 void FgRemoveDuplicateArcs(tagFUNC *);
 
-// @ 0x10081e10 open frame: every instruction matches except the original's dead push ecx / pop ecx and the build tail-jumps to FgRemoveDuplicateArcs
+// @ 0x10081e10 forced frame align pad
 void __fastcall FgLoopRecog(tagFUNC *func, int flags)
 {
     FgThreadDFOAndFreeDeadCode(func);

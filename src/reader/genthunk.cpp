@@ -33,7 +33,7 @@ struct tagFUNC {
 
 void __fastcall WvmMdMakeUnmanagedThunk(tagFUNC *fn, Tuple *entry);
 
-// @ 0x1014d050 open 84% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot that also prevents tail-calling WvmMdMakeUnmanagedThunk
+// @ 0x1014d050 forced frame align pad
 void __fastcall RdrGenerateThunk(tagFUNC *fn, void (__fastcall *)(tagFUNC *, Tuple *))
 {
     fn->flags |= 0x10000u;

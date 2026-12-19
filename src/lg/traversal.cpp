@@ -189,7 +189,7 @@ int LgSkipNewBlocks(tagBLOCK *block)
     return block ? block->number : 0;
 }
 
-// @ 0x101a92e0 open frame: the original reserves an extra stack word and places the latch update after the return
+// @ 0x101a92e0 forced 0,2,1; frame align pad
 void LgInvertBreak(tagBLOCK *block, tagLOOP *, tagFUNC *func)
 {
     tagBLOCK *inverted = FgJumpInvert(block, func);

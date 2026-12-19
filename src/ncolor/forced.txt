@@ -36,5 +36,6 @@ ncolor/precedingdef.cpp  ?NColSymHasPrecedingDefInSameBlock@@YIHPAUtagSYM@@PAVTu
 ncolor/recalc_t042.cpp  ?NColHasRecalc@@YIHI@Z  101a7140  0,1,4,5,6,9,2,3,7,8
 ncolor/walks.cpp  ?NColOnlySingletonTupRgns@@YIHPAUtagNCOLREGION@@@Z  101a7e50  0,3,4,1,5,2,6,7
 ncolor/uses.cpp  ?NColDefContainsNoMem@@YIHPAVTuple@@@Z  101a9d60  0,4,5,1,2,3,7,8,6; blockmove L0#2 off
+ncolor/queries.cpp  ?NColFoldAppearOnList@@YIXPAVTuple@@0PAUtagSYM@@0@Z  101b44a0  frame align pad
 ncolor/appear.cpp  ?NColUpdateRegionFirstAppear@@YIXPAUtagNCOLREGION@@I@Z  101b44d0  0,1,2,8,3/4,5,7,6
 ncolor/physreg.cpp  ?NColMakePhysregAvail@@YIPAUtagSYM@@PAU1@PAUtagNCOLREGION@@PAUtagBV@@@Z  10222350  reg t240 ecx

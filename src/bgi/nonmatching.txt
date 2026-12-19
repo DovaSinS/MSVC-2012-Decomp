@@ -48,7 +48,6 @@
 101c6bb0  open  other: the original copies the name with strcpy_s into getmem memory and computes an 8-byte-aligned symbol size from a4; the build passes the name directly to newnametabwithname
 101c6c50  open  other: the original wraps the hash lookup/insert in an AutoWriteLock over global_symtab_lock and calls Release on the lock; the build has no lock and an 8-byte-aligned stack frame
 101c6d00  open  other: the original calls strncmp through the import thunk (needs // build: ltcg) which the plain build does not; and it uses xor/inc for the success return instead of neg/sbb/neg
-101c6d50  open  frame: LTCG changes the TLS access to fs:[0] and adds a stack frame
 101c6d80  open  frame: the original sets up a full ebp frame with [ebp-4] for the end argument and keeps the source list in ebx/esi; the build uses a leaner prologue with edi holding the end and cannot reproduce the register shuffle
 101c6df0  open  -
 101c6ea0  open  other: needs the object-argument walk

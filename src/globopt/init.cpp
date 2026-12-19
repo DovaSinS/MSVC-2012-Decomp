@@ -7,7 +7,7 @@ void __fastcall GdfInitFunc(tagFUNC *fn);
 
 extern __declspec(thread) unsigned char tls_0[0x11500];
 
-// @ 0x10187d50 open frame: the original saves fn in an extra push ecx/pop ecx home slot; the build keeps it only in edi
+// @ 0x10187d50 forced frame align pad
 void __fastcall GoptInitFunc(tagFUNC *fn)
 {
     tagFUNC **home = &fn;

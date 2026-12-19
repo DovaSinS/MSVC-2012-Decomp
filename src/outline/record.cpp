@@ -10,7 +10,7 @@ extern __declspec(thread) tagSYMBOL *tls_11568;
 char *__fastcall getmem(unsigned pool, unsigned size);
 tagSYMBOL *__fastcall OtlMakeOutlineEntry(tagSYMBOL *a, char *b, int arg, int counter);
 
-// @ 0x101df1f0 open regalloc: the original saves ecx in the prologue and restores it in the epilogue; the build does not preserve that caller-saved register
+// @ 0x101df1f0 forced frame align pad
 tagSYMBOL *__fastcall OtlRecordOutlineEntry(tagSYMBOL *a, char *b, int arg)
 {
     tagSYMBOL *result = OtlMakeOutlineEntry(a, b, arg, ++tls_1156c);

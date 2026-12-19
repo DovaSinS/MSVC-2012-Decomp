@@ -35,7 +35,7 @@ struct tagFUNC {
 
 char *__fastcall getmem(unsigned pool, unsigned size);
 
-// @ 0x10106bd0 open other: the build drops the dead push/pop ecx and moves the cold allocation block
+// @ 0x10106bd0 forced 0,2,3,1; frame align pad
 tagARC *__fastcall FgAddArc(tagFUNC *func, tagBLOCK *source, tagBLOCK *dest)
 {
     tagFUNC *f = func;

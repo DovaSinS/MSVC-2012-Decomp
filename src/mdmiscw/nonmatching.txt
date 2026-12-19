@@ -18,7 +18,6 @@
 101f7240  open  frame: the original pushes ebx, esi, edi (not ebx, edi, esi) after the frame
 101f72f0  open  regalloc: the original keeps esi live past the je and pops it on the call path only
 101f7310  open  -
-101f7480  open  frame: the original has an extra push ecx spill slot the compiler omits
 101f74e0  open  -
 101f75d0  open  -
 101f7790  open  regalloc: the original keeps the function in edi and the flags in edx

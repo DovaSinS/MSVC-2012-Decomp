@@ -47,7 +47,7 @@ void ItfFreePasBvPairs(tagPASBVPAIR **list)
     *list = 0;
 }
 
-// @ 0x10191a80 open frame: the original reserves a dead 4-byte slot (push ecx / pop ecx, never read); the body is the same; a local held by address, a one-element array, a struct, an unused __int64 and speed:on did not keep the slot
+// @ 0x10191a80 forced frame align pad
 tagPAS *AddPasToPas(tagPAS *dst, tagPAS *src, int flag)
 {
     for (; src; src = src->next)

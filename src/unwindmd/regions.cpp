@@ -56,7 +56,7 @@ void UWHandleShrinkWrapping(tagFUNC *func)
     UWCollapseChains(func->regions);
 }
 
-// @ 0x101a93c0 open frame: the original reserves a stack word and calls the list overload; the build tail-jumps
+// @ 0x101a93c0 forced frame align pad
 void UWBuildEpilogUnwindInfo(tagFUNC *func, tagWRAPRGN *region)
 {
     UWBuildEpilogUnwindCodes(func, region);

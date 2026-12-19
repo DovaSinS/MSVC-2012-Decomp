@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-101f4300  open  other: the original reserves one unused stack slot with push ecx / pop ecx; no plain source form produces it
 101f4370  open  other: the function is too large to reproduce byte-exactly from plain source
 101f4650  open  regalloc: the build reloads the current-symbol pointer from TLS at each use; the original keeps it in a register
 101f4810  open  schedule: the build emits a jne-forward/fallthrough switch tree and saves esi locally; the original uses je-forward and saves esi in the prologue
@@ -13,7 +12,6 @@
 101f53b0  open  schedule: the build reloads TLS and reorders the symbol lookups
 101f55e0  open  other: large instruction formatter, not reproduced byte-exactly
 101f5930  open  schedule: conditions and output order differ from the compiled source
-101f5a90  open  other: the original reserves one unused stack slot with push ecx / pop ecx; no plain source form produces it
 101f5af0  open  other: large segment-definition formatter, not reproduced byte-exactly
 101f5c80  open  other: large signature formatter, not reproduced byte-exactly
 101f5eb0  open  regalloc: the build reloads the current symbol and type bits; the original keeps them in registers

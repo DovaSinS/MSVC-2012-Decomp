@@ -10,3 +10,5 @@ cgintrin/copycost.cpp  ?CgiGcpuMemcpyToLoopWorthIt@@YIHPAVTuple@@QAPAV1@H_KHH@Z 
 cgintrin/memory_cost.cpp  ?CgiGcpuMemcpyUnrollWorthIt@@YIHPAVTuple@@QAPAV1@H_KH@Z  101af150  0,1,11,12,2,3,5,6,7,8,10,9/4
 cgintrin/slwpcb.cpp  ?CgiExpandSLWPCB@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a040  reg _result$1 ebx
 cgintrin/geteflags.cpp  ?CgiGetEflags@@YIPAVTuple@@PAV1@@Z  1024a9f0  reg _fn$1 ecx
+cgintrin/pas.cpp  ?CgiTransferPAS@@YIXPAVTuple@@0@Z  1024f220  frame align pad
+cgintrin/barriers.cpp  ?CgiWriteBarrier@@YIPAVTuple@@PAV1@@Z  1024fcb0  frame align pad

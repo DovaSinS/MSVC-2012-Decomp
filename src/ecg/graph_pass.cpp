@@ -61,7 +61,7 @@ void ECGAddCallGraphEdges(tagCALLGRAPHNODE *node)
     }
 }
 
-// @ 0x1013a8f0 open 77% frame: missing the extra stack word and saves esi and edi only on paths that use them
+// @ 0x1013a8f0 forced frame align pad
 void ECGFinalizeAfterWpaTopDown()
 {
     if (!TypeSystem::DoTypeOptimizations())

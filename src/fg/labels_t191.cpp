@@ -1,7 +1,7 @@
 // Building flow-graph labels and gotos.
 #include "flowblocks.h"
 
-// @ 0x10045790 open frame: every instruction matches except the original's dead push ecx / pop ecx pair
+// @ 0x10045790 forced frame align pad
 Tuple *__fastcall FgMakeLabelInBlock(tagSYMBOL *sym, tagBLOCK *block)
 {
     Tuple *label = Tuple::MakeLabel(sym);

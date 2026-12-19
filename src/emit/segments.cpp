@@ -26,7 +26,7 @@ tagSYMBOL *symadd(tagSYMBOL *, int);
 tagSYMBOL *symlook(unsigned long, tagMOD *);
 tagSYMBOL *get_nonimport(tagSYMBOL *);
 
-// @ 0x100ffe00 open frame: only the push ecx and pop ecx around the segment construction are missing
+// @ 0x100ffe00 forced frame align pad
 void build_Symbols_seg()
 {
     tagSYMBOL *seg = newseg("$$SYMBOLS", "DEBSYM", 7, 0x13, 1);
@@ -35,7 +35,7 @@ void build_Symbols_seg()
     tls_850->symbols = seg;
 }
 
-// @ 0x101b3aa0 open frame: only the push ecx and pop ecx around the segment construction are missing
+// @ 0x101b3aa0 forced frame align pad
 void build_Types_seg()
 {
     tagSYMBOL *seg = newseg("$$TYPES", "DEBTYP", 8, 0x14, 1);
@@ -44,7 +44,7 @@ void build_Types_seg()
     tls_850->types = seg;
 }
 
-// @ 0x10100d60 open frame: the build omits the stack word and tail-calls symadd after restoring edi and esi
+// @ 0x10100d60 forced frame align pad
 tagSYMBOL *build_XData_seg(tagSYMBOL *base, unsigned long key)
 {
     tagSYMBOL *seg = newseg(".xdata", "XDATA", key, 0x10, 0);
@@ -54,7 +54,7 @@ tagSYMBOL *build_XData_seg(tagSYMBOL *base, unsigned long key)
     return symadd(seg, 0);
 }
 
-// @ 0x10100da0 open frame: the original reserves a stack word below ebp before saving esi and edi
+// @ 0x10100da0 forced frame align pad
 tagSYMBOL *build_PData_seg(tagSYMBOL *base, unsigned long key, int add)
 {
     tagSYMBOL *seg = newseg(".pdata", "PDATA", key, 0xe, 0);

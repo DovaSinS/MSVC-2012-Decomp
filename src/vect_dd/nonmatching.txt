@@ -10,7 +10,6 @@
 101647f0  open  inline: the linked helper ignores its first two arguments; this build saves and reloads them for the second call
 10165c60  open  88% frame: omits the ebp frame and spare word and tests both kind masks in al
 101910b0  open  97% frame: only the stack allocation differs, 12 bytes instead of 16 with all three local offsets matching
-10191180  open  93% frame: no spare word before loading the loop record; the block comparison moves to the latch
 10191350  open  schedule: the build restores edi and esi before testing the old head; forced block order still gives a separate return
 101a0fb0  open  frame: missing the stack word at entry; both coefficient calls still receive the unused expression argument
 101a1090  open  97% schedule: loads the definition before testing it instead of comparing the member to zero first
@@ -18,4 +17,3 @@
 101a11a0  open  schedule: the build restores esi before testing the old head instead of on both return paths even with layout 0,2,1
 101a4570  open  regalloc: the original loads kind into al and reloads stride after the comparison instead of keeping it in eax
 101a6930  open  schedule: the build saves ebx and repeats the sibling test at the bottom instead of jumping to the loop head
-101aa400  open  frame: the build tail-calls SbvSetBit; the original reserves a stack word and returns after the call

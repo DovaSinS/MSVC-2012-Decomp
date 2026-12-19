@@ -287,7 +287,7 @@ template<int Pool, class T> T *Allocate()
     void *p = getmem(Pool, sizeof(T));
     return p ? new (p) T() : 0;
 }
-// @ 0x1013be10 open frame: the build tail-jumps to the solver constructor instead of reserving a stack word and calling it
+// @ 0x1013be10 forced frame align pad
 template ThrownExceptionSolver *Allocate<44, ThrownExceptionSolver>();
 
 namespace InterProceduralExceptionOptimization {

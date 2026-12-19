@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10043660  open  92% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot and the transfer check moved to cold
 10044ac0  open  frame: LTCG drops the second argument but saves esi only after the empty-block check
 1017dc90  layout  -
 1017dd10  layout  -

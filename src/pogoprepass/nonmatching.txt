@@ -17,7 +17,6 @@
 10218bc0  open  other: not yet examined
 10218ce0  open  -
 10218ea0  open  other: not yet examined
-10218f30  open  frame: the original reserves a 4-byte stack slot (push ecx / pop ecx) around the calls and does not tail-call PogoPrepAllocNodeArray; the build drops both
 10218f70  open  regalloc: the original loads the imports into ebx/esi-cached pointers through the symbol's pgd at +0x9e; the build dereferences a local copy and keeps the lastFG pointer in esi, changing the register and address math
 10218fe0  open  other: not yet examined
 102190e0  open  other: not yet examined

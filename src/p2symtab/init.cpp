@@ -7,7 +7,7 @@ extern tagSYMBOL *g_103ea220[0x80];
 extern char g_100163b1[];
 extern char g_1002a768[];
 
-// @ 0x101e07d0 open frame: the original reserves a word with push ecx and makes a real call; the build tail-jumps
+// @ 0x101e07d0 forced frame align pad
 void SsrRemoveInitializerSyms(tagSYMBOL *sym)
 {
     SsrRemoveFromGAllocSymList(sym, (tagSYMLIST **)((char *)sym->initinfo + 0x24));

@@ -148,7 +148,7 @@ void FbvUnionMinus(tagBV *dst, tagBV *src, tagBV *remove, tagBV *add)
     FbvOr(dst, add);
 }
 
-// @ 0x1016beb0 open frame: the original reserves a stack word with push ecx and releases it with pop ecx; all other instructions match
+// @ 0x1016beb0 forced frame align pad
 tagBV *FbvCreateFrom(tagBV *src)
 {
     tagBV *copy = FbvCreate((tagMEMPOOL)src->pool, src->bitCount);

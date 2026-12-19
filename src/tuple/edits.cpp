@@ -37,7 +37,7 @@ void Tuple::RemoveFromCondSetterList(Tuple *branch, Tuple *setter)
     Free(item);
 }
 
-// @ 0x1015d800 open frame: the build omits the stack word reserved before saving esi and edi
+// @ 0x1015d800 forced frame align pad
 Tuple *Tuple::ReplaceDst(Tuple *t, Tuple *oldDst, Tuple *newDst)
 {
     Tuple *result = ReplaceAndUnlinkDst(t, oldDst, newDst);
@@ -45,7 +45,7 @@ Tuple *Tuple::ReplaceDst(Tuple *t, Tuple *oldDst, Tuple *newDst)
     return result;
 }
 
-// @ 0x1016c9a0 open frame: missing push ecx and pop ecx around the argument setup and MakeTmpUnary call
+// @ 0x1016c9a0 forced frame align pad
 Tuple *Tuple::HoistLeaf(Tuple *leaf, void (__fastcall *insert)(Tuple *, Tuple *), Tuple *where)
 {
     return MakeTmpUnary(0x510, leaf->type, leaf, insert, where);

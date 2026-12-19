@@ -35,7 +35,7 @@ public:
 extern unsigned g_103fa2d8;
 unsigned __fastcall SsaAddForwardEdge();
 
-// @ 0x1008ee60 open frame: the original reserves an extra stack word (`push ecx` / `pop ecx`) around the whole body and schedules the global load after the first push; the build has no such slot. A dummy address-taken local and disabling global optimisation only add a frame and spills.
+// @ 0x1008ee60 forced frame align pad
 void __fastcall PpAddCcDst(Tuple *inst)
 {
     TupleType type = *(TupleType *)&g_103fa2d8;

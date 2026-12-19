@@ -1,6 +1,7 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 mod/keepnewref.cpp  ?ModKeepNewRef@@YIHPAUtagSYMBOL@@0@Z  100f4570  0,2,3,5,6,1,4
 mod/references.cpp  ?ModNewSymHasMoreMetaInfo@@YIHPAUtagSYMBOL@@0@Z  100f45b0  0,3,4,1,2
+mod/keys.cpp  ?ModGetL2KeyFromL1Key@@YIKKPAUtagMOD@@@Z  100f4ea0  frame align pad
 mod/current.cpp  ?ModSaveLtcgModule@@YIXXZ  100f7820  0,2/1
 mod/symbol_walks.cpp  ?ModResetSsrList@@YIXXZ  101172c0  0,1,2,6,7,8,3,4,5
 mod/symbol_walks.cpp  ?ModPatchSegmentName@@YIXPAUtagSYMBOL@@@Z  10117330  0,1,2,3,4,5,6,7,8,9,11,12,14,15,13,10

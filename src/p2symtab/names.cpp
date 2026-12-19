@@ -29,7 +29,7 @@ tagSYMBOL *newname_mustalign(unsigned kind, long size, unsigned short, tagMEMPOO
     return newnametab(tls_f704, kind, size, 1, MEMPOOL_ZERO, storage, 0, alignment);
 }
 
-// @ 0x1008cf40 open frame: the original reserves an extra stack word with push ecx before loading the TLS index
+// @ 0x1008cf40 forced frame align pad
 tagSYMBOL *funcnewlabel(tagFUNC *func)
 {
     tagSYMTAB *saved = tls_f704;

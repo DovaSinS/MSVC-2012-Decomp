@@ -160,7 +160,7 @@ void IMetaEncodeElementType(tagCORSIGBUILDER *b, CorElementType et)
     b->buffer[b->used++] = (unsigned char)et;
 }
 
-// @ 0x101ef3d0 open regalloc: the original saves ecx as well as esi and edi
+// @ 0x101ef3d0 forced frame align pad
 void IMetaEncodeCorsig(tagCORSIGBUILDER *b, tagCORSIG *sig)
 {
     IMetaCheckSize(b, sig->size);
@@ -168,14 +168,14 @@ void IMetaEncodeCorsig(tagCORSIGBUILDER *b, tagCORSIG *sig)
     b->used += sig->size;
 }
 
-// @ 0x101ef420 open regalloc: the original saves ecx as well as esi and edi
+// @ 0x101ef420 forced frame align pad
 void IMetaEncodeToken(tagCORSIGBUILDER *b, unsigned int token)
 {
     IMetaCheckSize(b, 4);
     b->used += CorSigCompressToken(token, b->buffer + b->used);
 }
 
-// @ 0x101ef450 open regalloc: the original saves ecx as well as esi and edi
+// @ 0x101ef450 forced frame align pad
 void IMetaEncodeULong(tagCORSIGBUILDER *b, unsigned long data)
 {
     IMetaCheckSize(b, 4);

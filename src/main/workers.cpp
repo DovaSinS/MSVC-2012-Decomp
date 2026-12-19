@@ -24,7 +24,7 @@ T *HeapAllocate()
     return p ? new (p) T() : 0;
 }
 
-// @ 0x100f23a0 open frame: the original reserves a stack word and calls the constructor; the build tail-jumps
+// @ 0x100f23a0 forced frame align pad
 template ThreadPool *HeapAllocate<ThreadPool>();
 
 class ValidateNoWorkerWrite;
@@ -35,7 +35,7 @@ struct MEMALLO {
     static void ReserveMemoryAllocatorSlots(unsigned long);
 };
 
-// @ 0x100f29c0 open frame: the original reserves an extra stack word around resize
+// @ 0x100f29c0 forced frame align pad
 void MEMALLO::ReserveMemoryAllocatorSlots(unsigned long workers)
 {
     allocators.value->resize(workers + 1);

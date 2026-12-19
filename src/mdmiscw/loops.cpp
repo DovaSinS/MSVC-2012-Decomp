@@ -38,7 +38,7 @@ void WvmRemoveLifetime(tagSYM *sym, tagBV *bv)
         *(tagBV **)((char *)prev) = next;
 }
 
-// @ 0x101f7480 open frame: the original has an extra push ecx spill slot the compiler omits
+// @ 0x101f7480 forced frame align pad
 unsigned long WvmGetCorsigFromTupleList(tagCORSIGBUILDER *b, Tuple *list, unsigned char dir)
 {
     unsigned n = 0;

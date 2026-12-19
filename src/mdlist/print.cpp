@@ -131,7 +131,7 @@ void __fastcall LiMdX86PrintSegDefHelper(tagSYMBOL *s, char *p, int n)
     }
 }
 
-// @ 0x10251d60 open frame: the original saves ecx around the whole function with push/pop ecx; ours omits it, leaving the body 2 bytes shorter
+// @ 0x10251d60 forced frame align pad
 void __fastcall MdPrintLocals()
 {
     LocalNode *s = (LocalNode *)tls_123f0;

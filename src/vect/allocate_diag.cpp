@@ -20,6 +20,6 @@ T *__fastcall Allocate(A1 a1, A2 &&a2, A3 &&a3)
     return 0;
 }
 
-// @ 0x10164da0 open 92% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot and block order (xor eax, eax/jmp at end)
+// @ 0x10164da0 forced 0,1,3,2; frame align pad
 template VectorizerDiagnosticManager *__fastcall Allocate<0x21, VectorizerDiagnosticManager, tagFUNC *&, unsigned int, unsigned int>(
     tagFUNC *&fn, unsigned int &&a, unsigned int &&b);

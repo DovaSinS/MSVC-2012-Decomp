@@ -65,7 +65,6 @@
 101e5950  open  other: Lopt rename function with RegAttrib table not yet reconstructed
 101e5b10  open  other: large instruction hash function with many opcode cases not yet reconstructed
 101e5e20  open  other: unaliased-use inclusion walk not yet reconstructed
-101e5f90  open  frame: the original reserves a dead 4-byte slot with push ecx/pop ecx, the build needs no slot
 101e5ff0  open  regalloc: the original passes stale registers as the last three call arguments, the build reloads them
 101e6040  open  frame: the original saves edi in the prologue, the build saves it just before its first use
 101e60f0  open  other: thread-kill-actions walk not yet reconstructed

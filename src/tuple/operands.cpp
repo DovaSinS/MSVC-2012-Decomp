@@ -57,7 +57,7 @@ tagSYM *Tuple::GetSymRef(Tuple *t)
     return 0;
 }
 
-// @ 0x10181380 open frame: the original reserves an extra stack word with push ecx and releases it after restoring esi
+// @ 0x10181380 forced frame align pad
 void Tuple::AppendSdsuDst(Tuple *instr, Tuple *leaf)
 {
     AppendDst(instr, leaf);

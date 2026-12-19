@@ -34,7 +34,7 @@ void LpPushOntoBlockStack(tagBLOCKSTACK **stack, tagBLOCK *block)
     entry->next = old;
 }
 
-// @ 0x10188100 open 90% frame: only the push ecx and pop ecx around the body are missing
+// @ 0x10188100 forced frame align pad
 void LpInsertBlockInLoop(tagNATURALLOOP *loop, tagBLOCKSTACK **stack, tagBLOCK *block)
 {
     if (!LpBlockInLoop(loop, block)) {
