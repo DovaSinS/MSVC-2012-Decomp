@@ -169,6 +169,15 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## Inlining and tail calls
 
+* The checksum checks in `coffemit.obj` have two different endings. At `0x100f6920` declaring
+  `assert` as `__declspec(noreturn)` gave `call assert; int3`. With a plain declaration and
+  `__assume(0)` after the call it became `jmp assert`, as needed at `0x1011b530` and `0x1011d7f0`.
+  The two declarations are in separate translation units.
+* In `CoffCopySymName` (`0x100f7190`) `/Oi` with `#pragma function(memcpy)` still gave a direct call
+  to `memcpy`. Enabling just `#pragma intrinsic(strlen)` and declaring `memcpy` with `dllimport`
+  before the CRT headers gave the indirect import call while retaining the inline length scan in
+  `CoffGetAuxSymCount` (`0x1018a4f0`).
+
 * A `static inline` helper called twice is not inlined at `/O1`; `__forceinline` gives the original's reuse of one
   constant register (`SchmdAgiStall`).
 * `jmp Callee` at the end: `if (...) return Callee(a, b);` as the first statement (`SchmdAgiStall`).
