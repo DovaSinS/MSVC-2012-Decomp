@@ -46,11 +46,6 @@ shows it.
   (0x1018a510): a `Tuple::Remove` that frees the tuple (it calls `Free`) makes the build keep `next` in esi over the
   call; one that keeps ecx made the walk run in eax.
 
-* No `mov ecx, ...` before a call whose callee takes a pointer in ecx (`csize(FUNC *, Tuple *)` in
-  `FgDoCommonTailMerge`: only `mov edx, edi / call csize`): the whole link found that csize never reads its first
-  argument and stopped passing it, so ecx keeps whatever it held (there J1, loaded for the loop's compare). A one-file
-  build passes it; the stand-in of a `// build: ltcg` file does not tell the link that the real csize ignores it.
-
 ## Loops and conditions
 
 * `InterProceduralCrossPointer::IsEnabled` (`0x101354e0`) ends a series of tests with a conversion from `int`.
@@ -105,12 +100,6 @@ shows it.
   does not call the function a layout one and `prove_layout.py` will not start on it. Give it the order instead,
   `--force 'layout:0,1,3,2' --record`: the forced build is byte-exact and that is what the marker says.
 
-* A top-tested loop that the profiled original keeps top-tested (`cmp ebx, eax / jge out` at the head, `jmp` back at
-  the bottom) is inverted in a one-file `/O1` build (the test copied in front and to the bottom), whatever the form:
-  `for (;;) { if (...) break; ... }`, `while`, `for (...; cond; ...)` (`FgDoCommonTailMerge`'s size loop). Not a
-  source difference as far as tried. Forcing `speed:on` made the whole function further from the original (frame,
-  `and [mem], 0`), so the original is a size-compiled function.
-
 ## Names and types
 
 The check compares mangled names, so a callee declared with other types is a different function.
@@ -150,11 +139,6 @@ The check compares mangled names, so a callee declared with other types is a dif
   gives the same bytes, but the original is not volatile: in its hot blocks the profile has put the `<= 0x7f` test
   before the `>= 0x70` one, which a compiler may not do with volatile reads.
 
-* A one-bit flag of a 16-bit word read as `movzx eax, word ptr [eax+0x47] / shr eax, 3 / and eax, 1 / jne` in the
-  original: a `unsigned short` bit-field, a plain `>> 3 & 1`, a `static` accessor returning `int`, a 32-bit container
-  and `// build: ltcg` all compile to `test byte ptr [eax+0x47], 8` here (`FgDoCommonTailMerge`, four places). Not
-  found yet.
-
 ## The frame
 
 * Two `push ecx` where one local is used: `int slots[2]; int &count = slots[1];` and pass `&count` (`GetUserVars`).
@@ -186,11 +170,6 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 * `mov eax, fs:[0x2c] / mov ecx, [__tls_index] / mov eax, [eax+ecx*4] / mov eax, [eax+0x1073c]` is one read of a
   `__declspec(thread)` variable, here `tls_1073c`.
-
-* The same thread-local flag read again at every use (`mov eax, [esi+0xdd08] / neg / sbb / and 0x12 / add 2`
-  four times where ours computes `Speed ? 20 : 2` once and keeps it): `*(volatile int *)&tls_dd08` in the macro puts the
-  reads back (`FgDoCommonTailMerge` 0x100b4e10, 87% -> 88%). Measured on that function only; the original may get it
-  from its profile instead.
 
 ## Open
 
