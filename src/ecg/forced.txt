@@ -1,5 +1,7 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 ecg/fromentrypoints.cpp  ?ECGGetEscapingTypesFromEntryPoints@@YIXPAUtagBV@@0@Z  10052dc0  0,4,1,2,3,5
+ecg/fromegresstype.cpp  ?ECGGetInvadingTypesFromEgressType@@YIXPAUtagRICHTYPE@@PAUtagBV@@P6IPAU1@01H@Z@Z  10053250  0,1,6,2,4,5,7,3~
+ecg/fromentrytype.cpp  ?ECGGetInvadingTypesFromEntryType@@YIXPAUtagRICHTYPE@@PAUtagBV@@P6IPAU1@01H@Z@Z  10053440  0,1,6,2,4,5,7,3~
 ecg/queries.cpp  ?ECGMarkAddressTakenFunction@@YIXPAUtagSYMBOL@@@Z  10071500  0,1,4,2,3; frame align pad
 ecg/queries.cpp  ?ECGGetFunctionSymbolNode@@YIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  100fd270  0,1,4,2,3
 ecg/queries.cpp  ?ECGAddEntryPoint@@YIXPAUtagSYMBOL@@@Z  10136210  0,2,1

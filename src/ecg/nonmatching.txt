@@ -1,9 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10052e00  open  87% frame: reserves 12 bytes for the iterator instead of 16 and delays saving esi
-10053250  layout  -
 100533d0  open  79% other: the sparse walk rechecks the node after the loop instead of returning directly on exhaustion
 10053420  open  frame: the original reserves a stack word and places type synthesis after the return
-10053440  layout  -
 10053610  open  86% frame: reserves one word for set rather than two words in the original prologue
 10054180  open  regalloc: the build keeps begin in eax across the bounds check; the original reloads it after the check
 100fcc40  open  frame: the original reserves a stack word and saves edi before testing the virtual call flag

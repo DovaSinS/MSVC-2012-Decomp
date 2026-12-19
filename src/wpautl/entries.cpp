@@ -58,7 +58,7 @@ int WpaSsrIsCtor(tagSYMBOL *);
 Tuple *GoptFindCopyInitValue(tagFUNC *, tagSYM *, TupleType, int);
 Tuple *WpaGenRangeAssume(Tuple *, Tuple *, TupleType, unsigned char);
 
-// @ 0x100cf4c0 layout
+// @ 0x100cf4c0 forced 0,1,2,3,4,6,7,8,5~
 int WpaEntryIsInWPAScope(tagSYMBOL *sym)
 {
     if (!Ltcg.value || !sym || sym->kind != 4 || !(sym->attributes & 0x8000))

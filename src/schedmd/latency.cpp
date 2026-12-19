@@ -70,7 +70,7 @@ static __forceinline int OperandCount(Tuple *atom)
     return mem - 1;
 }
 
-// @ 0x100e4820 layout
+// @ 0x100e4820 forced 0,2,7,3,4,5,6,8,13,9,10,11,12,14,15,16,18,19,28,29,20,21,23,24,25,26,27,17,22,1
 int __fastcall SchmdDagLatency(tagDAGNODE *node)
 {
     Tuple *atom = node->atom;
