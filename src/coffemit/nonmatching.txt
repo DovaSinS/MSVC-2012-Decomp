@@ -12,6 +12,7 @@
 100f8380  open  frame: LTCG drops the callback value but omits the stack word and merges the returns
 10100210  open  frame: the build omits the stack word reserved before saving esi and places the null return before the epilogue
 10100550  open  frame: LTCG drops the default count as expected but omits the extra stack word at entry
+1011a580  open  77% frame: whole body; original reserves a dead push ecx/pop ecx frame slot and moves HashRelocInsert after the epilogue
 101b6600  open  frame: the original has an 8-byte-aligned frame (push ebp / and esp,-8) around the loop
 101b6640  open  frame: the original has a /GS cookie and an alloca probe frame
 101b66b0  open  regalloc: the compiler takes the length base from esi, the original from edx
