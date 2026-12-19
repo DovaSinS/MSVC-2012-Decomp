@@ -11,7 +11,6 @@
 100d0700  open  regalloc: the original walks the chain in ecx/edx and keeps a separate return-1 block (xor eax,eax; inc eax; ret); this build walks it in eax/ecx and folds the final flag test into the return value. The conditions and offsets are otherwise identical.
 100d07a0  open  layout: the MBarg test and the first-recursion block are cold in the original
 100d0ba0  open  regalloc: the original saves ebx/esi/edi together at entry; this build shrink-wraps esi/edi, and the kind-3 walk uses a shared tail that is placed differently
-100d1b90  layout  -
 100d3150  open  other: this reconstruction omits the tagSYMBOL/SSGetPASIndex branches of the original
 100d36e0  open  regalloc: the original keeps the sym in esi and the TLS base in edi, tests `byte [edi+0xec90]` with two separate `test`/`jne` instructions and reaches SbvGetOrAddNode with the bit count in esi; this build folds the kind tests and uses different registers for the two bit-set paths. The `CGnodes`/tls_dd00 early exits are also placed differently.
 100d3790  open  frame: the original reserves a dead 4-byte slot and saves ebx in the prologue (push ecx/push ebx before push esi); this build shrink-wraps ebx into the flag path. It also shares the return-1 epilogue where the original duplicates it, and places the second And block after the return-0 block (profile layout)

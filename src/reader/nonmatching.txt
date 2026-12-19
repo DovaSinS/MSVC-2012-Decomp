@@ -1,10 +1,17 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100be320  open  79% frame: no spare stack word and the TLS free-list head is loaded once rather than tested in memory
 101132f0  layout  -
+10113480  open  96% frame: reserves 16 rather than 20 bytes and loads the old list before testing it
 10134f70  layout  -
+10135040  open  85% layout: forcing state and the kind test to ecx leaves a different back edge in the underlying-type walk
 101352b0  layout  -
+1014d050  open  84% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot that also prevents tail-calling WvmMdMakeUnmanagedThunk
+10164be0  open  90% frame: eight rather than twelve bytes and reloads the arithmetic type from its local rather than through eax
 1016cb50  open  96% frame: whole body; every instruction matches except push esi/pop esi shrink-wrapped around the loop instead of in the prologue
 10177bd0  open  85% regalloc: whole body; compiler caches zero in ebx (push/pop ebx) instead of immediate 0 with a dead push/pop ecx frame slot
+10194c90  open  100% regalloc: forcing the stack reload to edx also puts the tail in edx instead of eax
 101a9b50  open  83% frame: whole body (206B vs 206B); every call and offset matches except two push ecx slots, kind tested via (1<<kind)&6 bitmask, and cold block placement
+101aca50  open  86% type: cold intrinsic comparison uses a memory operand rather than zero-extending the number into eax
 101b0f70  open  25% layout: whole body; original uses a PGO-split jump table without the default ja bounds check, puts cases 3..13 in cold, and keeps a dead push ecx/pop ecx slot
 101e1d70  open  regalloc: the build keeps the start pointer in eax and the scanned byte in cl, the original swaps them
 101e1db0  open  other: needs whole-program knowledge that FindDstSym leaves edx alone; plain builds spill sym to edi

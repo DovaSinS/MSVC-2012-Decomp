@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 vect_vnf/parse.cpp  ?VNF_ShouldParseStatement@@YIEPAUtagBLOCK@@@Z  1015f6d0  0,1,3,4,5,2
+vect_vnf/intrinsic.cpp  ?VNF_IsAllowableStmtFormIntrinsic@@YI_NPAVTuple@@@Z  10177600  0,3,4/1,2

@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+hash/hash.cpp  ?HshMakeSrcList@@YAXIZZ  100a3000  0,2,3,4,5,6,7/1
 hash/operand.cpp  ?HshOperand@@YIPAVTuple@@PAV1@@Z  100a5780  0,2,3,4,1,5,6,7
 hash/hash.cpp  ?HshGetLeafVal@@YIIPAVTuple@@@Z  100a57a0  0,2,3,4,6,7,8,9,10,5,1
 hash/hash.cpp  ?HshFreeSymsAndLeafTuples@@YIXXZ  100aa000  0,1,6,7,2,3,4,5
@@ -8,3 +9,4 @@ hash/hash_t094.cpp  ?HshTerm@@YIXPAUtagFUNC@@@Z  10185270  frame align pad
 hash/hash.cpp  ?HshGetTrueAssertionOpcodeTable@@YIPBKK@Z  1019ae80  0,1,2,3,4,5,10,11,9,8,7,6
 hash/hash.cpp  ?HshGetFalseAssertionOpcodeTable@@YIPBKK@Z  1019aec0  0,1,2,3,4,5,10,11,9,8,7,6
 hash/hash_t094.cpp  ?HshLookUp@@YIPAUtagSYM@@KVTupleType@@PAVTuple@@1@Z  101aee10  0,3,2,1; frame align pad
+hash/hash.cpp  ?HshRemoveFromAssignList@@YIXPAUtagSYM@@0@Z  101ad580  0,1,2,6,8,5,3,4,7

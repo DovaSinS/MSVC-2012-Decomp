@@ -3,6 +3,7 @@ lowerw/indirect.cpp  ?WvmLoIsIndirectStore@@YIHPAVTuple@@@Z  100ebbb0  0,1,2,4,6
 lowerw/operand.cpp  ?WvmGetIntrinArg@@YIPAVTuple@@PAV1@@Z  100ef270  0,1,3,2
 lowerw/visited.cpp  ?WvmClearVisitedSym@@YIXPAUtagFUNC@@@Z  100efd50  0,3,6,7,8,9,1,2,4,5,10
 lowerw/operand.cpp  ?WvmLoOperandAddr@@YIXPAUtagFUNC@@PAVTuple@@@Z  10184120  0,3/1,2
+lowerw/operand.cpp  ?WvmLoAddr@@YIXPAUtagFUNC@@PAVTuple@@@Z  10184140  0,1,6,8,7/2,5,3,4
 lowerw/removesymsets.cpp  ?WvmLoRemoveSymSets@@YIXPAVTuple@@@Z  101a5410  0,1,3,4,5,7,8,2,6
 lowerw/init_t122.cpp  ?WvmLoInit@@YIXPAUtagFUNC@@@Z  101b01f0  frame align pad
 lowerw/entry.cpp  ?WvmLoEntry@@YIXPAUtagFUNC@@PAVTuple@@@Z  101b0620  frame align pad

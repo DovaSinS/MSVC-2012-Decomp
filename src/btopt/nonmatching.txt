@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-100425d0  layout  -
 10043210  layout  -
 100432c0  layout  -
 101c2ed0  open  -

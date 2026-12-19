@@ -66,7 +66,7 @@ struct tagCILMETASCOPE {
 };
 
 // 1 for a static field (fdStatic), and for anything that is not a field definition.
-// @ 0x1013c3c0 layout
+// @ 0x1013c3c0 forced 0,2,3,1
 int IMetaIsStaticField(tagCILMETASCOPE *scope, unsigned field)
 {
     if ((field & 0xff000000) != 0x4000000)

@@ -16,7 +16,7 @@ struct tagLOCBLK {
 };
 
 // Where the code of a block is in one function: the function's own range, or the entry in the block's list.
-// @ 0x100fecb0 layout
+// @ 0x100fecb0 forced 0,1,2,8,9,4,7,5,6,3
 int LexicalBlockFindBinaryLocationByFunction(tagLOCBLK *block, tagSYMBOL *function, unsigned long *start, unsigned long *end)
 {
     Location *l = block->locations;

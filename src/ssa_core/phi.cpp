@@ -23,7 +23,7 @@ void SsaClearPhiVisited(tagFUNC *func)
                 break;
 }
 
-// @ 0x1018a870 layout
+// @ 0x1018a870 forced 0,3,5,6,1,2,4,8,7,9,10
 bool SsaIsUselessAliasedPhi(Tuple *t)
 {
     unsigned target = t->field_34->field_14 >> 2;
