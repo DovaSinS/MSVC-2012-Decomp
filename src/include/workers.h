@@ -35,6 +35,8 @@ private:
     std::vector<Thread *, UTCPoolAllocator<48, Thread *> > threads;
     unsigned count;
     void SetThreadCount(unsigned);
+    friend void DestroyThreadPool();
+    void CloseThreads(unsigned long);
 };
 
 void *p2malloc(unsigned);

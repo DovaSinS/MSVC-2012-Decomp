@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+memallo/getpool.cpp  ?GetPool@MEMALLO@@SIPAUpool@@XZ  10109380  0,2,1

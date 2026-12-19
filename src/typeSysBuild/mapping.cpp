@@ -25,6 +25,17 @@ public:
     template<typename T, typename V> friend void WalkDependenciesOfPointerRecord(T*, V&);
 };
 
+// @ 0x1012fd10 forced 0,1,3/2
+template<typename T, typename V>
+void WalkDependenciesOfEnumRecord(T *p, V &v)
+{
+    if (p->leaf == 0x1507 && !p->underlyingType)
+        p->underlyingType = 0x74;
+    v.VisitTI(p->underlyingType, FLAG_0);
+    v.VisitTI(p->fieldList, FLAG_1);
+}
+template void WalkDependenciesOfEnumRecord(lfEnum *, TIMappingVisitor &);
+
 // @ 0x10130670 exact
 template<typename T, typename V>
 void WalkDependenciesOfArrayRecord(T *p, V &v)

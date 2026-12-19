@@ -1,18 +1,18 @@
 // Miscellaneous pogocg functions.
 #include "pogocg.h"
 
-// @ 0x10207f20 open schedule: compiler rotates the tail walk into a link-pointer (tagSYMBOL**) loop (mov edx,[eax]/lea eax,[edx+0x80]/cmp [eax],0); original keeps a tagSYMBOL* loop (mov edx,eax/mov eax,[edx+0x80]/test eax,eax)
+// @ 0x10207f20 exact
 void __fastcall PogoCgAddImportEntries()
 {
     tagSYMBOL *sym = g_103fa218;
-    if (!sym)
-        return;
-    while (sym->field_80)
-        sym = sym->field_80;
-    sym->field_80 = Eentry_list.value;
-    Eentry_list.value->field_84 = &sym->field_80;
-    sym->field_84 = (tagSYMBOL **)&Eentry_list;
-    Eentry_list.value = g_103fa218;
+    if (sym) {
+        for (; sym->field_80; sym = sym->field_80)
+            ;
+        sym->field_80 = Eentry_list.value;
+        Eentry_list.value->field_84 = &sym->field_80;
+        sym->field_84 = (tagSYMBOL **)&Eentry_list;
+        Eentry_list.value = g_103fa218;
+    }
 }
 
 // @ 0x10209900 exact

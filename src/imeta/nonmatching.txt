@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1013c3c0  layout  -
 101ee200  open  other: the original keeps the sign bit in a callee-saved register across the call
 101ee320  open  -
 101ee400  open  other: the member-definition call passes two corsigs
@@ -26,7 +27,6 @@
 101ef480  open  -
 101ef650  open  -
 101ef710  open  other: COM interface calls and security-cookie code need the exact source layout to match; this reconstruction differs in register allocation
-101efb00  open  -
 101efb80  open  -
 101efc10  open  -
 101efcb0  open  -
@@ -57,8 +57,6 @@
 101f1c30  open  schedule: the original emits a jmp to the shared store block
 101f1c70  open  other: the function-name global differs (g_1003a7dc)
 101f1cb0  open  other: the function-name global differs (g_1003a7f4)
-101f1cf0  open  other: the function-name global differs (g_1003a80c)
-101f1d20  open  other: the function-name global differs (g_1003a7f4)
 101f1da0  open  layout: the original places the -1 and +1 epilogue blocks in the other order
 101f20c0  open  -
 101f2160  open  -

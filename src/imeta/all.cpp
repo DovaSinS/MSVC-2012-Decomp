@@ -83,11 +83,6 @@ extern "C" unsigned __fastcall sub_101f1bb0(void *a, unsigned token, void *b)
     (void)a; (void)token; (void)b; return 0;
 }
 
-// @ 0x101efb00 open
-// other: the language is read from a metadata field whose layout is unknown.
-extern "C" int __fastcall sub_101efb00(void *scope);
-extern "C" int __fastcall sub_101efb00(void *scope) { (void)scope; return 0; }
-
 // @ 0x101eeae0 open
 // regalloc: virtual-call argument registers differ.
 extern "C" unsigned __fastcall sub_101eeae0(void *a, void *b, const unsigned char *sig,

@@ -1,0 +1,40 @@
+class Tuple;
+struct tagSYM {
+    char field_0[0x18];
+    Tuple *def;
+};
+class Tuple {
+public:
+    int field_0;
+    Tuple *next;
+    int opcode;
+    unsigned char kind;
+    char field_d[0x17];
+    tagSYM *sym;
+    char field_28[8];
+    Tuple *src;
+};
+
+// The number of an argument of a call, from 1.
+// @ 0x100cf8e0 layout
+int WpaGetActualParamPos(Tuple *call, Tuple *argument)
+{
+    Tuple *p;
+    if (call->kind == 0xe)
+        p = call->src->next;
+    else
+        p = call->src;
+    int position = 1;
+    for (;;) {
+        if ((1 << p->kind) & 6) {
+            Tuple *def = p->sym->def;
+            if (def && (def->opcode == 0x50d || def->opcode == 0x524)) {
+                if (p == argument)
+                    break;
+                position++;
+            }
+        }
+        p = p->next;
+    }
+    return position;
+}

@@ -1,0 +1,4 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+oograph/findtype.cpp  ?ooFindType@@YIPAUtagOONODE@@PAUtagOOHASH@@I@Z  1013c9d0  0,3,4,5,1,2
+oograph/shortcut.cpp  ?ooTypeHasShortcut@@YIHPAUtagOOHASH@@IPAW4CorElementType@@@Z  1013e840  0,1,2,4,3
+oograph/typeisvoid.cpp  ?ooTypeIsVoid@@YIHPAUtagOOHASH@@I@Z  1013e870  0,4,5,1,2,3

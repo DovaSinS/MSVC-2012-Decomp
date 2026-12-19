@@ -2,3 +2,7 @@
 ehexcept/states.cpp  ?ehlist_add@@YIPAU_eh_list@@PAU1@PAU_eh_info@@@Z  1007ce50  0,1,3,2
 ehexcept/states.cpp  ?EhSetUnknownEhState@@YIXPAUtagFUNC@@@Z  10085070  0,4,1,2,3,5
 ehexcept/states.cpp  ?EhSyncCheckDead@@YIHPAVTuple@@PAU_eh_info@@@Z  10098880  0,4,1,2,3
+ehexcept/returnfromcatch.cpp  ?TupIsReturnFromCatch@@YIHPAVTuple@@@Z  10101ec0  0,1,2,3,4,5,7,6,8,9
+ehexcept/state_stack.cpp  ?SymIsEHCondVar@@YIHPAUtagSYM@@@Z  1018e970  0,3,4,6,7,1,2/5
+ehexcept/states.cpp  ?enumerate_trys@@YIPAU_eh_try_info@@PAU1@@Z  101a7b50  0,3,4,2,5,1
+ehexcept/states.cpp  ?EhMarkLiveStates@@YIXXZ  101b2290  0,3,4,6,1,2,5

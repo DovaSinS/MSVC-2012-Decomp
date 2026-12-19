@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+tupleGetSet/setisrefptr.cpp  ?set_isRefPtr@Tuple@@QAEXE@Z  100ef6a0  0,2,1

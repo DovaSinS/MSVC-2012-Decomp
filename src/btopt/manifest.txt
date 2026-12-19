@@ -1,3 +1,4 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+btopt/shiftone.cpp  ?leftShiftOne@@YI_KG@Z  10043350
 btopt/btopt.cpp  ?initPogoInfo@btopt@@AAEXH@Z  101c2f10
 btopt/btopt.cpp  ?orderComp@@YAHPBX0@Z  101c2f80

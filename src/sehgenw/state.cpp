@@ -1,4 +1,6 @@
-// Query the current inlining state.
+// The current inlining state and enclosing try stack.
+#include "tuple.h"
+char *getmem(unsigned, unsigned);
 class WvmTCStateRec {
 public:
     int state;
@@ -17,6 +19,7 @@ int __fastcall WvmTCState(void)
 
 struct TryNest {
     TryNest *previous;
+    Tuple *start;
 };
 struct CommonEHState {
     int field_0;
@@ -25,6 +28,50 @@ struct CommonEHState {
 extern __declspec(thread) TryNest *tls_1299c;
 extern __declspec(thread) CommonEHState *tls_1298c;
 extern __declspec(thread) int tls_dd48;
+
+// @ 0x10183030 exact
+void WvmNewTryNest(Tuple *start)
+{
+    TryNest *nest = (TryNest *)getmem(8, sizeof(TryNest));
+    nest->previous = tls_1299c;
+    tls_1299c = nest;
+    nest->start = start;
+}
+
+// @ 0x10182e80 exact
+void WvmPushTCState(int state)
+{
+    WvmTCStateRec *entry = (WvmTCStateRec *)getmem(8, sizeof(WvmTCStateRec));
+    entry->state = state;
+    entry->previous = tls_129a0;
+    tls_129a0 = entry;
+}
+
+struct StateChange {
+    char field_0[8];
+    int state;
+};
+
+// @ 0x10182e00 forced 0,1,2,3,5,8,9,10,11,6,7,4; reg state ebx; reg changed edi
+int WvmEhgPropagateEhStateTup(Tuple *t, int state)
+{
+    int changed = 0;
+    for (; t; t = t->next) {
+        if (!(t->flags & TUPLE_IS_INSTR))
+            continue;
+        if (t->opcode == 0x581 || t->opcode == 0x57a)
+            state = ((StateChange *)t->field_3c)->state;
+        if (t->field_2c != state) {
+            if (t->field_2c > state)
+                break;
+            t->field_2c = state;
+            changed = 1;
+        }
+        if (!Tuple::HasFallThrough(t))
+            break;
+    }
+    return changed;
+}
 
 // @ 0x10182e60 exact
 void WvmPopTCState()

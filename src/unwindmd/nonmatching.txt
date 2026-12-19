@@ -7,7 +7,6 @@
 1019d380  open  schedule: the build loads the previous head early and stores the code fields after linking the new head
 101a93c0  open  frame: the original reserves a stack word and calls the list overload; the build tail-jumps
 10254240  open  -
-102543e0  open  -
 10254430  open  -
 10254520  open  -
 10254570  open  -

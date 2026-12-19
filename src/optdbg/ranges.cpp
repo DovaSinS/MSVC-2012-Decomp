@@ -10,12 +10,12 @@ bool ReachingNameRange::operator==(const ReachingNameRange &o) const
            field_10 == o.field_10 && field_8 == o.field_8 && field_c == o.field_c;
 }
 
-// @ 0x101dcdc0 open layout: the two identical return blocks were merged; the original's first je targets a duplicate block one byte later
+// @ 0x101dcdc0 exact
 int ReachingNameRange::ProgramKindPriority() const
 {
     int pri = ((unsigned)(signed char)field_14 & 2) >> 1;
     if (field_0 == 0x1141)
-        return pri + 4;
+        return pri;
     if (field_0 == 0x1142)
         return 4 + pri;
     if (field_0 == 0x1143)

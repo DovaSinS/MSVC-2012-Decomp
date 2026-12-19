@@ -1,5 +1,7 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10053250  layout  -
 10053420  open  frame: the original reserves a stack word and places type synthesis after the return
+10053440  layout  -
 10054180  open  regalloc: the build keeps begin in eax across the bounds check; the original reloads it after the check
 10071500  open  frame: the original reserves a stack word and calls SbvSetBit; the build tail-jumps
 100fcc40  open  frame: the original reserves a stack word and saves edi before testing the virtual call flag

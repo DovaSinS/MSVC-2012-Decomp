@@ -63,7 +63,7 @@ int FESYMMAP::TransferEntry(tagSYMBOL *sym, unsigned long flags)
     if (!entry)
         return 0;
     if (moved) {
-        entry->sym = buckets[newh]->sym;
+        entry->next = buckets[newh];
         buckets[newh] = entry;
     }
     return 1;

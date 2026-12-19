@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+fpmodel/propagateflags.cpp  ?FPMPropagateFlags@@YIXPAUtagFUNC@@0@Z  100b9dc0  0,2,1

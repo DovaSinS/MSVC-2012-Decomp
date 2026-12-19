@@ -28,23 +28,22 @@ Tuple *CgiAddGS(Tuple *instr, Tuple **args)
     return instr->next;
 }
 
-// @ 0x1024a2e0 open regalloc: the original loads the global into eax before the argument pushes; the build pushes the global directly
+// @ 0x1024a2e0 exact
 Tuple *CgiExpandXend(Tuple *instr, Tuple **args)
 {
-    TupleType ty = *(TupleType *)&g_103fa5ec;
-    Tuple *t = MakeInstr(0x4f3, InsertBefore, instr, ty);
-    if (tls_dcfc == 0 && FWvmSafe == 0) {
+    Tuple *t = MakeInstr(0x4f3, *(TupleType *)&g_103fa5ec, InsertBefore, instr);
+    if (tls_dcf4 != 0 && FWvmSafe.value == 0) {
         AppendSrc(t, MakeSymSet(1));
         AppendDst(t, MakeSymSet(1));
     }
     return t;
 }
 
-// @ 0x1024a170 open regalloc: the original loads the global into eax before the argument pushes; the build pushes the global directly
+// @ 0x1024a170 exact
 Tuple *CgiExpandXabort(Tuple *instr, Tuple **args)
 {
-    Tuple *t = MakeUnaryNoDst(0x4f2, *(TupleType *)&g_103fa5ec, args[0]->next, InsertBefore, instr);
-    if (tls_dcfc == 0 && FWvmSafe == 0) {
+    Tuple *t = MakeUnaryNoDst(0x4f2, args[0]->type, args[0], InsertBefore, instr);
+    if (tls_dcf4 != 0 && FWvmSafe.value == 0) {
         AppendSrc(t, MakeSymSet(1));
         AppendDst(t, MakeSymSet(1));
     }

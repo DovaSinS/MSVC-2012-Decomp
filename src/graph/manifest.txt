@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+graph/unvisited.cpp  ?GrInitUnvisited@@YIXPAUtagGRAPH@@@Z  10084cd0
+graph/unvisited.cpp  ?GrInitUnvisited2@@YIXPAUtagGRAPH@@@Z  10084ce0

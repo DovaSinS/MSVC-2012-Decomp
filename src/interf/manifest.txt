@@ -26,6 +26,7 @@ interf/bottomupflags.cpp  ?set_ipHasOnlyCanCseIntrinsics@BottomUpInformation@@QA
 interf/bottomupinfo.cpp  ?get_ipNotGlobalParamsBv@BottomUpInformation@@QAEPAUtagBV@@XZ  101094b0
 interf/nothrow.cpp  ?get_ipIsNoThrow@BottomUpInformation@@QAE_NXZ  1010bda0
 interf/pasfree.cpp  ?ItfFindInitValueRec@@YIPAUtagBV@@PAUtagSYMBOL@@@Z  1012d380
+interf/initvaluerec.cpp  ?ItfInsertInitValueRec@@YIPAUtagBV@@PAUtagSYMBOL@@@Z  1012d440
 interf/pasfree.cpp  ?ItfFreePasBvPairs@@YIXPAPAUtagPASBVPAIR@@@Z  101399c0
 interf/bottomupflags.cpp  ?ItfIsTooBigPasIndex@@YIHI@Z  10139cd0
 interf/pasqueries.cpp  ?ItfGetValueNum@@YIII@Z  10172410
