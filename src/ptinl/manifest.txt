@@ -8,3 +8,9 @@ ptinl/clroverlapped.cpp  ?PtInlClrOverlappedSyms@@YIHPAUtagSYM@@PAUtagBV@@@Z  10
 ptinl/properties.cpp  ?get_ipPtlInlineeNoReturn@BottomUpInformation@@QAE_NXZ  101812e0
 ptinl/copylabel.cpp  ?PtInlCopyInlineeLabel@@YIPAVTuple@@PAV1@@Z  101a5230
 ptinl/inline.cpp  ?set_ipPtlInlineeNoReturn@BottomUpInformation@@QAEX_N@Z  101e0be0
+ptinl/initializers.cpp  sub_10284c50  10284c50
+ptinl/initializers.cpp  sub_10284c60  10284c60
+ptinl/initializers.cpp  sub_10284c70  10284c70
+ptinl/initializers.cpp  sub_10284c80  10284c80
+ptinl/initializers.cpp  sub_10284c90  10284c90
+ptinl/initializers.cpp  sub_10284ca0  10284ca0

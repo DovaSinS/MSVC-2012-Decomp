@@ -19,3 +19,12 @@ pogoprepass/value.cpp  ?PogoPrepReadValueCountAux@@YIPAUtagPGDVALUEDATARECORD@@P
 pogoprepass/fgcount.cpp  ?PogoPrepSetFGCount@@YIXPAUtagBLOCK@@_J@Z  1021a0c0
 pogoprepass/writeinline.cpp  ?PogoPrepWriteLinearFlowInlinees@@YIXPAUtagCALLGRAPHNODE@@PAUtagPOGODATASET@@@Z  1021ac30
 pogoprepass/writepartial.cpp  ?PogoPrepWritePartialInlinee@@YIXPAUtagCALLGRAPHNODE@@PAUtagPOGODATASET@@@Z  1021ac90
+pogoprepass/initializers.cpp  sub_10296100  10296100  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296110  10296110  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296120  10296120  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296130  10296130  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296140  10296140  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296150  10296150  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296160  10296160  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296170  10296170  /O2 /Oi
+pogoprepass/initializers.cpp  sub_10296190  10296190  /O2 /Oi

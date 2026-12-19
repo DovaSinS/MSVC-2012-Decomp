@@ -1,2 +1,3 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 ssa_core/uses.cpp  ?SsaCountRealUses@@YIHH@Z  101e4cc0
+ssa_core/initializers.cpp  sub_10294db0  10294db0
