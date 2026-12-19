@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+ReachingName/state.cpp  ?AnalyzeNamingDefAndCollectDefRanges@ReachingNameAnalyzer@ReachingName@@QAEXXZ  101e0e50  frame align pad

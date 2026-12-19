@@ -47,7 +47,6 @@
 1022d130  open  regalloc: original aligns the stack and keeps this in esi; this build uses a different frame layout.
 1022d340  open  regalloc: original keeps this in edi and sym in esi; this build uses different registers.
 1022d3c0  open  other: the multiple stack arguments and the recursive call differ in ordering from the original
-1022d3e0  open  regalloc: the original saves `this` with push ecx / pop ecx around the body; the build keeps it in esi and edi only
 1022d470  open  schedule: the original hoists one add ecx,0x18 into the middle branch and keeps another at the merge; the build emits just one
 1022d4b0  open  other: large block emitter, needs every statement helper
 1022e290  open  other: needs the buffer-list walk and exact TextBuffer appends
@@ -62,7 +61,6 @@
 1022f890  open  schedule: original shares the Append call site and keeps this in edi; this build emits separate calls.
 1022f9c0  open  schedule: the original uses idiv with a pushed constant; the build strength-reduces division by 4
 1022f9f0  open  -
-1022fa50  open  83% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot in the original
 102301d0  open  regalloc: original keeps this in edi and uses several stack saves; this build uses different registers.
 10230250  open  schedule: original tails with a jmp to NewLine and keeps this in ebx; this build uses a call.
 102302e0  open  87% frame: whole body; every instruction matches except a dead extra push ecx and leave epilogue in the original
@@ -80,14 +78,11 @@
 10231730  open  other: large opcode switch with many helper calls
 10231e10  open  other: comparison lowering needs IsTuplePtr and GenVarDecl
 10232350  open  schedule: original uses a jump table with sub-immediate comparisons; this build uses a different branch order.
-102323e0  open  regalloc: the original saves ecx in the prologue; no local formulation under /O1 reproduces it
 10232690  open  -
 102326d0  open  schedule: original uses a chain of subtract-and-compare with three shared Append targets; this build emits a jump table.
-10232760  open  regalloc: the original saves `this` with an extra push ecx / pop ecx prologue; the build keeps it in a register
 10232850  open  other: walks the symbol table and needs exact callback signatures
 10232a60  open  other: array-use loop needs GenArrayUse and the flag-bit test
 10232bd0  open  schedule: original pushes registers in a different order and keeps this in ebx; logic and offsets match.
-10232c30  open  regalloc: the original spills `this` with push ecx / pop ecx; the build keeps it in esi only
 10232c70  open  other: needs the text-buffer appends and operator helpers in order
 10232f80  open  other: needs texture-index helpers and exact Format calls
 10233250  open  other: needs texture-index helpers and exact Format calls

@@ -64,7 +64,7 @@ tagSYM *__fastcall HshEnterAssertion(unsigned long key, TupleType type, Tuple *a
 tagSYM *__fastcall HshEnterLocal(unsigned long key, TupleType type);
 tagHASHENTRY *__fastcall HshFindEntry(unsigned int hash, unsigned long key, TupleType type);
 
-// @ 0x1015dcf0 open frame: the original reserves a dword with push ecx/pop ecx and keeps the null test at the top of the list; without that frame this build tail-jumps to HshInsertKill and tests at the bottom.
+// @ 0x1015dcf0 forced 0,3,1,2,4,5; frame align pad
 void __fastcall HshAddToKillList(tagSYM *sym, tagSYM *kill)
 {
     KillNode *node = sym->field_3c;
@@ -125,7 +125,7 @@ tagSYM *__fastcall HshEnter(unsigned long key, TupleType type, Tuple *a, Tuple *
     return HshEnterLocal(key, type);
 }
 
-// @ 0x101aee10 open frame: the original reserves a dword with push ecx/pop ecx; with that aside, the only other difference is the profile moving the entry->sym load into a cold block.
+// @ 0x101aee10 forced 0,3,2,1; frame align pad
 tagSYM *__fastcall HshLookUp(unsigned long key, TupleType type, Tuple *a, Tuple *b)
 {
     HshMakeSrcList(2, a, b);
@@ -146,7 +146,7 @@ void __fastcall HshMarkAsConvertedFromSDSU(Tuple *t)
         SbvSetBit((tagBV *)tls_eabc, bit);
 }
 
-// @ 0x10185270 open frame: the original reserves a dword with push ecx/pop ecx; the calls and the two TLS clears otherwise match.
+// @ 0x10185270 forced frame align pad
 void __fastcall HshTerm(tagFUNC *func)
 {
     HshMarkFreeSyms(func);

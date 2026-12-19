@@ -1,7 +1,7 @@
 // Printing public symbols in the emitted listing.
 #include "fleet/mdlistw_s058.h"
 
-// @ 0x101f5a90 open other: the original reserves one unused stack slot with push ecx / pop ecx; no plain source form produces it
+// @ 0x101f5a90 forced frame align pad
 void __fastcall WvmMdPrintPublicEntry(tagSYMBOL *symbol)
 {
     tagMDOPTIONS *opts = tls_850;

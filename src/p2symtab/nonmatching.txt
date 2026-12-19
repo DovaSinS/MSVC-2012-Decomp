@@ -1,8 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 1007adc0  layout  -
-1008cf40  open  frame: the original reserves an extra stack word with push ecx before loading the TLS index
 10090a00  open  85% frame: forcing size into edi and TLS index into esi still saves esi only on the local table path
-100f3350  open  frame: the build tail-jumps instead of reserving a stack word around the removal call
 100f3370  open  89% other: layout 0,1,2,3,5,4 and speed off leave only the linked TLS offset (0x70 instead of 0x3b8)
 100f4ab0  open  89% schedule: with layout 0,2,3,4,1 the list head loads before the symbol store instead of after
 100fa9c0  open  70% regalloc: the original keeps the thread's block in esi and forms the buffer's address
@@ -16,7 +14,6 @@
 101ab7b0  open  regalloc: the build reuses zero in ebx across MdmDataAlignment instead of clearing ecx after the call
 101ac040  open  frame: the build saves edi only when clearing a reused node, and places allocation last
 101e0630  open  other: 326-byte name-shortener; the build's loop and register allocation differ from the original
-101e07d0  open  frame: the original reserves a word with push ecx and makes a real call; the build tail-jumps
 101e07e0  open  regalloc: the original keeps 'this' in ebx and the comparison in [ebp+0xc]; the build uses other registers
 101e0930  open  regalloc: the original uses ebx=0, esi=TLS block, edi=size; the build allocates other registers
 101e09c0  open  regalloc: the original keeps the TLS block in esi, zero in ebx and the size in edi; the build differs

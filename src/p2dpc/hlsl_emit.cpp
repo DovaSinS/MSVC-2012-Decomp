@@ -1,7 +1,7 @@
 // HLSL emitter helpers from p2dpc.obj.
 #include "fleet/p2dpc_s018.h"
 
-// @ 0x102323e0 open regalloc: the original saves ecx in the prologue; no local formulation under /O1 reproduces it
+// @ 0x102323e0 forced frame align pad
 void DPCCodeEmitter::GenReadDouble(Tuple *a, Tuple *b)
 {
     GenDoubleUse(a, 1);

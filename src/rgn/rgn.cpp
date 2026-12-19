@@ -264,7 +264,7 @@ void __fastcall RgnTranslateFinally(tagREGION* r)
     *flags ^= ((v << 1) ^ *flags) & 2;
 }
 
-// @ 0x101e41b0 open frame: the original reserves an extra stack word around the region creation
+// @ 0x101e41b0 forced frame align pad
 void __fastcall RgnCreateAndPushFinally(int id, Tuple* t)
 {
     tls_113fc = RgnMakeRegion(RK_FINALLY, t, id, tls_113fc);

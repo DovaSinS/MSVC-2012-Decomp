@@ -2,7 +2,6 @@
 101132f0  layout  -
 10134f70  layout  -
 101352b0  layout  -
-1014d050  open  84% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot that also prevents tail-calling WvmMdMakeUnmanagedThunk
 1016cb50  open  96% frame: whole body; every instruction matches except push esi/pop esi shrink-wrapped around the loop instead of in the prologue
 10177bd0  open  85% regalloc: whole body; compiler caches zero in ebx (push/pop ebx) instead of immediate 0 with a dead push/pop ecx frame slot
 101a9b50  open  83% frame: whole body (206B vs 206B); every call and offset matches except two push ecx slots, kind tested via (1<<kind)&6 bitmask, and cold block placement

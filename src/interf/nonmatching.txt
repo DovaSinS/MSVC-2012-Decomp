@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10047db0  open  frame: the original reserves a dead 4-byte slot (push ecx / pop ecx) and makes two calls; the build tail-jumps to SbvSetBit at the end
 10050f70  open  layout: the original's split profile moves the "no entry" block into the cold area at 0x102a628f and uses a cmp/test chain that this build cannot place identically; the flag extraction (byte & 1, (byte >> 1) & 1) and the two outputs match.
 10052120  open  other: the makers' by-value TupleType and insert callbacks need the compiler's exact frame
 10052570  open  other: needs the compiler's loop shape and register choices for the two marker kinds
@@ -39,7 +38,6 @@
 10190740  open  regalloc: the original keeps the operand in esi, the def-info pointer in edi and the TLS base in a stack slot, and pushes the def-info as a stack argument to ProcessOprBeingTracked; this build computes the def-info into a plain local and uses different registers. The `byte_a & 0x10` branch and the `(1u << kind) & 6` branch are also placed in the opposite order by the profile.
 10190800  open  regalloc: the body matches except that the original saves ebx/esi/edi all at entry, where this build saves only esi first and ebx/edi after the null test (shrink-wrapped) and so loads tls_index later; loop shapes (for, do-while, early return, hoisted tls values) did not change it
 10191810  open  layout: the EH-scope and alternative-scope branches are cold blocks in the original
-10191a80  open  frame: the original reserves a dead 4-byte slot (push ecx / pop ecx, never read); the body is the same; a local held by address, a one-element array, a struct, an unused __int64 and speed:on did not keep the slot
 1019abf0  open  schedule: the original loads the TLS array base (mov edx,[tls_index]/mov eax,fs:[2c]/mov esi,[eax+edx*4]) at the very top before the `pas == 1` test; here it is sunk below that early-exit branch. The tail is also a merge-free switch (sete al / shared epilogue) versus this build's chain of compares, another layout choice driven by the profile. The field tests and SbvTestBit call are otherwise the same.
 101a0610  open  layout: the original skips kind 0x16 tuples with a `je` into the loop tail, calls SSGetBESym twice on the same symbol (once for the test, once for the stored value) and places the getmem path on a cold branch; this build calls it once and keeps the loop in one block. The profile-driven order of the `Remove` and pragma-opcode tests also differs.
 101a06d0  open  layout: the original keeps the loop with its test at the top (the next-pointer step sits before the body, jumping back) and pushes esi in the prologue; every source shape tried (for, while with continue, do-while, for(;;), volatile kind read) rotates the loop and pushes esi after the first test. Not provable here: c2scope not set up
@@ -49,7 +47,6 @@
 101ac4a0  open  layout: the instruction set matches; the original keeps the bounds check at the top of the symbol loop (no rotated do-while with a leading jmp), branches on the flag with jne to the shared bit-set block, and leaves mov edx,num after the test; every source shape tried (switch, if chain in either order, while/for/do-while) keeps the rotation and the inverted branches
 101c9f90  open  other: the original allocates the bit vector with push 8/pop ecx and keeps the tree in ecx across calls; this build uses a direct argument and a different list cursor
 101cc630  open  93% regalloc: whole body (406B vs 411B); identical sub esp, 0x10 frame and logic except esi=0 hoisted above t1->dst check and ebx/edi swap across WalkAddSub
-101cc7d0  open  regalloc: identical code and block order, but the build saves ecx where the original saves esi
 101cc830  open  92% regalloc: whole body in ltcg with stand-in set_ipIsDeadStoreable (keeps push ecx); original loads kind/byte_24 into al before testing and saves bv before pushing esi
 101cce10  open  other: the two reference chains and the tuple walk are present, but the allocator keeps tls_index in ebx and spills the tuple where the original keeps the tuple in esi and reloads tls_index
 101ccf10  open  frame: the original reserves a dead second frame slot ([ebp-8]) that no source shape gives, and increments tls_ec48 one instruction earlier

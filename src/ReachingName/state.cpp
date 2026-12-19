@@ -14,7 +14,7 @@ void ReachingName::ReachingNameAnalyzer::NamingStateUpdate(tagBV *a, tagBV *b, T
     NamingStateGen(a, t, bit, d);
 }
 
-// @ 0x101e0e50 open frame: the original has a dummy `push ecx`/`pop ecx` stack-alignment pair around the body, which the local build omits; the tail call follows from that
+// @ 0x101e0e50 forced frame align pad
 void ReachingName::ReachingNameAnalyzer::AnalyzeNamingDefAndCollectDefRanges()
 {
     unsigned n = EnumerateRegisterAndNamedDefinitions();

@@ -10,7 +10,7 @@ struct InstrSym {
 
 extern void __fastcall SymSetSyDef(tagSYM *, Tuple *);
 
-// @ 0x101e7320 open regalloc: the original saves the incoming ecx (push ecx / pop ecx) and makes a full call to SymSetSyDef with a jump over the other arm; this compiler keeps t in edi and tail-calls. Neither ltcg nor any /O option changed the choice.
+// @ 0x101e7320 forced frame align pad
 void __fastcall Tuple::AppendTmpregDst(Tuple *t, Tuple *sym)
 {
     Tuple::AppendDst(t, sym);

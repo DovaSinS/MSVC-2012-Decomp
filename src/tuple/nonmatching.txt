@@ -17,29 +17,22 @@
 100bb8e0  open  regalloc: the free list head uses esi instead of edi and the recycled path precedes getmem
 100bd910  open  schedule: the build hoists the first next load and puts the empty-suffix return after the splice
 100bfeb0  layout  -
-100cec10  open  frame: only the stack word reserved across SymMakeTmpVar and MakeSym is missing
-100cf2b0  open  frame: the original reserves a stack word before saving esi and releases it after restoring esi
 100da710  open  frame: missing the eight-byte stack alignment and the kind mask uses test instead of and
 100e16d0  open  73% frame: the original has an ebp frame with a 4-byte local it never uses, and tests the mask with and eax, 0x1e; the build needs no frame and tests with test al, 0x1e
 101056e0  open  91% layout: forward search stays inline and the backward search loses its initial null test
 10142010  open  81% frame: missing ebp frame and local word; mask seed in ebx instead of edi
-1014d2c0  open  93% frame: the original keeps a 4-byte slot it never uses, where the fourth saved register
 10157200  open  schedule: even with 0,1,5/3,2,4 the build loads item->next before comparing the setter
 101578b0  open  80% frame: no ebp frame or local word; memory operand check uses test dl instead of and edx
-1015d800  open  frame: the build omits the stack word reserved before saving esi and edi
-1016c9a0  open  frame: missing push ecx and pop ecx around the argument setup and MakeTmpUnary call
 10175310  open  frame: the build omits the push ecx and pop ecx around the forwarding call
 10175340  open  frame: only the stack word reserved across MakeTmpReg and MakeIntrinsic is missing
 10175e40  open  frame: the build omits the push ecx and pop ecx around the forwarding call
 10176f10  open  frame: the build omits the push ecx and pop ecx around the forwarding call
 10178980  open  84% frame: omits the original ebp frame and spare stack word before saving esi and edi
 10181300  open  89% frame: no spare word before the esi and edi saves
-10181380  open  frame: the original reserves an extra stack word with push ecx and releases it after restoring esi
 10197300  open  schedule: mov esi,edx precedes push edi instead of following it; the remaining instructions match
 101a24d0  open  86% other: LTCG folds the TLS base adjustment into the volatility test
 101aa6a0  open  97% other: leaf check uses test eax instead of and eax before the UseLeaf branch
 101acd70  open  schedule: the compiler loads list->next before the loop instead of reading it at the shared loop head
-101e7320  open  regalloc: the original saves the incoming ecx (push ecx / pop ecx) and makes a full call to SymSetSyDef with a jump over the other arm; this compiler keeps t in edi and tail-calls. Neither ltcg nor any /O option changed the choice.
 101e7350  open  other: two codegen choices differ -- the original uses `lea ecx,[ecx+0x50]` to reach the BottomUpInformation member while this compiler uses `add ecx,0x50`, and it emits two separate return blocks (`xor eax,eax; ret` and `xor eax,eax; inc eax; ret`) while this compiler merges them into `sete cl; mov eax,ecx`. No /O or ltcg setting changed either.
 101e73a0  open  schedule: the original starts with push ebp / mov ebp,esp / push ecx (a frame with a saved argument), uses `and eax,6` (not `test al,6`), checks the field_24 pointer for null before reading field_18, and makes a full call to CmpInstrs rather than tail-jumping. This compiler strips the frame, uses test al,6, drops the null check, and tail-jumps. None of the /O or ltcg settings changed it.
 101e7420  open  other: the original starts with a frame (push ebp / mov ebp,esp / push ecx / push ecx) and keeps the leaf in esi through HoistLeaf; this compiler strips the frame and uses different registers, and orders the MakeIndir stack arguments differently. No /O or ltcg setting changed it.

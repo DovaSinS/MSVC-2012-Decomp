@@ -12,7 +12,7 @@ struct _IMAGE_RELOCATION {
 void __fastcall HashRelocInsert(tagSYMBOL *sym, _IMAGE_RELOCATION *reloc);
 extern __declspec(thread) _IMAGE_RELOCATION *tls_58f8;
 
-// @ 0x1011a580 open 77% frame: whole body; original reserves a dead push ecx/pop ecx frame slot and moves HashRelocInsert after the epilogue
+// @ 0x1011a580 forced 0,2,1; frame align pad
 void __fastcall CoffEmitRelocationCommon(
     _IMAGE_RELOCATION *reloc, tagSYMBOL *sym, unsigned long va, unsigned long symIdx, unsigned short type)
 {

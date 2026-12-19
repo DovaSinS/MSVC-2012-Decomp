@@ -3,7 +3,7 @@
 extern char g_10019430[];
 extern char g_1002bb2c[];
 
-// @ 0x1022d3e0 open regalloc: the original saves `this` with push ecx / pop ecx around the body; the build keeps it in esi and edi only
+// @ 0x1022d3e0 forced frame align pad
 int DPCCodeEmitter::GenAssignmentOperator(Tuple *t)
 {
     text.Append(g_10019430);

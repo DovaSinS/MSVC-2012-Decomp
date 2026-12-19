@@ -6,7 +6,7 @@ struct tagIFILE { char field_0[0x10]; IfileState* state; char rest[0x60]; };
 
 void __fastcall IfileCopyToBufferOrFile(int a, tagIFILE* f, char* buf, unsigned len);
 
-// @ 0x101b69e0 open other: the original saves and restores ecx around the body; the build keeps it only in ecx
+// @ 0x101b69e0 forced frame align pad
 void __fastcall IfileWrite(tagIFILE* f)
 {
     if (!f)

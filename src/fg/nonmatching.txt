@@ -1,6 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10045790  open  frame: every instruction matches except the original's dead push ecx / pop ecx pair
-10045860  open  frame: the build omits the saved ecx slot and sinks the marker store past the number stores
 100470c0  open  layout: the original moves the transfer-target, new-label and jump blocks into the cold area; the build keeps them inline
 100471f0  open  other: the build merges the two cold PogoFgAirlockCount paths and keeps the arc weights in registers; the original's [ebp-8]/[ebp-0xc] weights, InsertBefore/FgInsertBlock pair and the FgMakeGoto tail are present
 10048440  open  frame: every instruction matches except the original's dead push ecx / pop ecx pair around the call
@@ -12,7 +10,6 @@
 1006ebd0  open  inline: the original inlines a variable-size memcpy as rep movsd and profile-places its cold blocks; this build emits a memcpy call and keeps source order
 1006f5c0  open  layout: the original places the changed-flag path and the bit-and paths in cold blocks; the build emits them in line with different stack slots
 1006f750  open  other: the build drops the dead stack arguments passed around BvAllocPbv
-10081e10  open  frame: every instruction matches except the original's dead push ecx / pop ecx and the build tail-jumps to FgRemoveDuplicateArcs
 100839d0  open  other: the build keeps the bit-vector iterator in registers and merges the two cold FgFindBlock paths; the original walks [ebp-0x10] and uses [ebp-0x24] for FbvNextEx
 10085e60  open  other: the build folds the two bit-vector creation paths into one and iterates the block chain with a bottom test; the original's [ebp-0xc]/[ebp-4] worklist and the FbvAnd cold path are present
 100b2b10  open  layout: the original places the flag-setting and NB-ref blocks after the loop; the build emits them in path order
@@ -23,7 +20,6 @@
 100b7280  open  layout: the original moves the PGO field copy and the fresh-arc allocation into cold blocks and uses six stack words; the build keeps both inline
 101068b0  open  other: the build merges the two node-allocation paths and the cold Pogo hook is reached directly; the original keeps [ebp-8]/[ebp-4] and two separate allocation blocks
 10106a70  open  other: the build delays the next arc load until after the comparison and keeps the target in eax rather than esi
-10106bd0  open  other: the build drops the dead push/pop ecx and moves the cold allocation block
 101070e0  open  other: the build drops the dead ecx push and folds the kind dispatch differently; the TLS line stores and the FgAddArc/FgSplitBlock paths are present but placed differently
 10107f20  open  layout: the Pogo branch is in a cold piece at the end of the original
 10108620  open  layout: the original moves the tls != 0 branch and both delete calls into cold blocks; the build keeps them inline and assigns the two loops to different registers
@@ -47,7 +43,6 @@
 10178ac0  open  layout: the original keeps the count block and the getmem path out of line; the build emits them inline with two stack words
 10178bb0  open  layout: 60 bytes of the original are in a cold piece, and the branch-opcode tests are rearranged there
 1017d6d0  open  layout: 60 bytes of the original are in a cold piece; the branch-opcode tests are rearranged there
-1017e5b0  open  frame: the original reserves a stack word and calls FgDeleteBlock; the build tail-jumps
 1017e5d0  open  frame: the build emits a full ebp frame and keeps the flag in a stack slot
 101a32e0  open  62% frame: no stack word, so the transfer becomes a tail jump; second flag update stays hot
 101a3310  open  layout: the instructions match but the build inverts both branches and the original reserves a dead stack word with no tail-jump
@@ -55,7 +50,6 @@
 101ab930  open  layout: the original's arc-rewiring cases live in cold blocks; the build keeps them in the main line
 101aba30  open  94% schedule: scope store precedes the source symbol load instead of following it
 101abaa0  open  layout: the original moves the opcode-0x54d and cold FindPrev paths out of line; the build keeps them inline with different live ranges
-101ae390  open  frame: the original has an unused push ecx slot; the build omits it
 101c1f80  open  other: the build rotates the label-skipping loop to a bottom test; the original has a top test
 101c2000  open  other: the build omits the dead push/pop ecx and places the first failure inline
 101c20a0  open  other: not attempted; 418-byte function with ten distinct helpers

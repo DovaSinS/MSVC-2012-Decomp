@@ -1,7 +1,7 @@
 #include "fleet/pogo_s021.h"
 
 // Force a branch status onto a probe.
-// @ 0x10207380 open frame: the original adds a push/pop ecx pair for stack alignment, the build does not
+// @ 0x10207380 forced frame align pad
 void __fastcall PogoSetBranchStatusDammit(tagPROBEINFO *pi, POGOBRANCHSTATUS status)
 {
     if (pi->field_10 <= 2) {

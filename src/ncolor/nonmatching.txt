@@ -74,7 +74,6 @@
 101a4790  open  other: the original multiplies the candidate index by 0x54 and then by 0x5c in two imuls; the build folds them into one
 101a4af0  open  94% regalloc: the original reads the tuple from ecx after NColMdIsCopyInstr, which the whole-program link knows leaves it alone; the build saves it in esi
 101ad5b0  open  regalloc: the original keeps the first lifetime in ecx and the second in the [ebp-4] slot; the build swaps them
-101b44a0  open  frame: the original reserves an extra stack word across both calls
 10220fd0  open  other: not yet implemented; the original is a 518-byte walk through blocks and instr lists with airlock insertion
 102211e0  open  other: not yet implemented; the original is a 710-byte two-pass walk over blocks with SbvMinus/SbvOr and merging
 102214b0  open  other: not yet implemented; the original is a 215-byte walk of the spill list, bitvector and symbol fields

@@ -13,7 +13,7 @@ struct RegOp {
 };
 
 // Decide whether the third FMA source may be swapped with the second.
-// @ 0x1021f130 open frame: the original reserves one four-byte stack slot (push ecx / pop ecx) that the build drops
+// @ 0x1021f130 forced frame align pad
 int __fastcall PpSsaCanSwapFMA3Srcs(Tuple *t, Tuple **out)
 {
     Tuple *second = t->src->next;

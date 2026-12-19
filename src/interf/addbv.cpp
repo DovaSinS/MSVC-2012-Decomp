@@ -13,7 +13,7 @@ void SbvOr(tagBV *dst, tagBV *src);
 void SbvCopy(tagBV *dst, tagBV *src);
 tagPASBVPAIR *ItfFindPasBvPairByPas(tagPASBVPAIR *list, unsigned pas);
 
-// @ 0x101cc7d0 open regalloc: identical code and block order, but the build saves ecx where the original saves esi
+// @ 0x101cc7d0 forced frame align pad
 tagPASBVPAIR *ItfAddBvToPasBvPairs(tagPASBVPAIR *list, unsigned pas, tagBV *bv, tagMEMPOOL pool)
 {
     tagPASBVPAIR *pair = ItfFindPasBvPairByPas(list, pas);

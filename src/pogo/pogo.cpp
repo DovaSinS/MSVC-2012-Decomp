@@ -82,7 +82,7 @@ tagPROBEINFO *__fastcall PogoSetExceptInfo(Tuple *t, unsigned value)
     return info;
 }
 
-// @ 0x10207540 open regalloc: prologue pushes ecx before esi; the original pushes esi first
+// @ 0x10207540 forced frame align pad
 tagPROBEINFO *__fastcall PogoSetValueInfo(Tuple *t, unsigned value)
 {
     tagPROBEINFO *info = PogoAllocProbeInfoFromPool(POGO_PROBE_VALUE, 0);
@@ -91,7 +91,7 @@ tagPROBEINFO *__fastcall PogoSetValueInfo(Tuple *t, unsigned value)
     return info;
 }
 
-// @ 0x10207400 open regalloc: prologue pushes ecx before esi; the original pushes esi first
+// @ 0x10207400 forced frame align pad
 tagPROBEINFO *__fastcall PogoSetCallIntrInfo(Tuple *t, unsigned value)
 {
     tagPROBEINFO *info = PogoAllocProbeInfoFromPool(POGO_PROBE_CALL_INTRINSIC, 0);

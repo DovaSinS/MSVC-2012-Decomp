@@ -52,7 +52,7 @@ struct tagMOD {
 
 typedef void (__cdecl *BranchFn)(Tuple *, Tuple *);
 
-// @ 0x101fe5d0 open frame: an extra push/pop ecx stack slot remains around the MakeBranch call
+// @ 0x101fe5d0 forced frame align pad
 void __fastcall MSILJmp(Tuple *a, Tuple *b)
 {
     Tuple *tmp = a;
@@ -117,7 +117,7 @@ Tuple *__fastcall MSILExceptSrc(Tuple *t, unsigned long code, Tuple *b)
     return t->prev;
 }
 
-// @ 0x101feac0 open frame: the original keeps one extra push/pop ecx slot around GenFieldAddress
+// @ 0x101feac0 forced frame align pad
 Tuple *__fastcall MSILLoadFieldA(tagCILMETASCOPE *scope, Tuple *a, Tuple *b, Tuple *c)
 {
     Tuple *prev = a->prev;

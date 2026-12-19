@@ -4,7 +4,7 @@
 void CgiTransferDestinationPAS(Tuple *, Tuple *);
 void CgiTransferSourcePAS(Tuple *, Tuple *);
 
-// @ 0x1024f220 open other: the original spills the first argument and keeps a frame; the build tail-calls the second callee
+// @ 0x1024f220 forced frame align pad
 void CgiTransferPAS(Tuple *to, Tuple *from)
 {
     CgiTransferDestinationPAS(to, from);

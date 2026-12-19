@@ -29,7 +29,7 @@ void OptRenameTmpRegs(Tuple *);
 void OptRenameLeafTmpRegs(Tuple *);
 void SymFree(tagSYM *);
 
-// @ 0x101a84f0 open 84% frame: missing push ecx and pop ecx even with a named TupleType copy under LTCG
+// @ 0x101a84f0 forced frame align pad
 void OptChangeSrcType(Tuple *src, TupleType type)
 {
     if (src->type.bits != type.bits)

@@ -197,7 +197,7 @@ struct CatchInfo {
     tagSYMBOL *exception;
 };
 
-// @ 0x101ac5c0 open frame: the original reserves a stack word and has separate early and post-call returns
+// @ 0x101ac5c0 forced 0,3,1,2; frame align pad
 void ECGGetInvadingTypesFromCatch(Tuple *t, tagBV *types)
 {
     tagSYMBOL *exception = (*(CatchInfo **)t->field_3c)->exception;
@@ -233,7 +233,7 @@ void ECGAddEntryPoint(tagSYMBOL *entry)
     SbvSetBit(g_103e72a0, entry->id);
 }
 
-// @ 0x10071500 open frame: the original reserves a stack word and calls SbvSetBit; the build tail-jumps
+// @ 0x10071500 forced 0,1,4,2,3; frame align pad
 void ECGMarkAddressTakenFunction(tagSYMBOL *symbol)
 {
     if ((symbol->kind == 4 || symbol->kind == 0xe) && (symbol->flags & 0x8000))

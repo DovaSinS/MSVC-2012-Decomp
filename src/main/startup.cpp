@@ -148,7 +148,7 @@ extern rwlock *global_symtab_lock, *SsrMapLock, *ErrorReportingLock;
 extern rwlock *DbLogOutputLock, *ListingBufferSpillLock, *LtcgNonICFCandidateLock;
 template<class T> T *HeapAllocate();
 
-// @ 0x100faac0 open frame: the six allocations and stores match, but the original reserves a stack word around them
+// @ 0x100faac0 forced frame align pad
 void create_locks()
 {
     global_symtab_lock = HeapAllocate<rwlock>();
@@ -187,7 +187,7 @@ extern __declspec(thread) MEMALLO tls_8;
 void AllocateContext();
 void ResetContext();
 
-// @ 0x100f9a20 open frame: the build omits the stack word at entry and tail-jumps to RegisterAllocator instead of calling it
+// @ 0x100f9a20 forced frame align pad
 void InitializeMainThread()
 {
     create_locks();

@@ -39,7 +39,7 @@ void RgnCreateAndPushTry(int id, Tuple *start)
     }
 }
 
-// @ 0x101b42d0 open 66% frame: missing push ecx and pop ecx around the body, as in RgnCreateAndPushFinally
+// @ 0x101b42d0 forced frame align pad
 void RgnCreateAndPushFilter(int id, Tuple *start)
 {
     tls_113fc->flags |= 2;
@@ -47,7 +47,7 @@ void RgnCreateAndPushFilter(int id, Tuple *start)
     tls_113fc->info = (HandlerInfo *)start->inlineList;
 }
 
-// @ 0x101b4310 open 66% frame: missing push ecx and pop ecx around the body, as in RgnCreateAndPushFilter
+// @ 0x101b4310 forced frame align pad
 void RgnCreateAndPushExcept(int id, Tuple *start)
 {
     tls_113fc->flags |= 1;

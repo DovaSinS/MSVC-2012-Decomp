@@ -34,7 +34,7 @@ Tuple *RgnMdInsertNopAfter(Tuple *where, int state, tagREGION *region)
     return nop;
 }
 
-// @ 0x10118d70 open frame: the build omits the stack word reserved across FindPrevLoweredInstr
+// @ 0x10118d70 forced 0,1,3,2; frame align pad
 void RgnMdPadStateChange(Tuple *t)
 {
     Tuple *prev = Tuple::FindPrevLoweredInstr(t);

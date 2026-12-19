@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+outline/record.cpp  ?OtlRecordOutlineEntry@@YIPAUtagSYMBOL@@PAU1@PADH@Z  101df1f0  frame align pad

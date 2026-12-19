@@ -2,7 +2,7 @@
 
 Tuple *__fastcall LurRenameInstr(Tuple *a, Tuple *b, int c, __int64 d);
 
-// @ 0x101d3370 open  frame: original saves ecx across the call with an extra push/pop pair
+// @ 0x101d3370 forced frame align pad
 void __fastcall LurRenameBackEdgeTest(tagLOOP *loop, Tuple *t, Tuple *other)
 {
     Tuple *base = *(Tuple **)((char *)*(char **)((char *)*(char **)((char *)*(char **)((char *)loop + 0x18) + 0x20) + 0x18) + 0x18);

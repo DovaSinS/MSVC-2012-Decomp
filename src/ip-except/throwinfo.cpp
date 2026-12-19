@@ -59,7 +59,7 @@ public:
     bool AddInFlightThrowInfoSymbol(tagSYMBOL *);
 };
 
-// @ 0x10138c20 open 91% frame: missing a stack word and ebx is saved only on the allocation path
+// @ 0x10138c20 forced frame align pad
 bool CppEHRegionNode::UpdateCumulativeThrownTypes(tagBV *types)
 {
     if (!cumulativeThrownTypes) {

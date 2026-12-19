@@ -6,6 +6,5 @@
 100d6820  open  75% regalloc: the compiler keeps the indexed pool address in edi rather than the TLS base; /O2 restores the aligned loop
 100d7150  open  61% regalloc: forcing the TLS base to ebx restores the prefix, but the two stores clearing head still share an exit
 10126710  open  52% regalloc: the original computes the indexed offset separately from the TLS base; speed:on still combines them
-1016beb0  open  frame: the original reserves a stack word with push ecx and releases it with pop ecx; all other instructions match
 1018ac40  open  regalloc: the build spills the mask and keeps the old word live, while the original reloads the word
 101a9a80  open  regalloc: the build delays saving esi until after the empty check and compares the chunk positions in reverse order

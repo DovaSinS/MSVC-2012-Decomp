@@ -29,7 +29,7 @@ Tuple *SduReplicateDeftree(Tuple *def, Tuple *src, Tuple **first, Tuple **last);
 
 // Make the tuple of the vector constant whose bytes are given, with its type: the front-end symbol comes
 // first, then the compiler's symbol for it, with bit 2 of its flags set.
-// @ 0x10150900 open 90% frame: the original reserves a 4-byte stack slot it never uses (push ecx after the prologue, pop ecx before the end); a named copy of the type does not make the build reserve one
+// @ 0x10150900 forced frame align pad
 Tuple *MscMakeVectorConstTuple(TupleType type, unsigned char *bytes)
 {
     tagSYM *sym = SymMakeUserVar(MscMakeVectorFeSym(bytes, type));

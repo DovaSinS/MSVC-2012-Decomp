@@ -7,6 +7,7 @@ cg/edges.cpp  ??8EdgeIterator@CallGraph@@QBE_NABU01@@Z  10138230  0,1,5,6,2,3,4
 cg/edges.cpp  ?IsValidNode@CallGraph@@QBE_NPAUtagCALLGRAPHNODE@@@Z  101382d0  0,1,2,4,3
 cg/edges.cpp  ?IsNull@EdgeIterator@CallGraph@@QBE_NXZ  10138350  0,3,4,1,2; speed on
 cg/setlast.cpp  ?increment@EdgeIterator@CallGraph@@AAEXXZ  10138370  0,6,7,9,10,8,11/1,2,3,4,5
+cg/order.cpp  ?CgAddCallEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@I@Z  1013ac00  frame align pad
 cg/identifysccs.cpp  ?CgIdentifyStronglyConnectedComponents@@YIXXZ  1013ade0  0,4,1,2,3,5
 cg/recursion.cpp  ?CgNodeStackTop@@YIPAPAUtagCALLGRAPHNODE@@PAUtagCGNLIST@@@Z  1013b040  0,2,3,1
 cg/recursion.cpp  ?CgSelectPopularEntryInScc@@YIPAUtagCALLGRAPHNODE@@PAUtagCGNSCC@@@Z  1013b090  0,1,2,3,5,6,7,4; reg entry ecx
@@ -15,4 +16,7 @@ cg/propagatereferenced.cpp  ?CgPropagateReferenced@@YIHPAUtagCALLGRAPHNODE@@@Z  
 cg/order.cpp  ?CgReverseOrderList@@YIXXZ  101993f0  0,1,2,4,5,3
 cg/traversal.cpp  ?CgPropagateInstantiate@@YIXXZ  101acda0  0,1,2,9,10,11,3,8,4,5,7,6
 cg/unlink.cpp  ?CgRemoveCallees@@YIXPAUtagCALLGRAPHNODE@@@Z  101b1cd0  0,4,1/2,3
+cg/allocation.cpp  ??0CallGraph@@QAE@I@Z  101b2360  frame align pad
 cg/allocation.cpp  ??$AllocateArray@$0BC@PAUtagCALLGRAPHNODE@@@@YIPAPAUtagCALLGRAPHNODE@@I@Z  101b23a0  order 0 3 < 2
+cg/addcallee.cpp  ?CgAddCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@I@Z  101b5f00  frame align pad
+cg/build.cpp  ?CgBottomUpVirtualCall@@YIXPAUtagCALLGRAPHNODE@@@Z  101b6060  frame align pad

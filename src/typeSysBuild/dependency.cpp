@@ -37,7 +37,7 @@ void WalkDependenciesOfEnumRecord(T *p, V &v)
 }
 template void WalkDependenciesOfEnumRecord(lfEnum *, TIDependencyVisitor &);
 
-// @ 0x101302c0 open frame: the original reserves a stack word with push ecx and releases it after AddToWorkList
+// @ 0x101302c0 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfArrayRecord(T *p, V &v)
 {
@@ -45,7 +45,7 @@ void WalkDependenciesOfArrayRecord(T *p, V &v)
 }
 template void WalkDependenciesOfArrayRecord(const lfArray *, TIDependencyVisitor &);
 
-// @ 0x101acac0 open frame: the build omits the push/pop ecx pair around the work list call
+// @ 0x101acac0 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfVirtualBaseClassLeaf(T *p, V &v)
 {
@@ -53,7 +53,7 @@ void WalkDependenciesOfVirtualBaseClassLeaf(T *p, V &v)
 }
 template void WalkDependenciesOfVirtualBaseClassLeaf(const lfVBClass *, TIDependencyVisitor &);
 
-// @ 0x101308c0 open frame: the original reserves an extra stack word before saving esi and edi
+// @ 0x101308c0 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfProcedureRecord(T *p, V &v)
 {
@@ -62,7 +62,7 @@ void WalkDependenciesOfProcedureRecord(T *p, V &v)
 }
 template void WalkDependenciesOfProcedureRecord(const lfProc *, TIDependencyVisitor &);
 
-// @ 0x101e6bf0 open other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+// @ 0x101e6bf0 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfClassRecord(T* p, V& v)
 {
@@ -70,7 +70,7 @@ void WalkDependenciesOfClassRecord(T* p, V& v)
 }
 template void WalkDependenciesOfClassRecord<lfClass const, TIDependencyVisitor>(lfClass const*, TIDependencyVisitor&);
 
-// @ 0x101e6cb0 open other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+// @ 0x101e6cb0 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfMemberFunctionRecord(T* p, V& v)
 {
@@ -100,7 +100,7 @@ void WalkDependenciesOfBaseSymbol(T* p, V& v)
 }
 template void WalkDependenciesOfBaseSymbol<SYMTYPE const, TIDependencyVisitor>(SYMTYPE const*, TIDependencyVisitor&);
 
-// @ 0x101e6d10 open other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
+// @ 0x101e6d10 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfPointerRecord(T* p, V& v)
 {

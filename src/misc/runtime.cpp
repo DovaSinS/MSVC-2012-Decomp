@@ -27,7 +27,7 @@ tagSYMBOL *libname(char *, unsigned, long, int);
 tagSYMBOL *newnametabwithname(char *, tagSYMTAB *, unsigned, long, unsigned short,
                               tagMEMPOOL, int, unsigned long, unsigned char, int, int);
 
-// @ 0x1019ce40 open frame: the build omits the stack word reserved around the libname call
+// @ 0x1019ce40 forced frame align pad
 void MscCreateIsaAvailableSymbol()
 {
     IsaAvailableSymbol.value = libname("__isa_available", 1, 4, 0);

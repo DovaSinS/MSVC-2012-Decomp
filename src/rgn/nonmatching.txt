@@ -6,11 +6,8 @@
 101a7c60  open  72% frame: missing a stack word and the first-try check precedes the current-region store
 101b4210  open  90% regalloc: the build shifts the flag in eax and folds its mask into the xor update instead of masking edx first
 101b4260  open  75% other: the compiler shifts by three rather than extracting bit four and doubling it, and keeps region in ecx
-101b42d0  open  66% frame: missing push ecx and pop ecx around the body, as in RgnCreateAndPushFinally
-101b4310  open  66% frame: missing push ecx and pop ecx around the body, as in RgnCreateAndPushFilter
 101e40f0  open  other: walks back from an instruction to a region tuple
 101e4160  open  other: walks back from a label through tuple and instruction trees
-101e41b0  open  frame: the original reserves an extra stack word around the region creation
 101e41f0  open  other: removes a dead catch region from its parent
 101e4300  open  other: builds a return stub for local unwind (large switch on iltype)
 101e45b0  open  regalloc: the original keeps the block in esi and the node in ecx

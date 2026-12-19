@@ -287,7 +287,7 @@ void DataDependence::DD_MarkNestWithBadDD(Tuple *loop)
         LoopInfo(loop)->badDependence = true;
 }
 
-// @ 0x101aa400 open frame: the build tail-calls SbvSetBit; the original reserves a stack word and returns after the call
+// @ 0x101aa400 forced frame align pad
 void DataDependence::DD_RecordInnerLoopUse(tagBV **uses, int index)
 {
     if (!*uses) {

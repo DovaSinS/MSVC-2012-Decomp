@@ -28,7 +28,7 @@ public:
     CallGraph(unsigned);
 };
 
-// @ 0x101b2360 open frame: only the push ecx and pop ecx around the constructor body are missing
+// @ 0x101b2360 forced frame align pad
 CallGraph::CallGraph(unsigned n) : count(n), field_c(0)
 {
     if (n) {

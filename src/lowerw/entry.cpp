@@ -36,7 +36,7 @@ struct CallSigNode {
     int field_c;
 };
 
-// @ 0x101b0620 open frame: the original saves the unused ECX argument with a dead push ecx/pop ecx pair
+// @ 0x101b0620 forced frame align pad
 void __fastcall WvmLoEntry(tagFUNC *func, Tuple *t)
 {
     WvmMoveTuple(t);

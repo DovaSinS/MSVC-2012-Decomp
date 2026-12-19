@@ -59,7 +59,7 @@ void CgReverseOrderList()
     EntryOrderList.value = head;
 }
 
-// @ 0x1013ac00 open frame: the original reserves an extra stack word with push ecx and releases it with pop ecx around the saved registers
+// @ 0x1013ac00 forced frame align pad
 tagCALLGRAPHEDGE *CgAddCallEdge(tagCALLGRAPHNODE *caller, tagSYMBOL *callee, unsigned position)
 {
     tagCALLGRAPHEDGE *edge = CgAddCallEdgeInteral(caller, callee, 0);

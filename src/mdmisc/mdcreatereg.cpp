@@ -7,7 +7,7 @@
 extern TupleType g_103fa81c;   // the integer pointer TupleType shared by the md helpers
 
 // Tuple for the register that holds `this` (register 2).
-// @ 0x1008cf20 open 70% frame: the original keeps a 4-byte home it never uses (push ecx on entry, pop ecx after
+// @ 0x1008cf20 forced frame align pad
 // the call); no local of this source makes the build reserve one
 Tuple *__fastcall md_create_this(unsigned char)
 {
@@ -16,7 +16,7 @@ Tuple *__fastcall md_create_this(unsigned char)
 }
 
 // Tuple for the scratch thunk register (register 1).
-// @ 0x101b3810 open 70% frame: the original keeps a 4-byte home it never uses (push ecx on entry, pop ecx after
+// @ 0x101b3810 forced frame align pad
 // the call); no local of this source makes the build reserve one
 Tuple *__fastcall md_create_scratch_thunk_reg()
 {

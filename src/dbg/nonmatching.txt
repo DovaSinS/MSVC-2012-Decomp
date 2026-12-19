@@ -1,7 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100fe570  open  frame: the build omits the stack word before saving esi and restoring it at exit
 100fecb0  layout  -
-100fefe0  open  frame: the build tail-jumps to the constructor instead of reserving a stack word and calling it
 100ffa70  open  92% regalloc: old flags reloaded from the symbol instead of ecx, and esi saved only on the patch path
 100ffbb0  open  frame: the build omits the stack word at entry and tail-jumps to assert instead of calling it in the cold block
 10119a10  open  frame: the original reserves an extra stack word and keeps padding in edi instead of esi
@@ -9,7 +8,6 @@
 1018cea0  open  77% schedule: forcing name=ebx, kind=edi, lock=eax, t128=esi, t131=eax leaves the lock store two moves early
 1018d020  open  frame: missing the aligned frame and the TLS state is loaded into ecx rather than eax
 1018d0d0  open  92% frame: the original builds the end() iterator in the dead home of its parameter ([ebp + 8]);
-1018d3b0  open  frame: the inlined strlen matches but the build omits the push ecx and pop ecx around the body
 1018d400  open  95% frame: the original reserves 0x14 bytes of frame and takes the result pair of insert at
 1018d510  open  frame: the original aligns esp to eight and addresses the index from esp rather than ebp
 101a0570  open  frame: only the stack allocation differs, two pushes for eight bytes instead of sub esp,0xc
@@ -21,7 +19,6 @@
 101becc0  open  regalloc: the original keeps the symbol in ebx and the name in the dead argument slot
 101bedf0  open  schedule: the original loads the TLS base before the annotation argument (a pure register-order difference)
 101beeb0  open  regalloc: the original keeps the symbol in ebx and the name in the dead argument slot
-101bef30  open  frame: the original saves ecx in the prologue and restores it before ret
 101bf140  open  other: wmdb_procstart is a large emitter with TLS state and a chain of nested bit tests; source not reconstructed
 101bf2c0  open  frame: the original saves ecx in the prologue and passes ecx (not the constant 1) to the deleting destructor
 101bf300  open  frame: the original reserves 0x10 bytes of locals (0xc here); only sub esp and the lea esp differ

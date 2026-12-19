@@ -29,7 +29,7 @@ initil **__fastcall UWEmitLocAfterFL(initil **tail, tagFUNCLOC *loc);
 initil **__fastcall InitCreateSymbolicSubrec(initil **tail, tagSYMBOL *sym, long off, char size, INIT_TYPE type);
 initil *__fastcall put_init(initil *rec);
 
-// @ 0x10114f60 open 85% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot that also prevents tail-calling put_init
+// @ 0x10114f60 forced frame align pad
 void __fastcall UWEmitPDataRecord(tagWRAPRGN *rgn)
 {
     initil *rec = new_init(INIT_0);

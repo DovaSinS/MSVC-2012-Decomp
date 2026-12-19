@@ -21,7 +21,7 @@ extern __declspec(thread) GlobalNode *tls_ebe8;         // restrict user variabl
 void __fastcall SbvSetBit(tagBV *bv, unsigned long bit);
 char *__fastcall getmem(unsigned pool, unsigned size);
 
-// @ 0x10047db0 open frame: the original reserves a dead 4-byte slot (push ecx / pop ecx) and makes two calls; the build tail-jumps to SbvSetBit at the end
+// @ 0x10047db0 forced frame align pad
 void __fastcall ItfMakeSymSet(unsigned sym)
 {
     tagBV *bv = tls_ec00;

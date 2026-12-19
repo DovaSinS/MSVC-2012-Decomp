@@ -82,7 +82,7 @@ void DataDependence::DD_InitializeLoopSCCDiscovery(Tuple *loop)
     }
 }
 
-// @ 0x10191180 open 93% frame: no spare word before loading the loop record; the block comparison moves to the latch
+// @ 0x10191180 forced 0,1,9,2,4,5,6,8,10,3,7; frame align pad
 void DataDependence::DD_DiscoverLoopSCCs(int level, Tuple *loop, int *index, int *top,
                                          tagBLOCK *stack[], int *component)
 {

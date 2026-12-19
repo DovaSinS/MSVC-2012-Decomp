@@ -30,7 +30,7 @@ int GoptFuncIsHuge()
     return tls_dc50 >= 10000;
 }
 
-// @ 0x101119c0 open frame: the build saves esi only after the size check and omits the original push/pop ecx
+// @ 0x101119c0 forced frame align pad
 void GoptQuickConstantFoldCompare(tagFUNC *func)
 {
     if (!GoptFuncIsHuge())
@@ -48,7 +48,7 @@ void GoptDeadStores(tagFUNC *func)
     GdfRemoveDeadStores(first, last);
 }
 
-// @ 0x1015b900 open frame: only the push/pop ecx reserving one stack word is missing
+// @ 0x1015b900 forced frame align pad
 tagBV *GoptCountLoopAvailOut(tagLOOP *loop)
 {
     tagBV *result = BvAllocPbv(POOL_LOOP);
@@ -71,7 +71,7 @@ void GoptRehashLexicalBlock(tagBLOCK *block, unsigned char, unsigned char)
     }
 }
 
-// @ 0x10158300 open frame: the build saves esi after the empty-range check and omits the extra stack word
+// @ 0x10158300 forced frame align pad
 void GoptRehashLexicalRange(Tuple *first, Tuple *last, unsigned char, unsigned char)
 {
     Tuple *end = last->next;

@@ -98,7 +98,7 @@ struct PogoInfo {
 };
 void __fastcall PogoDuplicateBranch(Tuple *, Tuple *, int);
 
-// @ 0x101c2fa0 open
+// @ 0x101c2fa0 forced frame align pad
 // frame: the original saves ecx (this) and esi at entry; cl 17 saves esi after the loop and not ecx.
 void btopt::setPogoInfo(Tuple *t, __int64 a, __int64 b, int flag)
 {

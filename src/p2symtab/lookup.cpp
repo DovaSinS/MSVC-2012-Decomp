@@ -59,7 +59,7 @@ int SsrIsInConst(tagSYMBOL *sym)
     return (sym->storageFlags & 0xe) == 8;
 }
 
-// @ 0x100f3350 open frame: the build tail-jumps instead of reserving a stack word around the removal call
+// @ 0x100f3350 forced frame align pad
 void SsrRemoveFromDynamicInit(tagSYMBOL *sym)
 {
     sym->flags &= ~0x4000u;

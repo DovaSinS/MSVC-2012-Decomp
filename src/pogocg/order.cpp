@@ -46,7 +46,7 @@ void __fastcall PogoCgEstimateRunTimeConstraints()
 }
 // note frame: original keeps total/count as 64-bit in stack slots [ebp-8]/[ebp-4] and imul 0x64 on a known-zero high word; ours keeps them in registers and calls allmul; 167 vs 128 bytes
 
-// @ 0x10209c40 open frame: the original reserves a 4-byte stack frame with push ecx at entry and pop ecx before ret
+// @ 0x10209c40 forced frame align pad
 void __fastcall PogoCgWpaPostPass()
 {
     if (PogoMasterFlag.value == 2)

@@ -16,7 +16,7 @@ int __fastcall LurBlockDominatesAllExits(tagBLOCK *block, tagLOOP *loop)
     return 1;
 }
 
-// @ 0x101d2530 open  frame: original saves ecx in prologue (extra push/pop pair) though the value is copied to edi
+// @ 0x101d2530 forced frame align pad
 Tuple *__fastcall LurExitLabel(tagBLOCK *block)
 {
     Tuple *next = *(Tuple **)((char *)block->field_1c + 4);

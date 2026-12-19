@@ -86,7 +86,7 @@ void FgDeleteArcBlks(tagBLOCK *from, tagBLOCK *to, tagFUNC *func)
     } while (arc);
 }
 
-// @ 0x1017e5b0 open frame: the original reserves a stack word and calls FgDeleteBlock; the build tail-jumps
+// @ 0x1017e5b0 forced frame align pad
 void FgDeleteBlockAndTuples(tagFUNC *func, tagBLOCK *block)
 {
     FgDeleteTuples(block, 1);

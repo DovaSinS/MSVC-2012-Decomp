@@ -36,7 +36,7 @@ void MscProcessWarnings(warning_struct *warnings)
     }
 }
 
-// @ 0x10198a10 open 69% frame: the build omits the push ecx and pop ecx around the body
+// @ 0x10198a10 forced frame align pad
 void MscSetSkipLinenumber(tagFUNC *function)
 {
     if (tls_1154c) {

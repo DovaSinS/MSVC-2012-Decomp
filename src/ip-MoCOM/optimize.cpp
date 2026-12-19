@@ -13,7 +13,7 @@ void enop_v()
 namespace MoCOM {
 void FixLineNumbers(tagFUNC *);
 
-// @ 0x1017b6b0 open frame: the build tail-calls FixLineNumbers instead of reserving a stack word across the call
+// @ 0x1017b6b0 forced frame align pad
 void OptimizeFunction(tagFUNC *func)
 {
     if (!tls_dd24 || !(tls_dd24->flags & 0x8000000))

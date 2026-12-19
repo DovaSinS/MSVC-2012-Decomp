@@ -111,7 +111,7 @@ void NColDdsDeleteListItem(tagNCOLDDSSYM *item)
 Tuple *NColFindAppearOnList(Tuple *, tagSYM *);
 void NColMdFoldDef(Tuple *, Tuple *, Tuple *);
 
-// @ 0x101b44a0 open frame: the original reserves an extra stack word across both calls
+// @ 0x101b44a0 forced frame align pad
 void NColFoldAppearOnList(Tuple *def, Tuple *list, tagSYM *reg, Tuple *use)
 {
     NColMdFoldDef(def, NColFindAppearOnList(list, reg), use);

@@ -65,7 +65,7 @@ int __fastcall PogoValReadValueCounts(tagFUNC *func)
     return 1;
 }
 
-// @ 0x1021d8d0 open frame: the original saves and restores ecx around the loop; the build keeps it in esi and saves only esi and edi
+// @ 0x1021d8d0 forced frame align pad
 void __fastcall PogoValTupCopy(Tuple *dst, Tuple *src)
 {
     for (; dst; dst = dst->next, src = src->next) {

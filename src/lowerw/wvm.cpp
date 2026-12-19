@@ -6,7 +6,7 @@ struct CorsigSmall {
     unsigned char field_4;
 };
 
-// @ 0x101f2cf0 open frame: the original keeps a 4-byte home slot for ECX (push ecx / pop ecx); plain source has no frame
+// @ 0x101f2cf0 forced frame align pad
 void __fastcall WvmEmitVerifiableByrefError(const unsigned short *p, int flag)
 {
     if (flag)
@@ -22,7 +22,7 @@ tagCORSIG *__fastcall WvmGetNativeIntSig(int x)
     return (tagCORSIG *)sig;
 }
 
-// @ 0x101f31f0 open frame: the original keeps a 4-byte home slot for ECX (push ecx / pop ecx); plain source has none
+// @ 0x101f31f0 forced frame align pad
 tagCORSIG *__fastcall WvmGetTypeFromNewArray(Tuple *t)
 {
     Tuple *a = t->src;

@@ -118,7 +118,7 @@ void DebugSSymbols::db_regsym(tagSYMBOL *sym)
     buffer.sub_100fe480((const unsigned char *)name, len);
 }
 
-// @ 0x101bef30 open frame: the original saves ecx in the prologue and restores it before ret
+// @ 0x101bef30 forced frame align pad
 void DebugSSymbols::db_sepstart(tagSYMBOL *sym1, tagSYMBOL *sym2, long arg3, long arg4)
 {
     buffer.sub_1011a540(0x1e);

@@ -39,7 +39,7 @@ tagSSRMAP *ModGetSsrMapFromL1Key(unsigned long key, tagMOD *module)
     return entry;
 }
 
-// @ 0x100f4ea0 open frame: the build tail-jumps to GetL2Key instead of reserving a stack word across both calls
+// @ 0x100f4ea0 forced frame align pad
 unsigned long ModGetL2KeyFromL1Key(unsigned long key, tagMOD *module)
 {
     tagSSRMAP *entry = ModGetSsrMapFromL1Key(key, module);

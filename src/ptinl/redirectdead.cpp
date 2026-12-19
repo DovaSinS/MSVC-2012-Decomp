@@ -27,7 +27,7 @@ Tuple *__fastcall FgIsTransferTarget(Tuple *t, Tuple *lbl);
 tagSYMBOL *__fastcall newlabel();
 Tuple *__fastcall FgMakeLabelInBlock(tagSYMBOL *sym, tagBLOCK *b);
 
-// @ 0x10043660 open 92% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot and the transfer check moved to cold
+// @ 0x10043660 forced 0,1,2,3,9,4/5,6,7,8; frame align pad
 void __fastcall PtInlRedirectDeadCondBranches(tagBLOCK *from, tagBLOCK *dead, tagBLOCK *dest)
 {
     if (!from->preds || from->preds->arc)
