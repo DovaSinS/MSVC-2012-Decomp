@@ -1,17 +1,21 @@
 // BinaryAnnotationEmitter and CDbgInfoGenerator helpers (optdbg.obj).
 #include "fleet/optdbg_s038.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OptDbg {
 
-// @ 0x101dcf30 open schedule: the compiler hoists the argument loads ahead of the and-mem instructions
+// @ 0x101dcf30 exact
 void BinaryAnnotationEmitter::VisitingSegmentStart(unsigned long a, tagSYMBOL *sym, unsigned long b)
 {
     CollectBinaryAnnotation(false);
     VisitingStart();
     field_58 = 0;
+    _ReadWriteBarrier(); // keeps the sym load after this store, as in the original
+    field_50 = (unsigned long)sym;
     field_54 = 0;
     this->field_18 = a;
-    field_50 = b;
     this->state = 2;
     this->field_1c = 1;
     this->field_14 = this->field_4;

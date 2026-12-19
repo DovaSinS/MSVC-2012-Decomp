@@ -7,6 +7,7 @@ struct tagBLOCK;
 struct tagFUNC;
 struct tagPROBEINFO;
 struct tagREGION;
+struct tagBV;
 
 // Tuple::kind
 enum {
@@ -135,6 +136,9 @@ public:
     static Tuple *MakeExcept(unsigned long code, TupleType type);
     static Tuple *Copy(Tuple *t, int pool);
     static Tuple *AppendSrc(Tuple *t, Tuple *a, Tuple *b);
+    static Tuple *__fastcall MakeRegSet(tagBV *bv);
+    static Tuple *__fastcall AppendDst(Tuple *a, Tuple *b);
+    static void __fastcall RemoveDst(Tuple *a, Tuple *b);
     void set_isGcPtrRef(unsigned char v);
     static Tuple *InsertSrc1(Tuple *instr, Tuple *leaf);
     static int IsBeforeTup(Tuple *a, Tuple *b);
@@ -227,7 +231,6 @@ public:
     static Tuple *MakeIntrinsic(unsigned short op, TupleType type, Tuple *a,
                                 void (__fastcall *insert)(Tuple *, Tuple *, Tuple *), Tuple *t);
     static Tuple *AppendSrc(Tuple *a, Tuple *b);
-    static Tuple *AppendDst(Tuple *a, Tuple *b);
     static Tuple *FindUse(Tuple *t, Tuple **out);
     static void RemoveFromBranchList(Tuple *list, Tuple *t);
     static Tuple *AddToBranchList(Tuple *a, Tuple *b);

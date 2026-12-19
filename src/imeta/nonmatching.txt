@@ -27,7 +27,6 @@
 101ef480  open  -
 101ef650  open  -
 101ef710  open  other: COM interface calls and security-cookie code need the exact source layout to match; this reconstruction differs in register allocation
-101efb00  open  -
 101efb80  open  -
 101efc10  open  -
 101efcb0  open  -
