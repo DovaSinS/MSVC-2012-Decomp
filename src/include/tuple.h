@@ -42,7 +42,7 @@ public:
     TupleType type;
     int field_14;
     union { Tuple *prev; Tuple *ud_link; };
-    union { tagBLOCK *block; unsigned operandFlags; };
+    union { tagBLOCK *block; unsigned operandFlags; tagREGION *region; };
     unsigned short line;
     union { unsigned short field_22; unsigned short symbolTag; };
     union { int field_24; tagSYM *sym; unsigned short rangeNumber; };
@@ -263,4 +263,14 @@ public:
     static void RemoveRange(Tuple *first, Tuple *last);
     static void MoveRangeBefore(Tuple *where, Tuple *first, Tuple *last);
     static void RemoveLabel(Tuple *t);
+    static void RemoveNBRefLabel(Tuple *label);
+    static Tuple *GetCopiedLabel(Tuple *label, Tuple *first, Tuple *copy);
+    static tagREGION *GetRegion(Tuple *t);
+    static unsigned char LeafListsAreEquivalent(Tuple *a, Tuple *b);
+    static unsigned char AreSameFinalLeaf(Tuple *a, Tuple *b);
+    static Tuple *GetListTailBeforeAuxiliaries(Tuple *list);
+    static void UnlinkMemRefRegs(Tuple *t, Tuple *src);
+    static Tuple *FindDefSymBBLimited(Tuple *t, tagSYM *sym, Tuple **out, int limit);
+    static Tuple *MakeLabelRef(Tuple *label, int);
+    static void ReplaceSwitchCaseTarget(Tuple *branch, Tuple *target, int index);
 };

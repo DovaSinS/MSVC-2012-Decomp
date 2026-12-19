@@ -1,4 +1,6 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10048ab0  open  100% inline: MakeLabelRef still gets a zero in edx and ebx is saved only on the ordinary branch path
+10048b10  open  90% regalloc: label stays in esi and branch in edi instead of edi and edx
 1004b660  open  96% inline: CopyOneUnique ignores its second argument in the original; both calls here clear edx
 1004cb70  open  82% frame: no local word, so Free is a tail jump; edx reloaded for RemoveMemRefRegs
 1004cf90  open  layout: LTCG shares the pop esi and branches directly to Remove instead of two separate tail jumps
@@ -10,6 +12,8 @@
 100a8b50  open  other: the build keeps after in esi and computes the address of list->next; the original keeps after in eax and loads the link into ecx
 100a9fd0  open  frame: the original aligns esp to eight bytes and calls Free; LTCG emits a frameless tail jump
 100b4520  open  other: the original sets eax to 0 again before the last ret, the build knows it is 0
+100b5570  open  95% layout: skips PAS leaves inline instead of branching to the two advances after the return
+100b8590  open  82% frame: frameless list walk also shares one kind shift between both masks
 100bb8e0  open  regalloc: the free list head uses esi instead of edi and the recycled path precedes getmem
 100bd910  open  schedule: the build hoists the first next load and puts the empty-suffix return after the splice
 100bfeb0  layout  -
@@ -17,6 +21,7 @@
 100cf2b0  open  frame: the original reserves a stack word before saving esi and releases it after restoring esi
 100da710  open  frame: missing the eight-byte stack alignment and the kind mask uses test instead of and
 100e16d0  open  73% frame: the original has an ebp frame with a 4-byte local it never uses, and tests the mask with and eax, 0x1e; the build needs no frame and tests with test al, 0x1e
+101056e0  open  91% layout: forward search stays inline and the backward search loses its initial null test
 10142010  open  81% frame: missing ebp frame and local word; mask seed in ebx instead of edi
 1014d2c0  open  93% frame: the original keeps a 4-byte slot it never uses, where the fourth saved register
 10157200  open  schedule: even with 0,1,5/3,2,4 the build loads item->next before comparing the setter
@@ -27,6 +32,8 @@
 10175340  open  frame: only the stack word reserved across MakeTmpReg and MakeIntrinsic is missing
 10175e40  open  frame: the build omits the push ecx and pop ecx around the forwarding call
 10176f10  open  frame: the build omits the push ecx and pop ecx around the forwarding call
+10178980  open  84% frame: omits the original ebp frame and spare stack word before saving esi and edi
+10181300  open  89% frame: no spare word before the esi and edi saves
 10181380  open  frame: the original reserves an extra stack word with push ecx and releases it after restoring esi
 10197300  open  schedule: mov esi,edx precedes push edi instead of following it; the remaining instructions match
 101a24d0  open  86% other: LTCG folds the TLS base adjustment into the volatility test
