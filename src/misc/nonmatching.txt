@@ -13,6 +13,7 @@
 10171b90  open  88% frame: whole body; original saves esi after the early null/align exit and places the kind==6 check after kind==2
 1017f8f0  open  other: the original reserves both trailing p2type arguments with push ecx instead of passing explicit zeros
 101814d0  open  frame: the build omits the stack word at entry and saves edi only for non-null trees
+1018ece0  open  84% other: whole body; original relies on LTCG dropping MscQuestionToAbs's unused edx argument (omits saving edx in edi)
 10198a10  open  69% frame: the build omits the push ecx and pop ecx around the body
 1019ce40  open  frame: the build omits the stack word reserved around the libname call
 1019ce60  open  frame: the original realigns esp to eight bytes before pushing the symbol arguments
