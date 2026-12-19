@@ -24,3 +24,9 @@ typeSysBuild/mapping.cpp  ??$WalkDependenciesOfClassRecord@UlfClass@@VTIMappingV
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfFunctionArgumentList@UlfArgList@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfArgList@@AAVTIMappingVisitor@0@@Z  101e6c70
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfMemberFunctionRecord@UlfMFunc@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfMFunc@@AAVTIMappingVisitor@0@@Z  101e6ce0
 typeSysBuild/mapping.cpp  ??$WalkDependenciesOfPointerRecord@UlfPointer@@VTIMappingVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfPointer@@AAVTIMappingVisitor@0@@Z  101e6d40
+typeSysBuild/initializers.cpp  sub_10294e60  10294e60
+typeSysBuild/initializers.cpp  sub_10294e70  10294e70
+typeSysBuild/initializers.cpp  sub_10294e80  10294e80
+typeSysBuild/initializers.cpp  sub_10294e90  10294e90
+typeSysBuild/initializers.cpp  sub_10294ea0  10294ea0
+typeSysBuild/initializers.cpp  sub_10294eb0  10294eb0

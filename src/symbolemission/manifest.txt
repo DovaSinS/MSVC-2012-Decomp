@@ -2,3 +2,5 @@
 symbolemission/comparelist.cpp  ?CompareSymListOrder@SymbolEmission@@CIHPAUtagSYMLIST@@0@Z  1011c710
 symbolemission/canadd.cpp  ?CanAddToEmitList@SymbolEmission@@SIHPAUtagSYMBOL@@@Z  10199e90
 symbolemission/generated.cpp  ?MarkAsCompilerGenerated@SymbolEmission@@SIXPAUtagSYMBOL@@@Z  101a9d80
+symbolemission/initializers.cpp  sub_10294e40  10294e40
+symbolemission/initializers.cpp  sub_10294e50  10294e50
