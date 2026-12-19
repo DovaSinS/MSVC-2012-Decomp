@@ -1,2 +1,7 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 wpabu/wpabu.cpp  ?WpaBUSetCallerInitsCookie@@YIXPAUtagCALLGRAPHNODE@@@Z  101ecfe0
+wpabu/initializers.cpp  sub_10295230  10295230
+wpabu/initializers.cpp  sub_10295240  10295240
+wpabu/initializers.cpp  sub_10295250  10295250
+wpabu/initializers.cpp  sub_10295260  10295260
+wpabu/initializers.cpp  sub_10295270  10295270
