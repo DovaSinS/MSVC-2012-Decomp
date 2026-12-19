@@ -25,6 +25,7 @@ bool __fastcall IsValidNode(void *graph, tagCALLGRAPHNODE *node);
 
 namespace InterProceduralSolver {
 class CallGraphSolver {
+    friend class CallGraphPass;
 protected:
     const char *name;
     void *field_8;

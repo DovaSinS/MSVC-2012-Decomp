@@ -14,5 +14,6 @@ ip-restrict/dependencies.cpp  ?GetParameterRestrictnessNode@InterProceduralRestr
 ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VParameterRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@AAH@@YIPAVParameterRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@AAH@Z  101ad400
 ip-restrict/nodes.cpp  ?SetRestrictness@FunctionRestrictnessNode@InterProceduralRestrictAnalysis@@UAEX_N@Z  101afc00
 ip-restrict/properties.cpp  ?set_ipIsRestrict@BottomUpInformation@@QAEX_N@Z  101afc20
+ip-restrict/pending.cpp  ?AddPendingGlobalSideEffect@InterProceduralRestrictAnalysis@@YIXPAUtagCALLGRAPHNODE@@PAVGlobalSideEffectNode@1@@Z  101afcb0
 ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VFunctionRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@@@YIPAVFunctionRestrictnessNode@InterProceduralRestrictAnalysis@@AAPAUtagSYMBOL@@@Z  101b0fc0
 ip-restrict/dependencies.cpp  ??$Allocate@$0CN@VRestrictSolver@InterProceduralRestrictAnalysis@@@@YIPAVRestrictSolver@InterProceduralRestrictAnalysis@@XZ  101b2fb0

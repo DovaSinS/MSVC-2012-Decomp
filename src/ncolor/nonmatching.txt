@@ -49,7 +49,6 @@
 101080a0  open  regalloc: the original uses ecx as the zero register for the two lock arguments and compares the global with an immediate; this build uses esi for that value. The lazy-init flow and the two loads of the volatile global agree.
 1017a350  open  other: the two passes over the function's symbol chains and the counters kept in the out-parameters need the exact record fields before the register choices settle
 1017a600  open  regalloc: the original holds the candidate in esi, the gen and kill sets in ecx and ebx and the symbol walk in edi across the nested loops, with four stack locals; this compiler assigns these to different registers and needs a different frame, and lays the profile-selected blocks out in a different order.
-1017a780  open  schedule: the original keeps the null/same-symbol tests at the loop head and jumps back to them; c2 rotates the loop into a bottom test. The overlap logic matches; only block placement and branch polarity differ.
 1017a7c0  open  regalloc: the original holds the tls block in ebx, the function argument in edi and the list walk in ecx, then tail-calls the rename helper from a cold block; this compiler uses different registers and a plain call and lays the profile-selected cold blocks out inline.
 1017ad80  open  other: the original calls MscIsTupCopy with only ecx set, relying on a second argument the
 1017adf0  open  regalloc: the pattern tests are right but the build uses movsx where the original uses byte compares
@@ -63,7 +62,7 @@
 101874c0  open  frame: the original reserves a dead 4-byte stack slot (push ecx / pop ecx) that this build leaves out; every other byte and branch already agrees, with only block placement and condition direction differing.
 10187560  open  layout: the original has two copies of the getmem/insert block (one for the middle-of-list case and one for the append case) and rotates the loop so the null test is shared; the build merges them into one block and tests edi only once at entry
 10188ac0  open  other: the cluster-index table walk and the order in which the low and high bounds are merged need the exact slot layout before the register choices settle
-1018a120  open  other: byte-exact with the original's block order forced (0,1,3,2), but not a layout function unforced: with its own order c2 drops the xor esi, esi the original has before inc esi
+1018a510  open  frame: with the original's block order forced (layout 0,1,2,6,7,8,3,4,5) the only difference left is `push esi`: the original pushes it in the prologue, this build delays it past the empty-list exit and gives that exit a `ret` of its own. The call of Remove passes nothing for its int argument only in a whole-program build that sees the callee (GdfRemoveArtificialAssigns and ItfAddBvToPasBvPairs delay a push the same way)
 10190d10  open  other: the original's 113-byte walk over the hot-zone list and block data is not captured by this body
 101925c0  open  other: the original reads the block table with add eax,8 / mov eax,[eax+0xf64c]; the build folds the +8 into the load's displacement
 10199090  open  other: not yet reproduced; walks a lifetime's regions, removing uses and making new candidate regions, with a cold allocation path
@@ -72,7 +71,6 @@
 101a0470  open  other: the original's 134 bytes include a zone-list walk this body omits
 101a4790  open  other: the original multiplies the candidate index by 0x54 and then by 0x5c in two imuls; the build folds them into one
 101a4af0  open  regalloc: the original keeps the sym in ecx and uses byte compares; the build uses movsx and a spill
-101a5640  open  layout: the original tests the tuple kind at the top of the backward walk; c2 rotates the loop and puts that test at the bottom
 101ad5b0  open  regalloc: the original keeps the first lifetime in ecx and the second in the [ebp-4] slot; the build swaps them
 101b44a0  open  frame: the original reserves an extra stack word across both calls
 10220fd0  open  other: not yet implemented; the original is a 518-byte walk through blocks and instr lists with airlock insertion

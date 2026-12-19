@@ -84,17 +84,6 @@ void NColDdsDeleteCand(tagSYM *sym)
     sym->ddsList = 0;
 }
 
-// Is block being added to the cluster of a loop body: its field_ac is set and the block does not appear
-// in the loop? (flag is not read here.)
-// @ 0x1018a120 open other: byte-exact with the original's block order forced (0,1,3,2), but not a layout function unforced: with its own order c2 drops the xor esi, esi the original has before inc esi
-int NColAddingLoopBodyToCluster(tagBLOCK *block, unsigned flag)
-{
-    int result = 0;
-    if (block->field_ac != 0 && NColAppearsInLoop(block) == 0)
-        result = 1;
-    return result;
-}
-
 // Does the instruction's operand list name no memory? (operand kinds 2 and 6 are the ones that do. c2's
 // own block move is switched off, the second forced line: it would stand the loop's exit right behind the
 // test, where c2 drops the xor eax, eax.)
