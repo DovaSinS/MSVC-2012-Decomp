@@ -13,3 +13,4 @@ ssa_alias/peepholes.cpp  ?SsaOptIgnoreOperation@@YIHPAVTuple@@@Z  101e5db0
 ssa_alias/peepholes.cpp  ?SsaOptKillWith@@YIXPAUtagKillAct@@@Z  101e5fc0
 ssa_alias/peepholes.cpp  ?SsaOptRenamePhiArg@@YIXPAVTuple@@H@Z  101e60a0
 ssa_alias/peepholes.cpp  ?SsaRipThroughLoad@@YIPAVTuple@@PAV1@@Z  101e60e0
+ssa_alias/initializers.cpp  sub_10294dc0  10294dc0

@@ -10,3 +10,10 @@ pogopdb/state.cpp  ?PogoReadBranchData@@YIPAUtagPGDBRANCHRECORD@@PAU1@@Z  102173
 pogopdb/probes.cpp  ?PogoReadSimpleProbe@@YIPAUtagPGDSIMPLEPROBERECORD@@PAU1@PAPAUtagPGDSIMPLECOUNTRECORD@@@Z  10217380
 pogopdb/probes.cpp  ?PogoReadValueProbe@@YIPAUtagPGDVALUEPROBERECORD@@PAU1@PAPATtagPGDVALUECOUNTRECORD@@@Z  102173d0
 pogopdb/state.cpp  ?PogoSetPogoInstMemoryReservationMode@@YIXH@Z  10217420
+pogopdb/initializers.cpp  sub_10296090  10296090
+pogopdb/initializers.cpp  sub_102960a0  102960a0
+pogopdb/initializers.cpp  sub_102960b0  102960b0
+pogopdb/initializers.cpp  sub_102960c0  102960c0
+pogopdb/initializers.cpp  sub_102960d0  102960d0
+pogopdb/initializers.cpp  sub_102960e0  102960e0
+pogopdb/initializers.cpp  sub_102960f0  102960f0

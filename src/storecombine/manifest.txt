@@ -1,0 +1,7 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+storecombine/initializers.cpp  sub_10296320  10296320
+storecombine/initializers.cpp  sub_10296330  10296330
+storecombine/initializers.cpp  sub_10296340  10296340
+storecombine/initializers.cpp  sub_10296350  10296350
+storecombine/initializers.cpp  sub_10296360  10296360
+storecombine/initializers.cpp  sub_10296370  10296370
