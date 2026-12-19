@@ -12,6 +12,7 @@ misc/parameters.cpp  ?MscHasStructParam@@YIHHVTupleType@@K@Z  100be590  0,1,2,6,
 misc/group_flow.cpp  ?MscGetNearestEnclosingTryRegion@@YIPAUtagREGION@@PAVTuple@@PAU1@@Z  100c71b0  0,3,4,9,11,12,1,2,5,8,6,7,10; speed off; reg t193 ecx
 misc/vectorzero.cpp  ?MscIsLoadingZero@@YIHPAVTuple@@@Z  100caa80  0,2,1
 misc/queries.cpp  ?MscCanReorderParams@@YIHPAUtagSYMBOL@@@Z  100ceab0  0,3/1,2
+misc/constant_lists.cpp  ?MscFindFloatValue@@YIPAUs_realt@@PAUtagSYMBOL@@HJ@Z  10119620  0,1,2,6,7,3,4,5
 misc/groups.cpp  ?MscFindGroup@@YIPAUtagSYM@@PAU1@0@Z  101413d0  0,5,6,1,2,3,4,8,9,7
 misc/memopndnotvalid.cpp  ?MemOpndNotValid@@YIHPAVTuple@@0@Z  101413f0  0,2,3,4,5,7,9,10,8,6,1
 misc/intrinsics.cpp  ?our_abs64@@YI_J_J@Z  1014df30  0,1,2,4,3
