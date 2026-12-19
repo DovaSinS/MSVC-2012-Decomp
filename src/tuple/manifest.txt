@@ -90,3 +90,8 @@ tuple/debug_helpers.cpp  ?virtual_function_to_aid_debuggability@SymSetTuple@@EAE
 tuple/debug_helpers.cpp  ?virtual_function_to_aid_debuggability@SymTuple@@EAEHXZ  101e7bd0
 tuple/debug_helpers.cpp  ?virtual_function_to_aid_debuggability@TextConstTuple@@EAEHXZ  101e7be0
 tuple/debug_helpers.cpp  ?virtual_function_to_aid_debuggability@TupListTuple@@EAEHXZ  101e7bf0
+tuple/initializers.cpp  sub_10294f60  10294f60
+tuple/initializers.cpp  sub_10294f70  10294f70
+tuple/initializers.cpp  sub_10294f80  10294f80
+tuple/initializers.cpp  sub_10294f90  10294f90
+tuple/initializers.cpp  sub_10294fa0  10294fa0

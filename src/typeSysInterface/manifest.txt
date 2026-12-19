@@ -4,3 +4,9 @@ typeSysInterface/types.cpp  ?EnclosingAggregateTypeOfFunction@TypeSystem@@YIPAUt
 typeSysInterface/types.cpp  ?GetTypeName@TypeSystem@@YIPADPAUtagRICHTYPE@@@Z  10133250
 typeSysInterface/types.cpp  ?DoTypeOptimizations@TypeSystem@@YIHXZ  101354c0
 typeSysInterface/types.cpp  ?IsAggregateType@TypeSystem@@YIHPAUtagRICHTYPE@@@Z  1018e510
+typeSysInterface/initializers.cpp  sub_10294ec0  10294ec0
+typeSysInterface/initializers.cpp  sub_10294ed0  10294ed0
+typeSysInterface/initializers.cpp  sub_10294ee0  10294ee0
+typeSysInterface/initializers.cpp  sub_10294f10  10294f10
+typeSysInterface/initializers.cpp  sub_10294f20  10294f20
+typeSysInterface/initializers.cpp  sub_10294f50  10294f50
