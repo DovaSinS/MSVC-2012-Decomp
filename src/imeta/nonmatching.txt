@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100eeba0  open  regalloc: the length check adds into eax rather than edi; forcing the sum to edi produces lea
 1013c3c0  layout  -
 101ee200  open  other: the original keeps the sign bit in a callee-saved register across the call
 101ee320  open  -
