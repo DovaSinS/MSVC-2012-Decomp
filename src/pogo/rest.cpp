@@ -165,11 +165,6 @@ void __fastcall PogoRemoveLoopBranchReferences(Tuple *t)
 {
 }
 
-// @ 0x10207440 open other: not yet reconstructed
-void __fastcall PogoSetDontExpandIntrin(tagFUNC *func)
-{
-}
-
 // @ 0x10207830 open other: not yet reconstructed
 void __fastcall PogoTupCopy(Tuple *a, Tuple *b, int flag)
 {

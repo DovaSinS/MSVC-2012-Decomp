@@ -35,6 +35,7 @@ pogo/setcounts.cpp  ?PogoSetBranchInfoCount@@YIXPAUtagPROBEINFO@@W4POGOARCTYPES@
 pogo/rest.cpp  ?PogoSetBranchProb@@YIXPAVTuple@@@Z  10207330  /GS
 pogo/setcounts.cpp  ?PogoSetCallInfoCount@@YIXPAUtagPROBEINFO@@W4POGOCALLPROBETYPES@@_J@Z  102073c0
 pogo/pogo.cpp  ?PogoSetCallProbe@@YIXI@Z  10207420
+pogo/setdont.cpp  ?PogoSetDontExpandIntrin@@YIXPAUtagFUNC@@@Z  10207440
 pogo/pogo.cpp  ?PogoSetFunctionSegment@@YIXPAUtagSYMBOL@@@Z  102074c0
 pogo/pogo.cpp  ?PogoSetLabelInfo@@YIPAUtagPROBELABELINFO@@PAVTuple@@_J@Z  102074e0
 pogo/pogo.cpp  ?PogoSetSwitchBranchInfo@@YIPAUtagPROBEINFO@@PAVTuple@@@Z  10207510

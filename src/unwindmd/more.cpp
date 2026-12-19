@@ -17,14 +17,15 @@ initil **__fastcall InitCreateSymbolicSubrec(initil **out, tagSEGDSCR *sym, long
 char *__fastcall getmem(unsigned pool, unsigned size);
 int __fastcall UWInsertUnwindOpcode(tagFUNC *func, Tuple *t, tagWRAPRGN *wrap, int a, int b);
 
-// @ 0x102543e0 open
-// schedule: the original stores func to [ebp-4] after setting up edi/esi and
-// tests wrap->count with `cmp byte,0 / jbe`; ours stores it first and tests al.
+// @ 0x102543e0 exact
 void __fastcall UWEmitEarlyUnwind(tagFUNC *func, tagWRAPRGN *wrap, int arg)
 {
+    int i = 0;
     if (wrap->count > 0) {
-        for (int i = 0; i < (int)wrap->count; i++)
+        do {
             UWInsertUnwindOpcode(func, wrap->ops[i], wrap, arg, 1);
+            i++;
+        } while (i < wrap->count);
     }
     wrap->count = 0;
 }

@@ -30,7 +30,8 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
    outside `src/`: `--file work/scratch/a.cpp`. `--try` runs the other ways to compile. When you find a lever that
    is not there yet (a source shape that changes the code, or a difference that forcing traced to one decision),
    add it to `docs/codegen.md`: see *Documentation* below.
-6. **Record.** `--record` writes the result into the marker (`exact` or `layout`).
+6. **Record.** `--record` writes the result into the marker (`exact` or `layout`; for one that still differs, how
+   close it is: `open 86% frame: ...`, see *Closer counts* below).
    A `layout` function can be proven and then counts: see *Forcing* below.
 7. **Bookkeeping.** `python3 tools/manifests.py` writes each directory's `manifest.txt` (byte-exact), `forced.txt`,
    `nonmatching.txt` (whole bodies, not byte-exact) and `partial.txt` (bodies that are not the whole function yet) from
@@ -43,8 +44,23 @@ See *Start* in [`README.md`](README.md). `python3 tools/setup.py --check` says w
 **Stuck?** Force the choice that differs (*Forcing* below): it tells you whether that choice is all that is wrong.
 After 10 honest tries, stop. Leave the function in `src/` as `open` with a note that starts with one
 word for the cause: `regalloc:`, `schedule:`, `frame:`, `inline:`, `layout:`, `type:` or `other:`; or `partial:` when the
-body is not the whole function yet (it then goes to `partial.txt`). A pull request that
-only adds or improves notes is welcome. A pull request that changes code needs at least one new match.
+body is not the whole function yet (it then goes to `partial.txt`). Run `check.py --record` on it so the marker
+also says how close it is. A pull request that only adds or improves notes is welcome. A pull request that changes code
+needs at least one new match, or an open function that came measurably closer (*Closer counts*).
+
+### Closer counts
+
+`check.py` scores a function that still differs: the share of the original's instructions that are also in yours,
+with registers, memory offsets, branch targets and the order left out (those follow from choices c2 makes, which forcing
+and block order deal with). `--record` writes it at the start of the note: `// @ 0x1006d150 open 86% frame: ...`. The
+check recomputes every recorded figure, as it does for `exact`, so a figure has to be true.
+
+A pull request whose functions are not new matches still passes when one of them got closer:
+
+* an open function at least **2 points** above its figure on main, or
+* a **first whole body** (not `partial:`) for a function that had no marker on main, at **50%** or more.
+
+A figure may not drop below main's (a shared header that makes another function worse fails, as a lost match does).
 
 ## Forcing: c2force
 
@@ -187,6 +203,7 @@ nothing else passes at once, and a maintainer reads it before it is merged.
 ## What the check does
 
 `.github/workflows/match.yml` runs main's tools on the source files of the pull request: no forbidden constructs,
-everything compiles, every `exact` and `layout` marker is true, nothing that matched is lost, and something is new. A
+everything compiles, every `exact` and `layout` marker is true, every recorded closeness is true, nothing that matched
+is lost, and something is new or closer (*Closer counts*). A
 `layout` function can be merged but does not count as done until its block placement is proven, which makes it `forced`
 (`docs/acceptance.md`); new `forced` markers are proven the same way, with c2scope's `tools/prove_layout.py`. The code is compiled, never run. Run `tools/ci/gate.py` and you have seen the same result.

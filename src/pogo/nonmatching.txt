@@ -77,7 +77,6 @@
 102072a0  open  other: not yet reconstructed
 10207380  open  frame: the original adds a push/pop ecx pair for stack alignment, the build does not
 10207400  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
-10207440  open  other: not yet reconstructed
 102074a0  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
 10207540  open  regalloc: prologue pushes ecx before esi; the original pushes esi first
 102075c0  open  other: needs tagCALLGRAPHNODE fields and symbol flags; not reconstructed

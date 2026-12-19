@@ -81,7 +81,7 @@ Tuple * __fastcall Tuple::MakePhysRegTmpVar(unsigned long reg, TupleType type)
     return MakeReg(0x4fb, type, tmp, (tagSYM *)element);
 }
 
-// @ 0x101e7750 open schedule: the original emits `mov eax,esi` (the return value) before loading the TLS line, this compiler emits it after the `mov [esi+0x20],cx` store. Both are 82 bytes; no /O or ltcg setting changed the order.
+// @ 0x101e7750 exact
 Tuple * __fastcall Tuple::MakeSplit(tagBV *bv)
 {
     Tuple *newed = (Tuple *)Tuple::operator new(0x34, MP_HEAP);
@@ -95,7 +95,7 @@ Tuple * __fastcall Tuple::MakeSplit(tagBV *bv)
     }
     t->opcode = MapOpcode(0x594);
     Tuple *result = t;
-    t->field_28 = (int)bv;
     t->line = tls_dcbc;
+    t->field_28 = (int)bv;
     return result;
 }

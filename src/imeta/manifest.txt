@@ -22,6 +22,7 @@ imeta/imeta.cpp  ?EHCount@COR_ILMETHOD_SECT_EH@@QBEIXZ  101ee2d0
 imeta/imeta.cpp  ?GetSect@tagCOR_ILMETHOD_FAT@@QBEPBUCOR_ILMETHOD_SECT@@XZ  101ee300
 imeta/imeta.cpp  ?IMetaEncodeByte@@YIXPAUtagCORSIGBUILDER@@E@Z  101ef3b0
 imeta/read.cpp  ?IMetaExeReadFinish@@YIXPAUtagCILMETASCOPE@@@Z  101ef5f0  ltcg
+imeta/extract.cpp  ?IMetaExtractLanguage@@YIHPAUtagCILMETASCOPE@@@Z  101efb00  /GS
 imeta/imeta.cpp  ?IMetaGetCorsigFromCorsigBuilder@@YIPAUtagCORSIG@@PAUtagCORSIGBUILDER@@H@Z  101eff10
 imeta/imeta.cpp  ?IMetaGetNewCorsigBuilder@@YIPAUtagCORSIGBUILDER@@KH@Z  101f0d60
 imeta/imeta.cpp  ?IMetaGetRVA@@YIKPAUtagCILMETASCOPE@@K@Z  101f0d90

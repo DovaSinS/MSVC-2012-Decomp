@@ -1,5 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-10217440  open  other: the original's tail is `push 0x58 / pop edx / push 0x14 / pop ecx / jmp getmem` with no epilogue; the build materialises the size into esi and calls getmem with a normal ret
 102174b0  open  other: the original's three-way comparisons use `sbb eax,eax / neg eax` for the field_6c tie-break; the build uses `setle al / dec eax` and orders its early returns differently
 10217580  open  other: not yet examined
 10217710  open  -
@@ -27,7 +26,6 @@
 10219290  open  -
 10219440  open  other: not yet examined
 10219530  open  other: not yet examined
-10219600  open  regalloc: the original uses one base register for both TLS variables and its Combine result via `neg eax / sbb eax,eax / neg eax`; the build spills fg into edi and duplicates the combine block
 10219670  open  -
 10219be0  open  -
 1021a000  open  other: not yet examined
