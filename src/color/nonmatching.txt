@@ -23,8 +23,6 @@
 101b9fd0  open  other: benefit-ordered insertion not reconstructed.
 101ba150  open  other: inserts split points through a large multi-stage pass over symbols and blocks; source shape not yet found
 101baab0  open  other: recomputes live ranges from def/use chains with conditional branches on symbol types; source shape not yet found
-101bad50  open  other: global register ordering walk not reconstructed.
-101baec0  open  regalloc: prologue push order and BV register differ.
 101baf40  open  other: walks symbol lists rewriting pseudo-registers into real ones with per-type dispatch; source shape not yet found
 101bb100  open  other: rewrites split global registers through a block list with complex per-instruction updates; source shape not yet found
 101bb490  open  other: obvious spill scan not reconstructed.
