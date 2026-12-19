@@ -1,0 +1,3 @@
+# byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+colormd/initializers.cpp  sub_10296d80  10296d80
+colormd/initializers.cpp  sub_10296d90  10296d90

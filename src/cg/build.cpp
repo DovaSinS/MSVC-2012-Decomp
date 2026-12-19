@@ -1,5 +1,9 @@
+// build: ltcg
 // Adding virtual and real callees, and removing them again.
 #include "cg.h"
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 template<class T> T *__fastcall MscListNew(int, T **);
 
@@ -19,16 +23,17 @@ void CgRemoveCallerEdge(tagCALLGRAPHEDGE *edge, tagCALLGRAPHNODE *node)
     }
 }
 
-// @ 0x101b6150 open regalloc: the original reloads the callee for CgRemoveCallerEdge and keeps ecx for CgRemoveCallSites
+// @ 0x101b6150 exact
 bool CgRemoveCallee(tagCALLGRAPHNODE *node, tagSYMBOL *sym)
 {
     tagCALLGRAPHEDGE **link = &node->callees;
     tagCALLGRAPHEDGE *e = *link;
-    do {
+    while (e) {
         tagCALLGRAPHNODE *callee = (tagCALLGRAPHNODE *)e->callee;
         if (callee->symbol == sym) {
             *link = e->calleeNext;
-            CgRemoveCallerEdge(e, callee);
+            // The callee is re-read from the edge (not the loop's local copy).
+            CgRemoveCallerEdge(e, (tagCALLGRAPHNODE *)e->callee);
             CgRemoveCallSites(e);
             e->calleeNext = g_103e5f48;
             g_103e5f48 = e;
@@ -36,7 +41,7 @@ bool CgRemoveCallee(tagCALLGRAPHNODE *node, tagSYMBOL *sym)
         }
         link = &e->calleeNext;
         e = e->calleeNext;
-    } while (e);
+    }
     return false;
 }
 
@@ -93,21 +98,25 @@ tagCALLGRAPHEDGE *CgAddCallee(tagCALLGRAPHNODE *node, tagSYMBOL *sym, unsigned p
     return e;
 }
 
-// @ 0x101b60f0 open regalloc: the original keeps field_cf-1 in edi, the count in ebx, and computes -1-n+0+count; the build folds it
+// @ 0x101b60f0 exact
 unsigned CgInstrCountAfterInlining(unsigned count, tagSYMBOL *sym, unsigned)
 {
-    int cf = sym->descriptor->field_cf - 1;
+    int cf = sym->descriptor->field_cf;
     unsigned result = 0;
+    cf -= 1;
     unsigned countCopy = count;
     if (cf < 0) {
         cf = (int)result;
-        int params = MscNumFormalParameters(sym);
-        int total = -1;
-        total -= params;
-        total += cf;
-        total += (int)countCopy;
-        if (total >= 0)
-            result = (unsigned)total;
+        // Keep the original's scheduling: cf is cleared before the call setup.
+        _ReadWriteBarrier();
     }
+    int total = -1;
+    total -= MscNumFormalParameters(sym);
+    // Keep (total + cf) from being reassociated into (cf + count) - params.
+    _ReadWriteBarrier();
+    int sum = total + cf;
+    sum += (int)countCopy;
+    if (sum >= 0)
+        result = (unsigned)sum;
     return result;
 }

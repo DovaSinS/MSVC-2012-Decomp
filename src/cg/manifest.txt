@@ -17,7 +17,9 @@ cg/edges2.cpp  ?CgAllocCallee@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  1
 cg/edges.cpp  ?CgFindCalleeEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b6090
 cg/edges.cpp  ?CgFindCallerEdge@@YIPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@0@Z  101b60b0
 cg/edges.cpp  ?CgFindNode@@YIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  101b60d0
+cg/build.cpp  ?CgInstrCountAfterInlining@@YIIIPAUtagSYMBOL@@I@Z  101b60f0  ltcg
 cg/edges2.cpp  ?CgRemoveCallSites@@YIXPAUtagCALLGRAPHEDGE@@@Z  101b6130  ltcg
-cg/build.cpp  ?CgRemoveCallerEdge@@YIXPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6190
+cg/build.cpp  ?CgRemoveCallee@@YI_NPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@@Z  101b6150  ltcg
+cg/build.cpp  ?CgRemoveCallerEdge@@YIXPAUtagCALLGRAPHEDGE@@PAUtagCALLGRAPHNODE@@@Z  101b6190  ltcg
 cg/edges2.cpp  ?CgRemoveOneCallSite@@YIXPAUtagCALLGRAPHCALLSITE@@@Z  101b61b0  ltcg
 cg/edges2.cpp  ?CgRemoveOneCallee@@YIXPAUtagCALLGRAPHEDGE@@@Z  101b61c0  ltcg

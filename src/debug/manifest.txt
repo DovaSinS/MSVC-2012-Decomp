@@ -1,2 +1,6 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 debug/assert.cpp  ?assert@@YIXPBGH@Z  101c01d0
+debug/initializers.cpp  sub_102561f0  102561f0
+debug/initializers.cpp  sub_10256210  10256210
+debug/initializers.cpp  sub_10256220  10256220
+debug/initializers.cpp  sub_102977f0  102977f0
