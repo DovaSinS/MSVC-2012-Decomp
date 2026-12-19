@@ -22,6 +22,14 @@ shows it.
 * `call dword ptr [...]` straight to an imported function such as `free`: the whole-program link does that; a plain
   compile calls a thunk.
 
+* Which registers a callee leaves alone decides its caller's code, and a stand-in callee in the `// build: ltcg` file
+  sets them (`LoptCombineInductionVariables`, 0x10159a80). The original saves `loop` in esi over the first call and
+  reloads ecx, but not edx, for the second. A stand-in that touched neither register let the build tail-jump to the
+  second callee (25 bytes, not 45). One that works on its first parameter and leaves edx alone gives the original:
+  `unsigned bits = (unsigned)loop >> 5; return flag && (bits & 1) != 0 && ...`. The same in `NColRemovePlaceholders`
+  (0x1018a510): a `Tuple::Remove` that frees the tuple (it calls `Free`) makes the build keep `next` in esi over the
+  call; one that keeps ecx made the walk run in eax.
+
 ## Loops and conditions
 
 * A recursive call at the end becomes a jump to just after the prologue. When a loop in the original reads its state
@@ -60,6 +68,11 @@ shows it.
 * **Two branches that end in one shared epilogue in the original** (`jmp` to a single `pop ebp / ret 8`) where ours
   copies the epilogue into the branch: c2's code motion copies tails of 20 bytes or less. Not a source difference:
   force `codemotion FUNC Ln off` for the copied block (SetAddrOf, CalcOffset in p2dpc).
+
+* A block that the profile kept after the return holds other code than the same block in line: `result = 1` is
+  `xor esi, esi / inc esi` there and `inc esi` alone here (`NColAddingLoopBodyToCluster`, 0x1018a120). So the check
+  does not call the function a layout one and `prove_layout.py` will not start on it. Give it the order instead,
+  `--force 'layout:0,1,3,2' --record`: the forced build is byte-exact and that is what the marker says.
 
 ## Names and types
 
@@ -137,3 +150,15 @@ The check compares mangled names, so a callee declared with other types is a dif
   `ecx`. An extern declaration under `// build: ltcg` did not do it.
 * Not reproduced: a `kind == 3 || kind == 2` test whose second compare sits in a cold block (`cmp al, 2`) in
   `ItfManagedParseObjectField`; `||` gives it inline, `case 3: case 2:` gives `sub al, 2 / cmp al, 1 / ja`.
+* The original pushes a callee-saved register in its prologue where this build delays the push past an early exit and
+  ends that exit with a `ret` of its own: `NColRemovePlaceholders` (0x1018a510), `GdfRemoveArtificialAssigns`
+  (0x1009c020), `ItfAddBvToPasBvPairs` (0x101cc7d0). With the block order forced it is the only difference in the
+  first. `speed:on` changes nothing there, and no spelling of the loop changed it.
+* An unused local of 4 bytes (`push ecx` after the prologue, `pop ecx` before the end): `ItfMakeSymSet`,
+  `AddPasToPas`, `NColFoldAppearOnList`, `HshAddToKillList`, `LoptGetIVInitialValue` and others. A scan of the
+  public functions finds 32 that pass a stack argument on and keep one, against 185 that pass one on and keep none;
+  `coff_fixup` (0x100c4130) has it and `DATABUF::Fixup` (0x100c3fc0), the same body, has not. Measured: a named
+  local of a class with a copy constructor, passed by value to a call that stays a call, keeps such a home (under
+  `// build: ltcg`); a temporary, a by-value argument to an inlined helper, a trivially copyable struct and an
+  unused local of any class leave none. None of the 32 calls anything with a class by value, so that is not their
+  cause. `spill:` forced makes a real slot that stores and reloads.
