@@ -47,7 +47,8 @@ class TupleType {
 public:
     unsigned bits;
     TupleType() : bits(0) {}
-    TupleType(const TupleType &o) : bits(o.bits) {}
+    // Out of line without __forceinline once a profile is replayed; the original has it inline.
+    __forceinline TupleType(const TupleType &o) : bits(o.bits) {}
     static bool __fastcall EquivType(const TupleType &, const TupleType &);
 };
 
@@ -125,79 +126,21 @@ enum tagMEMPOOL { POOL_9 = 9 };
 extern "C" unsigned char _BitScanForward(unsigned long *, unsigned long);
 #pragma intrinsic(_BitScanForward)
 
-static __forceinline tagBV *NewFbv()
-{
-    tagBV *bv = BvAllocPbv(POOL_9);
-    bv->size = 0x40;
-    bv->bits = (unsigned *)getmem(9, 8);
-    bv->pool = 9;
-    return bv;
-}
-static __forceinline void FreeFbv(tagBV *bv)
-{
-    bv->nextFree = tls_5c8[bv->pool];
-    tls_5c8[bv->pool] = bv;
-}
-static __forceinline void ZeroFbv(tagBV *bv)
-{
-    unsigned __int64 *p = bv->words;
-    for (unsigned n = (bv->size + 0x3f) >> 6; n; --n)
-        *p++ = 0;
-}
-static __forceinline void CopyFbv(tagBV *to, tagBV *from)
-{
-    unsigned n = (from->size + 0x3f) >> 6;
-    unsigned __int64 *d = to->words, *s = from->words;
-    do {
-        *d++ = *s++;
-    } while (--n);
-}
-static __forceinline void MinusFbv(tagBV *to, tagBV *from)
-{
-    unsigned n = (from->size + 0x3f) >> 6;
-    unsigned __int64 *d = to->words, *s = from->words;
-    for (; n; --n)
-        *d++ &= ~*s++;
-}
-static __forceinline void OrFbv(tagBV *to, tagBV *from)
-{
-    unsigned n = (from->size + 0x3f) >> 6;
-    unsigned __int64 *d = to->words, *s = from->words;
-    do {
-        *d++ |= *s++;
-    } while (--n);
-}
-static __forceinline void SetBitInline(tagBV *bv, unsigned n)
-{
-    bv->words[n >> 6] |= BIT_masks[n & 0x3f];
-}
-// The next member of a sparse set after SbvNextEx has started the walk.
-static __forceinline unsigned long SbvNextInline(tagSBVNEXTPOS *pos)
-{
-    if (pos->bits == 0) {
-        if (!pos->node)
-            return (unsigned long)-1;
-        pos->node = pos->node->next;
-        if (!pos->node)
-            return (unsigned long)-1;
-        pos->bits = pos->node->bits;
-    }
-    unsigned long index;
-    unsigned half;
-    unsigned shift;
-    if ((unsigned)pos->bits) {
-        shift = 0;
-        half = (unsigned)pos->bits;
-    } else {
-        shift = 0x20;
-        half = (unsigned)(pos->bits >> 32);
-    }
-    if (!_BitScanForward(&index, half))
-        return (unsigned long)-1;
-    unsigned long r = pos->node->base + (index + shift);
-    pos->bits &= BIT_clear_masks[r & 0x3f];
-    return r;
-}
+
+// The bit-vector helpers are macros, not inline functions: c2force's counts line names a branch by its line in the
+// function, and docs/forced/1006d150.txt holds those names.
+#define NEWFBV(v) tagBV *v = BvAllocPbv(POOL_9); v->size = 0x40; v->bits = (unsigned *)getmem(9, 8); v->pool = 9;
+#define FreeFbv(v) { tagBV *bv_ = (v); bv_->nextFree = tls_5c8[bv_->pool]; tls_5c8[bv_->pool] = bv_; }
+#define ZeroFbv(v) { unsigned __int64 *p_ = (v)->words; for (unsigned n_ = ((v)->size + 0x3f) >> 6; n_; --n_) *p_++ = 0; }
+#define CopyFbv(to, from) { unsigned n_ = ((from)->size + 0x3f) >> 6; unsigned __int64 *d_ = (to)->words, *s_ = (from)->words; do { *d_++ = *s_++; } while (--n_); }
+#define MinusFbv(to, from) { unsigned n_ = ((from)->size + 0x3f) >> 6; unsigned __int64 *d_ = (to)->words, *s_ = (from)->words; for (; n_; --n_) *d_++ &= ~*s_++; }
+#define OrFbv(to, from) { unsigned n_ = ((from)->size + 0x3f) >> 6; unsigned __int64 *d_ = (to)->words, *s_ = (from)->words; do { *d_++ |= *s_++; } while (--n_); }
+#define SetBitInline(bv, n) (bv)->words[(n) >> 6] |= BIT_masks[(n) & 0x3f]
+#define SBVNEXT(r, pos) { r = (unsigned long)-1; int go_ = 1; \
+    if (pos.bits == 0) { go_ = 0; if (pos.node) { pos.node = pos.node->next; if (pos.node) { pos.bits = pos.node->bits; go_ = 1; } } } \
+    if (go_) { unsigned long index_; unsigned half_, shift_; \
+        if ((unsigned)pos.bits) { shift_ = 0; half_ = (unsigned)pos.bits; } else { shift_ = 0x20; half_ = (unsigned)(pos.bits >> 32); } \
+        if (_BitScanForward(&index_, half_)) { r = pos.node->base + (index_ + shift_); pos.bits &= BIT_clear_masks[r & 0x3f]; } } }
 
 // An operand that is one of the XMM or YMM registers.
 #define IS_XMM(x) ((x)->kind == 1 && (((x)->sym->field_20 >= 0x70 && (x)->sym->field_20 <= 0x7f) || \
@@ -226,12 +169,12 @@ static __forceinline unsigned long SbvNextInline(tagSBVNEXTPOS *pos)
     NARROW_DST(dst, g_103fa2c0); \
     if (s1zero) TO_XOR();
 
-// @ 0x1006d150 open 86% frame: the whole body, 3,336 instructions against the original's 3,353, first difference at +3. The original has the double-aligned frame (and esp,-8, locals from esp), which no option or source of one compile gives a function without 8-byte floating locals: the whole link's call graph hints it. Forced in c2 (c2force frame:align=on) the prologue is the original's up to the frame size, 0x64 against 0x5c. What is left is the allocator's and the profile's: 46 temporaries that hold a symbol's register number are kept in memory in the original (cmp [eax+0x20] four times over; spill: lines give exactly that form), d is kept in memory, about 950 register picks, tail merges (FbvSetBit 246 calls against 238) and the hot and cold block order (7,459 bytes in the cold area). Case by case, registers and stack slots left out, the 42 switch cases differ in 282 instructions in all with the frame and the 47 spill lines forced; a search over the register picks (103 reg: lines kept of 4,761 tried) brings 81% of the original's instructions with their registers, not byte-exact. Remove is called with ecx only and get_opcode keeps ecx and edx: the whole link's too.
+// @ 0x1006d150 open 87% frame: the whole body, 3,336 instructions against the original's 3,353, first difference at +3. The original has the double-aligned frame (and esp,-8, locals from esp), which no option or source of one compile gives a function without 8-byte floating locals: the whole link's call graph hints it. Forced in c2 (c2force frame:align=on) the prologue is the original's up to the frame size, 0x64 against 0x5c. The rest is the profile's: with a guessed one replayed (counts) and 70 spills, the frame and two merges forced, the code splits into hot and cold parts as the original does (5,260 and 7,835 bytes against 5,468 and 7,459) and the 42 switch cases differ in 127 instructions with registers and stack slots left out, 817 with them; the lines are in docs/forced/1006d150.txt. Left: register picks, block order, and where D + 1..3 is kept or computed again. The flag test and the type test before KILL4 are two branches, each with its own copy. Remove is called with ecx only and get_opcode keeps ecx and edx: the whole link's too.
 void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
 {
-    tagBV *gen = NewFbv();
-    tagBV *kill = NewFbv();
-    tagBV *tmp = NewFbv();
+    NEWFBV(gen)
+    NEWFBV(kill)
+    NEWFBV(tmp)
 
     if (info->tuples) {
         Node *n = info->tuples;
@@ -354,7 +297,7 @@ void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
                     // falls through
                 case 0x65: case 0x202: case 0x219: case 0x297: case 0x414: case 0x418: case 0x419: case 0x41b:
                     KILL(D);
-                    if ((tls_850->flags_398 & 0x40) || (dst->type.bits & 0x1f000) != 0x5000) {
+                    if (tls_850->flags_398 & 0x40) { KILL4(); } else if ((dst->type.bits & 0x1f000) != 0x5000) {
                         KILL4();
                     } else if (!LgoCheckNConvertToPackedOperation(t, in, gen, kill, &dstNext) && s1 != d) {
                         if (!tls_850->field_364 || !IS_XMM(src1)) {
@@ -382,7 +325,7 @@ void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
                     // falls through
                 case 0x67: case 0x416:
                     KILL(D);
-                    if ((tls_850->flags_398 & 0x40) || (dst->type.bits & 0x1f000) != 0x5000)
+                    if (tls_850->flags_398 & 0x40) { KILL4(); } else if ((dst->type.bits & 0x1f000) != 0x5000)
                         KILL4();
                     else
                         LgoCheckNConvertToPackedOperation(t, in, gen, kill, &dstNext);
@@ -629,7 +572,7 @@ void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
                 }
             } else if (dst->kind == 0xa) {
                 tagSBVNEXTPOS pos;
-                for (unsigned long r = SbvNextEx(dst->regs, &pos); r != (unsigned long)-1; r = SbvNextInline(&pos)) {
+                for (unsigned long r = SbvNextEx(dst->regs, &pos); r != (unsigned long)-1; ) {
                     if ((r >= 0x70 && r <= 0x7f) || (r >= 0x90 && r <= 0x15f)) {
                         unsigned x = XMM_INDEX(&tls_113f4[r]) * 4;
                         SetBitInline(kill, x + 3);
@@ -638,7 +581,8 @@ void __fastcall LgoEvaluateZero(tagBLOCK *blk, tagBlkInfo *info, tagBV *in)
                         SetBitInline(kill, x);
                         info->hasXmmDef = 1;
                     }
-                }
+                SBVNEXT(r, pos)
+}
             }
             CopyFbv(tmp, in);
             MinusFbv(tmp, kill);
