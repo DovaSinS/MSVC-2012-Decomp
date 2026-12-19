@@ -61,3 +61,25 @@ Tuple *Tuple::FindDefSym(Tuple *t, tagSYM *sym, Tuple **out)
     }
     return 0;
 }
+
+// The linked callers specialize the instruction limit to INT_MAX.
+// @ 0x10084710 forced 0,1,2,3,4,5,6,7,11,12,8,10,9
+Tuple *Tuple::FindDefSymBBLimited(Tuple *t, tagSYM *sym, Tuple **out, int)
+{
+    int remaining = 0x7fffffff;
+    for (t = t->prev; t; t = t->prev) {
+        if (t->kind == KIND_BLOCK)
+            break;
+        if (t->flags & TUPLE_IS_INSTR) {
+            Tuple *dst = FindDstSym(t, sym);
+            if (dst) {
+                if (out)
+                    *out = dst;
+                return t;
+            }
+        }
+        if (!--remaining)
+            break;
+    }
+    return 0;
+}
