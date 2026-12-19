@@ -1,6 +1,9 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+rgn/create.cpp  ?RgnMakeRegion@@YIPAUtagREGION@@W4REGIONKIND@@PAVTuple@@HPAU1@@Z  10097120  0,2,1
 rgn/rgn.cpp  ?RgnFindContainingKind@@YIPAUtagREGION@@PAU1@W4REGIONKIND@@@Z  10104ff0  0,7,1,2,6,8,3,4,5
 rgn/walkpath.cpp  ?RgnWalkRegionPath@@YIXPAVTuple@@PAUtagREGION@@1P6IX01@Z@Z  10106030  0,7,1,2,6,8,3,4,5
 rgn/rgn.cpp  ?RgnKillDeadRegionsInList@@YIXPAPAUtagREGIONLIST@@@Z  101878e0  0,1,2,3,5,6,4
+rgn/cleanup.cpp  ?RgnCxxEhOptConstraints@@YIXPAUtagFUNC@@@Z  10188610  0,1,3,4,2
+rgn/translate.cpp  ?RgnDeleteTryRegion@@YIXPAUtagREGION@@@Z  1019f310  0,1,2,3,6,4,5,8,9,7,11,12/10
 rgn/rgn.cpp  ?RgnPushRegionChild@@YIXPAUtagREGION@@0@Z  101a4d00  0,5,6,1,3,4,2
 rgn/rgn.cpp  ?RgnPopFilter@@YIXH@Z  101b44f0  0,2,1

@@ -1,7 +1,6 @@
 // More region helpers (rgn.obj). The compiled symbols are named after each
 // function's address so the check can find them while they are open.
 #define RgnBacktrackFromLabelForRgnTup sub_101e4160
-#define RgnSehOptConstraints sub_101e4550
 #define RgnBacktrackFromInstrForRgnTup sub_101e40f0
 #define RgnDeadCatch sub_101e41f0
 #define RgnMakeReturnStubForLocalUnwind sub_101e4300
@@ -11,12 +10,6 @@ void* __fastcall RgnBacktrackFromLabelForRgnTup(void* t)
 {
     (void)t;
     return 0;
-}
-
-// @ 0x101e4550 open other: rewrites SEH constraints in a function's region tree
-void __fastcall RgnSehOptConstraints(void* f)
-{
-    (void)f;
 }
 
 // @ 0x101e40f0 open other: walks back from an instruction to a region tuple

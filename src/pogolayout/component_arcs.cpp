@@ -43,35 +43,3 @@ void __fastcall PogoLayoutAddComponentArc(tagPOGOCOMP *comp, tagPOGOCOMP *other,
         PogoLayoutInsertArc(n);
     }
 }
-
-// @ 0x10212c10 open regalloc: the original keeps `comp` in eax; the build uses esi for the arc walk
-void __fastcall PogoLayoutSubComponentArc(tagPOGOCOMP *comp, tagPOGOCOMP *other, __int64 amount)
-{
-    tagCOMPARC *a = comp->arcs;
-    tagCOMPARC *prev = 0;
-    while (a) {
-        tagPOGOCOMP *peer = (a->comp[0] == comp) ? a->comp[1] : a->comp[0];
-        if (peer == other)
-            break;
-        prev = a;
-        a = (a->comp[0] == comp) ? a->next[0] : a->next[1];
-    }
-    if (!a)
-        return;
-    int lo = a->weight_lo, hi = a->weight_hi;
-    int sublo = *(int *)&amount, subhi = *((int *)&amount + 1);
-    if (hi > subhi || (hi == subhi && (unsigned)lo >= (unsigned)sublo)) {
-        lo -= sublo;
-        hi -= subhi;
-        a->weight_lo = lo;
-        a->weight_hi = hi;
-    } else {
-        a->weight_lo = 0;
-        a->weight_hi = 0;
-    }
-    PogoLayoutUnlinkArc(a);
-    if ((a->weight_lo | a->weight_hi) == 0)
-        PogoLayoutFreeArc(a);
-    else
-        PogoLayoutInsertArc(a);
-}

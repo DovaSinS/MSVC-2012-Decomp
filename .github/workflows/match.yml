@@ -109,4 +109,4 @@ jobs:
           if xargs -r -d '\n' python3 tools/ci/source_check.py --only-comments "$BASE" < "$RUNNER_TEMP/changed.txt"; then
             flags="$flags --notes-only"
           fi
-          python3 tools/ci/gate.py --base "$RUNNER_TEMP/base.json" --summary "$GITHUB_STEP_SUMMARY" $flags
+          python3 -u tools/ci/gate.py --base "$RUNNER_TEMP/base.json" --summary "$GITHUB_STEP_SUMMARY" $flags

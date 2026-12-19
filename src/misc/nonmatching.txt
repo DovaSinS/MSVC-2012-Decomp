@@ -1,14 +1,18 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 10050e90  open  frame: the original aligns esp to eight before saving esi and edi
 10085000  layout  -
+10097750  open  81% other: the compiler folds the TLS base adjustment into the comparison instead of emitting add eax, 8
 100caad0  open  schedule: the build restores edi and esi after the copy instead of in the cookie check
+100fa2f0  open  77% frame: edi is saved only on the non-null path, even with layout 0,1,2,4,5,6,7,8,3
 10107080  layout  -
 10139c30  open  regalloc: the high half of the 64-bit mask is folded into or ecx,0 instead of xor eax,eax and or eax,ecx
 1013c4e0  open  other: the compiler folds both signed bounds into one unsigned range test
 1014f220  layout  -
 10152e60  open  other: the original drops the unused second argument of Tuple::Remove and tests the list at the loop head
+101540d0  open  92% frame: the original aligns esp to eight bytes before the multiply; even an aligned local is optimized away
 1017f8f0  open  other: the original reserves both trailing p2type arguments with push ecx instead of passing explicit zeros
 101814d0  open  frame: the build omits the stack word at entry and saves edi only for non-null trees
+10198a10  open  69% frame: the build omits the push ecx and pop ecx around the body
 1019ce40  open  frame: the build omits the stack word reserved around the libname call
 1019ce60  open  frame: the original realigns esp to eight bytes before pushing the symbol arguments
 1019d3d0  open  schedule: forcing 0,3,4,1,2 leaves and esi,ecx before the last subtraction instead of and ecx,esi after masking the remainder

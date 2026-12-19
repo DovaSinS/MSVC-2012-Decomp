@@ -1,6 +1,8 @@
 // The arc pool and the arc/component graph of the profile-guided layout pass.
 #include <string.h>
 #pragma intrinsic(memset)
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 #include "pogolayout.h"
 #include "pool.h"
 
@@ -37,7 +39,7 @@ tagCOMPARC *__fastcall PogoLayoutAllocArc(tagPOGOCOMP *a, tagPOGOCOMP *b, __int6
 }
 
 // The component of a call-graph node, created on demand.
-// @ 0x10212630 open
+// @ 0x10212630 exact
 tagPOGOCOMP *__fastcall PogoLayoutGetComponent(tagCALLGRAPHNODE *node)
 {
     if ((node->flags & 1) || (node->info->field_68 == -1))
@@ -48,6 +50,7 @@ tagPOGOCOMP *__fastcall PogoLayoutGetComponent(tagCALLGRAPHNODE *node)
     comp = (tagPOGOCOMP *)getmem(5, 0x1c);
     comp->field_0 = (tagPOGOCOMP *)node;
     node->info->comp = comp;
+    _ReadWriteBarrier();                                // keeps pop esi after the comp store
     return comp;
 }
 

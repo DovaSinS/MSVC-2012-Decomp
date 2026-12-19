@@ -22,9 +22,12 @@ color/globregs.cpp  ?InsertNewGlobregs@@YIPAUtagSYM@@PAUtagBV@@PAU1@@Z  101ba120
 color/lists.cpp  ?LiveAtLoopEdges@@YIHPAUtagLOOP@@I@Z  101baa60
 color/misc.cpp  ?MakeComponentsEquivalent@@YIXPAUtagCOMPONENT@@0@Z  101baa90
 color/liveranges.cpp  ?NoOverlappingEnregisterableSyms@@YIHPAUtagSYM@@@Z  101bad10
+color/orderglobregs.cpp  ?OrderGlobregs@@YIPAUtagBV@@PAUtagFUNC@@W4GLOBREGLASS_ENUM@@PAU1@@Z  101bad50
 color/misc.cpp  ?ProcessFoldableDefs@@YIPAUtagBV@@PAUtagDEFLIST@@PAUtagSYM@@@Z  101bae30
 color/pools.cpp  ?RemoveFromList@@YIPAUtagSYM@@PAU1@0@Z  101bae50
 color/globregs.cpp  ?RemoveSplitGlobregs@@YIPAUtagSYM@@PAU1@@Z  101bae80
+color/restricttoreg.cpp  ?RestrictToReg@@YIHPAUtagSYM@@@Z  101baec0
+color/subsumeglobregs_101bc2a0.cpp  ?SubsumeGlobregs@@YIXPAUtagFUNC@@QAPAUtagBV@@@Z  101bc2a0  ltcg
 color/lists.cpp  ?UnlinkFromList@@YIPAUtagSYM@@PAU1@0@Z  101bcf40
 color/lists.cpp  ?UsedAgain@@YIHPAVTuple@@@Z  101bd0f0
 color/liveranges.cpp  ?UsedAgainPhysreg@@YIHPAVTuple@@@Z  101bd110

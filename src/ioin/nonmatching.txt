@@ -1,3 +1,2 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-101edeb0  open  regalloc: the original keeps the map in esi and the read cursor in edx, this build swaps them;
 101edf30  open  regalloc: the original keeps the map in ebx and the length in edi/esi, this build swaps those

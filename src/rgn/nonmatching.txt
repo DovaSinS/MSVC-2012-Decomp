@@ -1,11 +1,17 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10098e40  open  96% frame: even with layout 0,1,2,6,7,8,3,4,5 the build saves esi only after the empty graph check
 101036f0  layout  -
+10103d20  open  81% frame: esi is saved only on the traversal path and the root loads before the TLS store
 101878b0  open  layout: forcing 0,1,4,2,3 gives exact bytes, but the layout checker rejects the conditional tail jump to RgnDeadCatch
+101a2e70  open  100% frame: push edi follows the null check instead of joining the other saves at entry
+101a7c60  open  72% frame: missing a stack word and the first-try check precedes the current-region store
+101b4210  open  90% regalloc: the build shifts the flag in eax and folds its mask into the xor update instead of masking edx first
+101b4260  open  75% other: the compiler shifts by three rather than extracting bit four and doubling it, and keeps region in ecx
+101b42d0  open  66% frame: missing push ecx and pop ecx around the body, as in RgnCreateAndPushFinally
+101b4310  open  66% frame: missing push ecx and pop ecx around the body, as in RgnCreateAndPushFilter
 101e40f0  open  other: walks back from an instruction to a region tuple
 101e4160  open  other: walks back from a label through tuple and instruction trees
 101e41b0  open  frame: the original reserves an extra stack word around the region creation
 101e41f0  open  other: removes a dead catch region from its parent
 101e4300  open  other: builds a return stub for local unwind (large switch on iltype)
-101e4550  open  other: rewrites SEH constraints in a function's region tree
 101e45b0  open  regalloc: the original keeps the block in esi and the node in ecx
-101e45e0  open  regalloc: the original keeps the region at +0x20 in esi and reloads the flags from memory
