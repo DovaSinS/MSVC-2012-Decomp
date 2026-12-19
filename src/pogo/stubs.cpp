@@ -3,14 +3,8 @@
 // structs of tagFUNC, tagBLOCK, tagPROBEINFO and the Pogo database interface, which are not in the public symbols.
 #include "fleet/pogo_main.h"
 
-// @ 0x102019c0 open other: needs the tuple flag/opcode predicates of a zero-trip test; not reconstructed
-int PogoAllowZeroTripTest(Tuple *) { return 0; }
-
 // @ 0x10201a60 open other: the original computes func+0x50 with the 6-byte add ecx,0x50; the build emits lea ecx,[ecx+0x50]
 int PogoAlwaysInline(tagSYMBOL *) { return 0; }
-
-// @ 0x10201b30 open other: walks blocks and calls PogoAnnotateBranch; structs not reconstructed
-void PogoAnnotateBranches(tagFUNC *) {}
 
 // @ 0x10201cf0 open other: needs the catch-return tuple shape; not reconstructed
 void PogoAnnotateCatchRet(Tuple *) {}
@@ -74,9 +68,6 @@ void PogoPlacePathProbes(tagFUNC *) {}
 
 // @ 0x10205bd0 open other: needs probe scale tuple fields; not reconstructed
 void PogoPlaceScaleProbes(Tuple *, Tuple *) {}
-
-// @ 0x10205cc0 open other: pre-probes a zero-trip test in a tagBLOCK; not reconstructed
-int PogoPreProbeZeroTripTest(tagBLOCK *) { return 0; }
 
 // @ 0x10205f90 open other: probes all branches of a function; not reconstructed
 void PogoProbeBranches(tagFUNC *) {}

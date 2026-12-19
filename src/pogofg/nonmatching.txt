@@ -19,7 +19,6 @@
 1020b9a0  open  other: branch count gathering; register allocation differs
 1020bd20  open  other: call/intrinsic count walk; register allocation and block placement differ
 1020bfa0  open  other: block count gathering; register allocation differs
-1020c280  open  other: large switch-count walk; register allocation and block order differ from the original
 1020c430  open  other: region count generation; x87 division and block order differ
 1020cb20  open  other: label probability generation; register allocation differs
 1020ce90  open  -
