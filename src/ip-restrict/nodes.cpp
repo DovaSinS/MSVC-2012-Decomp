@@ -1,5 +1,10 @@
 #include "nodes.h"
 
+struct tagSYMTAB;
+extern tagSYMTAB Symtab0;
+tagSYMBOL *symtablook(tagSYMTAB *, unsigned long);
+unsigned SSSetIsWpaNoRestrict(tagSYMBOL *, unsigned);
+
 class BottomUpInformation {
 public:
     bool get_ipIsRestrict();
@@ -29,6 +34,16 @@ bool FunctionRestrictnessNode::IsRestrict()
 void FunctionRestrictnessNode::SetRestrictness(bool value)
 {
     symbol->entry->summary.set_ipIsRestrict(value);
+}
+
+// @ 0x101379f0 forced 0,2/1
+void SymbolRestrictnessNode::SetRestrictness(bool value)
+{
+    restricted = value;
+    if (field_9) {
+        tagSYMBOL *symbol = symtablook(&Symtab0, id);
+        SSSetIsWpaNoRestrict(symbol, value);
+    }
 }
 
 // @ 0x10137a60 exact

@@ -29,6 +29,3 @@
 10224db0  open  other: same SEH scope-table mismatch
 10224e10  open  other: same SEH scope-table mismatch
 10224e80  open  other: same SEH scope-table mismatch
-10224ef0  open  other: the original reserves 12 bytes of stack with sub esp,0xc for
-10224f10  open  other: see UtcCOMReportError1
-10224f30  open  other: see UtcCOMReportError1
