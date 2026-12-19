@@ -1,6 +1,8 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100f5dd0  open  other: the original reserves the last IfileCopyToBufferOrFile argument with push ecx instead of push 0
 100fd7c0  open  frame: the original reserves an extra word and leaves the lock constructor's file and line arguments uninitialized
+10136150  open  91% regalloc: count and sym swap esi and edi; forcing both still leaves byte comparisons instead of movzx and dword comparisons
+101361b0  open  74% frame: switch restores movzx and dec but the eight-byte-aligned frame and local word are missing
 101d16c0  open  regalloc: the original keeps `map` in ebx and needs no frame; the build spills it to [ebp-4]
 101d17a0  open  regalloc: the original forms edi = loop pointer + 2 (lea edi,[edx+2]); the build uses esi instead
 101d1800  open  regalloc: the original keeps `mapped` in ebx (pushed in the prologue) and the out pointer at

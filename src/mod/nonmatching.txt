@@ -1,7 +1,10 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100f17a0  open  81% frame: edi and esi restored before the branches instead of separately at each tail jump
 100f45d0  layout  -
 100f4ea0  open  frame: the build tail-jumps to GetL2Key instead of reserving a stack word across both calls
+101185c0  open  91% layout: the loop jumps back to a shared null check instead of repeating it at the bottom
 1018e790  open  frame: the original reserves a stack word on entry and leaves the unused GetL2Ssr argument uninitialized
+1018e7b0  open  82% regalloc: ebx holds the lookup result instead of the resolved mask; sign test replaces test ebx, edx
 101d7160  open  regalloc: cs2 goes in ecx (hoisted above the store of cs) and the native-branch temporaries use eax; the original swaps those choices.
 101d7260  open  other: cl 17 emits an extra `xor ecx,ecx` to set the unused pool argument of MscListNew; the original leaves ecx alone. With ltcg the argument is dropped, but the TLS offset of tls_44c is then emitted as 0x40 instead of 0x44c.
 101d73f0  open  other: the switch over TypeInfo uses a jump table whose cases and the text of the ~30 format strings in read-only data are needed; the outline below is the part that is known from the disassembly.

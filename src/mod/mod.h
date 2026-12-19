@@ -46,7 +46,8 @@ struct tagSYMBOL {
     tagSYMBOL *nextL2;
     char *name;                         // 0x4
     tagMOD *module;                     // 0x8
-    int field_c[4];                     // 0xc
+    tagSYMBOL *segment;                 // 0xc
+    int field_10[3];
     int type;                           // 0x1c: 4 means a pointer-to-member
     int flags;                          // 0x20
     int field_24;
@@ -60,7 +61,9 @@ struct tagSYMBOL {
     unsigned char flags3f;              // 0x3f
     unsigned char field_40[2];          // 0x40
     unsigned char flags42;              // 0x42
-    unsigned char field_43[0x11];       // 0x43
+    unsigned char field_43[8];
+    unsigned char storageClass;         // 0x4b
+    unsigned char field_4c[8];
     union {
         tagCORSIG *corSigPtr54;         // 0x54: used by native symbols
         tagGLOBALREF *globalRef54;      // 0x54: used by managed global refs
@@ -70,8 +73,12 @@ struct tagSYMBOL {
         } split;
     } managed;
     unsigned char field_59[3];
-    unsigned char flags5c;
-    unsigned char field_5d[0xf];
+    union {
+        unsigned char flags5c;
+        unsigned referenceFlags;
+        unsigned long weakKey;
+    };
+    unsigned char field_60[0xc];
     int field_6c;                       // 0x6c
     char field_70[0x10];
     tagSYMBOL *eeNext;
@@ -87,7 +94,8 @@ struct tagMOD {
     tagSSRMAP **ssrMap;
     char field_10[8];
     tagSYMLIST *toBeEmitted;            // 0x18
-    char field_1c[0x230 - 0x1c];
+    tagSYMLIST *emitTail;
+    char field_20[0x230 - 0x20];
     int field_230;
     int field_234;
     int field_238;

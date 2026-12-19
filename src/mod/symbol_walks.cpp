@@ -1,0 +1,121 @@
+// build: /Oi /Ob1
+#include "mod.h"
+#include <string.h>
+
+enum tagMEMPOOL { NamePool = 4 };
+char *pstrdup(const char *, tagMEMPOOL);
+tagSYMBOL *ModGetReplacedSymbol(tagSYMBOL *);
+int to_be_emitted(tagSYMBOL *);
+tagSYMBOL *symlook(unsigned long, tagMOD *);
+int SSMarkIsInstantiate(tagSYMBOL *);
+void ModCheckReplacedSymtabReferences(tagSYMBOL *, unsigned short);
+void ModMarkExtEntryReferenced(tagSYMBOL *, int);
+
+struct tagL2SYMTAB {
+    tagSYMBOL *buckets[0x4000];
+};
+extern tagL2SYMTAB L2Symtab;
+
+// @ 0x101af0a0 forced 0,5/1,2,3,4; reg sym ecx; reg next edx
+void ModProcessNotReadyList()
+{
+    tagSYMLIST *next;
+    for (tagSYMLIST *p = g_103e81b0; p; p = next) {
+        next = p->next;
+        tagSYMBOL *sym = p->symbol;
+        if (sym->kind == 1)
+            sym->flags &= ~0x40;
+        else {
+            sym->flags36 &= ~1;
+            sym->referenceFlags &= ~0x20;
+        }
+    }
+    g_103e81b0 = 0;
+}
+
+// @ 0x10117330 forced 0,1,2,3,4,5,6,7,8,9,11,12,14,15,13,10
+void ModPatchSegmentName(tagSYMBOL *sym)
+{
+    if (!(sym->flags & 0x20))
+        return;
+    tagSYMBOL *segment = sym->segment;
+    if (segment && segment->storageClass == 7) {
+        if (!(sym->flags & 0x200) && !strcmp(segment->name, sym->name))
+            segment->name = sym->name;
+        else
+            segment->name = pstrdup(segment->name, NamePool);
+    }
+}
+
+// @ 0x101172c0 forced 0,1,2,6,7,8,3,4,5
+void ModResetSsrList()
+{
+    for (tagSYMLIST *p = g_103e81a8; p; p = p->next) {
+        tagSYMBOL *sym = p->symbol;
+        if (sym) {
+            char *name = sym->name;
+            if (name && !ModGetReplacedSymbol(sym)) {
+                p->symbol->name = pstrdup(name, NamePool);
+                ModPatchSegmentName(p->symbol);
+            }
+        }
+    }
+    ModProcessNotReadyList();
+    g_103e81a8 = 0;
+    g_103e81b4 = tls_850;
+}
+
+// @ 0x1005e920 exact
+void ModWalkL2SymsWithContext(void *context, void (__fastcall *visit)(void *, tagSYMBOL *))
+{
+    tagMOD *saved = tls_850;
+    // The bucket limit is compared with a signed branch.
+    for (tagSYMBOL **bucket = L2Symtab.buckets; (int)bucket < (int)(L2Symtab.buckets + 0x4000); ++bucket) {
+        for (tagSYMBOL *sym = *bucket; sym; sym = sym->nextL2) {
+            tls_850 = sym->module;
+            visit(context, sym);
+        }
+    }
+    tls_850 = saved;
+}
+
+// @ 0x101185c0 open 91% layout: the loop jumps back to a shared null check instead of repeating it at the bottom
+int ModRemoveFromToBeEmitted(tagSYMBOL *sym)
+{
+    tagMOD *module = sym->module;
+    tagSYMLIST *prev = module->toBeEmitted;
+    if (!prev)
+        return 0;
+    tagSYMLIST *next = prev->next;
+    if (prev->symbol == sym) {
+        module->toBeEmitted = next;
+        if (!next)
+            module->emitTail = 0;
+    } else {
+        while (next && next->symbol != sym) {
+            prev = next;
+            next = prev->next;
+        }
+        if (!prev->next)
+            return 0;
+        prev->next = prev->next->next;
+        if (!prev->next)
+            module->emitTail = prev;
+    }
+    return 1;
+}
+
+// @ 0x100f17a0 open 81% frame: edi and esi restored before the branches instead of separately at each tail jump
+void ModMarkWeakEntryReferenced(tagSYMBOL *weak, int follow)
+{
+    to_be_emitted(weak);
+    tagSYMBOL *sym = symlook(weak->weakKey, weak->module);
+    to_be_emitted(sym);
+    SSMarkIsInstantiate(sym);
+    if (follow) {
+        if (sym->module != tls_850)
+            ModCheckReplacedSymtabReferences(sym, 1);
+        else
+            ModMarkExtEntryReferenced(sym, 0);
+    }
+}
