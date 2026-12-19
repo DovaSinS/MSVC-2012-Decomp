@@ -19,11 +19,13 @@ void __fastcall WvmMdPrintOrg(long origin)
     tls_98a0 += LiPrint(g_10028750, origin);
 }
 
-// @ 0x101f49c0 open regalloc: the original keeps the TLS block base in edi from the top; the build reloads it in esi
+// @ 0x101f49c0 exact
 
 void __fastcall WvmMdModuleBegin(unsigned short *name)
 {
-    tagTLSOUTPUT *out = tls_0;
+    // The column word is at +0x98a0 in the thread block; cache the block
+    // base itself (&tls_98a0 - 0x98a0) so both stores address it directly.
+    tagTLSOUTPUT *out = (tagTLSOUTPUT *)((char *)&tls_98a0 - 0x98a0);
     LiPrint(g_1003af78);
     out->column = 0;
     LiPrint(szNewline);

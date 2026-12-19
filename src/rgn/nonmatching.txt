@@ -6,6 +6,4 @@
 101e41b0  open  frame: the original reserves an extra stack word around the region creation
 101e41f0  open  other: removes a dead catch region from its parent
 101e4300  open  other: builds a return stub for local unwind (large switch on iltype)
-101e4550  open  other: rewrites SEH constraints in a function's region tree
 101e45b0  open  regalloc: the original keeps the block in esi and the node in ecx
-101e45e0  open  regalloc: the original keeps the region at +0x20 in esi and reloads the flags from memory

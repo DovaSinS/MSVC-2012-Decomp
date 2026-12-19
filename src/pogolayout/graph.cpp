@@ -76,3 +76,37 @@ void __fastcall PogoLayoutUnlinkArc(tagCOMPARC *arc)
     PogoLayoutUnlinkArcFromComp(arc, CARC_FIRST);
     PogoLayoutUnlinkArcFromComp(arc, CARC_SECOND);
 }
+// @ 0x10212c10 exact
+void __fastcall PogoLayoutSubComponentArc(tagPOGOCOMP *comp, tagPOGOCOMP *other, __int64 amount)
+{
+    tagCOMPARC *a = comp->arcs;
+    while (a) {
+        if (a->comp[0] == comp) {
+            if (a->comp[1] == other)
+                break;
+            a = a->next[0];
+        } else {
+            if (a->comp[0] == other)
+                break;
+            a = a->next[1];
+        }
+    }
+    if (!a)
+        return;
+    __int64 weight = *(__int64 *)&a->weight_lo;
+    if (weight >= amount) {
+        weight -= amount;
+        a->weight_lo = (int)weight;
+        a->weight_hi = *((int *)&weight + 1);
+    } else {
+        a->weight_lo = 0;
+        a->weight_hi = 0;
+    }
+    PogoLayoutUnlinkArc(a);
+    if ((a->weight_lo | a->weight_hi) == 0)
+        PogoLayoutFreeArc(a);
+    else
+        PogoLayoutInsertArc(a);
+}
+
+// Add `amount` to the weight of the arc between two components, allocating it if absent.

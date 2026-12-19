@@ -52,8 +52,7 @@ short __fastcall lsread(tagILMAP *map, char *buf, int)
     return n;
 }
 
-// @ 0x101edeb0 open regalloc: the original keeps the map in esi and the read cursor in edx, this build swaps them;
-// the last two byte stores are scheduled differently
+// @ 0x101edeb0 exact
 __int64 __fastcall int64read_return(tagILMAP *map)
 {
     __int64 result = 0;
@@ -61,14 +60,17 @@ __int64 __fastcall int64read_return(tagILMAP *map)
     if (c != 0x80) {
         result = (signed char)c;
     } else {
-        ((unsigned char *)&result)[0] = *map->p++;
-        ((unsigned char *)&result)[1] = *map->p++;
-        ((unsigned char *)&result)[2] = *map->p++;
-        ((unsigned char *)&result)[3] = *map->p++;
-        ((unsigned char *)&result)[4] = *map->p++;
-        ((unsigned char *)&result)[5] = *map->p++;
-        ((unsigned char *)&result)[6] = *map->p++;
-        ((unsigned char *)&result)[7] = *map->p++;
+        // Fill the result's bytes in little-endian order from the stream.
+        unsigned char *bytes = (unsigned char *)&result;
+        char ch;
+        ch = (char)*map->p++; bytes[0] = ch;
+        ch = (char)*map->p++; bytes[1] = ch;
+        ch = (char)*map->p++; bytes[2] = ch;
+        ch = (char)*map->p++; bytes[3] = ch;
+        ch = (char)*map->p++; bytes[4] = ch;
+        ch = (char)*map->p++; bytes[5] = ch;
+        ch = (char)*map->p++; bytes[6] = ch;
+        ch = (char)*map->p++; bytes[7] = ch;
     }
     return result;
 }

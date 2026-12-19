@@ -16,3 +16,5 @@ rgn/rgn.cpp  ?RgnFindParentKind@@YIPAUtagREGION@@PAU1@W4REGIONKIND@@@Z  101e42c0
 rgn/rgn.cpp  ?RgnIs1DominatedBy2@@YIHPAUtagREGION@@0@Z  101e42e0
 rgn/rgn.cpp  ?RgnMovTupsToParentRegion@@YIXPAUtagREGION@@@Z  101e4500
 rgn/rgn.cpp  ?RgnPopFinally@@YIXPAVTuple@@@Z  101e4520
+rgn/sehconstraints.cpp  ?RgnSehOptConstraints@@YIXPAUtagFUNC@@@Z  101e4550
+rgn/rgn.cpp  ?RgnTranslateFinally@@YIXPAUtagREGION@@@Z  101e45e0

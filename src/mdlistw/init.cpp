@@ -9,20 +9,24 @@ struct tagInitCount {
 };
 #pragma pack(pop)
 
-// @ 0x101f54c0 open schedule: the build pops the last argument before loading [ebp+8]; the original does the reverse
+// @ 0x101f54c0 exact
 void __fastcall WvmMdPrintInitSymName(tagSYMBOL *sym, long value, tagSYMBOL *state, initil *init)
 {
     LiPrintFeSym(sym);
     tls_98a0 += LiPrint(g_10028404);
-    if (value) {
-        tls_98a0 = 0;
-        LiPrint(szNewline);
-        LiSetColumn(8);
-        tls_98a0 += LiPrint(g_1003ae74);
-        LiSetColumn(16);
-        tls_98a0 += LiPrint(g_10028750, value);
-    }
     tagInitCount *count = (tagInitCount *)state;
+    if (!value) {
+        // Adding zero to the count is a no-op; the prints below only
+        // run for a nonzero value, after which the count is updated.
+        count->count += value;
+        return;
+    }
+    tls_98a0 = 0;
+    LiPrint(szNewline);
+    LiSetColumn(8);
+    tls_98a0 += LiPrint(g_1003ae74);
+    LiSetColumn(16);
+    tls_98a0 += LiPrint(g_10028750, value);
     count->count += value;
 }
 

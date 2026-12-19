@@ -3,7 +3,9 @@ mdlistw/list.cpp  ?LiMdWvmListSymbols@@YIXXZ  101f42e0
 mdlistw/align.cpp  ?MdPrintAlign@@YIXJ@Z  101f4320
 mdlistw/segment.cpp  ?WvmMdGetSegDirective@@YIPBDPAUtagSYMBOL@@@Z  101f4740  /Oi
 mdlistw/storage.cpp  ?WvmMdGetSymStorageSz@@YIPADH@Z  101f47d0
+mdlistw/align.cpp  ?WvmMdModuleBegin@@YIXPAG@Z  101f49c0
 mdlistw/codebytes.cpp  ?MdPrintCodeBytes@@YIXJHPAD@Z  101f4b00
 mdlistw/comments.cpp  ?WvmMdPrintComment@@YIXPAVTuple@@PADH@Z  101f4bc0
+mdlistw/init.cpp  ?WvmMdPrintInitSymName@@YIXPAUtagSYMBOL@@J0PAUinitil@@@Z  101f54c0
 mdlistw/init.cpp  ?WvmMdPrintInitSymNameSeg@@YIXPAUtagSYMBOL@@0PAUinitil@@@Z  101f5550
 mdlistw/align.cpp  ?WvmMdPrintOrg@@YIXJ@Z  101f58e0
