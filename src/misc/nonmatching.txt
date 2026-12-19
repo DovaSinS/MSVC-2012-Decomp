@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+1004f480  open  71% other: whole body; original accesses tls_850 via add eax,8 / mov eax,[eax+0x848] (inlined TLS struct helper) and places the non-float branch first
 10050e90  open  frame: the original aligns esp to eight before saving esi and edi
 10085000  layout  -
 10097750  open  81% other: the compiler folds the TLS base adjustment into the comparison instead of emitting add eax, 8
