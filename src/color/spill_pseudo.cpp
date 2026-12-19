@@ -1,6 +1,6 @@
 // Spilling a pseudo-register across a live range (color.obj).
 
-struct tagBV;
+struct tagBV { void *head; unsigned char pool; };
 struct tagFUNC;
 struct tagSYM;
 
@@ -87,21 +87,38 @@ extern const int RegClass[];
 extern __declspec(thread) unsigned int tls_dcb0;
 extern __declspec(thread) unsigned int tls_dcbc;
 
-// @ 0x101bb700 open 91% regalloc: whole body matches SpillPseudo frame (sub esp, 0x20); original keeps seen in ecx/slot and tests cur->kind at top of backward loop
+// Two returns, not a ?: expression: that is what leaves eax as it is when reg is null.
+static __forceinline Tuple *DefOf(Tuple *reg)
+{
+    if (!reg)
+        return 0;
+    return reg->sym24->def;
+}
+
+static __forceinline int IsUseOf(Tuple *t, tagSYM *sym)
+{
+    return t->kind == 1 && t->sym28 == sym;
+}
+
+// @ 0x101bb700 open 95% regalloc: whole body. The bit set (seen) is reloaded into ecx before the backward loop tests its block again in the original, so the two copies of that test merge and the loop ends in a jump to the top; ours reloads it after the test. pickedInstr = 0 goes through eax there and is stored straight to the stack here. 1,300 spellings tried (loop forms, shared operand variable, inline predicates); the inline helper with two returns is worth 23 instructions
 tagSYM *__fastcall SpillPseudo(tagFUNC *func, GLOBREGLASS_ENUM cls, Tuple *t, tagBV *bv)
 {
-    tagBV *seen = BvAllocPbv(MEMPOOL_9);
-    *(unsigned char *)((char *)seen + 4) = 9;
     Tuple *pickedInstr = 0;
     Tuple *pickedDst = 0;
+    Tuple *s;
+    Tuple *cur;
+    Tuple *useInstr;
+    tagBV *seen = BvAllocPbv(MEMPOOL_9);
+    seen->pool = 9;
 
-    for (Tuple *s = t->src; s; s = s->next) {
+    for (s = t->src; s; s = s->next) {
         if (s->kind == 1 && s->sym28->kind == 3)
             SbvSetBit(seen, s->sym28->bit);
     }
 
-    Tuple *cur = t->prev;
-    while (cur->kind != 0x19) {
+    for (cur = t->prev;; cur = cur->prev) {
+        if (cur->kind == 0x19)
+            break;
         if (cur->flags & 1) {
             for (Tuple *d = cur->dst; d; d = d->next) {
                 if (d->kind == 1 && d->sym28->kind == 3 &&
@@ -111,46 +128,38 @@ tagSYM *__fastcall SpillPseudo(tagFUNC *func, GLOBREGLASS_ENUM cls, Tuple *t, ta
                     pickedDst = d;
                 }
             }
-            for (Tuple *s = cur->src; s; s = s->next) {
+            for (s = cur->src; s; s = s->next) {
                 if (s->kind == 1 && s->sym28->kind == 3)
                     SbvSetBit(seen, s->sym28->bit);
             }
         }
-        cur = cur->prev;
     }
 
     SbvFree(seen);
 
     tagSYM *pseudo = pickedDst->sym28;
-    Tuple *useInstr = t->next;
-    Tuple *useOp = 0;
-    while (useInstr) {
+    for (useInstr = t->next; useInstr; useInstr = useInstr->next) {
         if (useInstr->flags & 1) {
-            Tuple *s = useInstr->src;
-            while (s) {
-                if (s->kind == 1 && s->sym28 == pseudo) {
-                    useOp = s;
+            for (s = useInstr->src; s; s = s->next) {
+                if (IsUseOf(s, pseudo))
                     break;
-                }
-                s = s->next;
             }
-            if (useOp)
+            if (s)
                 break;
         }
-        useInstr = useInstr->next;
     }
 
     TupleType maxType = pickedDst->type;
     unsigned maxSize = pickedDst->type.Size();
     Tuple *reg = Tuple::FindReg(pickedInstr->src, pseudo);
-    Tuple *def = reg ? reg->sym24->def : 0;
+    Tuple *def = DefOf(reg);
     while (def) {
         if (reg && reg->type.Size() > maxSize) {
             maxType = reg->type;
             maxSize = reg->type.Size();
         }
         reg = Tuple::FindReg(def->src, pseudo);
-        def = reg ? reg->sym24->def : 0;
+        def = DefOf(reg);
     }
 
     pickedDst->sym24 = SymMakeEquiv(pickedDst->sym24, maxType, maxSize, 0);
@@ -173,37 +182,39 @@ tagSYM *__fastcall SpillPseudo(tagFUNC *func, GLOBREGLASS_ENUM cls, Tuple *t, ta
 
     Tuple *load = Tuple::MakeTmpUnary(LoMoveOpcode(maxType), maxType, tmp, Tuple::InsertBefore, useInstr);
     load->dst->flags2 |= 0x4000;
-    useOp->sym24 = SymMakeEquiv(load->dst->sym24, maxType, maxSize, 0);
+    s->sym24 = SymMakeEquiv(load->dst->sym24, maxType, maxSize, 0);
     tagSYM *newPseudo = load->dst->sym24;
 
     for (Tuple *it = useInstr->next; it; it = it->next) {
         if (!(it->flags & 1))
             continue;
-        for (Tuple *s = it->src; s; s = s->next) {
-            if (s->kind == 1 && s->sym28 == pseudo) {
-                tagSYM *s24 = s->sym24;
+        for (Tuple *u = it->src; u; u = u->next) {
+            if (IsUseOf(u, pseudo)) {
+                tagSYM *s24 = u->sym24;
                 if (s24->info == pseudo->info &&
                     (s24 == pseudo ||
                      (s24->offset < pseudo->size + pseudo->offset &&
                       pseudo->offset < s24->size + s24->offset))) {
                     Tuple *defOp = Tuple::FindDstSym(pseudo->def, pseudo);
-                    unsigned short ds = defOp->type.Size();
-                    unsigned short ss = s->type.Size();
-                    tagSYM *tmpReg = SymMakeTmpReg(ds > ss ? defOp->type : s->type);
-                    s->sym24 = SymMakeEquiv(tmpReg, s->type, s->type.Size(), 0);
+                    tagSYM *tmpReg;
+                    if (defOp->type.Size() > u->type.Size())
+                        tmpReg = SymMakeTmpReg(defOp->type);
+                    else
+                        tmpReg = SymMakeTmpReg(u->type);
+                    u->sym24 = SymMakeEquiv(tmpReg, u->type, u->type.Size(), 0);
                     defOp->sym24 = SymMakeEquiv(tmpReg, defOp->type, defOp->type.Size(), 0);
                     if (tmpReg->info->field_10 == 0)
                         tmpReg->def = pseudo->def;
                     else
                         SymSetSyDef(tmpReg, pseudo->def);
                 }
-                s->sym28 = newPseudo;
-                if (s->flags2 & 0x4000)
+                u->sym28 = newPseudo;
+                if (u->flags2 & 0x4000)
                     return pseudo;
             }
         }
         for (Tuple *d = it->dst; d; d = d->next) {
-            if (d->kind == 1 && d->sym28 == pseudo)
+            if (IsUseOf(d, pseudo))
                 d->sym28 = newPseudo;
         }
     }
