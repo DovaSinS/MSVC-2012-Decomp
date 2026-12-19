@@ -25,7 +25,7 @@
 102158d0  open  other: body is a nested walk of trace/block lists with 64-bit weight sums and graph-edge
 10215ab0  open  other: the original walks three parallel arrays of blocks, symbols and regions; register allocation differs
 10215c00  open  other: the original makes a separate code segment with a pragma 0x59f; register allocation differs
-10215d00  open  95% regalloc: the original reads the flaky-counts flag as `add ecx, 8 / cmp [ecx+0x10758]`, which this one-file link folds, and keeps the separated head in edx and the trace in esi; the list logic is the original's
+10215d00  open  97% other: with `reg sepHead edx; ftail L14#1 off; reg u#1 edx` 6 lines differ: the original reads the flaky-counts flag as `add ecx, 8 / cmp [ecx+0x10758]`, where both this one-file link and a plain build fold the 8 into the field (tls_0 + 8 as in msil/consts.cpp folds too, and no c2force kind decides an address fold), and it reloads sepHead at the top of the stay path where this build reloads it in one arm (spill, unspill, prio and copyprop lines do not move it)
 10215e90  open  96% regalloc: every test and constant is the original's; the original stores the zeros with `and [mem], 0` and keeps nextBlock in its slot, where this build holds 0 in edx (also for `cmp [x+0x3c], 0`) and nextBlock in edx
 102161a0  open  regalloc: the original stores an immediate 0 into the two tails, the build reuses esi (which is 0 at that point)
 10216210  open  regalloc: the original keeps the name argument in ebx and the function pointer in edx, and compares the 64-bit counts high word first; the build allocates differently

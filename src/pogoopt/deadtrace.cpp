@@ -218,22 +218,25 @@ static __forceinline int StartsWithJumpOrReturn(tagBLOCK *b)
         return 1;
     if (u->kind == TK_BRANCH && IsUncondBranch(u))
         return 1;
-    return u->kind == TK_RETURN;
+    if (u->kind == TK_RETURN)
+        return 1;
+    return 0;
 }
 
 // Which dead traces go to the cold section. The function's exit block (and the block before it, when the exit starts
 // with a label) counts as never run. A one-block trace that starts with a jmp or a return stays where it is; every
 // other trace is asked PogoOptShouldSeparateDeadTrace. `*dead` becomes the traces that stay, in their order, then
 // those that go, in theirs; the result is the first block of the first one that goes (0: none).
-// @ 0x10215d00 open 95% regalloc: the original reads the flaky-counts flag as `add ecx, 8 / cmp [ecx+0x10758]`, which this one-file link folds, and keeps the separated head in edx and the trace in esi; the list logic is the original's
+// @ 0x10215d00 open 97% other: with `reg sepHead edx; ftail L14#1 off; reg u#1 edx` 6 lines differ: the original reads the flaky-counts flag as `add ecx, 8 / cmp [ecx+0x10758]`, where both this one-file link and a plain build fold the 8 into the field (tls_0 + 8 as in msil/consts.cpp folds too, and no c2force kind decides an address fold), and it reloads sepHead at the top of the stay path where this build reloads it in one arm (spill, unspill, prio and copyprop lines do not move it)
 tagBLOCK *__fastcall PogoOptSeparateDeadTraces(tagFUNC *func, tagTRACE **dead)
 {
     if (!*dead)
         return 0;
     func->graph->last->count = 0;
     tagBLOCK *exit = func->graph->last;
+    // the kind read once and tested twice: the original loads it into a register (`mov al, [eax+0xc] / cmp al, 0x1a`)
     unsigned char k = exit->first->prev->kind;
-    if (k == TK_LABEL)
+    if (k == TK_LABEL || k == TK_LABEL)
         exit->prev->count = 0;
     unsigned deadStart = PogoOptInitSeparation(func);
     if (tls_8.flakyCounts) {
