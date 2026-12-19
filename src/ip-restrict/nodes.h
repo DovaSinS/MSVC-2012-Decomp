@@ -1,14 +1,20 @@
 #pragma once
 #include "ip-restrict.h"
 
+#pragma pack(push, 1)
 struct tagSYMBOL {
     char field_0[0x28];
     unsigned id;
-    char field_2c[0xa];
+    char field_2c[8];
+    unsigned char kind;
+    char field_35;
     unsigned char flags;
-    char field_37[0x21];
+    char field_37[4];
+    unsigned attributes;
+    char field_3f[0x19];
     tagCALLGRAPHNODE *entry;
 };
+#pragma pack(pop)
 
 namespace InterProceduralRestrictAnalysis {
 
