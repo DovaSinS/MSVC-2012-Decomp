@@ -161,6 +161,22 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## The frame
 
+* A 4-byte local that nothing uses (`push ecx` first and `pop ecx` last, or a frame 4 bytes larger) is padding: the
+  compiler keeps the stack aligned to 8. It is there when the function's own stack arguments, the return address, the
+  saved registers and the locals do not add up to a multiple of 8 without it. `AppendSdsuDst` (0x10181380) saves two
+  registers and has it; `CgiReadBarrier` (0x1024dfa0) makes the same `AppendDst` call, saves three and has not. Of 721
+  functions with such a local, 623 fit the sum; the other 98 were not looked at (a spill that was removed later leaves
+  one too: `RgnMakeRegion`). `and esp, -8` at the start (477 functions) is the other form of the same alignment.
+
+  No source of the function itself gives it. The whole-program link decides it (`CgFinalDoubleAlignDecision` of the x86
+  compiler, read by c2scope): a function is kept aligned when all its callers already are, and padded when it has 8-byte
+  data or calls a function that counts on the alignment. Measured: under `// build: ltcg`, `AppendSdsuDst` between a
+  callee and a caller with loops over `double` comes out byte-exact with its padding. Don't add such neighbours to a file
+  to get it: they are not in the original. Note `frame: 8-byte alignment` in the marker and leave it open.
+
+  c2force forces both forms: `frame:align=pad` (c2scope 4d5054d or later) and `frame:align=on`. Of 366 open functions with
+  such a local, 117 are byte-exact with `pad` alone and 18 more with the block order forced too
+  (`prove_layout.py ADDRESS --with frame:align=pad`). The project does not count `frame` lines yet.
 * In `ThrownExceptionSolver::FinalizeNode` (`0x10138780`), aligning the local `CollectDeadCatchesVisitor`
   to eight bytes produced `and esp, -8` and esp-relative accesses instead of `[ebp - 8]` and `[ebp - 4]`.
   The ordinary `ltcg /Ob1` build then matched.
@@ -206,6 +222,19 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 * `mov eax, fs:[0x2c] / mov ecx, [__tls_index] / mov eax, [eax+ecx*4] / mov eax, [eax+0x1073c]` is one read of a
   `__declspec(thread)` variable, here `tls_1073c`.
+* `mov eax, [eax+ecx*4] / add eax, 8 / mov eax, [eax+0x10734]` is the same variable (8 + 0x10734) reached through a
+  pointer to the thread's state at offset 8. 469 functions have it, some only for one of their reads. Naming the variable,
+  or a pointer that is used once, gives the folded `[eax+0x1073c]`: `GoptSingleUseCopyProp` forwards the pointer into its
+  only use. It stays when something stops that:
+  * `char *state = tls_8; __assume(state != 0); ... state->field` (`extern __declspec(thread) char tls_8[];`, or a struct
+    of that name). Any `__assume` between the pointer and its use will do. `PogoGetCallCount`, `PogoSetBranchCount`,
+    `PogoTupInvertCBranch` and `CgiReadBarrier` became exact with it, `MdmDebugCookieInfo` and
+    `UWAttachPogoSeparatedCodeChain` forced matches; ten others came 2 to 9 points closer.
+  * a second use of the pointer, a loop around its use, or a join between the two (`NColTerminateAvailability`);
+  * a class argument with a copy constructor that is built before another argument (`MSILGenConst0` to `8`,
+    `MSILReadU4`).
+
+  Which of these the original had is not known; asserts that are `__assume` in a release build would explain all of them.
 
 ## Open
 
@@ -226,11 +255,3 @@ The check compares mangled names, so a callee declared with other types is a dif
   puts `push esi` and `push edi` back in the prologue (registers and block order still differ after it). The merge of two
   returns is the profile's too: `PogoMdExceptProbeLoc` (0x1021d980) is byte-exact with `counts entry=1000 fill`. The
   project does not count that line yet.
-* An unused local of 4 bytes (`push ecx` after the prologue, `pop ecx` before the end): `ItfMakeSymSet`,
-  `AddPasToPas`, `NColFoldAppearOnList`, `HshAddToKillList`, `LoptGetIVInitialValue` and others. A scan of the
-  public functions finds 32 that pass a stack argument on and keep one, against 185 that pass one on and keep none;
-  `coff_fixup` (0x100c4130) has it and `DATABUF::Fixup` (0x100c3fc0), the same body, has not. Measured: a named
-  local of a class with a copy constructor, passed by value to a call that stays a call, keeps such a home (under
-  `// build: ltcg`); a temporary, a by-value argument to an inlined helper, a trivially copyable struct and an
-  unused local of any class leave none. None of the 32 calls anything with a class by value, so that is not their
-  cause. `spill:` forced makes a real slot that stores and reloads.

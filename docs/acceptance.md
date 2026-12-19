@@ -94,5 +94,10 @@ same as the forced build, which is to say the source is right. Two kinds change 
 would have to share). `tools/lib/markers.py` lists the kinds that count. The evidence that each kind keeps behaviour is
 c2scope's tests, which run both versions and compare what they print; it is a test, not a proof.
 
+**The stack padding counts** (decided 2026-12-19). `frame align pad` gives a function the 4 unused bytes with which the
+original keeps the stack 8-aligned (`docs/codegen.md`, *The frame*). The whole-program link decides it from the callers,
+so no source of the function shows it. It adds stack space that nothing reads or writes; what the function does and what
+its callers see stay the same. The other form, `frame align on` (`and esp, -8`), does not count yet.
+
 What is judgement here and not measurement: that the share of exact functions does not depend on who wrote the source;
 that block placement is most of what the profile changed for small functions and inlining most of it for large ones.

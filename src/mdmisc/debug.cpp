@@ -25,10 +25,11 @@ __declspec(thread) __int64 tls_pad;                 // occupies the first 8 byte
 extern __declspec(thread) TlsRoot tls_8;
 extern unsigned short g_10022368[];
 
-// @ 0x100fe0b0 open other: TLS block address split and the kind/sym register choice not reproduced
+// @ 0x100fe0b0 forced 0,1,3/2
 CV_cookietype_e __fastcall MdmDebugCookieInfo(tagSYMBOL *sym, long *out, unsigned short *out2)
 {
     TlsRoot *holder = &tls_8;
+    __assume(holder != 0);                          // keeps the pointer (docs/codegen.md, "Thread-local state")
     unsigned short kind = g_10022368[holder->root->holder->index];
     *out2 = kind;
     int r = (kind == 0x14f) ? 1 : 2 + (kind == 0x155);

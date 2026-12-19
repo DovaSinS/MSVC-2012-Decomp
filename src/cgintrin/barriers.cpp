@@ -1,25 +1,47 @@
 // Intrinsics that expand into instructions carrying a set of memory locations (PAS).
-#include "fleet/decls_s032.h"
+#include "tuple.h"
 
-// @ 0x1024dfa0 open other: the original uses a TLS block offset with an extra +8 that an extern thread variable cannot express
+class ValidateNoWorkerWrite;
+template<class T, class V> class AccessControlled {
+public:
+    T value;
+    __forceinline operator T() const { return value; }
+};
+extern AccessControlled<int, ValidateNoWorkerWrite> FWvmSafe;
+extern const TupleType g_103fa5ec;
+
+// The thread's state from offset 8 on. Reached through its address, which the assumption keeps in a register of its own
+// (docs/codegen.md, "Thread-local state").
+struct ThreadState {
+    char pad_0[0xdcec];
+    int field_dcec;                                 // 0xdcf4 of the thread's block
+};
+extern __declspec(thread) ThreadState tls_8;
+
+// @ 0x1024dfa0 exact
 Tuple *CgiReadBarrier(Tuple *instr)
 {
-    if (tls_dcfc == 0 && FWvmSafe == 0) {
-        Tuple *t = MakeExcept(0x577);
-        AppendDst(t, instr->dst);
-        InsertAfter(instr, t);
+    ThreadState *state = &tls_8;
+    __assume(state != 0);
+    if (state->field_dcec && !FWvmSafe) {
+        Tuple *opr = instr->dst;
+        Tuple *t = Tuple::MakeExcept(0x577, g_103fa5ec);
+        Tuple::AppendDst(t, opr);
+        Tuple::InsertAfter(instr, t);
         return t;
     }
     return instr->next;
 }
 
-// @ 0x1024fcb0 open other: the original uses a TLS block offset with an extra +8 that an extern thread variable cannot express
+// @ 0x1024fcb0 open 78% frame: every instruction is there; the original also pads the frame by 4 bytes for 8-byte alignment (docs/codegen.md)
 Tuple *CgiWriteBarrier(Tuple *instr)
 {
-    if (tls_dcfc == 0 && FWvmSafe == 0) {
-        Tuple *t = MakeExcept(0x577);
-        AppendSrc(t, instr->src);
-        InsertAfter(instr, t);
+    ThreadState *state = &tls_8;
+    __assume(state != 0);
+    if (state->field_dcec && !FWvmSafe) {
+        Tuple *t = Tuple::MakeExcept(0x577, g_103fa5ec);
+        Tuple::AppendSrc(t, instr->src);
+        Tuple::InsertAfter(instr, t);
         return t;
     }
     return instr->next;
