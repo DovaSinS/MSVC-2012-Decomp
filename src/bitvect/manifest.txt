@@ -9,6 +9,7 @@ bitvect/sets.cpp  ?FbvZeroAll@@YIXPAUtagBV@@@Z  100c91d0
 bitvect/operations.cpp  ?FbvUnionMinus@@YIXPAUtagBV@@000@Z  100c9640
 bitvect/operations.cpp  ?FbvMinus@@YIXPAUtagBV@@0@Z  100c9670
 bitvect/operations.cpp  ?SbvCreateFrom@@YIPAUtagBV@@PAU1@@Z  100d43a0
+bitvect/storage.cpp  ?BvFreePbv@@YIXPAUtagBV@@@Z  100d71c0
 bitvect/operations.cpp  ?SbvCreate@@YIPAUtagBV@@W4tagMEMPOOL@@@Z  10126700
 bitvect/operations.cpp  ?FbvIsEmpty@@YIEPAUtagBV@@@Z  10137970
 bitvect/operations.cpp  ?FbvClrBit@@YIXPAUtagBV@@K@Z  10137f20
