@@ -117,7 +117,7 @@ __declspec(noinline) int Tuple::HasBranchLabel(Tuple *t)
 // branches into it save by staying short (3 for a jmp, 4 for a jcc, within 128 bytes; 4 for a case of a table
 // switch), minus 5 when the live block before it falls into it. Separated when that is over 10 bytes, or when
 // nothing live refers to it; a trace holding a switch is always separated.
-// @ 0x10215e90 open 96% regalloc: every test and constant is the original's; the original stores the zeros with `and [mem], 0` and keeps nextBlock in its slot, where this build holds 0 in edx (also for `cmp [x+0x3c], 0`) and nextBlock in edx
+// @ 0x10215e90 open 96% other: 46 lines differ, all from the constant 0: the original keeps no zero in a register (`and [ebp-0x14], 0`, `xor ebx, ebx`, `cmp [x+0x3c], 0`, `movzx / test ax, ax` on the offsets), this build gets two zero candidates from NColor (edx from the entry, edi in the label loop), and the registers and the return-tail loop's rotation follow. No c2force line reaches a 17.00 constant candidate (`spill imm0` is not reached, `spill` of the temps and `speed` change nothing, prio does not help) and constregs has no 17.00 x86 events. Writing nextBlock as if / else, the walk with `continue`, the label test through t->src and five spellings of the case-offset test change nothing
 __declspec(noinline) int __fastcall PogoOptShouldSeparateDeadTrace(tagFUNC *func, tagTRACE *trace, unsigned deadStart)
 {
     int sawLiveRef = 0;
