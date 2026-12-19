@@ -41,7 +41,7 @@ def closeness(image, f, code):
     a = lines(image, image.bytes(f.va, f.size), f.va)
     for va, n in f.cold:
         a += lines(image, image.bytes(va, n), va)
-    b = lines(image, code.bytes, f.va, code.rel)
+    b = lines(image, code.bytes, f.va, code.rel, [p[2] for p in getattr(code, "pieces", [])])
 
     def key(l):
         x = re.sub(r"\s*;.*", "", l)
@@ -62,9 +62,31 @@ def judge(image, f, code):
     return ("layout", e) if not l else ("differs", e[:1] + l if e else l)
 
 
-def lines(image, raw, va, rel=None):
+def instructions(image, raw, va, rel=None, starts=()):
+    """The instructions of raw, without its switch tables. An instruction never begins with an address, so an address
+    where one should begin is a jump table; the byte table that can follow it has none. The code goes on at the next
+    known block: a branch or table target, or one of `starts` (offsets of the cold pieces of a build)."""
+    known, o = set(starts), 0
+    here = lambda k: va + k in image.rel if rel is None else k in rel
+    while o < len(raw):
+        if not here(o):
+            i = next(compare.MD.disasm(raw[o:o + 16], va + o, 1), None)
+            if i:
+                yield i
+                if i.mnemonic[0] == "j" and i.op_str.startswith("0x") and not any(here(k) for k in range(o, o + i.size)):
+                    known.add(int(i.op_str, 16) - va)
+                o += i.size
+                continue
+        while o + 4 <= len(raw) and here(o):
+            if rel is None:
+                known.add(image.dword(va + o) - va)
+            o += 4
+        o = min((k for k in known if o <= k < len(raw)), default=len(raw))
+
+
+def lines(image, raw, va, rel=None, starts=()):
     out = []
-    for i in compare.MD.disasm(raw, va):
+    for i in instructions(image, raw, va, rel, starts):
         ops, o = i.op_str, i.address - va
         if rel is None:
             for k in range(i.size - 3):
@@ -91,7 +113,7 @@ def show(image, f, code, limit=400):
     a = lines(image, image.bytes(f.va, f.size), f.va)
     for va, n in f.cold:
         a += ["-- cold piece at %08x" % va] + lines(image, image.bytes(va, n), va)
-    b = lines(image, code.bytes, f.va, code.rel)
+    b = lines(image, code.bytes, f.va, code.rel, [p[2] for p in getattr(code, "pieces", [])])
     key = lambda l: [re.sub(r"0x1[0-9a-f]{7}|  ;.*", "", x) for x in l]
     n = 0
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, key(a), key(b), autojunk=False).get_opcodes():
