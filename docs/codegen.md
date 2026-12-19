@@ -118,13 +118,6 @@ The check compares mangled names, so a callee declared with other types is a dif
 
 ## Reading fields
 
-* `MscRVOCleanup` (`0x100954f0`) tests the inner list head against zero in memory, then loads it
-  and tests it again for the loop. A plain `if (list->first)` disappeared. Reading through a volatile
-  pointer for just the guard preserved the separate compare; the loop still uses ordinary loads.
-* In `MscStructParam` (`0x1019ffd0`), first copying the thread's type bits into a local `TupleType`
-  loaded them before `push ecx`. Passing the stored word as a `const TupleType &` to the by-value
-  parameter put the load after the push. Block order `0,2,1` then proved exact.
-
 * `(unsigned short)t->type & 0xfff` gives `movzx eax, word ptr [..+0x10]` then `and`; compared with a constant it gives
   `mov ax, [..] / mov ecx, 0xfff / and ax, cx` (`ItfInterferenceOffset`, `LoptRewriteAddAsLEA`).
 * A table of 16-byte entries indexed as 8-byte words with the index doubled separately (`slot += slot`) gives
