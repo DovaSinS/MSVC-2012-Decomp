@@ -23,5 +23,5 @@ T *MscRevList(T *head)
     return prev;
 }
 
-// @ 0x101ae2a0 layout
+// @ 0x101ae2a0 forced 0,2,3,4,5,1; speed off
 template _eh_list *MscRevList<_eh_list>(_eh_list *);

@@ -5,7 +5,7 @@ namespace TypeSystem {
 char *GetTypeName(tagRICHTYPE *type);
 
 // 1 when the type's name starts like IUnknown's.
-// @ 0x10134b10 layout
+// @ 0x10134b10 forced 0,1,3,2,4; speed off
 int IsCOMIUnknown(tagRICHTYPE *type)
 {
     char *name = GetTypeName(type);

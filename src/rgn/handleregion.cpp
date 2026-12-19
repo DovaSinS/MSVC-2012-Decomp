@@ -25,7 +25,7 @@ struct tagREGION {
 void RgnDeadCatch(tagREGION *);
 void RgnDeadTry(tagREGION *);
 
-// @ 0x101878b0 layout
+// @ 0x101878b0 forced 0,1,4,2,3; speed off
 void RgnDREHandleRegion(tagREGION *region)
 {
     if (!region->replacement && !(region->state & 3)) {
