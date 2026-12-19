@@ -8,7 +8,6 @@
 10248d80  open  regalloc: the original keeps the argument array and the tuple in different registers around CgiIncAddGS
 10248dc0  open  other: the compiler clears the flags byte of the symbol differently
 10248e20  open  regalloc: `this` in ecx in the original; the build spills it into a callee-saved register.
-10248f00  open  other: the two MakeExcept calls and the void return need exact statement order; the build schedules them differently.
 10248fb0  open  other: 747-byte expansion; requires the original's instruction selection
 102492a0  open  regalloc: the original keeps the opcode in a different register across the call
 10249320  open  type: the unsigned immediate needs the original's register assignment; const by-value type differences remain.
@@ -23,7 +22,6 @@
 10249cc0  open  other: 390-byte expansion; the build keeps temporaries in different registers
 10249e50  open  regalloc: the build keeps the LWPVAL operands in different registers than the original.
 10249f00  open  regalloc: the build uses different registers across the MMPrefetch helper calls.
-1024a040  open  regalloc: the original keeps the callback in ebx and the result in edi; the build swaps these. Needs c2force.
 1024a0e0  open  other: the compiler computes the TLS offset with a different instruction sequence
 1024a1e0  open  regalloc: the build assigns the two Tuple operands differently across MakePhysReg and MakeUnary.
 1024a3c0  open  other: 599-byte expansion; temporary lifetime and register allocation differ
@@ -31,7 +29,6 @@
 1024a6f0  open  other: 431-byte expansion; switch lowering and temporaries differ
 1024a8a0  open  regalloc: the TupleType by-value argument needs a different register in the build.
 1024a960  open  regalloc: the original keeps the control-register number in ebx
-1024a9f0  open  regalloc: the build keeps the result in a different register across the MakePhysReg call.
 1024aab0  open  regalloc: the build uses different registers for the two Tuple pointers in the MakePhysReg call.
 1024ab60  open  type: the TupleType argument is `const` by value, which 17.00 mangles differently; use an address-based name.
 1024ac10  open  regalloc: the input-port operands need the original's register assignment.
@@ -55,7 +52,6 @@
 1024d5f0  open  other: the loop walks a TLS list of symbols; the build cannot reproduce the exact branch order and register assignment.
 1024d690  open  regalloc: the original keeps the zero constant in ebx across calls
 1024d720  open  regalloc: the build picks different registers for the two Tuple operands across the CgiLoadPrecolored calls.
-1024d7d0  open  regalloc: the build keeps `out` in esi and the result in edi; the original has the result in esi and `ty` in ebx. Needs c2force to pin the registers.
 1024d870  open  type: the first Tuple* is `const`, changing the mangled name; address-based name used.
 1024d9b0  open  other: the compiler uses a different multiply instruction
 1024da40  open  other: the compiler uses a different register for the timeout value
@@ -69,7 +65,6 @@
 1024e360  open  regalloc: the build picks different registers for the GS-index and Tuple pointer.
 1024e660  open  other: 409-byte expansion; TLS base computation and temporaries differ
 1024e800  open  other: 770-byte expansion; requires the original's register allocation
-1024eb10  open  regalloc: the build keeps the result in a different register across the helper calls.
 1024eca0  open  regalloc: the build picks different registers for the unsigned count and the Tuple pointer array.
 1024ed60  open  other: the compiler uses a different sequence for the double-precision shift
 1024edf0  open  regalloc: `this` lives in ecx in the original, but the build keeps it in a callee-saved register; the two shifts use a different temporary.

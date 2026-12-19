@@ -6,7 +6,6 @@
 101014c0  open  regalloc: the original keeps the out pointer in ebx, the setter list in edi and the condition in eax; this build rotates them through edi/edx/eax and is seven bytes shorter
 10102030  open  layout: the original moves a 145-byte cold block away and uses a different register allocation and frame.
 10106240  open  regalloc: the original hoists the thread-local base into ebx/edi in the prologue and keeps `inner` in esi; this build recomputes the TLS base at each store and places the cold blocks in the other order
-10106a00  open  other: needs the whole-program link to know GrFindEdge, FgOutArcCount and FgInArcCount leave ecx/edx alone; a plain build spills next through edi and reloads ecx
 1010ff40  open  regalloc: the original keeps the symbol index in esi and the table node in edx and has three separate return blocks; this build rotates them through edx/eax and merges the returns into `setne al`
 1010ffa0  open  regalloc: the original computes the key in edx, the node in ecx and the mask words in esi/eax; the build keeps the symbol in edi and rotates the loop.
 10111530  open  regalloc: the original keeps the kind mask in edx, the sym in edx and the sparse-bit-vector node in ecx, with no ebx save; this build needs a seventh live value and spills tls_index into ebx
