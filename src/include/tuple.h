@@ -119,6 +119,8 @@ public:
     static void Free(Tuple *t);
     static Tuple *FindNextInstrBB(Tuple *t);
     static Tuple *MakeLabel(tagSYMBOL *sym);
+    static Tuple *MakeSwitch(unsigned long opcode, TupleType type, Tuple *src, Tuple *target,
+                             Tuple *extra, void (__fastcall *insert)(Tuple *, Tuple *), Tuple *where);
     static tagBLOCK *FindBlock(Tuple *t);
     static void SetInstrBlock(tagFUNC *func);
     static void SetInstrBlockInRange(Tuple *first, Tuple *last);
