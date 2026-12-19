@@ -3,7 +3,7 @@
 
   python3 tools/check.py 0x101d6c70            the function with that marker in src/ (a name works too)
   python3 tools/check.py src/misc/swap.cpp     every function marked in that file
-  python3 tools/check.py 0x101d6c70 --record   also write the result into the marker
+  python3 tools/check.py 0x101d6c70 --record   also write the result into the marker (for an open one: how close, 36%)
   python3 tools/check.py 0x101d6c70 --try      if it is not exact, try the other ways to build it
   python3 tools/check.py 0x101d6c70 --file work/scratch/a.cpp      build that file instead (it needs no marker)
 
@@ -11,7 +11,7 @@ EXACT   every byte is the original's, and every address, call and thread-local o
 LAYOUT  the same instructions, operands and branches; only where the blocks stand differs (docs/acceptance.md)
 DIFFERS the first difference, then both listings side by side (yours on the right)
 """
-import argparse, difflib, os, re, sys
+import argparse, collections, difflib, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 import build, compare, markers, target
@@ -27,6 +27,30 @@ def pick(image, objs, f):
         if target.address_in_name(n) == f.va:
             return c
     return None
+
+
+REG = re.compile(r"\b(?:[re]?(?:ax|bx|cx|dx|si|di|bp|sp)|[abcd][lh]|[sd]il|r(?:8|9|1[0-5])[dwb]?|[xy]mm\d+|st\(\d\))\b")
+
+
+def closeness(image, f, code):
+    """How close an open function is, in percent: the share of the original's instructions that are also in ours, as a
+    multiset, with register names, memory displacements, branch targets and the branch condition left out. Order and
+    block placement are left out too: they follow from choices c2 makes (forced lines, block order), and a function that
+    differs only in them is `layout` or `forced` already. Cold pieces count with the rest. tools/ci/gate.py counts a
+    function that gets closer."""
+    a = lines(image, image.bytes(f.va, f.size), f.va)
+    for va, n in f.cold:
+        a += lines(image, image.bytes(va, n), va)
+    b = lines(image, code.bytes, f.va, code.rel)
+
+    def key(l):
+        x = re.sub(r"\s*;.*", "", l)
+        x = re.sub(r"^j(?!mp)\w+\s+0x[0-9a-f]+$", "jcc L", x)
+        x = re.sub(r"^(jmp|loop\w*|call)\s+0x[0-9a-f]+$", r"\1 L", x)
+        x = REG.sub("r", x)
+        return re.sub(r"[+-] 0x[0-9a-f]+\]", "+ N]", x)
+    ka, kb = collections.Counter(key(x) for x in a), collections.Counter(key(x) for x in b)
+    return 100 * sum((ka & kb).values()) // max(sum(ka.values()), 1)
 
 
 def judge(image, f, code):
@@ -141,6 +165,11 @@ def main():
                 print("        " + w)
         if verdict == "differs":
             bad += 1
+            near = closeness(image, f, code)
+            print("        %d%% of the original's instructions are in ours (order, registers and offsets left out)%s"
+                  % (near, "" if markers.percent(note) is None else "; the marker says %d%%" % markers.percent(note)))
+            if a.record and state == "open":
+                markers.set_state(os.path.join(ROOT, path), va, "open", ("%d%% %s" % (near, markers.without_percent(note))).strip())
             if not a.quiet:
                 show(image, f, code)
         elif a.record:
