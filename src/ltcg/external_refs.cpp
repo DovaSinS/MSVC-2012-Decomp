@@ -1,0 +1,58 @@
+// build: /Ob1
+#pragma pack(push, 1)
+struct tagSYMBOL {
+    int field_0;
+    char *name;
+    char field_8[0x18];
+    unsigned flags;
+    char field_24[0x10];
+    unsigned char kind;
+    char field_35[6];
+    unsigned typeInfo;
+    char field_3f[5];
+    unsigned char flags44;
+    char field_45[4];
+    tagSYMBOL *next;
+};
+#pragma pack(pop)
+void ECGAddEntryPoint(tagSYMBOL *);
+unsigned SSGetIsWpaNoRestrict(tagSYMBOL *);
+tagSYMBOL *ModFindL2GlobDefSymByName(char *);
+
+// @ 0x101361b0 open 74% frame: switch restores movzx and dec but the eight-byte-aligned frame and local word are missing
+void LtcgMarkExtRef_OneSym(tagSYMBOL *sym)
+{
+    for (;;) {
+        switch (sym->kind) {
+        case 1:
+            break;
+        default:
+            if (!(sym->typeInfo & 0x8000))
+                return;
+            ECGAddEntryPoint(sym);
+        }
+        sym->typeInfo |= 0x1000;
+        if (sym->kind == 1 && (sym->typeInfo & 0x1e0) == 0x40)
+            return;
+        sym->flags |= 0x2000;
+        if (sym->kind != 1 || !(sym->flags44 & 1))
+            break;
+        sym = sym->next;
+        if (!sym)
+            break;
+    }
+}
+
+// @ 0x10136150 open 91% regalloc: count and sym swap esi and edi; forcing both still leaves byte comparisons instead of movzx and dword comparisons
+void LtcgMarkExtRefSyms(unsigned __int64 *refs, int count)
+{
+    while (count) {
+        tagSYMBOL *sym = (tagSYMBOL *)refs[--count];
+        if (sym->kind == 4 || sym->kind == 1) {
+            unsigned unrestricted = sym->kind == 4 ? (sym->typeInfo >> 22) & 1 : SSGetIsWpaNoRestrict(sym);
+            if (unrestricted)
+                sym = ModFindL2GlobDefSymByName(sym->name);
+        }
+        LtcgMarkExtRef_OneSym(sym);
+    }
+}

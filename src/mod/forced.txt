@@ -1,10 +1,14 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 mod/references.cpp  ?ModNewSymHasMoreMetaInfo@@YIHPAUtagSYMBOL@@0@Z  100f45b0  0,3,4,1,2
 mod/current.cpp  ?ModSaveLtcgModule@@YIXXZ  100f7820  0,2/1
+mod/symbol_walks.cpp  ?ModResetSsrList@@YIXXZ  101172c0  0,1,2,6,7,8,3,4,5
+mod/symbol_walks.cpp  ?ModPatchSegmentName@@YIXPAUtagSYMBOL@@@Z  10117330  0,1,2,3,4,5,6,7,8,9,11,12,14,15,13,10
 mod/resolution.cpp  ?ModDoTransitiveReferenceClosure@@YIXPAUtagSYMBOL@@H@Z  10117b80  0,1,2,3,6,4,5; speed off
 mod/keys.cpp  ?GetL2Key@tagSSRMAP@@QBEKXZ  1011a700  0,2,3,1
 mod/resolution.cpp  ?ModL2SymLook@@YIPAUtagSYMBOL@@K@Z  1011db50  0,3,1,2,4,5; speed off
 mod/keys.cpp  ?ModGetSsrMapFromL1Key@@YIPAUtagSSRMAP@@KPAUtagMOD@@@Z  1011db80  0,2,5,3,4,6,7,1
+mod/external_filename.cpp  ?ModEnumerateOneExternalFilename@@YIKPAUtagPDBFILELIST@@PAGI@Z  10194620  0,1,2,3,5,4; reg t86 eax; reg t84 eax
+mod/symbol_walks.cpp  ?ModProcessNotReadyList@@YIXXZ  101af0a0  0,5/1,2,3,4; reg sym ecx; reg next edx
 mod/references.cpp  ?ModFreePendingNativeSymsReplacedByManaged@@YIXXZ  101b36d0  0,2,3,1
 mod/merge.cpp  ?ModIsBuildtinVectorSymbol@@YIHPAUtagSYMBOL@@0@Z  101d7720  0,2,3,4,5,6,7,8,9,10,11,14,15,12,13,1
 mod/ssr.cpp  ?ModReplaceSsrInNameSymtab@@YIXPAUtagSYMBOL@@0@Z  101d7860  0,2,1,3
