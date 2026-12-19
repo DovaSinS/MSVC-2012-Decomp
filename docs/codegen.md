@@ -14,6 +14,11 @@ shows it.
 
 ## Calls and the whole-program link
 
+* `UtcCOMReportWarning` (`0x10194460`) and the three wrappers at `0x10224ef0` through `0x10224f30`
+  reserve twelve bytes with `sub esp, 0xc`. With `ltcg /Ob1`, keeping both `UtcCOMReportError` and
+  `CLinkError::Set` in the file gives that sequence even when passing literal zeros. The second 64-bit
+  value and the final 32-bit value are forwarded to `Set`, which reads neither.
+
 * `push ecx` where an argument belongs (nothing was computed for it): the whole-program link knows that the callee does
   not read it. Needs `// build: ltcg` and the callee in the same file.
 * With `ltcg /Ob1 /EHs-c-`, defining `_Tree_alloc`'s constructor inside the class inlined it into

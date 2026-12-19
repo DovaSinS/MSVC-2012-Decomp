@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+dll/cleanup.cpp  _CloseTypeServerPDB@0  100f2360  ltcg /Zc:wchar_t- /GS
 dll/initltcg.cpp  ?DllInitLtcg@@YIXXZ  100f8340
 dll/threadhandle.cpp  ?GetCurrentThreadRealHandle@@YIPAXXZ  101b0f40
 dll/dll.cpp  ?HardTerminate@@YIXXZ  101c0b50
