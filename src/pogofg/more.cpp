@@ -220,9 +220,25 @@ void __fastcall PogoFgRemoveDummyFlow(tagFUNC *func)
     FgThreadDFOAndFreeDeadCode(func);
 }
 
-// @ 0x1020e0a0 open
-// other: remove redundant exception probes.
+// @ 0x1020e0a0 exact
 void __fastcall PogoFgRemoveRedundantExceptProbes(tagFUNC *func)
 {
-    (void)func;
+    tagBLOCK *b = func->graph->first;
+    while (b) {
+        int found = 0;
+        Tuple *t = (Tuple *)b->first->next;
+        Tuple *last = (Tuple *)b->last;
+        while (t != last) {
+            Tuple *next = t->next;
+            if (t->kind == 0xe) {
+                PogoCounts *counts = (PogoCounts *)t->field_28;
+                if (counts && (counts->flags49 & 1))
+                    found = 1;
+            }
+            if (t->kind == 0x14 && t->opcode == 0x58f && *(int *)((char *)t->field_28 + 4) == 4 && found)
+                Tuple::Unlink(t);
+            t = next;
+        }
+        b = b->next;
+    }
 }

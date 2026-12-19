@@ -9,7 +9,6 @@
 101daf00  open  -
 101db010  open  -
 101db140  open  -
-101db1f0  open  inline: vector::clear is inlined here, but the original calls it out of line
 101db230  open  -
 101db430  open  -
 101db6b0  open  -
@@ -25,7 +24,6 @@
 101dc2c0  open  -
 101dc5d0  open  -
 101dc660  open  -
-101dc6f0  open  frame: the original reserves the frame with sub esp,0xc, this build uses two push ecx instead
 101dc730  open  -
 101dc8b0  open  -
 101dcab0  open  -

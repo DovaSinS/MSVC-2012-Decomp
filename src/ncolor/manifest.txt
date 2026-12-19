@@ -26,3 +26,8 @@ ncolor/traces.cpp  ?NColNewTrace@@YIPATtagNCOLTRACE@@XZ  10222450
 ncolor/lifetime.cpp  ?NColSDSULife@@YIHPAUtagNCOLLIFETIME@@@Z  10222550
 ncolor/traces.cpp  ?NColSetBlockTrace@@YIXPATtagNCOLTRACE@@H@Z  102227f0
 ncolor/availability.cpp  ?NColTerminateAvailability@@YIXPAUtagBV@@I@Z  10222a20
+ncolor/initializers.cpp  sub_102963d0  102963d0
+ncolor/initializers.cpp  sub_102963e0  102963e0
+ncolor/initializers.cpp  sub_102963f0  102963f0
+ncolor/initializers.cpp  sub_10296400  10296400
+ncolor/initializers.cpp  sub_10296410  10296410
