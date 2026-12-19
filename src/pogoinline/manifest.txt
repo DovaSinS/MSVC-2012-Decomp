@@ -3,6 +3,7 @@ pogoinline/inline4.cpp  ?PogoInlineAddEntryBlock@@YIPAUtagBLOCKLIST@@PAU1@PAUtag
 pogoinline/inline3.cpp  ?PogoInlineBadRmdrBlock@@YIHPAUtagBLOCK@@@Z  1020f770
 pogoinline/inline5.cpp  ?PogoInlineBusyTest@@YIH_J0N@Z  1020fb20
 pogoinline/inline.cpp  ?PogoInlineCantDirectSubstParams@@YIHPAUtagPOGODATASET@@PAUtagBV@@@Z  1020fb50
+pogoinline/pogoinlinecombinermdrds.cpp  ?PogoInlineCombineRmdrDS@@YIXPAUtagCALLGRAPHNODE@@PAUtagPOGODATASET@@@Z  1020fb70
 pogoinline/inline.cpp  ?PogoInlineGetParamNumber@@YIHPAVTuple@@0PAUtagSYM@@@Z  10210a40
 pogoinline/inline.cpp  ?PogoInlineGetSymParamNumber@@YIHPAVTuple@@PAUtagSYM@@1@Z  10210a50
 pogoinline/inline.cpp  ?PogoInlineMarkPtInlSuccs@@YIXPAUtagBLOCK@@@Z  10210d30
