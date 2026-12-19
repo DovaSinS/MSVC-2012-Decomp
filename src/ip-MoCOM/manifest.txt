@@ -1,2 +1,18 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
 ip-MoCOM/optimize.cpp  ?enop_v@@YIXXZ  101367f0
+ip-MoCOM/initializers.cpp  sub_10283dd0  10283dd0
+ip-MoCOM/initializers.cpp  sub_10283de0  10283de0
+ip-MoCOM/initializers.cpp  sub_10283df0  10283df0
+ip-MoCOM/initializers.cpp  sub_10283e00  10283e00
+ip-MoCOM/initializers.cpp  sub_10283e10  10283e10
+ip-MoCOM/initializers.cpp  sub_10283e20  10283e20
+ip-MoCOM/initializers.cpp  sub_10283e30  10283e30
+ip-MoCOM/initializers.cpp  sub_10283e40  10283e40
+ip-MoCOM/initializers.cpp  sub_10283e50  10283e50
+ip-MoCOM/initializers.cpp  sub_10283e60  10283e60
+ip-MoCOM/initializers.cpp  sub_10283e70  10283e70
+ip-MoCOM/initializers.cpp  sub_10283e80  10283e80
+ip-MoCOM/initializers.cpp  sub_10283e90  10283e90
+ip-MoCOM/initializers.cpp  sub_10283ea0  10283ea0
+ip-MoCOM/initializers.cpp  sub_10283eb0  10283eb0
+ip-MoCOM/initializers.cpp  sub_10283ec0  10283ec0

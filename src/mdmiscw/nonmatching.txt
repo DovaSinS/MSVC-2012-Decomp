@@ -16,21 +16,18 @@
 101f6eb0  open  -
 101f70d0  open  -
 101f7240  open  frame: the original pushes ebx, esi, edi (not ebx, edi, esi) after the frame
-101f7290  open  other: the original walks a chain at +0x34, not the list at +0
 101f72f0  open  regalloc: the original keeps esi live past the je and pops it on the call path only
 101f7310  open  -
 101f7480  open  frame: the original has an extra push ecx spill slot the compiler omits
 101f74e0  open  -
 101f75d0  open  -
 101f7790  open  regalloc: the original keeps the function in edi and the flags in edx
-101f7850  open  regalloc: the original keeps the state pointer in edi and the bucket index in esi
 101f7950  open  regalloc: the original loads 0xffffff into ecx after pushing ecx
 101f79b0  open  layout: the original jumps to a shared exit, the compiler duplicates the tail
 101f7a50  open  regalloc: the original keeps abits in ecx and bbits in eax; compiler swaps them
 101f7aa0  open  frame: the original reserves a stack slot for the MakeSym argument
 101f7b20  open  other: the original needs the exact SSR descriptor layout
 101f7c10  open  -
-101f7df0  open  other: the original computes liveness before overlaying
 101f7e60  open  other: the original tests and merges bit vectors
 101f7f50  open  -
 101f80a0  open  -
