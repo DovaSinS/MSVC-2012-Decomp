@@ -12,6 +12,10 @@ extern __declspec(thread) TlsPad tls_0;
 
 struct SrcInfo { char pad[0x18]; int field_18; };
 
+// The same TLS type seen through the state block that starts 8 bytes into the
+// thread block (materialising that pointer keeps the add of 8 separate).
+struct TlsState { char pad[0xdc98]; unsigned typeBits; };
+
 // @ 0x101fa090 open
 // regalloc: original leaves arg1 of MakeIntrinsic in ecx without setting it; ours emits `xor ecx,ecx` (2 bytes).
 Tuple *__fastcall MSILArglist(Tuple *t, Tuple *where)

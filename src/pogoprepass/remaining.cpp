@@ -15,12 +15,6 @@ void __fastcall PogoPrepClearPGDDataSet(tagCALLGRAPHNODE *a, tagPOGODATASET *b) 
 // @ 0x102190e0 open other: not yet examined
 void __fastcall PogoPrepMergePGDDataSet(tagCALLGRAPHNODE *a, tagPOGODATASET *b, tagPOGODATASET *c) {}
 
-// @ 0x1021ac90 open other: not yet examined
-void __fastcall PogoPrepWritePartialInlinee(tagCALLGRAPHNODE *a, tagPOGODATASET *b) {}
-
-// @ 0x102179b0 open other: not yet examined
-tagPOGODATASET *__fastcall PogoPrepAllocateDataSet(tagCALLGRAPHNODE *a, unsigned long b) { return 0; }
-
 // @ 0x10218ea0 open other: not yet examined
 int __fastcall PogoPrepGetCombinedValueInfoSize(tagPROBEINFO *a, tagPROBEINFO *b) { return 0; }
 

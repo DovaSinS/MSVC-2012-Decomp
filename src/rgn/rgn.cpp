@@ -260,18 +260,19 @@ void __fastcall RgnSetRegionBlock(tagBLOCK* b, tagREGION* r)
     }
 }
 
-// @ 0x101e45e0 open regalloc: the original keeps the region at +0x20 in esi and reloads the flags from memory
+// @ 0x101e45e0 exact
 void __fastcall RgnTranslateFinally(tagREGION* r)
 {
     tagREGION* p = r->parent;
     *(void**)((char*)r + 0x24) = p;
     *(void**)((char*)p + 0x28) = r;
     tagREGION* s = *(tagREGION**)((char*)r + 0x20);
-    unsigned* flags = (unsigned*)((char*)r + 0x30);
+    // The flags word is re-read after each toggle in the original.
+    volatile unsigned* flags = (volatile unsigned*)((char*)r + 0x30);
     unsigned d = (*(unsigned char*)((char*)s + 0x50) >> 3) & 1;
     *flags ^= ((*flags ^ d) & 1);
-    unsigned v = *(unsigned*)((char*)s + 0x48) * 2;
-    *flags ^= ((v ^ *flags) & 2);
+    unsigned v = *(unsigned*)((char*)s + 0x48);
+    *flags ^= ((v << 1) ^ *flags) & 2;
 }
 
 // @ 0x101e41b0 open frame: the original reserves an extra stack word around the region creation

@@ -9,23 +9,39 @@ public:
 };
 
 extern int NoCodeGenPass;
-extern int PogoMasterFlag;
-void __fastcall PogoInlineUndoPartialInlinee(void *);
+
+class ValidateNoWorkerWrite {};
+
+template <class T, class V>
+class AccessControlled {
+public:
+    T value;
+};
+
+extern AccessControlled<int, ValidateNoWorkerWrite> PogoMasterFlag;
+struct tagSYMBOL;
+void __fastcall PogoInlineUndoPartialInlinee(tagSYMBOL *);
+
+#pragma pack(push, 1)
 struct tagCALLGRAPHNODE {
-    unsigned char pad_c[0xc];
+    tagCALLGRAPHNODE *next;
+    void *field_4;
+    unsigned char pad_8[4];
     tagCALLGRAPHNODE *field_c;
-    tagCALLGRAPHNODE *field_0;
-    unsigned char pad_b2[0xb2 - 0x14];
+    unsigned char pad_14[0xb2 - 0x10];
     unsigned char flags_b2;
     unsigned char pad_fc[0xfc - 0xb3];
     unsigned long flags_fc;
 };
+#pragma pack(pop)
 void __fastcall WpaBUSetCallerInitsCookie(tagCALLGRAPHNODE *);
 
+#pragma pack(push, 1)
 struct SymForCg {
     unsigned char pad_3b[0x3b];
-    unsigned short word_3b;
+    unsigned int field_3b;
 };
+#pragma pack(pop)
 int __fastcall MscCorManagedMemAccessIntrin(unsigned short);
 int __fastcall WpaBUTupUsedInRestrictSafeContextOnly(Tuple *, int, int, int);
 
@@ -58,22 +74,27 @@ void __fastcall WpaBUCollectRestrictParams(Tuple *t) {}
 struct tagFUNC;
 void __fastcall WpaBUAddParameterRestrictnessDependencies(tagFUNC *func) {}
 
-// @ 0x101ecfe0 open
-// schedule: the original tests the bit before recursion and moves the node load to the loop bottom.
+// @ 0x101ecfe0 exact
 void __fastcall WpaBUSetCallerInitsCookie(tagCALLGRAPHNODE *node)
 {
     node->flags_b2 |= 0x80;
-    tagCALLGRAPHNODE *callee = node->field_c;
-    while (callee) {
-        if (!(callee->flags_b2 & 0x80)) {
-            SymForCg *sym = (SymForCg *)*(void **)((char *)callee + 4);
-            if ((sym->word_3b & 0x8000) && !(callee->flags_fc & 0x100)) {
-                callee->flags_fc &= ~0x100;
-                if (PogoMasterFlag == 2)
-                    PogoInlineUndoPartialInlinee(sym);
+    tagCALLGRAPHNODE *caller = node->field_c;
+    while (caller) {
+        tagCALLGRAPHNODE *callee = caller->field_c;
+        if (callee && !(callee->flags_b2 & 0x80)) {
+            SymForCg *sym = (SymForCg *)callee->field_4;
+            if (sym->field_3b & 0x8000) {
+                if (callee->flags_fc & 0x200) {
+                    if (callee->flags_fc & 0x100) {
+                        callee->flags_fc &= ~0x100;
+                        if (PogoMasterFlag.value == 2)
+                            PogoInlineUndoPartialInlinee((tagSYMBOL *)sym);
+                    }
+                } else {
+                    WpaBUSetCallerInitsCookie(callee);
+                }
             }
-            WpaBUSetCallerInitsCookie(callee);
         }
-        callee = callee->field_0;
+        caller = caller->next;
     }
 }
