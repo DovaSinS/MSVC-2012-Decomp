@@ -1,0 +1,103 @@
+#include "operand_lists.h"
+
+void GCSetPtrRefTuple(Tuple *);
+
+// The only caller, MscQuestionRemoveBranch, uses the InsertBefore specialization.
+// @ 0x101817d0 forced 0,1,2,4,5,6/3
+int Tuple::TransferAnnotationsInRange(Tuple *first, Tuple *last, InsertFn, Tuple *where)
+{
+    Tuple *end = last->next;
+    int moved = 0;
+    while (first != end) {
+        Tuple *next = first->next;
+        if (IsAnnotation(first)) {
+            moved = 1;
+            Unlink(first);
+            InsertBefore(where, first);
+        }
+        first = next;
+    }
+    return moved;
+}
+
+// @ 0x101578b0 open 80% frame: no ebp frame or local word; memory operand check uses test dl instead of and edx
+Tuple *Tuple::PrependDst(Tuple *t, Tuple *dst)
+{
+    dst = UseLeaf(dst);
+    dst->next = t->dst;
+    t->dst = dst;
+    if (dst->IsMemRef() && !(dst->operandFlags & 0x8000))
+        AppendSrcMemRefRegs(t, dst);
+    GCSetPtrRefTuple(t);
+    return dst;
+}
+
+// @ 0x10142010 open 81% frame: missing ebp frame and local word; mask seed in ebx instead of edi
+Tuple *Tuple::PrependSrc(Tuple *t, Tuple *src)
+{
+    if (src->IsLeaf())
+        src = UseLeaf(src);
+    src->next = t->src;
+    t->src = src;
+    if (src->IsMemRef() && !(src->operandFlags & 0x8000))
+        AppendSrcMemRefRegs(t, src);
+    return src;
+}
+
+// @ 0x101aa6a0 open 97% other: leaf check uses test eax instead of and eax before the UseLeaf branch
+Tuple *Tuple::InsertBeforeSrc(Tuple *t, Tuple *before, Tuple *src)
+{
+    if (src->IsLeaf())
+        src = UseLeaf(src);
+    if (before == t->src)
+        return InsertSrc1(t, src);
+    Tuple *prev = FindLeafPrev(t->src, before);
+    src->next = before;
+    prev->next = src;
+    return src;
+}
+
+// @ 0x10098b30 open 80% frame: missing eight-byte stack alignment, Free becomes a tail jump
+void Tuple::RemoveSrc(Tuple *t, Tuple *src)
+{
+    Tuple *prev = 0;
+    for (Tuple *p = t->src; p && p != src; p = p->next)
+        prev = p;
+    if (prev)
+        prev->next = src->next;
+    else
+        t->src = src->next;
+    if (src->IsMemRef())
+        RemoveMemRefRegs(t, src);
+    Free(src);
+}
+
+// @ 0x1004cb70 open 82% frame: no local word, so Free is a tail jump; edx reloaded for RemoveMemRefRegs
+void Tuple::RemoveDst(Tuple *t, Tuple *dst)
+{
+    Tuple *prev = FindLeafPrev(t->dst, dst);
+    if (prev)
+        prev->next = dst->next;
+    else
+        t->dst = dst->next;
+    if (dst->IsMemRef())
+        RemoveMemRefRegs(t, dst);
+    Free(dst);
+}
+
+// @ 0x100b8140 forced 0,1,2,3,6,4,5
+void Tuple::UnlinkMemRefRegs(Tuple *t, Tuple *mem)
+{
+    Tuple *base = mem->src;
+    if (base && !(mem->operandFlags & 0x8000)) {
+        base->operandFlags &= ~0x80;
+        UnlinkSrc(t, base);
+        base->operandFlags |= 0xc0;
+    }
+    Tuple *index = mem->dst;
+    if (index && !(mem->operandFlags & 0x8000)) {
+        index->operandFlags &= ~0x80;
+        UnlinkSrc(t, index);
+        index->operandFlags |= 0xc0;
+    }
+}
