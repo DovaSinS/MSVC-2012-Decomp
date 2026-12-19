@@ -19,6 +19,7 @@ tuple/queries.cpp  ?IsOpcodeAssertion@Tuple@@SIEK@Z  10156d90
 tuple/operands.cpp  ?ChangeToExtract@Tuple@@SIXPAV1@@Z  1015a920
 tuple/operands.cpp  ?ChangeToAddress@Tuple@@SIXPAV1@@Z  1015a940
 tuple/instrblock.cpp  ?FindBlock@Tuple@@SIPAUtagBLOCK@@PAV1@@Z  1015f850
+tuple/maketmpquestion.cpp  ?MakeTmpQuestion@Tuple@@SIPAV1@KVTupleType@@PAV1@11EP6IX11@Z1@Z  10163030  ltcg
 tuple/makesymsimple.cpp  ?MakeSymSimple@Tuple@@SIPAV1@PAUtagSYM@@@Z  1016c050
 tuple/sdsutosdmu.cpp  ?ChangeSDSUtoSDMU@Tuple@@SIXPAV1@@Z  1016c6a0
 tuple/intrinsic_makers.cpp  ?MakeIntrinsicNoDst@Tuple@@SIPAV1@GVTupleType@@P6IXPAV1@1@Z1@Z  10175640  ltcg /Ob1 /EHs-c-
