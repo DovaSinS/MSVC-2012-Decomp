@@ -132,6 +132,12 @@ The check compares mangled names, so a callee declared with other types is a dif
 ## The frame
 
 * Two `push ecx` where one local is used: `int slots[2]; int &count = slots[1];` and pass `&count` (`GetUserVars`).
+* In `db_framecookie` (`0x100fea30`) both byte appends reused the symbol argument slot, but the
+  compiler selected `[ebp + 0xb]`. Aligning the single `unsigned char` local to four bytes moved
+  both stores and both `lea`s to `[ebp + 8]`, matching without a forced slot.
+* In `GenerateReloc` (`0x10119b10`), eight-byte alignment on the 16-byte relocation local with
+  `/Oy-` saved the stack pointer in `ebx`. With `/Oy` the same local gave `and esp, -8; sub esp, 0x14`
+  and the record began at `[esp + 4]`, matching exactly.
 * `push ebp / mov ebp, esp / and esp, 0xfffffff8` with the locals addressed from `esp`: the double-aligned frame
   (475 functions of the DLL have it). The compiler only ever makes it when frame pointers may be omitted, so it needs
   `// build: /Oy`; with the default `/Oy-` no source gives it. What decides it is c2's double-alignment pass, which

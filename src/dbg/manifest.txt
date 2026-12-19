@@ -3,22 +3,29 @@ dbg/arrays.cpp  ??0?$Buffer@$0BIAA@V?$PooledMemoryAllocator@$03@CPPCollectionCla
 dbg/arrays.cpp  ?Append@?$Array@D$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXQBDI@Z  100fe480
 dbg/hashed.cpp  ??0?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAE@XZ  100fe540  ltcg /Ob1 /EHs-c- /GS
 dbg/hashed.cpp  ?ZeroAll@?$FixedSizeArray@URow@?$HashedArray@UPair@?$Map@_KK$0BAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@$0BAA@UPairHash@23@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@$0BAA@V?$PooledMemoryAllocator@$03@3@@CPPCollectionClasses@@QAEXXZ  100fe5a0  ltcg /Ob1 /EHs-c- /GS
+dbg/records.cpp  ?db_framecookie@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@J@Z  100fea30  /Ob1 /EHs-c- /Oi
 dbg/arrays.cpp  ?Append@?$Array@E$0EAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABE@Z  100feee0
 dbg/blockend.cpp  ?db_blockend@DebugSSymbols@DebugInfoClasses@@AAEXXZ  100fef00
 dbg/arrays.cpp  ??0?$Buffer@$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  100fefc0
 dbg/subsections.cpp  ??0DebugSSectionWriter@DebugInfoClasses@@QAE@PAUtagSYMBOL@@@Z  100ffa30  /Ob1 /EHs-c-
+dbg/records.cpp  ??0DebugSLines@DebugInfoClasses@@QAE@XZ  100ffbe0  /Ob1 /EHs-c- /Oi
 dbg/arrays.cpp  ??0?$Buffer@$0EAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  100ffc90
 dbg/arrays.cpp  ??0?$Buffer@$0IAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAE@XZ  100ffcb0
+dbg/records.cpp  ??0DebugSSymbols@DebugInfoClasses@@QAE@XZ  100ffcd0  /Ob1 /EHs-c- /Oi
+dbg/record_init.cpp  ??0DebugSSubsection@DebugInfoClasses@@QAE@H@Z  100ffcf0  /EHs-c-
 dbg/poolzero.cpp  ?Reset@?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@SIXXZ  100ffde0  ltcg /Ob1
 dbg/properties.cpp  ?get_ipIsNoReturn@BottomUpInformation@@QAE_NXZ  101094d0
 dbg/arrays.cpp  ?Append@?$Array@E$0EAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXQBEI@Z  10119070
 dbg/words.cpp  ?AppendDWord@?$SymbolBuffer@$0BAAA@@DebugInfoClasses@@QAEXK@Z  10119330
 dbg/symbols.cpp  ?db_funcend@DebugSSymbols@DebugInfoClasses@@MAEXXZ  10119a40
 dbg/words.cpp  ?AppendWord@?$SymbolBuffer@$0BAAA@@DebugInfoClasses@@QAEXG@Z  10119a70
+dbg/records.cpp  ?db_callsiteinfo@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@KH@Z  10119ab0  /Ob1 /EHs-c- /Oi
+dbg/record_reloc.cpp  ?GenerateReloc@DebugSSubsection@DebugInfoClasses@@IAEXHPAUtagSYMBOL@@0@Z  10119b10  /Oy
 dbg/words.cpp  ?AppendWord@?$SymbolBuffer@$0EAA@@DebugInfoClasses@@QAEXG@Z  1011a540
 dbg/freelist.cpp  ?GetFreeListInstance@?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@SIPAUPooledMemoryAllocatorFreelist@@W4tagMEMPOOL@@@Z  1011da80
 dbg/arrays.cpp  ?Append@?$Array@E$0BAAA@V?$PooledMemoryAllocator@$03@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABE@Z  1018d370
 dbg/arrays.cpp  ?Append@?$Array@UCV_Line_t@@$0BAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXABUCV_Line_t@@@Z  101a05b0
+dbg/records.cpp  ?db_typedef@DebugSSymbols@DebugInfoClasses@@AAEXPAUtagSYMBOL@@@Z  101a3020  /Ob1 /EHs-c- /Oi
 dbg/poolzero.cpp  ?Grow@?$GrowableBuffer@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@IAEXI@Z  101a5460  ltcg /Ob1
 dbg/arrays.cpp  ?Append@?$Array@E$0BAAA@V?$PooledMemoryAllocator@$0A@@CPPCollectionClasses@@@CPPCollectionClasses@@QAEXQBEI@Z  101a8740
 dbg/symbols.cpp  ?db_buildinfo@DebugSSymbols@DebugInfoClasses@@QAEXK@Z  101b27c0
