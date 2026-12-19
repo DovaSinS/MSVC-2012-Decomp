@@ -30,6 +30,10 @@ class BottomUpInformation {
     bool CanWriteRealValue();
 public:
     tagBV *get_ipKilledRegsBv();
+    void set_ipKilledRegsBv(tagBV *regs) {
+        if (CanWriteRealValue())
+            ipKilledRegsBv = regs;
+    }
     tagBV *get_ipReturnedParamsBv();
     tagBV *get_ipKillDerefParamsBv();
     tagBV *get_ipRefDerefParamsBv();

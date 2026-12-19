@@ -2,17 +2,23 @@
 1004f480  open  71% other: whole body; original accesses tls_850 via add eax,8 / mov eax,[eax+0x848] (inlined TLS struct helper) and places the non-float branch first
 10050e90  open  frame: the original aligns esp to eight before saving esi and edi
 10085000  layout  -
+10085ad0  open  97% layout: the exit search duplicates the null check at the loop latch instead of jumping to the first test
 10097750  open  81% other: the compiler folds the TLS base adjustment into the comparison instead of emitting add eax, 8
 100caad0  open  schedule: the build restores edi and esi after the copy instead of in the cookie check
 100fa2f0  open  77% frame: edi is saved only on the non-null path, even with layout 0,1,2,4,5,6,7,8,3
 10107080  layout  -
 10139c30  open  regalloc: the high half of the 64-bit mask is folded into or ecx,0 instead of xor eax,eax and or eax,ecx
 1013c4e0  open  other: the compiler folds both signed bounds into one unsigned range test
+10141440  layout  -
 1014f220  layout  -
 101505c0  open  94% regalloc: whole body; original keeps symbol in edx across IsStringLiteral and loads bytes before the null checks without pushing edi
 10150900  open  90% frame: the original reserves a 4-byte stack slot it never uses (push ecx after the prologue, pop ecx before the end); a named copy of the type does not make the build reserve one
 10152e60  open  other: the original drops the unused second argument of Tuple::Remove and tests the list at the loop head
 101540d0  open  92% frame: the original aligns esp to eight bytes before the multiply; even an aligned local is optimized away
+1016d460  open  95% frame: call spills at -8 instead of -4 and the original leaves the status argument unused
+1016d510  open  97% frame: passing the status address requires ebp; LTCG drops it but also removes the original spare word
+1016d970  open  91% frame: missing a spare stack word and saves esi after the self-call check
+1016d9d0  open  94% schedule: both deadParamMap calls use add ecx, 0x50 instead of lea even with speed on
 1016e290  open  87% frame: whole body; original checks kind via bitmask (1<<kind)&6, reserves two push ecx frame slots with leave, and stores t->offset to [ebp-4] before MakeIndir
 10171b90  open  88% frame: whole body; original saves esi after the early null/align exit and places the kind==6 check after kind==2
 1017f8f0  open  other: the original reserves both trailing p2type arguments with push ecx instead of passing explicit zeros
@@ -22,6 +28,7 @@
 1019ce40  open  frame: the build omits the stack word reserved around the libname call
 1019ce60  open  frame: the original realigns esp to eight bytes before pushing the symbol arguments
 1019d3d0  open  schedule: forcing 0,3,4,1,2 leaves and esi,ecx before the last subtraction instead of and ecx,esi after masking the remainder
+101a99c0  open  96% frame: missing the word reserved with push ecx before saving ebx
 101b59f5  open  other: a compiler-generated SEH epilogue, not expressible in C++
 101d5320  open  other: the compiler loads the singleton slot into eax and tests it; the original compares the global in place, and inlines the dead-argument call differently
 101d5380  open  other: the compiler loads the singleton slot into eax and tests it; the original compares the global in place
