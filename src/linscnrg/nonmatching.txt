@@ -1,3 +1,4 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 1008fbc0  open  57% frame: the original keeps a frame with two 4-byte slots (push ecx) and stores the zero
 10196a30  open  68% frame: whole body; original reserves a dead push ecx/pop ecx frame slot and places LsraPriQResize in a cold block instead of tail-calling LsraPriQUpHeap
+1009cbe0  open  68% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot and the TLS fallback block placed after ret
