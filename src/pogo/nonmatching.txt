@@ -16,7 +16,7 @@
 10202f20  open  other: recursive loop walk with TLS state; not reconstructed
 10202fa0  open  other: walks branch tuples and calls PogoBranchInverted; not reconstructed
 10203050  open  other: not yet reconstructed byte-exact; the arc walk and switch still differ
-102032d0  open  other: not yet reconstructed byte-exact; allocation and field setup still differ
+102032d0  open  87% regalloc: the whole body. The original keeps the inlinee in esi from PogoAnnotateTuples on (here
 10203650  open  other: not yet reconstructed byte-exact; the graph walk still differs
 10203970  open  other: needs tagPROBEINFO branch fields; not reconstructed
 102039f0  open  other: needs tagPROBEINFO call-intrinsic fields; not reconstructed
