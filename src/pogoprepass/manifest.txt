@@ -1,4 +1,5 @@
 # byte-exact: source  symbol  va  [cl options]   (written by tools/manifests.py from the // @ markers)
+pogoprepass/listnew.cpp  ??$MscListNew@UtagPOGODATASET@@@@YIPAUtagPOGODATASET@@HPAPAU0@@Z  10217440
 pogoprepass/format.cpp  ??$swprintf_s@$0BP@@@YAHAAY0BP@GPBGZZ  10217470
 pogoprepass/access.cpp  ??Y?$AccessControlledBase@_JVValidateNoWorkerWrite@@@@QAE?B_J_J@Z  10217490
 pogoprepass/abort.cpp  ?PogoPrepAbort@@YIXPAUtagFUNC@@@Z  10217520
@@ -11,6 +12,7 @@ pogoprepass/staticlive_s052.cpp  ?PogoPrepComputeStaticLiveInstCG@@YIXPAUtagCALL
 pogoprepass/create.cpp  ?PogoPrepCreatePGDDataSet@@YIPAUtagPGDSIMPLECOUNTRECORD@@PAUtagCALLGRAPHNODE@@@Z  10218900
 pogoprepass/dataset.cpp  ?PogoPrepLocateDataSet@@YIPAUtagPOGODATASET@@PAUtagCALLGRAPHNODE@@K@Z  10218f50
 pogoprepass/merge.cpp  ?PogoPrepMergeSimpleProbes@@YIXGPAUtagPGDSIMPLECOUNTRECORD@@0PAPATtagPGDVALUECOUNTRECORD@@1@Z  10219150
+pogoprepass/postread.cpp  ?PogoPrepPostRead@@YIHPAUtagFLOWGRAPH@@@Z  10219600
 pogoprepass/counts.cpp  ?PogoPrepReadCounts@@YIHPAUtagCALLGRAPHNODE@@PAUtagFLOWGRAPH@@@Z  10219640
 pogoprepass/value.cpp  ?PogoPrepReadValueCountAux@@YIPAUtagPGDVALUEDATARECORD@@PATtagPGDVALUECOUNTRECORD@@PAI@Z  10219fe0
 pogoprepass/fgcount.cpp  ?PogoPrepSetFGCount@@YIXPAUtagBLOCK@@_J@Z  1021a0c0

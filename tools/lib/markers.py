@@ -6,6 +6,8 @@
   // @ 0x10153c20 forced 0,3,1,5,7,2/4,6; reg * ecx
                                               ... and to make these other choices (c2force lines without the function)
   // @ 0x100421e0 open regalloc: two values swapped in the second loop
+  // @ 0x1006d150 open 86% frame: ...          86% of the original's instructions are in ours (order, registers and
+                                              offsets left out: tools/check.py closeness); check.py --record writes it
 
 A file may start with `// build: ...` lines that choose how it is compiled (tools/lib/build.py).
 """
@@ -32,6 +34,17 @@ def forced_parts(note):
         return None
     return order, rest
 SOURCES = (".cpp", ".c")
+PERCENT = re.compile(r"^(\d{1,3})%(?:\s+|$)")
+
+
+def percent(note):
+    """The closeness an open marker records (`open 36% frame: ...`), or None."""
+    m = PERCENT.match(note or "")
+    return int(m.group(1)) if m else None
+
+
+def without_percent(note):
+    return PERCENT.sub("", note or "", count=1)
 
 
 def source_files(root=ROOT):

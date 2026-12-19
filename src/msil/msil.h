@@ -63,6 +63,7 @@ public:
     static Tuple *Copy(Tuple *, tagMEMPOOL);
     static Tuple *MakeTmpUnary(unsigned long, const TupleType, Tuple *, void (__fastcall *)(Tuple *, Tuple *), Tuple *);
     static Tuple *MakeSym(const TupleType, tagSYM *);
+    static Tuple *MakeSym(unsigned long, TupleType, tagSYM *);
     static void RemoveDst(Tuple *, Tuple *);
     static void Remove(Tuple *, int);
     static Tuple *FindPrevInstr(Tuple *);

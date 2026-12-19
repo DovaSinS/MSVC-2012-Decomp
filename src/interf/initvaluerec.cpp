@@ -3,7 +3,7 @@
 
 struct tagSYMBOL {
     char pad[0x28];
-    __int64 field_28;                       // read as a dword, then narrowed to a byte
+    volatile unsigned field_28;             // read as a dword, then narrowed to a byte
 };
 
 struct tagBV {
@@ -22,10 +22,11 @@ tagBV *__fastcall BvAllocPbv(tagMEMPOOL pool);
 
 extern InitValueRec *g_103e7aa0[];
 
-// @ 0x1012d440 open type: the original loads sym->field_28 as a dword and then narrows (mov eax,[esi+0x28]; movzx ebx,al) while this build folds it into one byte load, 5 bytes shorter. Registers, scheduling and the rest of the body are identical.
+// @ 0x1012d440 exact
 tagBV *__fastcall ItfInsertInitValueRec(tagSYMBOL *sym)
 {
-    unsigned kind = (unsigned char)sym->field_28;
+    unsigned raw = sym->field_28;
+    unsigned kind = (unsigned char)raw;
     InitValueRec *rec = (InitValueRec *)getmem(5, 0xc);
     rec->sym = sym;
     tagBV *bv = BvAllocPbv((tagMEMPOOL)5);
