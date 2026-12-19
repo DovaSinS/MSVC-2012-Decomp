@@ -2,7 +2,13 @@
 #pragma once
 #include "tuple.h"
 
-struct tagFUNCLOC { int field_0; int field_4; char field_8[12]; };
+struct tagFUNCLOC {
+    Tuple *tuple;
+    int field_4;
+    int field_8;
+    int segment;
+    int field_10;
+};
 tagFUNCLOC *__fastcall UWGetFuncLoc(Tuple *t);
 
 struct tagWRAPLST {
@@ -11,16 +17,21 @@ struct tagWRAPLST {
 };
 
 struct tagWRAPRGN {
-    char field_0[0x10];
+    char field_0[8];
+    int field_8;
+    int id;
     tagWRAPRGN *parent;
     tagWRAPLST *children;
-    char field_18[0x10];
+    int field_18;
+    tagFUNCLOC *start, *end;
+    int field_24;
     long mask;
     unsigned short field_2c;
     unsigned char slots;
     char field_2f[5];
     struct tagUWLIST *codes;
-    char field_38[0x20];
+    unsigned short *flatCodes;
+    char field_3c[0x1c];
     unsigned char flags;
 };
 
@@ -41,7 +52,7 @@ struct SegmentSymbol {
 struct tagSEGDSCR {
     SegmentSymbol **primary;
     SegmentSymbol *symbol;
-    int field_8;
+    tagFUNCLOC *base;
 };
 
 char *__fastcall getmem(unsigned pool, unsigned size);

@@ -37,6 +37,17 @@ extern __declspec(thread) PhysregState *tls_f668;
 tagSYM *NColSelectPhysregToMakeAvail(tagSYM *, unsigned, unsigned, tagBV *, unsigned int *);
 void NColAddToPhysregSpillList(tagSYM *, unsigned, unsigned);
 
+// Notes (measured with tools/check.py; the body below is the older attempt; a better build is in the description of the pull request that added these notes):
+//  - tls_f654 is a pointer to the table of tuples here: the original does mov ecx,[ebx+0xf654] and then reads
+//    [ecx+edi*4]. fleet/ncolor_internal_s003.h (and ncolor_internal.h) declare it `tagBV *tls_f654[64]`, an array,
+//    which gives a different load. A matching body declares `extern __declspec(thread) Tuple **tls_f654;` itself and
+//    cannot include that header.
+//  - the tuple at the end of the window is read only for its kind byte: (1 << kind) & 0xa0000, kinds 0x11 and 0x13.
+//    The five stores into the tls_f668 record come after that test, not inside it.
+//  - with the table as Tuple **, one slot pair for the out value (unsigned slots[2], out = slots[1]) and end declared
+//    before start, a build is 141 of 141 bytes with 2 differing: it keeps the table pointer in eax where the original
+//    uses ecx. About 35 spellings (kind test as switch / bitfield / enum / helper, index types, inline helpers, ltcg,
+//    frame shapes) leave that register unchanged.
 // @ 0x10222350 open other: the register allocation keeps the selected register in edi and the region fields in esi; the build spreads them across ebx/edi/exx
 tagSYM *NColMakePhysregAvail(tagSYM *sym, tagNCOLREGION *region, tagBV *bv)
 {
