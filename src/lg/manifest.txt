@@ -6,4 +6,5 @@ lg/reachinfo.cpp  ?LgFreeReachInfoGraph@@YIXPAUtagFLOWGRAPH@@@Z  10083240
 lg/blockreach.cpp  ?LgB1ReachesB2@@YIHPAUtagFUNC@@PAUtagBLOCK@@1@Z  10086110
 lg/traversal.cpp  ?LgMakeSinkPad@@YIHPAUtagLOOP@@PAUtagFUNC@@@Z  10106ab0
 lg/traversal.cpp  ?LgMarkLoopBody@@YIXPAUtagLOOP@@PAUtagBLOCK@@@Z  1018d5b0
+lg/body_walk.cpp  ?LgMarkNRFLoopBody@@YIXPAUtagLOOP@@PAUtagBLOCK@@11@Z  10198360
 lg/traversal.cpp  ?LgSkipNewBlocks@@YIHPAUtagBLOCK@@@Z  101adfb0
