@@ -17,8 +17,8 @@ fails on every new or changed claim unless --forced-proven says they were proven
 tools/prove_layout.py on them first (docs/acceptance.md). A change that only touches comments (notes on open
 functions) needs no new match. --notes-only says that the caller has seen that; --cleanup that a maintainer allowed it.
 """
-import argparse, json, os, sys
-from concurrent.futures import ThreadPoolExecutor
+import argparse, json, os, sys, time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "lib"), os.path.join(HERE, "..")]
@@ -65,8 +65,18 @@ def main():
             return p, build.build(p), None
         except build.BuildError as e:
             return p, None, str(e)
+    built, t0, shown = {}, time.time(), 0
+    print("compiling %d files, %d at a time" % (len(files), a.jobs), flush=True)
     with ThreadPoolExecutor(a.jobs) as ex:
-        built = {p: (o, e) for p, o, e in ex.map(compile_one, files)}
+        for fut in as_completed([ex.submit(compile_one, p) for p in files]):
+            p, o, e = fut.result()
+            built[p] = (o, e)
+            if e:
+                print("  %s does not build" % p, flush=True)
+            if len(built) == len(files) or time.time() - shown >= 20:     # a line at most every 20 s, and at the end
+                shown = time.time()
+                print("  %d of %d compiled (%d s)" % (len(built), len(files), shown - t0), flush=True)
+    print("comparing %d functions with c2.dll" % len(marks), flush=True)
     true, near = {}, {}
     for p, (o, e) in built.items():
         if e:
