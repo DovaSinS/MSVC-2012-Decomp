@@ -1,4 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+100f4b90  open  83% frame: only the push ecx and pop ecx reserving one local word are missing
 100f4ec0  open  frame: the symbol lookup uses a 16-byte frame with guard at -12 instead of the string lookup's 8 bytes
 100f5990  open  frame: LTCG keeps file in ecx across IfileSize, but still loads length from the stack where the original pushes ecx for the unused argument
 100f5e00  open  frame: missing the stack word before saving esi; the loop test follows CoffDeleteSection
