@@ -10,7 +10,10 @@ struct VectListNode {
 struct Coefficient {
     Coefficient *next;
     Tuple *iv;
-    int field_8, field_c, field_10, field_14, field_18;
+    union { int field_8; Tuple *addend; };
+    int field_c;
+    union { int field_10; Tuple *factor; };
+    int field_14, field_18;
 };
 
 struct Subscript {
@@ -42,7 +45,11 @@ struct VectInfo {
     Tuple *upperBound;
     char field_8[0x14];
     Tuple *stride;
-    char field_20[0x14];
+    Tuple *iv;
+    Tuple *firstMarker;
+    int field_28;
+    Tuple *endMarker;
+    int field_30;
     int level;
     char field_38[0x30];
     Tuple *inner;
