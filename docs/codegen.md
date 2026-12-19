@@ -16,6 +16,9 @@ shows it.
 
 * `push ecx` where an argument belongs (nothing was computed for it): the whole-program link knows that the callee does
   not read it. Needs `// build: ltcg` and the callee in the same file.
+* With `ltcg /Ob1 /EHs-c-`, defining `_Tree_alloc`'s constructor inside the class inlined it into
+  `WorkQueue::WorkQueue` (`0x100f2eb0`, 39 bytes). Moving the same definition outside the class, still in
+  the same file, kept the call and gave the original 27 bytes, including `push ecx` for the unused allocator.
 * `call dword ptr [...]` straight to an imported function such as `free`: the whole-program link does that; a plain
   compile calls a thunk.
 
