@@ -1,5 +1,3 @@
-#include "../dbg/buffer.h"
-
 struct tagSYMBOL;
 struct EmitNode;
 struct tagMOD {
@@ -42,12 +40,19 @@ void obj_add_comments()
 }
 
 namespace DebugInfoClasses {
-using CPPCollectionClasses::Buffer;
+// Length and inline storage of the two growable buffers in dbg/subsections.cpp.
+template<unsigned Capacity> struct SectionBuffer {
+    void *data;
+    unsigned length, size;
+    bool ownsBuffer;
+    unsigned char field_d[3];
+    unsigned char storage[Capacity];
+};
 class V7DebugSSectionWriter {
     tagSYMBOL *section;
-    Buffer<4096, PoolAlloc0> bytes;
+    SectionBuffer<4096> bytes;
     unsigned count;
-    Buffer<1024, PoolAlloc0> relocations;
+    SectionBuffer<1024> relocations;
     unsigned relocationCount;
     unsigned lastSubsection;
 public:
