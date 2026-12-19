@@ -40,7 +40,24 @@ struct BranchTargetSym {     // the symbol of a branch's target operand (src +0x
 };
 #pragma pack(pop)
 
-int __fastcall sub_10178a20(Tuple *a, Tuple *b, unsigned long n);
+// Whether the two tuple chains, followed back through prev, end together within n steps. FgDoCommonTailMerge asks
+// it of the two jumps when the matched tail holds one of the instructions it watches on x64. noinline: the original
+// calls it (it is in another part of fgopt.obj).
+// @ 0x10178a20 exact
+__declspec(noinline) int __fastcall sub_10178a20(Tuple *a, Tuple *b, unsigned long n)
+{
+    unsigned long i = 0;
+    while (a && b) {
+        if (i > n)
+            return 0;
+        a = a->prev;
+        b = b->prev;
+        i++;
+    }
+    if (i > n || a || b)
+        return 0;
+    return 1;
+}
 
 // A conditional jump: a branch with condition setters, the generic conditional branch, or one of the machine's
 // conditional jumps (the jmp forms inside that opcode range excluded).
@@ -50,11 +67,14 @@ int __fastcall sub_10178a20(Tuple *a, Tuple *b, unsigned long n);
 #define IS_UNCOND_BRANCH(t) (!(t)->field_3c && !IS_CBRANCH_OP((unsigned long)(t)->opcode))
 #define IS_LABEL(t) ((t)->kind == KIND_LABEL || (t)->opcode == OPUSERLABEL)
 #define IS_EH_LABEL(t) ((t)->kind == KIND_LABEL && ((LabelSym *)(t)->indirectSym)->isEHLabel)
-#define LIMIT() (tls_dd08 ? 20 : 2)
+// The size limit: 20 bytes when optimizing for speed, 2 for size. The original reads the speed flag afresh at every
+// use (four reads after the walk), so the read is volatile here.
+#define LIMIT() (*(volatile int *)&tls_dd08 ? 20 : 2)
 
-// @ 0x100b4e10 open other: whole body; the walk, the size rule and the merge as the original. Differs in the
-// profile's block order (417 bytes cold), the register picks of a few values, and the call of csize, whose
-// first argument the whole-program link dropped (the original never loads ecx there)
+// @ 0x100b4e10 open 88% other: whole body; the walk, the size rule and the merge as the original. Left: the size
+// loop is inverted in ours (not in the profiled original), the profile's block order (417 bytes cold), one stack slot
+// more in the original's frame, the register picks of a few values, the label symbol's flag read as a shifted value
+// there, and csize's first argument, which the whole-program link dropped (the original never loads ecx for it)
 int __fastcall FgDoCommonTailMerge(tagFUNC *f, Tuple *j1, Tuple *j2, unsigned long pass, int *swappedOut)
 {
     int swapped = 0;         // 1: J1's walk passed the jumps' label; 2: J2's did
