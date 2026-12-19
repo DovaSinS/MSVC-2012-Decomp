@@ -1,2 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+emit/section_suffix.cpp  ?add_sect_completer@@YIPADPAUtagSYMBOL@@PAD@Z  100ee420  0,1,5,2,3,4
+emit/segment_setup.cpp  ?newseg@@YIPAUtagSYMBOL@@PBDPADKHH@Z  10101710  reg t134 cl
+emit/segment_setup.cpp  ?addsegment@@YIXPAUtagSYMBOL@@@Z  10101860  0,5,10,1,2,4,3/6,7,8,9; speed off
 emit/segmentname.cpp  ?IsSegmentType@@YIHPBD0@Z  10191570  0,1,2,3,7/4,5,6
