@@ -1,13 +1,19 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
+10114da0  open  87% schedule: folds the TLS base adjustment into the separated flag load instead of adding 8 first
 10114ea0  open  frame: with inlining disabled the loop matches but the original additionally aligns esp to eight bytes
 10114f60  open  85% frame: whole body; every instruction matches except a dead push ecx/pop ecx frame slot that also prevents tail-calling put_init
 10114fb0  open  91% regalloc: whole body; every instruction matches except original keeps pp in ebx and desc in ecx across UWIsSepSeg under LTCG, avoiding one spill slot
 10192c40  open  89% layout: whole body; original orders null checks and cmp/sub branches differently across the exit block
+10115000  open  94% regalloc: out spills at -12 instead of -8; LTCG preserves the descriptor in ecx but shrinks the frame
+10192730  open  89% regalloc: the loop uses a source displacement relative to out instead of advancing ebx independently
+10192be0  open  93% frame: head occupies eight bytes without the extra stack word; right and tail swap esi and edi
 10198520  open  schedule: the build reads the register encoding before computing the bank offset and keeps the TLS base in edi
 10198630  open  regalloc: forcing t into ecx and layout 0,1,2,3,5,6,4 leaves a memory comparison instead of loading kind into al
+10198820  open  84% frame: missing the extra word reserved by push ecx before saving ebx
 1019d310  open  frame: the instructions match except for the stack word reserved and released around the call
 1019d350  open  frame: LTCG drops the unused name argument contents but omits the original extra stack word
 1019d380  open  schedule: the build loads the previous head early and stores the code fields after linking the new head
+1019ef50  open  85% schedule: loads the register index before selecting the bank and scales esi instead of edx
 101a93c0  open  frame: the original reserves a stack word and calls the list overload; the build tail-jumps
 10254240  open  -
 10254430  open  -
