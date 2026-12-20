@@ -11,13 +11,7 @@ Tuple *__fastcall OmpFindNextInstr(Tuple *t)
     return t;
 }
 
-// @ 0x101d7cc0 open other: the original leaves edx untouched into Remove and saves ecx; the build zeroes edx and drops the save
-Tuple *__fastcall OmpDoBarrier(Tuple *t)
-{
-    Tuple *call = OmpMakeHelperCall(OMPH_MIN, Tuple::InsertBefore, t);
-    Tuple::Remove(t, 0);
-    return call->next;
-}
+// OmpDoBarrier (0x101d7cc0) is in doordered_ltcg.cpp.
 
 // @ 0x101d7b20 open schedule: the original pre-pushes the outer call's stack arguments around the inner call
 void __fastcall OmpAddIntConstArg(Tuple *t, TupleType type, __int64 value)
@@ -27,14 +21,4 @@ void __fastcall OmpAddIntConstArg(Tuple *t, TupleType type, __int64 value)
     Tuple::InsertSrc2(t, Tuple::UseLeaf(tmp->dst));
 }
 
-// @ 0x101d86d0 open other: the build adds a xor edx,edx before Remove that the original does not
-Tuple *__fastcall OmpDoOrdered(Tuple *t)
-{
-    Tuple *next = OmpFindNextInstr(t);
-    tagBLKNEST *nest = OtlGetBlkNestNode(next);
-    Tuple *marker = (Tuple *)nest->field_14;
-    Tuple::Remove(t, 0);
-    Tuple *enter = OmpMakeHelperCall((OMPHELPER_ENUM)0x13, Tuple::InsertBefore, next);
-    OmpMakeHelperCall((OMPHELPER_ENUM)0x14, Tuple::InsertAfter, marker);
-    return next;
-}
+// OmpDoOrdered (0x101d86d0) is in doordered_ltcg.cpp.

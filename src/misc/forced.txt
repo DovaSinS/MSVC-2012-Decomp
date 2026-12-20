@@ -26,6 +26,7 @@ misc/srcnpas.cpp  ?MscGetSrcNPasIndex@@YIIPAVTuple@@H@Z  1014ecb0  0,1,3,4,5,2,6
 misc/queries.cpp  ?IsStringLiteral@@YIHPAUtagSYMBOL@@@Z  1014f220  0,1,4,5,6/2,3~
 misc/getstringconst.cpp  ?GetStringConst@@YI_NPAVTuple@@_NPAPBEPAI@Z  10150570  0,1,9,2,4,5,6,7,8,3
 misc/buildtuples.cpp  ?MscMakeVectorConstTuple@@YIPAVTuple@@VTupleType@@PAE@Z  10150900  frame align pad
+misc/unlinkandfreeargs_ltcg.cpp  ?MscUnlinkAndFreeArgs@@YIXPAVTuple@@@Z  10152e60  0,4,1,2,3,5
 misc/pas.cpp  ?MscGetSrcPasIndex@@YIIPAVTuple@@@Z  10153c00  0,1,2,3,5,7/4,6; reg * ecx
 misc/pas.cpp  ?MscGetDstPasIndex@@YIIPAVTuple@@@Z  10153c20  0,3,1,5,7,2/4,6; reg * ecx
 misc/register_collection.cpp  ?MscCanCollectInterProcRegInfo@@YIHPAUtagFUNC@@@Z  1016d570  0,1,2,3,4,5,6,7,8,10,11,9

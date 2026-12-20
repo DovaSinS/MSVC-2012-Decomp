@@ -3,5 +3,4 @@
 1004e970  open  regalloc: the original hoists 0x521 into ebx and repeats the comparison to select src or dst
 1008b810  open  other: the original omits the unused edx argument of SsaOptimize and places the failure return first
 1008c2d0  open  other: the original pushes ecx for the unused func parameter of PropagateRefLifetimesBB instead of saving func in ebx
-1008d4b0  open  other: the original omits the unused second argument of Tuple::Remove, here edx is cleared
 101e26e0  open  other: a 122-instruction tree rewrite with many conditionally taken branches; not reproduced

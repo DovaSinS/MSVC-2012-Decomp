@@ -39,6 +39,9 @@ imeta/imeta.cpp  ?IMetaMakeClassSigTok@@YIKPAEHH@Z  101f17e0
 imeta/imeta.cpp  ?IMetaMakeValueTypeOrClassSig@@YIXPAUtagCORSIG@@HEH@Z  101f1810
 imeta/imeta.cpp  ?IMetaMapGuidToChksum@@YIEPAU_GUID@@@Z  101f1850
 imeta/resolve.cpp  ?IMetaResolveTypeRef@@YIIPAUtagCILMETASCOPE@@I0@Z  101f1bb0  /GS
+imeta/imeta.cpp  ?Init@?$DelayLoadFunctor@$$A6GHPAEKPAPAEPAK@Z@Util@LegacyActivationShim@@QAEJPAUHINSTANCE__@@PBD@Z  101f1c30
+imeta/imeta.cpp  ?Init@?$DelayLoadFunctor@$$A6GJPBG00KKPAGKPAK1K2@Z@Util@LegacyActivationShim@@QAEJPAUHINSTANCE__@@PBD@Z  101f1c70
+imeta/imeta.cpp  ?Init@?$DelayLoadFunctor@$$A6GXPAE@Z@Util@LegacyActivationShim@@QAEJPAUHINSTANCE__@@PBD@Z  101f1cb0
 imeta/delayload.cpp  ?Init@?$MscoreeFunctor@$$A6GHPAEKPAPAEPAK@Z@Util@LegacyActivationShim@@QAEJPBD@Z  101f1cf0  ltcg
 imeta/delayload.cpp  ?Init@?$MscoreeFunctor@$$A6GXPAE@Z@Util@LegacyActivationShim@@QAEJPBD@Z  101f1d20  ltcg
 imeta/imeta.cpp  ?IsFat@tagCOR_ILMETHOD_FAT@@QBE_NXZ  101f1d50
