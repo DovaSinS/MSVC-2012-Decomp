@@ -9,7 +9,7 @@
 101fa440  open  other: the metadata scan that builds the label-offset list is not fully reconstructed
 101fa600  open  other: the local-symbol table construction is not fully reconstructed
 101fa800  open  -
-101fa890  open  other: 5558-byte MSILBytesToTuples; opcode dispatch tables and many MSIL lowering helpers unknown
+101fa890  open  91% regalloc: decode state spills and case layout differ, unused helper arguments inferred
 101fbe50  open  other: 629-byte MSILCall; CIL call-site/signature struct layout and ~12 callees unknown
 101fc0d0  open  regalloc: the original reloads the source tuple through a spilled pointer between helper calls
 101fc1d0  open  type: 790-byte MSILCmp; type-arithmetic result struct and conversion helpers unknown

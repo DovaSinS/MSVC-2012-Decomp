@@ -21,5 +21,3 @@ void PointsToAnalysis::ReplaceMemsetMemcpy(Tuple *) {}
 // @ 0x102356d0 open other: needs the thread-local list walk and symbol flag updates
 void PointsToAnalysis::Preprocess() {}
 
-// @ 0x1022b360 open other: very large pass, needs the whole symbol analysis
-void PointsToAnalysis::Analyze() {}
