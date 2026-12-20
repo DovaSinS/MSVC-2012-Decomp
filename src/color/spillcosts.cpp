@@ -1,10 +1,8 @@
 // build: ltcg
 // What each value costs in memory and how early it is coloured, one block after the other.
+#include "threadblock.h"
 #include "coloring.h"
 #include "callees.h"
-
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 
 struct TupleSize {
     static unsigned short Of(TupleType type) { return type.bits & 0xfff; }
@@ -95,6 +93,12 @@ static __forceinline Tuple *IndexOf(Tuple *op)
     return *field ? *field : 0;
 }
 
+// Volatile so that it is loaded before the compare (`mov al, [eax+0x24] / cmp [edi+0x24], al`), not compared in memory.
+static __forceinline unsigned char ConditionOf(Tuple *t)
+{
+    return *(volatile unsigned char *)&t->condition;
+}
+
 static __forceinline tagSYM *IndexRegOf(Tuple *op)
 {
     Tuple *index = IndexOf(op);
@@ -108,7 +112,7 @@ static __forceinline tagSYM *IndexRegOf(Tuple *op)
 //  * take from its available registers those that are live where it is live, and
 //  * note as preferences the registers it is copied from and to.
 // The weight of a block is 1 when compiling for size, else 2 to its loop depth or the profile's count.
-// @ 0x101bbb10 open
+// @ 0x101bbb10 forced prio t1848 last; reg src edx
 void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
 {
     tagBLOCK *prev = 0;
@@ -180,9 +184,10 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                         // The profile's set of the block, if there is one, says which variables are really stored in it.
                         PogoBlockSets *sets;
                         if (!tlsContext.favorSpeed || !(sets = block->pogoSets) || !PogoBitOf(op->sym) ||
-                            SbvTestBit(sets->stored, *PogoBitOf(op->sym)))
+                            SbvTestBit(sets->stored, *PogoBitOf(op->sym))) {
                             sym->benefit -= CmdStoreCost(op->sym) * weight;
-                        sym->flags |= GLOBREG_HAS_REFS;
+                            sym->flags |= GLOBREG_HAS_REFS;
+                        }
                         sym->CountStore();
                         sym->marks |= MARK_REFERENCED;
                         if ((op->flags2 & OPND_LAST_USE) && !(op->flags2 & OPND_SUBREG)) {
@@ -253,7 +258,7 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                             if (!(sym->flags & GLOBREG_NO_RECALC)) {
                                 if (op->prev && !UsesNonGlobregRegs(t)) {
                                     if (sym->def && (sym->def->opcode != t->opcode || Tuple::CmpInstrs(sym->def, t) ||
-                                                     sym->def->condition != t->condition))
+                                                     t->condition != ConditionOf(sym->def)))
                                         sym->flags |= GLOBREG_NO_RECALC;
                                 } else {
                                     sym->flags |= GLOBREG_NO_RECALC;
@@ -290,7 +295,7 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                                 for (tagSYM *s = live; s; s = s->nextList)
                                     SbvClrBit(s->available, sym->regno);
                             }
-                            if (op->sym->kind != SYM_KIND_3 || (op->flags2 & OPND_LAST_USE))
+                            if (op->sym->kind == SYM_KIND_3 && (op->flags2 & OPND_LAST_USE))
                                 SbvSetBit(physLive, sym->regno);
                         }
                     }
@@ -316,9 +321,8 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                 int blockWeight = s->blockWeight;
                 s->blockWeight = 0;
                 s->priority += blockWeight * count;
+                s->marks &= ~MARK_REFERENCED;
             }
-            s->marks &= ~MARK_REFERENCED;
-            _ReadWriteBarrier();                        // no code; without it the two become one `and`
             s->marks &= ~MARK_IN_REF_LIST;
         }
         for (s = live; s; s = s->nextList) {

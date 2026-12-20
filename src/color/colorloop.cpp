@@ -1,19 +1,17 @@
 // build: ltcg
 // The colouring loop: one register class after the other, the highest priority first.
+#include "threadblock.h"
 #include "coloring.h"
+#include "colorcallees.h"
 
 void __fastcall freemem(tagMEMPOOL pool);
 void __fastcall SubsumeGlobregs(tagFUNC *func, tagBV **const globregs);
-void __fastcall FoldTooCheapDefs(tagFUNC *func, tagBV *globregs);
 void __fastcall CreateBlockBvs(tagFUNC *func);
 tagBV *__fastcall InitialSplitPoints(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs, int registers);
 void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs);
-void __fastcall SpillObvious(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs, tagBV *split);
-tagBV *__fastcall OrderGlobregs(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *split);
 tagSYM *__fastcall RemoveSplitGlobregs(tagSYM *list);
 void __fastcall ColProcessSplitGlobregs(tagFUNC *func, tagBV *split, int cls);
 tagSYM *__fastcall InsertNewGlobregs(tagBV *globregs, tagSYM *list);
-tagBV *__fastcall SpillOrDefer(tagSYM *sym, tagFUNC *func, GLOBREGLASS_ENUM cls);
 tagBV *__fastcall HandleCurrUncolorable(tagSYM *sym, GLOBREGLASS_ENUM cls);
 tagBV *__fastcall InsertSplitPoints(tagFUNC *func, tagSYM *sym, GLOBREGLASS_ENUM cls, tagBV *all, tagBV *neighbours,
                                     tagBV *coloured, int registers);
@@ -22,10 +20,28 @@ tagBV *__fastcall UpdateAffectedGlobregs(tagFUNC *func, GLOBREGLASS_ENUM cls, ta
                                          tagBV *split);
 void __fastcall RewriteAsReal(tagFUNC *func);
 
-// Never called in practice: it asserts.
-__declspec(noinline) int __fastcall BetterToDefer(tagSYM *)
+// Read through a pointer that is used twice: the compiler does not share these reads, and the original has none shared.
+static __forceinline tagSYM *Uncoloured()
 {
-    assert(g_1001b2f0, 0x1bd);
+    tagSYM **field = &tlsContext.uncoloured;
+    return *field ? *field : 0;
+}
+
+static __forceinline tagBV *NewSplits()
+{
+    tagBV **field = &tlsContext.newSplits;
+    return *field ? *field : 0;
+}
+
+static __forceinline tagBV *GlobregsOf(int cls)
+{
+    CContext *ctx = &tlsContext;
+    return ctx->globregsOfClass[cls] ? ctx->globregsOfClass[cls] : 0;
+}
+
+static __forceinline int RegCountOf(int cls)
+{
+    return tlsContext.regCount[cls];
 }
 
 // @ 0x101b7c60 open
@@ -33,7 +49,7 @@ void __fastcall Color(tagFUNC *func)
 {
     int cls;
     for (cls = 0; cls < 8; cls++) {
-        if (tlsContext.globregsOfClass[cls]->head)
+        if (GlobregsOf(cls)->head)
             break;
     }
     if (cls == 8) {
@@ -59,44 +75,45 @@ void __fastcall Color(tagFUNC *func)
     tlsContext.regCount[0] = 0;
 
     for (int c = 7; c >= 0; c--) {
-        if (!tlsContext.globregsOfClass[c]->head)
+        if (!GlobregsOf(c)->head)
             continue;
 
-        tagBV *split = InitialSplitPoints(func, (GLOBREGLASS_ENUM)c, tlsContext.globregsOfClass[c], tlsContext.regCount[c]);
-        Spillcosts(func, (GLOBREGLASS_ENUM)c, tlsContext.globregsOfClass[c]);
-        SpillObvious(func, (GLOBREGLASS_ENUM)c, tlsContext.globregsOfClass[c], split);
-        if (split && !split->head) {
-            SbvFree(split);
-            split = 0;
+        tagBV *first = InitialSplitPoints(func, (GLOBREGLASS_ENUM)c, GlobregsOf(c), RegCountOf(c));
+        Spillcosts(func, (GLOBREGLASS_ENUM)c, GlobregsOf(c));
+        SpillObvious(func, (GLOBREGLASS_ENUM)c, GlobregsOf(c), first);
+        if (first && !first->head) {
+            SbvFree(first);
+            first = 0;
         }
-        tagBV *all = SbvCreateFrom(tlsContext.globregsOfClass[c]);
-        SbvFreeList(tlsContext.globregsOfClass[c]);
-        split = OrderGlobregs(func, (GLOBREGLASS_ENUM)c, split);
+        tagBV *all = SbvCreateFrom(GlobregsOf(c));
+        SbvFreeList(GlobregsOf(c));
+        tagBV *split = OrderGlobregs(func, (GLOBREGLASS_ENUM)c, first);
         tagBV *coloured = BvAllocPbv(MEMPOOL_COLOR_BV);
         coloured->pool = MEMPOOL_COLOR_BV;
 
-        while (tlsContext.uncoloured) {
+        if (Uncoloured()) do {
             if (split) {
-                tlsContext.uncoloured = RemoveSplitGlobregs(tlsContext.uncoloured);
+                tlsContext.uncoloured = RemoveSplitGlobregs(Uncoloured());
                 ColProcessSplitGlobregs(func, split, c);
-                SbvOr(all, tlsContext.globregsOfClass[c]);
-                Spillcosts(func, (GLOBREGLASS_ENUM)c, tlsContext.globregsOfClass[c]);
-                SpillObvious(func, (GLOBREGLASS_ENUM)c, tlsContext.globregsOfClass[c], 0);
-                tlsContext.uncoloured = InsertNewGlobregs(tlsContext.globregsOfClass[c], tlsContext.uncoloured);
-                SbvFreeList(tlsContext.globregsOfClass[c]);
-                if (!tlsContext.uncoloured)
+                SbvOr(all, GlobregsOf(c));
+                Spillcosts(func, (GLOBREGLASS_ENUM)c, GlobregsOf(c));
+                SpillObvious(func, (GLOBREGLASS_ENUM)c, GlobregsOf(c), 0);
+                tlsContext.uncoloured = InsertNewGlobregs(GlobregsOf(c), tlsContext.uncoloured);
+                SbvFreeList(GlobregsOf(c));
+                if (!Uncoloured())
                     break;
-                if (tlsContext.newSplits) {
-                    split = tlsContext.newSplits;
+                if (NewSplits()) {
+                    split = NewSplits();
                     tlsContext.newSplits = 0;
                     continue;
                 }
             }
 
-            tagSYM *sym = tlsContext.uncoloured;
-            tlsContext.uncoloured = sym->nextList;
-            if (tlsContext.uncoloured)
-                tlsContext.uncoloured->prevList = 0;
+            tagSYM *sym = Uncoloured();
+            tagSYM *next = sym->nextList;
+            tlsContext.uncoloured = next;
+            if (next)
+                next->prevList = 0;
 
             if (sym->benefit > 0 ||
                 (sym->benefit == 0 && sym->firstBlock == sym->lastBlock && sym->variable->kind != 0xd &&
@@ -110,14 +127,14 @@ void __fastcall Color(tagFUNC *func)
                     tagBV *neighbours = BvAllocPbv(MEMPOOL_COLOR_BV);
                     neighbours->pool = MEMPOOL_COLOR_BV;
                     tagBV *newSplit = InsertSplitPoints(func, sym, (GLOBREGLASS_ENUM)c, all, neighbours, coloured,
-                                                        tlsContext.regCount[c]);
+                                                        RegCountOf(c));
                     ChoosePhysReg(sym, (GLOBREGLASS_ENUM)c, neighbours);
                     split = UpdateAffectedGlobregs(func, (GLOBREGLASS_ENUM)c, sym, neighbours, newSplit);
                 }
             } else {
                 split = SpillOrDefer(sym, func, (GLOBREGLASS_ENUM)c);
             }
-        }
+        } while (Uncoloured());
 
         SbvFree(coloured);
         SbvFree(all);
