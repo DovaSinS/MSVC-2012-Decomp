@@ -34,7 +34,7 @@ void __fastcall GetDllName(_EXCEPTION_POINTERS *ep, unsigned short *out)
     MultiByteToWideChar(0, 0, name, -1, out, 0x103);
 }
 
-// @ 0x101d4520 open schedule: the original saves esi at entry and restores it at exit; the build saves it mid-body
+// @ 0x101d4520 forced frame align pad
 int __fastcall ExceptFilter(unsigned long code, _EXCEPTION_POINTERS *ep)
 {
     InterlockedCounter<long> *counter = &Nerrors;

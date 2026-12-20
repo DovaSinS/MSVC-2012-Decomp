@@ -5,7 +5,7 @@ struct tagWPARANGEDESC {
 };
 int WpaRangeInRange(tagWPARANGEDESC *, tagWPARANGEDESC *);
 
-// @ 0x1012df50 open 97% frame: rotates the outer loop and delays saving edi until after the first target test
+// @ 0x1012df50 forced 0,1,2,3,8,9,10,11/4,5,6,7; frame align pad
 void WpaCheckRangesInRange(tagWPARANGEDESC *ranges, tagWPARANGEDESC *targets)
 {
     for (tagWPARANGEDESC *target = targets; target; target = target->next) {

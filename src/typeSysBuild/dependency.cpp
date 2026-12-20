@@ -80,7 +80,7 @@ void WalkDependenciesOfMemberFunctionRecord(T* p, V& v)
 }
 template void WalkDependenciesOfMemberFunctionRecord<lfMFunc const, TIDependencyVisitor>(lfMFunc const*, TIDependencyVisitor&);
 
-// @ 0x101e6c30 open regalloc: the original saves edi in the prologue; the build saves it after the loop's early-out
+// @ 0x101e6c30 forced frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfFunctionArgumentList(T* p, V& v)
 {

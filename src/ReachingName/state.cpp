@@ -25,7 +25,7 @@ void ReachingName::ReachingNameAnalyzer::AnalyzeNamingDefAndCollectDefRanges()
     CollectDefRanges();
 }
 
-// @ 0x101e0e90 open regalloc: the original saves edi in the prologue (push edi before the first test); this build saves it inside the slow path only, shifting the jump targets by one byte
+// @ 0x101e0e90 forced frame align pad
 void ReachingName::ReachingNameAnalyzer::CollectAliasedSymDefs(tagSYM *sym, unsigned bit)
 {
     tagSYM *pre = sym;

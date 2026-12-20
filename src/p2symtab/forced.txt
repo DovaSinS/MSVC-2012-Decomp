@@ -7,6 +7,7 @@ p2symtab/lookup.cpp  ?SsrRemoveFromDynamicInit@@YIXPAUtagSYMBOL@@@Z  100f3350  f
 p2symtab/lookup.cpp  ?SsrRemoveFromSymList@@YIPAUtagSYMLIST@@PAUtagSYMBOL@@PAPAU1@@Z  100f33d0  0,1,2,3,5,4
 p2symtab/lookup.cpp  ?SsrInitGetFirstSymbolic@@YIPAUtagSYMBOL@@PAU1@@Z  100f48e0  0,1,3,2,4
 p2symtab/attributes.cpp  ?new_init@@YIPAUinitil@@W4INIT_TYPE@@@Z  101159e0  0,2,3,1
+p2symtab/lookup.cpp  ?put_init@@YIPAUinitil@@PAU1@@Z  10115b80  frame align pad
 p2symtab/symbols.cpp  ?SsrGetKind@@YI?AW4tagSSR_TYPE@@PAUtagSYMBOL@@@Z  10116a20  0,1,2,8,9,5,6,7,3,4
 p2symtab/name_lookup.cpp  ?remove_segment@@YIXPAUtagSYMBOL@@@Z  10118570  0,1,14/2,3,4,5,6,7,9,8,10,11,12,13
 p2symtab/name_lookup.cpp  ?compare_il_version_compatibility@@YIHHH@Z  1012e170  0,12,13/1,2,3,4,5,6,7,8,9,10,11

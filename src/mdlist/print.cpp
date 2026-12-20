@@ -21,7 +21,7 @@ void __fastcall MdPrintOrg(long v)
     tls_98a0 += LiPrint((const char *)&g_1003f078, (int)v);
 }
 
-// @ 0x10251de0 open schedule: the original pushes esi at entry and schedules push ecx before the TLS pointer load; ours sinks the push and loads esi first
+// @ 0x10251de0 forced frame align pad
 void __fastcall MdPrintOffset(long off, int n)
 {
     if (off == 0)

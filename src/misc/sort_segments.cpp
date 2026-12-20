@@ -59,7 +59,7 @@ static __forceinline void prepend(tagSYMLIST *&list, tagSYMBOL *symbol)
     list = node;
 }
 
-// @ 0x10064cb0 open 90% frame: saves ebx and esi only after MscSortSsr succeeds, even with the original block order
+// @ 0x10064cb0 forced frame align pad
 void MscAddToSegment(tagSYMBOL *sym)
 {
     if (MscSortSsr(sym, 1)) {

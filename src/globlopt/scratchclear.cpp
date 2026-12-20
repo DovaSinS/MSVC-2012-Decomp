@@ -28,7 +28,7 @@ __declspec(noinline) void __fastcall Tuple::Remove(Tuple *t, int flag)
 
 // The stub lets the whole-program link drop Remove's unused flag argument; the division keeps edx busy in the callee
 // so the caller keeps the next pointer in esi, as the original does.
-// @ 0x10193ae0 open schedule: only push esi differs - the original saves it at entry, the build shrink-wraps it into the loop block. for/while/do-while, hoisting next, and /O/ltcg variants did not move it.
+// @ 0x10193ae0 forced frame align pad
 void __fastcall LoptScratchPartialClear(Tuple *t)
 {
     Tuple *p = t->next;

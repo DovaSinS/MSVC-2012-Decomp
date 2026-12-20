@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+sizemd/byteswitch.cpp  ?SmdSwitchSizeOpt@@YIXPAUcasenode_st@@PAVTuple@@H@Z  10166010  frame align pad

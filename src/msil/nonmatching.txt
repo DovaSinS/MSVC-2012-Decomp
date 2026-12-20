@@ -47,7 +47,6 @@
 101fec70  open  other: the static-field symbol lookup is not fully reconstructed
 101fed80  open  -
 101fee20  open  type: the symbol/GC-flag access chain at [field_24] is not reconstructed with the original member layout
-101feed0  open  -
 101fef60  open  type: the virtual-function table lookup chain is not fully reconstructed
 101ff020  open  -
 101ff0c0  open  -

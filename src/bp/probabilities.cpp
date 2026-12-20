@@ -30,7 +30,7 @@ void __fastcall BpComputeFlowgraphStaticProbabilities(tagFUNC *func)
 }
 
 // Chooses the pogo or the static probability computation from the profile state.
-// @ 0x100829a0 open 68% schedule: the build pops esi in the shared block right after its last use; the original
+// @ 0x100829a0 forced frame align pad
 // keeps esi live into both exit blocks and pops it before each tail jump (56 against 54 bytes)
 void __fastcall BpComputeFlowgraphProbabilities(tagFUNC *func)
 {

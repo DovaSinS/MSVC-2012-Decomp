@@ -7,7 +7,6 @@
 101cebc0  open  frame: the original aligns esp to 8 and keeps its two temporaries at [esp+4] and [esp+0xc], where the build has ebp-relative locals; it also tests the flag with test [sym+0x3b], 0x8000 where the original reads it with shr 15 and and 1
 101cec80  open  -
 101ceee0  open  frame: the compiler needs push esi to keep line across LiGetPrevLine, and uses fs:[0] instead of fs:[2Ch]
-101cef20  open  schedule: the original saves esi at entry and keeps a common tail block for LiPrintFeSym
 101cef70  open  -
 101cf160  open  -
 101cf2a0  open  -

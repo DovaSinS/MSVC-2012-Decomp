@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+pogocg/callgraph.cpp  ?PogoCgBottomUpVirtualCallees@@YIXXZ  10207f80  frame align pad
 pogocg/order.cpp  ?PogoCgWpaPostPass@@YIXXZ  10209c40  frame align pad

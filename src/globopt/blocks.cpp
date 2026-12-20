@@ -38,7 +38,7 @@ void GoptQuickConstantFoldCompare(tagFUNC *func)
             GoptConstantFoldCompareBlk(block, func, 0);
 }
 
-// @ 0x1009cb80 open schedule: the build restores esi before clearing both TLS flags instead of after them
+// @ 0x1009cb80 forced frame align pad
 void GoptDeadStores(tagFUNC *func)
 {
     tagBLOCK *first = func->graph->first;

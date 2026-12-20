@@ -7,4 +7,3 @@
 1013b180  open  97% regalloc: builder in esi instead of edi and the iterator save is delayed past the null check
 101b3fa0  open  other: the build turns the memcmp result into a boolean with neg/sbb/inc rather than test/sete
 101e6bb0  open  other: the original reserves and releases a 4-byte stack slot (push/pop ecx) that the build omits
-101e6c30  open  regalloc: the original saves edi in the prologue; the build saves it after the loop's early-out

@@ -52,7 +52,7 @@ Tuple *__fastcall MSILLoadLen(Tuple *t, Tuple *where)
     return result;
 }
 
-// @ 0x101feed0 open
+// @ 0x101feed0 forced frame align pad
 // regalloc: original has MakeTmpUnary between MakeTmpReg and MakeIntrinsic; ours compiles a shorter body.
 Tuple *__fastcall MSILLoadToken(Tuple *t, Tuple *a, Tuple *where)
 {

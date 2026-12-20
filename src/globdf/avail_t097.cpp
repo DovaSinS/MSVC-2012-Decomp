@@ -38,7 +38,7 @@ tagBV *GdfCalcUserSyms(tagMEMPOOL pool)
     return bv;
 }
 
-// @ 0x10194dc0 open regalloc: the original saves ecx and esi in the entry block and shares a cold-body epilogue with a jmp back; ours saves only edi up front and inlines the epilogue (all body instructions match)
+// @ 0x10194dc0 forced 0,2,1; frame align pad
 void GdfKillExprList(tagSYM *sym)
 {
     if (sym->field_48) {

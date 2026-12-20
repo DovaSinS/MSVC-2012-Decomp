@@ -3,7 +3,6 @@
 100f3370  open  89% other: layout 0,1,2,3,5,4 and speed off leave only the linked TLS offset (0x70 instead of 0x3b8)
 100f4ab0  open  89% schedule: with layout 0,2,3,4,1 the list head loads before the symbol store instead of after
 100fa9c0  open  70% regalloc: the original keeps the thread's block in esi and forms the buffer's address
-10115b80  open  schedule: the build restores init in ecx before moving the symlook result to edx; the original reverses the two moves
 10116fe0  open  89% regalloc: hash in edx instead of eax and TLS offset folded into the bucket load
 101173a0  open  100% regalloc: saves sym in edi instead of keeping ecx across MdmParamAlignment and SSGetBESym
 10120180  layout  -

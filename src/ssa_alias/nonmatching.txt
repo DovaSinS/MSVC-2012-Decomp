@@ -32,7 +32,6 @@
 10112580  open  schedule: the constant and phi tuples are built in a different order
 10158400  open  schedule: MakeUnary's block is ordered differently after the opcode map
 10158480  open  layout: the cold push-def checks live in a separate section in the original
-10158720  open  schedule: the original saves esi in the prologue, the build saves it just before its first use in the loop
 10158770  open  schedule: the rewritten-def and hash arguments are placed differently on the stack
 10158960  open  layout: the cold kind-7 branch is placed after the function in the original
 10168f10  open  frame: the original reserves a stack slot with push ecx and calls SsaFillForwardVects without tail-merging; the build does neither

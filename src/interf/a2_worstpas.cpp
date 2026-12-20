@@ -23,7 +23,7 @@ struct TupleWithDst {
     DEFLINK *dst;
 };
 
-// @ 0x10190800 open regalloc: the body matches except that the original saves ebx/esi/edi all at entry, where this build saves only esi first and ebx/edi after the null test (shrink-wrapped) and so loads tls_index later; loop shapes (for, do-while, early return, hoisted tls values) did not change it
+// @ 0x10190800 forced frame align pad
 void __fastcall SetWorstPasForTrackingDef(Tuple *t, tagSYM *sym)
 {
     DEFLINK *d = (DEFLINK *)t->dst;

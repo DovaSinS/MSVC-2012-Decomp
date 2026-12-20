@@ -325,7 +325,7 @@ void DataDependence::DD_PushStmtIntoContainingSCC(tagBLOCK *block, tagDD_SCC *co
         link->next = head;
 }
 
-// @ 0x10160330 open schedule: the build restores esi before testing the old head instead of on both return paths even with layout 0,2,1
+// @ 0x10160330 forced 0,2,1; frame align pad
 Subscript *DataDependence::DD_CreateNPushSubscript(Tuple *owner)
 {
     Subscript *sub = (Subscript *)getmem(DependencePool, sizeof(Subscript));
@@ -339,7 +339,7 @@ Subscript *DataDependence::DD_CreateNPushSubscript(Tuple *owner)
     return sub;
 }
 
-// @ 0x101a11a0 open schedule: the build restores esi before testing the old head instead of on both return paths even with layout 0,2,1
+// @ 0x101a11a0 forced 0,2,1; frame align pad
 Coefficient *DataDependence::DD_CreateNPushCoeff(Subscript *sub, Tuple *)
 {
     Coefficient *coeff = (Coefficient *)getmem(DependencePool, sizeof(Coefficient));

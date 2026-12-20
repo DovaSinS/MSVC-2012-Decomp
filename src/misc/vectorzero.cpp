@@ -15,7 +15,7 @@ struct LocalVector {
 };
 #pragma pack(pop)
 
-// @ 0x100caad0 open schedule: the build restores edi and esi after the copy instead of in the cookie check
+// @ 0x100caad0 forced frame align pad
 int MscIsVectorZero(tagYMMVALTYPE value, int size)
 {
     LocalVector data;

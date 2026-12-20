@@ -36,7 +36,7 @@ void allocate_ehflag(unsigned long *, tagSYM **);
 void ehstate_push(_eh_info *);
 _eh_info *ehstate_pop();
 
-// @ 0x10193130 open 89% schedule: even with allocation last the compiler restores edi and esi before setting the flag bits
+// @ 0x10193130 forced 0,2,1; frame align pad
 _eh_info *new_ehinfo(unsigned kind, unsigned hasFlag, unsigned flag2)
 {
     _eh_info *info = (_eh_info *)getmem(0, sizeof(_eh_info));
