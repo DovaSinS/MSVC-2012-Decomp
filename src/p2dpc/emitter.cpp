@@ -42,9 +42,6 @@ void DPCCodeEmitter::GenBufferMemOpMacros() {}
 // @ 0x1022c3b0 open other: needs CFInfo layout and the dominance/tree helper calls
 void DPCCodeEmitter::CollectControlFlowInformation() {}
 
-// @ 0x1022d4b0 open other: large block emitter, needs every statement helper
-void DPCCodeEmitter::GenBlock(tagBLOCK *) {}
-
 // @ 0x10234c90 open other: large intrinsic switch with exact opcode constants
 void DPCCodeEmitter::LowerIntrinsics(int, Tuple *) {}
 

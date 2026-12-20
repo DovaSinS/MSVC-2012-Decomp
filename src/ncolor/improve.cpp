@@ -1,7 +1,7 @@
 // Trying to improve an allocation by using a gap in a physical register's availability.
-#include "fleet/ncolor_internal_s003.h"
-
+struct tagBV;
 struct tagNCOLREGION;
+struct tagNCOLLIFETIME;
 
 struct tagSYM {
     unsigned bits;
@@ -31,7 +31,7 @@ void NColAddWindowToRegAvail(tagSYM *, unsigned, unsigned);
 void NColNewTupleRangesFromWindow(unsigned, unsigned, tagNCOLLIFETIME *, tagNCOLREGION *, int *);
 tagSYM *NColDesiredReg(tagSYM *, unsigned, tagBV *);
 
-// @ 0x100c6940 open 84% regalloc: the original reserves 0x1c bytes, spills life and region at entry and keeps reg in ebx; the build puts life in ebx and region in edi. Its return-0 block stands mid-function and the NColDesiredReg call after the return
+// @ 0x100c6940 open 88% regalloc: life stays in ebx and the requested size spills, the failure path also differs
 tagSYM *NColTryToImproveAllocation(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagBV *bv,
                                    unsigned first, unsigned last, int *out, int flag)
 {
@@ -40,24 +40,21 @@ tagSYM *NColTryToImproveAllocation(tagNCOLLIFETIME *life, tagNCOLREGION *region,
     tagSYM *sym = ((LifeInfo *)life)->field_4;
     unsigned reg = sym->reg;
     tagNCOLLIFETIME *gap;
-    unsigned windowB;
-    unsigned windowA;
+    unsigned gapEnd;
+    unsigned gapStart;
     unsigned savedLast = last;
-    tagNCOLREGION *found = NColSearchForRegionWithGap(first, last, reg, bv, &gap, &windowB, &windowA, sym);
+    tagNCOLREGION *found = NColSearchForRegionWithGap(first, last, reg, bv, &gap, &gapStart, &gapEnd, sym);
     if (!found)
         return 0;
-    NColAdjustWindow(&first, &last, windowB, windowA);
-    if (!flag) {
-        if (tls_f670[last] == tls_f670[savedLast])
-            return 0;
-        if (!NColUsesInWindow(region, first, last))
-            return 0;
+    NColAdjustWindow(&first, &last, gapStart, gapEnd);
+    tagSYM *avail = 0;
+    if (flag || (tls_f670[last] != tls_f670[savedLast] && NColUsesInWindow(region, first, last))) {
+        NColSubtractWindowFromRegion(gap, found, life, first, &last);
+        avail = ((SearchResult *)found)->field_1c;
+        NColAddWindowToRegAvail(avail, first, last);
+        NColNewTupleRangesFromWindow(first, last, life, region, out);
+        if (((unsigned short)avail->bits & 0xfff) != reg)
+            avail = NColDesiredReg(avail, reg, bv);
     }
-    NColSubtractWindowFromRegion(gap, found, life, first, &last);
-    tagSYM *avail = ((SearchResult *)found)->field_1c;
-    NColAddWindowToRegAvail(avail, first, last);
-    NColNewTupleRangesFromWindow(first, last, life, region, out);
-    if (((unsigned short)avail->bits & 0xfff) != reg)
-        avail = NColDesiredReg(avail, reg, bv);
     return avail;
 }
