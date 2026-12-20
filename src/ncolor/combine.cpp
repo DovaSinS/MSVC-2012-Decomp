@@ -75,15 +75,21 @@ struct BlockData {
     char pad_8[0x2c];
 };
 
-// The tuple table and its neighbours, reached through the address of the thread's state (docs/codegen.md,
-// "Thread-local state").
+// The allocator's part of the thread's block. A struct, defined here, so that the members keep the original's offsets in
+// this file's own link, which puts it first in the block. The tuple table is reached through the address of its second
+// part (docs/codegen.md, "Thread-local state").
 struct AllocatorState {
-    char pad_0[0xf64c];
-    Tuple **tuples;                                 // 0xf654 of the thread's block
+    char pad_0[0xf640];
+    BlockData *blockData;                           // 0xf648 of the thread's block
+    char pad_f644[4];
+    unsigned *blockOf;                              // 0xf650, the number of the block a tuple is in
+    Tuple **tuples;                                 // 0xf654, the tuple at a position
 };
-extern __declspec(thread) AllocatorState tls_8;
-extern __declspec(thread) BlockData *tls_f648;
-extern __declspec(thread) unsigned *tls_f650;       // the number of the block a tuple is in
+struct AllocatorTls {
+    char pad_0[8];
+    AllocatorState state;                           // 0x8
+};
+__declspec(thread) AllocatorTls tls;
 
 void NColMergeLists(tagNCOLTUPNUMLIST **, tagNCOLTUPNUMLIST *);
 void NColMergeTupleRegions(tagNCOLTUPRGN **, tagNCOLTUPRGN *, int);
@@ -106,9 +112,15 @@ static __forceinline int IsRegOrMem(Tuple *t) { return (1 << t->kind) & 6; }
 static __forceinline Tuple *FindSrcOperand(Tuple *t, tagSYM *sym)
 {
     Tuple *opr;
-    for (opr = t->src; opr; opr = opr->next)
-        if (IsRegOrMem(opr) && (opr->sym == sym || SymsOverlap(opr->sym, sym)))
+    for (opr = t->src; opr; opr = opr->next) {
+        int mask = (1 << opr->kind) & 6;            // a variable of its own gives "and eax, 6", not "test al, 6"
+        if (!mask)
+            continue;
+        if (opr->sym == sym)
             break;
+        if (SymsOverlap(opr->sym, sym))
+            break;
+    }
     return opr;
 }
 
@@ -182,14 +194,16 @@ static __forceinline unsigned char TransferSetBit(tagBV *bv, unsigned long from,
 static __forceinline void ReplaceLivenessBits(unsigned first, unsigned last, unsigned from, unsigned to)
 {
     for (unsigned block = first; block <= last; ++block) {
-        BlockData *data = &tls_f648[block];
+        BlockData *data = &tls.state.blockData[block];
         TransferSetBit(data->live, from, to);
         TransferSetBit(data->field_4, from, to);
     }
 }
 
 // Both values get one register from here on. keep keeps its symbol and gets everything of gone, which is left empty.
-// @ 0x101475b0 open
+// @ 0x101475b0 open 88% regalloc: whole body, frame size right; keep, gone and the symbols get other registers (edi, esi, ebx there), and the
+// original compares the two symbols a second time inside the overlap test. The window path is out of line
+// there; counts entry=1000 fill moves it out here too (the profile).
 void NColCombineLifetimes(tagNCOLLIFETIME *keep, tagNCOLLIFETIME *gone)
 {
     if (gone->window && !keep->window) {
@@ -215,14 +229,14 @@ void NColCombineLifetimes(tagNCOLLIFETIME *keep, tagNCOLLIFETIME *gone)
     }
 
     for (tagNCOLTUPNUMLIST *use = gone->uses; use; use = use->next) {
-        AllocatorState *state = &tls_8;
+        AllocatorState *state = &tls.state;
         __assume(state != 0);
         Tuple *opr = FindSrcOperand(state->tuples[use->position], goneSym);
         opr->sym = SymMakeEquiv(keepSym, opr->sym->type, opr->sym->size, opr->sym->offset);
     }
 
     for (tagNCOLTUPNUMLIST *def = gone->defs; def; def = def->next) {
-        AllocatorState *state = &tls_8;
+        AllocatorState *state = &tls.state;
         __assume(state != 0);
         Tuple *t = state->tuples[def->position];
         Tuple *opr = Tuple::FindDstSym(t, goneSym);
@@ -245,7 +259,7 @@ void NColCombineLifetimes(tagNCOLLIFETIME *keep, tagNCOLLIFETIME *gone)
     }
 
     for (tagNCOLTUPRGN *range = gone->ranges; range; range = range->next)
-        ReplaceLivenessBits(tls_f650[range->start], tls_f650[range->end], goneSym->candidate, keepSym->candidate);
+        ReplaceLivenessBits(tls.state.blockOf[range->start], tls.state.blockOf[range->end], goneSym->candidate, keepSym->candidate);
 
     NColMergeLists(&keep->uses, gone->uses);
     NColMergeLists(&keep->defs, gone->defs);

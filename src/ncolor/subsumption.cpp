@@ -269,7 +269,8 @@ __declspec(noinline) int NColCandUsedInLife(tagNCOLLIFETIME *a, tagNCOLLIFETIME 
     return 0;
 }
 
-// @ 0x1009ab40 open
+// @ 0x1009ab40 open 95% regalloc: whole body; the thread block is kept in esi, the original has it in edx and [ebp-4], which moves the other
+// slots; and the original saves ebx, esi and edi before the count test, this build after it (docs/codegen.md, the profile).
 void NColSubsumption(unsigned count)
 {
     for (unsigned i = 1; i <= count; ++i) {
