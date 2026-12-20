@@ -44,7 +44,7 @@ static __forceinline int RegCountOf(int cls)
     return tlsContext.regCount[cls];
 }
 
-// @ 0x101b7c60 open
+// @ 0x101b7c60 forced prio _first$1 5; reg t1336 ecx; reg s560 ecx; reg _first$1 edi; swap 344; swap 346; swap 347; swap 348; swap 349; swap 350; swap 352; swap 353; swap 354; swap 355; swap 356
 void __fastcall Color(tagFUNC *func)
 {
     int cls;
@@ -67,8 +67,9 @@ void __fastcall Color(tagFUNC *func)
     tlsContext.freeComponents = 0;
     tlsContext.blockCount = 0;
     tlsContext.uncoloured = 0;
-    tlsContext.wantSameReg = BvAllocPbv(MEMPOOL_COLOR_BV);
-    tlsContext.wantSameReg->pool = MEMPOOL_COLOR_BV;
+    tagBV *wantSameReg = BvAllocPbv(MEMPOOL_COLOR_BV);
+    wantSameReg->pool = MEMPOOL_COLOR_BV;
+    tlsContext.wantSameReg = wantSameReg;
     SubsumeGlobregs(func, tlsContext.globregsOfClass);
     FoldTooCheapDefs(func, tlsContext.globregsOfClass[0]);
     CreateBlockBvs(func);
