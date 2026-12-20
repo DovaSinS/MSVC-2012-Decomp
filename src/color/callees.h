@@ -60,3 +60,30 @@ __declspec(noinline) int __fastcall UsesNonGlobregRegs(Tuple *t)
             return 1;
     return 0;
 }
+
+// A variable as NoOverlappingEnregisterableSyms sees it: `first` of any of the cells of an aggregate starts the chain.
+struct VariableCell {
+    TupleType type;                                     // 0x00
+    char pad_4[8];                                      // 0x04..0x0b
+    VariableCell *first;                                // 0x0c
+    VariableCell *next;                                 // 0x10
+    char pad_14[0x10];                                  // 0x14..0x23
+    int size;                                           // 0x24
+    int offset;                                         // 0x28
+};
+extern const int g_10002820[];                          // by base type: can a register hold it
+
+__declspec(noinline) int __fastcall CanEnregType(const TupleType *type)
+{
+    return g_10002820[type->BaseType()];
+}
+
+__declspec(noinline) int __fastcall NoOverlappingEnregisterableSyms(tagSYM *variable)
+{
+    VariableCell *sym = (VariableCell *)variable;
+    for (VariableCell *p = sym->first; p; p = p->next)
+        if (p != sym && p->offset < sym->size + sym->offset && sym->offset < p->size + p->offset &&
+            CanEnregType(&p->type))
+            return 0;
+    return 1;
+}

@@ -3,13 +3,15 @@
 #include "coloring.h"
 #include "callees.h"
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct TupleSize {
     static unsigned short Of(TupleType type) { return type.bits & 0xfff; }
 };
 
 extern const TupleType g_103e7370, g_103e736c, g_103e7368;
 
-int __fastcall NoOverlappingEnregisterableSyms(tagSYM *sym);
 tagSYM *__fastcall UnlinkFromList(tagSYM *list, tagSYM *sym);
 unsigned __fastcall PogoFgScaleCount(__int64 count);
 
@@ -67,6 +69,38 @@ static __forceinline bool IsCandidate(tagSYM *sym)
     return (f & GLOBREG_CANDIDATE) != 0;
 }
 
+// Four fields read through a pointer to them that is used twice. The compiler does not share such a read with others of
+// the same field, and the original does not share these (docs/codegen.md, Thread-local state, has the same for `tls_8`).
+static __forceinline Tuple *SrcOf(Tuple *t)
+{
+    Tuple **field = &t->src;
+    return *field ? *field : 0;
+}
+
+static __forceinline tagSYM *RegOf(Tuple *op)
+{
+    tagSYM **field = &op->reg;
+    return *field ? *field : 0;
+}
+
+static __forceinline unsigned long *PogoBitOf(tagSYM *variable)
+{
+    unsigned long **field = &variable->pogoBit;
+    return *field ? *field : 0;
+}
+
+static __forceinline Tuple *IndexOf(Tuple *op)
+{
+    Tuple **field = &op->index;
+    return *field ? *field : 0;
+}
+
+static __forceinline tagSYM *IndexRegOf(Tuple *op)
+{
+    Tuple *index = IndexOf(op);
+    return index->reg ? index->reg : 0;
+}
+
 // For every block that one of the values is live in, walk its instructions and
 //  * subtract from a value's benefit what its loads and stores cost, times the weight of the block;
 //  * add to its priority: the number of values referenced in the block (a value that is only live through the block
@@ -74,7 +108,7 @@ static __forceinline bool IsCandidate(tagSYM *sym)
 //  * take from its available registers those that are live where it is live, and
 //  * note as preferences the registers it is copied from and to.
 // The weight of a block is 1 when compiling for size, else 2 to its loop depth or the profile's count.
-// @ 0x101bbb10 open 97% regalloc: the original reads op->sym->pogoBit and t->src->index anew at each use where this build shares the load (cse off at those sites does the same), makes the copy `from` one block later, and emits the flags/storeCount/marks updates in source order
+// @ 0x101bbb10 open
 void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
 {
     tagBLOCK *prev = 0;
@@ -145,12 +179,12 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                             assert(g_1001b2f0, 0xbb);
                         // The profile's set of the block, if there is one, says which variables are really stored in it.
                         PogoBlockSets *sets;
-                        if (!tlsContext.favorSpeed || !(sets = block->pogoSets) || !op->sym->pogoBit ||
-                            SbvTestBit(sets->stored, *op->sym->pogoBit))
+                        if (!tlsContext.favorSpeed || !(sets = block->pogoSets) || !PogoBitOf(op->sym) ||
+                            SbvTestBit(sets->stored, *PogoBitOf(op->sym)))
                             sym->benefit -= CmdStoreCost(op->sym) * weight;
                         sym->flags |= GLOBREG_HAS_REFS;
+                        sym->CountStore();
                         sym->marks |= MARK_REFERENCED;
-                        sym->storeCount++;
                         if ((op->flags2 & OPND_LAST_USE) && !(op->flags2 & OPND_SUBREG)) {
                             Tuple *def = RegFindInDstList(sym, t);
                             if (!def || !(def->flags2 & OPND_SUBREG)) {
@@ -183,6 +217,7 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                     if (RegClass[op->type.BaseType()] != cls)
                         continue;
                     tagSYM *sym = op->reg->base;
+                    Tuple *src;
                     tagSYM *from;                       // the value copied to the register
                     if (sym->kind == SYM_GLOBREG) {
                         if (sym->phys) {
@@ -195,11 +230,11 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                             SbvSetBit(physLive, regno);
                             if (t->opcode == OP_LEA_LIKE) {
                                 Tuple *mem = t->src;
-                                if (mem->kind == OPND_INDIR && mem->index && mem->index->reg->kind == SYM_GLOBREG)
-                                    AddPref(mem->index->reg, sym->phys);
+                                if (mem->kind == OPND_INDIR && IndexOf(mem) && IndexOf(mem)->reg->kind == SYM_GLOBREG)
+                                    AddPref(IndexRegOf(mem), sym->phys);
                             }
-                            if (MscIsTupCopy(t, 0) && IsGlobreg(t->src) && IsCandidate(t->src->reg)) {
-                                from = t->src->reg;
+                            if (MscIsTupCopy(t, 0) && IsGlobreg(t->src) && (t->src->reg->flags & GLOBREG_CANDIDATE)) {
+                                from = RegOf(t->src);
                                 AddPref(from, sym->phys);
                                 for (tagSYM *s = live; s; s = s->nextList)
                                     if (s != from)
@@ -228,8 +263,8 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                             SbvMinus(sym->available, physLive);
                             if (!sym->firstBlock)
                                 sym->firstBlock = block;
-                            sym->marks |= MARK_REFERENCED;
                             sym->lastBlock = block;
+                            sym->marks |= MARK_REFERENCED;
                             if (!(op->flags2 & OPND_SUBREG)) {
                                 if (sym->marks & MARK_IN_REF_LIST) {
                                     sym->marks &= ~MARK_IN_REF_LIST;
@@ -243,10 +278,10 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
                         }
                     } else if (sym->kind == SYM_PHYSREG) {
                         if (SbvTestBit(tlsContext.regSet[cls], sym->regno)) {
-                            if (MscIsTupCopy(t, 0) && IsGlobreg(t->src) && (t->src->reg->flags & GLOBREG_CANDIDATE) &&
-                                ((t->src->flags2 & OPND_LAST_USE) || t->src->sym->base == t->src->sym ||
-                                 NoOverlappingEnregisterableSyms(t->src->sym))) {
-                                from = t->src->reg;
+                            if (MscIsTupCopy(t, 0) && IsGlobreg(src = t->src) && (src->reg->flags & GLOBREG_CANDIDATE) &&
+                                ((src->flags2 & OPND_LAST_USE) || src->sym->base == src->sym ||
+                                 NoOverlappingEnregisterableSyms(src->sym))) {
+                                from = SrcOf(t)->reg;
                                 AddPref(from, sym);
                                 for (tagSYM *s = live; s; s = s->nextList)
                                     if (s != from)
@@ -278,10 +313,12 @@ void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *globregs)
 
         for (s = referenced; s; s = s->nextList) {
             if (!s->phys) {
-                s->priority += s->blockWeight * count;
+                int blockWeight = s->blockWeight;
                 s->blockWeight = 0;
+                s->priority += blockWeight * count;
             }
             s->marks &= ~MARK_REFERENCED;
+            _ReadWriteBarrier();                        // no code; without it the two become one `and`
             s->marks &= ~MARK_IN_REF_LIST;
         }
         for (s = live; s; s = s->nextList) {

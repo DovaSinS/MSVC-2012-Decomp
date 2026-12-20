@@ -74,6 +74,8 @@ struct tagSYM {
     Tuple *def;                                         // 0x40
     int benefit;                                        // 0x44
     char pad_48[0x1c];                                  // 0x48..0x63
+
+    void CountStore() { unsigned char &count = storeCount; count++; }
 };
 
 class Tuple {
