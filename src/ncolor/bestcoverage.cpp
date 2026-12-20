@@ -1,4 +1,4 @@
-// build: /GS /O2
+// build: ltcg /GS /O2
 // Which register covers the most of a region when none is free over all of it.
 #include "tuple.h"
 #include <malloc.h>
@@ -221,7 +221,7 @@ static __forceinline int CanUseAtEnd(unsigned position, tagSYM *reg, tagNCOLLIFE
 // For each register of the candidate's order that is usable, the blocks in which it is free grow into clusters from the
 // places where the candidate appears. The register whose best cluster saves the most wins, the first one on a tie; that
 // cluster's pieces go to tls_f668, their number to *pieces.
-// @ 0x1006a030 open 80% layout: whole body, /O2 (74% at /O1); 86% at /O1 with a profile replayed (c2force counts entry=1000 fill, c2scope 4aeed656 or later). Left: block order, the 64-bit bit tests that load the words twice, position * 4 kept as a shared value
+// @ 0x1006a030 open 86% layout: whole body, /O2 and a whole-program link (80% without the link, 74% at /O1); 86% at /O1 with a profile replayed (c2force counts entry=1000 fill, c2scope 4aeed656 or later). Left: block order, the 64-bit bit tests that load the words twice, position * 4 kept as a shared value
 tagSYM *NColBestCoverage(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagBV *useable, unsigned first, unsigned last,
                          int *pieces)
 {
