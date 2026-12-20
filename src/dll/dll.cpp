@@ -17,15 +17,13 @@ void HardTerminate()
     RaiseException(0xe06d5032, 1, 1, &code);
 }
 
-extern "C" __declspec(dllimport) void *__stdcall __iob_func();
+extern "C" __declspec(dllimport) void *__cdecl __iob_func();
 extern "C" __declspec(dllimport) unsigned long __cdecl fwrite(const void *, unsigned long, unsigned long, void *);
+extern "C" unsigned int __cdecl strlen(const char *);
+#pragma intrinsic(strlen)
 
-// @ 0x101c0bc0 open regalloc: the original keeps msg+1 in ecx (lea ecx,[esi+1]); the build uses ebx and an extra push ebx
+// @ 0x101c0bc0 exact
 extern "C" void __fastcall WriteMessage(const char *msg)
 {
-    const char *start = msg + 1;
-    const char *p = msg;
-    do {} while (*p++);
-    unsigned long len = p - start;
-    fwrite(msg, 1, len, (char *)__iob_func() + 0x40);
+    fwrite(msg, strlen(msg), 1, (char *)__iob_func() + 0x40);   // one record of the message's length, to stderr
 }

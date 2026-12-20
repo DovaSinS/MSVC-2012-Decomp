@@ -66,20 +66,7 @@ unsigned short __fastcall OptDemotedIntrinsicNum(Tuple *t)
     }
 }
 
-// @ 0x101ddd50 open frame: the build omits saving ecx in the prologue (66 bytes, build 64)
-void __fastcall OptPopOpr(Tuple *instr, Tuple *leaf, Tuple *newLeaf)
-{
-    if (instr) {
-        Tuple *prev = Tuple::FindLeafPrev(instr->src, leaf);
-        Tuple::UnlinkSrc(instr, leaf);
-        if (prev)
-            Tuple::InsertAfterLeaf(instr, prev, newLeaf);
-        else {
-            newLeaf->next = instr->src;
-            instr->src = newLeaf;
-        }
-    }
-}
+// OptPopOpr (0x101ddd50) is in optimize/popopr_ltcg.cpp (FindLeafPrev keeps edx: needs ltcg).
 
 // @ 0x101de130 open regalloc: the build saves ebx/esi later and reverses the operands of xor
 void __fastcall OptRemoveLengthenShorten(Tuple *instr, Tuple *src)

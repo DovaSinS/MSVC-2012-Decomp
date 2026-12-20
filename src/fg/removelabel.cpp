@@ -4,7 +4,19 @@
 
 unsigned char __fastcall FgCanRemoveLabel(Tuple *t);
 
-// @ 0x10048d00 open regalloc: the original keeps the input in esi and the inner pointer in ecx across calls; the build swaps them
+// Defined here (the body of fg/coalesce.cpp) so the whole-program link knows Unlink leaves its argument in ecx:
+// the original calls Free right after it with no reload.
+__declspec(noinline) void Tuple::Unlink(Tuple *t)
+{
+    if (t->prev)
+        t->prev->next = t->next;
+    if (t->next)
+        t->next->prev = t->prev;
+    t->prev = 0;
+    t->next = 0;
+}
+
+// @ 0x10048d00 open 96% layout: registers and size now the original's (Unlink's body above); the original puts the opcode-0x547 test with Unlink/Free in a cold block and the false return inline
 unsigned char __fastcall FgRemoveLabelIfUnused(Tuple *t)
 {
     Tuple *a = t->src;

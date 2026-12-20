@@ -12,30 +12,34 @@ struct tagFLOWGRAPH;
 #pragma pack(push, 1)
 struct PGDInfo {
     char field_0[0x50];
-    void *funcRecord;
-    void *lastFG;
+    tagPGDFUNCRECORD *funcRecord;   // 0x50
+    void *lastFG;                   // 0x54: the database's flow-graph position for this function
+};
+
+struct SymbolPogo {
+    char field_0[0x9e];
+    PGDInfo *pgd;                   // 0x9e
 };
 
 struct tagSYMBOL {
     char field_0[0x58];
-    PGDInfo *pgd;
+    SymbolPogo *pogo;               // 0x58
 };
 #pragma pack(pop)
 
-int __fastcall PogoPrepReadFG(void *fg, tagFLOWGRAPH **out);
+tagFLOWGRAPH *__fastcall PogoPrepReadFG();
 
-// @ 0x10218f70 open regalloc: the original loads the imports into ebx/esi-cached pointers through the symbol's pgd at +0x9e; the build dereferences a local copy and keeps the lastFG pointer in esi, changing the register and address math
+// @ 0x10218f70 forced frame align pad
 int __fastcall PogoPrepLookupFG(tagSYMBOL *sym, tagFLOWGRAPH **fgOut,
                                tagPGDFUNCRECORD **recOut, tagPGDFLOWGRAPHINFO **infoOut)
 {
-    PGDInfo *pgd = sym->pgd;
-    if (!pgd->lastFG)
+    SymbolPogo *pogo = sym->pogo;
+    if (!pogo->pgd->funcRecord)
         return 0;
     void *last = PogoDbGetLastFG();
-    PogoDbSetLastFG(pgd->funcRecord);
-    *fgOut = (tagFLOWGRAPH *)pgd->lastFG;
-    PogoPrepReadFG(pgd->lastFG, (tagFLOWGRAPH **)&pgd->lastFG);
-    *recOut = (tagPGDFUNCRECORD *)pgd->lastFG;
+    PogoDbSetLastFG(pogo->pgd->lastFG);
+    *recOut = pogo->pgd->funcRecord;
+    *fgOut = PogoPrepReadFG();
     *infoOut = (tagPGDFLOWGRAPHINFO *)PogoDbReadFlowGraphInfo();
     PogoDbSetLastFG(last);
     return 1;

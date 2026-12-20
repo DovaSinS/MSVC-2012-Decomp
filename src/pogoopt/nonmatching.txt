@@ -21,7 +21,6 @@
 102157b0  open  regalloc: the original's call to Tuple::Remove needs no edx setup (the LTCG-built Remove ignores the flag); the build emits xor edx,edx
 102157f0  open  regalloc: the original's call to Tuple::Remove needs no edx setup (the LTCG-built Remove ignores the flag); the build emits xor edx,edx
 10215820  open  other: the original branches through several cold skip targets; register allocation differs
-102158a0  open  regalloc: the original holds the trace node in edi and the last block in ecx, the build uses different registers
 102158d0  open  other: body is a nested walk of trace/block lists with 64-bit weight sums and graph-edge
 10215ab0  open  other: the original walks three parallel arrays of blocks, symbols and regions; register allocation differs
 10215c00  open  other: the original makes a separate code segment with a pragma 0x59f; register allocation differs

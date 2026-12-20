@@ -82,22 +82,4 @@ long __stdcall CMemoryIStream::QueryInterface(const _GUID &riid, void **ppv)
     return 0;
 }
 
-// @ 0x1023fb80 open
-long __stdcall CMemoryIStream::Read(void *buf, unsigned long count, unsigned long *read)
-{
-    unsigned c = count;
-    unsigned s = size;
-    unsigned p = position;
-    unsigned avail = s - p;
-    if (avail < c) {
-        if (read)
-            *read = 0;
-        return 1;
-    }
-    unsigned n = c - (c - ((p < s) ? c : 0u));
-    memcpy(buf, data + p, n);
-    position += n;
-    if (read)
-        *read = n;
-    return n != c;
-}
+// CMemoryIStream::Read (0x1023fb80) is in dpcdbg/memory_stream_read.cpp (built without /O2).
