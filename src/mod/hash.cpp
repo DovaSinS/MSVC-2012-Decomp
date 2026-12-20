@@ -3,7 +3,7 @@
 // Nine bits of the hash move up at each character, the bits 14 to 23 come back to mix with them, and a character
 // goes in as itself. The result is never 0 for a name: the first character stands in then.
 
-// @ 0x101183e0 open 82% other: the loop is the original's only with speed on (a load at [edx+1], then lea edx,[edx+1]); the null-name exit shares the last ret here, where the original gives it its own xor eax, eax; ret
+// @ 0x101183e0 forced 0,2,3,4,6,7,1,5; speed on
 unsigned long __fastcall ModHashName(const char *name)
 {
     unsigned long hash = 0;

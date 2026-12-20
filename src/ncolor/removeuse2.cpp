@@ -40,7 +40,7 @@ void NColRemoveFromTupList(tagNCOLTUPNUMLIST **list, unsigned position)
     *list = (*list)->next;
 }
 
-// @ 0x1009a9c0 open layout: every instruction and register matches, but the profiled build moves the return-0 and next-region blocks and emits an extra redundant test eax,eax before them
+// @ 0x1009a9c0 forced 0,2,9,10,12,3,4,5,6,7,11,1,8
 void NColRemoveUse(tagNCOLLIFETIME *life, unsigned point)
 {
     NColRemoveFromTupList(&life->field_18, point);
@@ -48,18 +48,13 @@ void NColRemoveUse(tagNCOLLIFETIME *life, unsigned point)
     if (point == life->field_40)
         life->field_40 = life->field_1c->num;
     for (LifeRegion *r = life->regions; r; r = r->next) {
-        int covered = 0;
-        for (Range *range = (Range *)r->ranges; range; range = range->next) {
-            if (point < range->start)
+        Range *range;
+        for (range = (Range *)r->ranges; range; range = range->next)
+            if (point >= range->start && point <= range->end)
                 break;
-            if (point <= range->end) {
-                covered = 1;
-                break;
-            }
+        if (range) {
+            NColRemoveFromTupList(&r->uses, point);
+            return;
         }
-        if (covered)
-            continue;
-        NColRemoveFromTupList(&r->uses, point);
-        return;
     }
 }

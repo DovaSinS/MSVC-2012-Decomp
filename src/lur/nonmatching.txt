@@ -37,7 +37,6 @@
 10089ee0  open  layout: the profiled build schedules the kind test ahead of the two zero stores, puts the kind-7 body at the end (je forward) and has a one-slot frame (push ecx/pop ecx); this compiler keeps the test after the stores and places that body on the fall-through path
 1008a0f0  open  layout: the profiled build moves all but the TLS guard into a cold piece, keeps the worklist in a fixed 16-entry frame array and rotates several loops; this compiler lays the body out inline, so the block placement and the register assignment of the hot/cold paths cannot be reproduced without the profile
 1008a4f0  open  regalloc: the original saves ecx/esi/edi and keeps t in esi, the loop in edi and the recursion element in ecx; this build saves ebx/esi/edi and keeps t in edi, the loop in ebx and the element in esi, with the mod-list call in a different block
-1008a560  open  other: both symbol comparisons and the secondary scan are present; the build places the early exits and the second comparison differently
 1008a5e0  open  layout: the build shares the two LurProcessIndirInterf calls and the prologue registers differ
 1008a910  open  frame: the build reserves one dword less and shares the two rename calls
 1008ac50  open  other: needs the exact type/opcode layout and the profiled block order

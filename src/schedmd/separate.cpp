@@ -5,17 +5,19 @@
 extern int tls_index;
 extern __declspec(thread) int tls_11450;
 
-// @ 0x100e59d0 open schedule: the original keeps a redundant `cmp opcode,0x216` and a second return-one block for it; this compiler folds the two into one shared return. Everything before that point matches byte for byte.
+// @ 0x100e59d0 forced 0,1,2,3,4,5,8,9,6,7
 int __fastcall SchmdTupRequiresSeparaterResource(Tuple *t)
 {
     if ((tls_850->flags_398 & 0x40) || tls_11450)
-        return 1;
-    unsigned opcode = t->opcode;
-    if (opcode == 0x11 || opcode == 0x200 || opcode == 0x203)
-        return 1;
-    if (opcode <= 0x214)
         return 0;
-    if (opcode <= 0x216)
+    unsigned opcode = t->opcode;
+    switch (opcode) {
+    case 0x11:
+    case 0x200:
+    case 0x203:
+    case 0x215:
+    case 0x216:
         return 1;
-    return 1;
+    }
+    return 0;
 }

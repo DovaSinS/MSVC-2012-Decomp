@@ -13,4 +13,5 @@ sehgenw/catch.cpp  ?TCFinTry@@YIPAU_eh_try_info@@XZ  10183a70
 sehgenw/state.cpp  ?ComEHState@@YIHXZ  10183db0
 sehgenw/catch.cpp  ?TCFpushFinally@@YIXPAU_finally_info@@@Z  10183e50
 sehgenw/sehinfo.cpp  ?TCFenclosingSEHTryOrHandler@@YIPAUtagSEHINFO@@XZ  101f9750
+sehgenw/catch.cpp  ?TCFgetCatch@@YIPAUtagEXCEPTINFO@@XZ  101f9780
 sehgenw/sehinfo.cpp  ?TCFpushSEH@@YIXPAUtagSEHINFO@@@Z  101f97b0
