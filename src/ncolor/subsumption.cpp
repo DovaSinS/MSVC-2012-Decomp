@@ -250,7 +250,8 @@ int NColCanRecalc(tagNCOLLIFETIME *life, unsigned position)
     return !NColCandModifiedInLife(life, &tls.candidates[life->sym->candidate], position, 0);
 }
 
-// Is a read in the stretch from b's first position to its last, other than in an instruction that also sets it?
+// Is a read in the stretch from b's first position to its last? A read at the first position does not count when the
+// instruction there sets b without needing its old value.
 // @ 0x101ad5b0 forced 0,1,2,3,9,10,4,8,5,6,11,13,12,7~
 __declspec(noinline) int NColCandUsedInLife(tagNCOLLIFETIME *a, tagNCOLLIFETIME *b)
 {

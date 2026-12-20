@@ -1,5 +1,6 @@
 // build: ltcg /GS
-// Picking the physical register of one value.
+// Picking the physical register of one value in the old allocator, which this DLL has but does not use when it optimises
+// (NColor assigns the registers there).
 #include "threadblock.h"
 #include "callees.h"
 

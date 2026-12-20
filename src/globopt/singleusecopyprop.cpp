@@ -309,8 +309,8 @@ void GoptSingleUseCopyProp(tagFUNC *func)
                     }
                 }
 
-                // A call (but for two intrinsics) and opcode 0x548 end every copy that has no use yet, and those of
-                // single-use temporaries altogether.
+                // A call (but for two intrinsics) and opcode 0x548 end every copy that has no fold yet, and also those
+                // with one whose source is a symbol with a single definition.
                 if ((t->kind == 0x14 && t->opcode != 0x58f && !(t->opcode == 0x577 && (t->field_3c & 1)))
                     || t->opcode == 0x548
                     || (tls_1073c == 1 && t->kind == 0xe && t->callee && (t->callee->field_49 & 8))) {

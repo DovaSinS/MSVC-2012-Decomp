@@ -59,6 +59,8 @@ Tuple *GoptCommonSubExpression(Tuple *t, tagBLOCK *blk, tagFUNC *func)
             return t;
         if (Tuple::QuerySideEffectHelper(t, 1))
             return t;
+        // Never true: the destination is of kind 6, as tested above, and the mask has only the kinds 1 and 2. The original
+        // has the test all the same.
         if ((t->type.BaseType() == 6 || t->type.BaseType() == 7) && ((1 << t->dst->kind) & 6) && t->dst->sym->storage == 3)
             return t;
         GoptRemove(t);

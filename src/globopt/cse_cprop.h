@@ -142,7 +142,7 @@ struct tagBV {
 
 extern const unsigned __int64 BIT_masks[];
 
-// 1 << kind tests the operand kinds; 2 and 4 are the two that name a symbol. Testing the mask in a local before
+// The operand kinds that name a symbol are 1 and 2, the bits 2 and 4 of the mask. Testing the mask in a local before
 // returning it gives the original's `and eax, 6` where a plain return gives `test al, 6`.
 static __forceinline int IsSymRef(Tuple *leaf)
 {

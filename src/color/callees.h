@@ -1,6 +1,7 @@
 // Functions with bodies of their own in other files (bitvect, colormd, regasg, color). They are repeated here, not
 // inlined, for the one-file link: the original's code relies on what they leave alone. All of them only read memory,
-// and BlockIsPred keeps edx.
+// and BlockIsPred keeps edx. CmdLoadCost is shortened: for size the original gives a constant 2 (zero), 3 (one that fits
+// a sign-extended byte) or 5, not 6.
 #pragma once
 #include "coloring.h"
 
