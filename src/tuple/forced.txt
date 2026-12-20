@@ -60,8 +60,8 @@ tuple/edits.cpp  ?HoistLeaf@Tuple@@SIPAV1@PAV1@P6IX00@Z0@Z  1016c9a0  frame alig
 tuple/transfersrcs.cpp  ?TransferSrcs@Tuple@@SIXPAV1@0@Z  1016d4d0  0,4,5,1,2,3
 tuple/ranges.cpp  ?FindNextOpcode@Tuple@@SIPAV1@PAV1@KK@Z  1016d940  0,4,1,2,3,5,6; speed off
 tuple/ranges.cpp  ?GetParameter@Tuple@@SIPAUtagSYM@@PAV1@H@Z  1016da80  0,3,1,5,7,2,4,6
-tuple/intrinsic_makers.cpp  ?MakeTmpIntrinsic@Tuple@@SIPAV1@KVTupleType@@PAV1@111GP6IX11@Z1@Z  10175340  frame align pad
 tuple/intrinsic_makers.cpp  ?MakeTmpIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@P6IX11@Z1@Z  10175310  frame align pad
+tuple/intrinsic_makers.cpp  ?MakeTmpIntrinsic@Tuple@@SIPAV1@KVTupleType@@PAV1@111GP6IX11@Z1@Z  10175340  frame align pad
 tuple/intrinsic_makers.cpp  ?MakeIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@11P6IX11@Z1@Z  10175e40  frame align pad
 tuple/intrinsic_makers.cpp  ?MakeIntrinsic@Tuple@@SIPAV1@GVTupleType@@PAV1@P6IX11@Z1@Z  10176f10  frame align pad
 tuple/list_edits.cpp  ?TransferDsts@Tuple@@SIXPAV1@0@Z  10177fc0  0,2,3,1

@@ -12,6 +12,6 @@ fg/queries.cpp  ?FgTakenNotTaken@@YIXPAUtagBLOCK@@PAPAUtagARC@@1@Z  1017df80  0,
 fg/queries.cpp  ?FgDeleteBlockAndTuples@@YIXPAUtagFUNC@@PAUtagBLOCK@@@Z  1017e5b0  frame align pad
 fg/backarc.cpp  ?FgFindBackArcDest@@YIPAUtagBLOCK@@PAU1@@Z  1018a1f0  0,1,2,3,5,6,7,8,4
 fg/label_interference.cpp  ?FgTupInterferesWithJcc@@YIEPAVTuple@@0@Z  10197550  0,2,3,5,6,7,9,10,11,8,1/4; reg t203 eax
-fg/transfer_t191.cpp  ?FgTransferLabelRefs@@YIHPAVTuple@@0@Z  101a3310  0,2,4,5,1,3; frame align pad
 fg/label_interference.cpp  ?FgCoalesceLabel@@YIXPAVTuple@@0@Z  101a32e0  0,3,1/2; frame align pad
+fg/transfer_t191.cpp  ?FgTransferLabelRefs@@YIHPAVTuple@@0@Z  101a3310  0,2,4,5,1,3; frame align pad
 fg/buildnull.cpp  ?FgBuildNullFlowGraph@@YIXPAUtagFUNC@@PAVTuple@@1H@Z  101ae390  frame align pad

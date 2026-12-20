@@ -9,8 +9,8 @@ globopt/redundancy.cpp  ?GoptIsRedundantStore@@YIEPAVTuple@@0@Z  10156870  0,7,8
 globopt/blocks.cpp  ?GoptRehashLexicalRange@@YIXPAVTuple@@0EE@Z  10158300  frame align pad
 globopt/icmotion.cpp  ?GoptInvariantCodeMotionOk@@YIHPAVTuple@@@Z  1015b830  0,2,4,5,3,1
 globopt/blocks.cpp  ?GoptCountLoopAvailOut@@YIPAUtagBV@@PAUtagLOOP@@@Z  1015b900  frame align pad
-globopt/foldblock.cpp  ?GoptSimpleConstantFoldBlock@@YIXPAUtagBLOCK@@PAUtagFUNC@@@Z  1015b970  0,1,2,6,7,8,3,4,5; frame align pad
 globopt/blocks.cpp  ?GoptRehashLexicalBlock@@YIXPAUtagBLOCK@@EE@Z  1015b940  frame align pad
+globopt/foldblock.cpp  ?GoptSimpleConstantFoldBlock@@YIXPAUtagBLOCK@@PAUtagFUNC@@@Z  1015b970  0,1,2,6,7,8,3,4,5; frame align pad
 globopt/list.cpp  ?GoptGenSym@@YIXPAUtagSYM@@@Z  1015cda0  0,2,1
 globopt/liveout.cpp  ?GoptCalcLoopLiveOut@@YIXPAUtagLOOP@@PAUtagBV@@@Z  1015d0e0  0,3,4,5,6,7,8,1,2,9; frame align pad
 globopt/list.cpp  ?GoptListRemove@@YIPAUtagGOPTLIST@@PAU1@PAX@Z  1015f130  0,1,2,3,7,4,5,6
