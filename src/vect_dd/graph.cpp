@@ -97,7 +97,7 @@ void DataDependence::DD_DiscoverLoopSCCs(int level, Tuple *loop, int *index, int
     }
 }
 
-// @ 0x101910b0 open 97% frame: only the stack allocation differs, 12 bytes instead of 16 with all three local offsets matching
+// @ 0x101910b0 forced frame align pad
 void DataDependence::DD_BuildSCC(tagFUNC *func)
 {
     int top = 0, index = 0, component = 0;

@@ -84,7 +84,7 @@ protected:
     void AddLineNumber(unsigned, unsigned long);
 };
 
-// @ 0x101a0570 open frame: only the stack allocation differs, two pushes for eight bytes instead of sub esp,0xc
+// @ 0x101a0570 forced frame align pad
 void DebugSLines::AddLineNumber(unsigned line, unsigned long offset)
 {
     CV_Line_t record;

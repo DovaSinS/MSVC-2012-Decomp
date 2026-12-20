@@ -59,7 +59,7 @@ tagBV *GoptCountLoopAvailOut(tagLOOP *loop)
 }
 
 // Save the successor before rehashing an instruction.
-// @ 0x1015b940 open frame: the build saves and restores esi inside the nonempty block path
+// @ 0x1015b940 forced frame align pad
 void GoptRehashLexicalBlock(tagBLOCK *block, unsigned char, unsigned char)
 {
     Tuple *end = block->last;

@@ -55,7 +55,7 @@ tagGRAPHNODE *GrAddNode(tagGRAPH *graph)
     return node;
 }
 
-// @ 0x100458b0 open frame: the build tail-jumps to GrAddNode instead of reserving a stack word and sharing the return
+// @ 0x100458b0 forced 0,1,6,2,3,5,4; frame align pad
 tagGRAPHNODE *GrInsertNode(tagGRAPH *graph, tagGRAPHNODE *before)
 {
     if (!before)

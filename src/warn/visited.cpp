@@ -72,7 +72,7 @@ static __forceinline decltype(tls_1073c) &State_1073c()
     return *(decltype(tls_1073c) *)(state + 0x10734);
 }
 
-// @ 0x10108570 open 87% schedule: folds the TLS base adjustment into the mode test and delays the ebx save
+// @ 0x10108570 forced 0,6/1,2,3,4,5; frame align pad
 void WrnFixExitGotoArcs(tagFUNC *func)
 {
     if (State_1073c() != 2)

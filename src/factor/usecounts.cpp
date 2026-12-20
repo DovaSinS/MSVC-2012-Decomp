@@ -13,7 +13,7 @@ void FactHashAdd(Tuple *t);
 
 // Adds each factor of t to the hash; a factor whose opcode is c counts the factors of its own source instead, and
 // one of opcode b recurses with 0x4f6 in place of b.
-// @ 0x10189a50 open 100% frame: the original saves edi in the prologue and pops it on the null path; this build pushes it after the null test, with every option of tools/check.py --try
+// @ 0x10189a50 forced 0,1,2,4,5,6,8,9,7,3; frame align pad
 void FactUseCounts(Tuple *t, const unsigned long b, const unsigned long c)
 {
     for (Tuple *e = t->src; e; e = e->next) {

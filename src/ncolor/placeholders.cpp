@@ -48,7 +48,7 @@ __declspec(noinline) void Tuple::Remove(Tuple *t, int flag)
     Free(t);
 }
 
-// @ 0x1018a510 open frame: with the original's block order forced (layout 0,1,2,6,7,8,3,4,5) the only difference left is `push esi`: the original pushes it in the prologue, this build delays it past the empty-list exit and gives that exit a `ret` of its own. The call of Remove passes nothing for its int argument only in a whole-program build that sees the callee (GdfRemoveArtificialAssigns and ItfAddBvToPasBvPairs delay a push the same way)
+// @ 0x1018a510 forced 0,1,5,6,2,3,4; frame align pad
 void NColRemovePlaceholders(tagFUNC *func)
 {
     Tuple *t = ((TupleHead *)func->field_8->field_0)->first;

@@ -3,6 +3,7 @@ main/pass_lifecycle.cpp  ?endproc@@YIXXZ  10065ee0
 main/workers.cpp  ?ProcessFunction@@YIXPAUtagFUNC@@@Z  10095cf0  /EHs-c-
 main/timing.cpp  ?EndTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e60
 main/timing.cpp  ?StartTiming@WorkQueue@@EAEXPAUtagSYMBOL@@@Z  10095e80
+main/pool_delete.cpp  ??_GThreadPool@@QAEPAXI@Z  100f22e0  ltcg /Ob1 /EHs-c-
 main/parallel.cpp  ?DestroyThreadPool@@YIXXZ  100f2370  ltcg /Ob1 /EHs-c-
 main/startup.cpp  ?CompileTargetsClr@@YI_NXZ  100f2d80  /Ob1
 main/parallel.cpp  ??0WorkQueue@@QAE@XZ  100f2eb0  ltcg /Ob1 /EHs-c-

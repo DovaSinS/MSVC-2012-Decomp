@@ -27,7 +27,7 @@ struct tagLOOP {
     BlockNode *blocks;                      // 0x24
 };
 
-// @ 0x1015d0e0 open frame: the original reserves a 0xc frame and pushes esi in the prologue; ours uses two dummy pushes and shrink-wraps esi
+// @ 0x1015d0e0 forced 0,3,4,5,6,7,8,1,2,9; frame align pad
 void __fastcall GoptCalcLoopLiveOut(tagLOOP *loop, tagBV *out)
 {
     SbvFreeList(out);

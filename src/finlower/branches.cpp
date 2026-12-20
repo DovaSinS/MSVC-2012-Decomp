@@ -3,7 +3,7 @@
 
 int __fastcall LoFinalIsBranchTarget(Tuple *t);
 
-// @ 0x100b5760 layout
+// @ 0x100b5760 forced 0,1,11,12,2,3/4,5,6,7,8,9,10~
 int __fastcall LoFinalIsBranchFallThru(Tuple *t)
 {
     Tuple *p = Tuple::FindPrevInstr(t);

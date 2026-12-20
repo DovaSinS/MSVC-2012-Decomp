@@ -29,7 +29,7 @@ int LiNextComment(int flag)
     return 0;
 }
 
-// @ 0x101cf270 open frame: after list_namestring the compiler uses the fs:[0] TLS-address form instead of the original's fs:[2Ch] + hardcoded offset
+// @ 0x101cf270 forced frame align pad
 void LiPrintFeSym(tagSYMBOL *sym)
 {
     if (!sym) return;

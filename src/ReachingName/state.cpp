@@ -128,7 +128,7 @@ tagBV *ReachingName::ReachingNameAnalyzer::ReachingToMustOwnership(ReachingNamin
     return result;
 }
 
-// @ 0x101e1200 open frame: every instruction matches now except the prologue - the original allocates two 4-byte locals with `push ecx; push ecx`, this build reserves 12 bytes with `sub esp,0xc`
+// @ 0x101e1200 forced frame align pad
 void ReachingName::ReachingNameAnalyzer::ComputeReachingNamingDefs()
 {
     int changed;

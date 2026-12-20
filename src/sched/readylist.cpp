@@ -46,7 +46,7 @@ void SchRemoveFromReadyList(tagDAGNODE *node)
 }
 
 // Insert a node by descending priority; equal priorities are ordered by the 16-bit field at 0x3a.
-// @ 0x100e5ea0 layout layout: same instructions, operands and branches, but the profile put the equal-priority and prev-link blocks at the end of the function (142 bytes against 144)
+// @ 0x100e5ea0 forced 0,1,2,3,4,6,7,8,10,11,12,13,5~,9
 void SchAddToReadyList(tagDAGNODE *node)
 {
     ++tls_11420.count;

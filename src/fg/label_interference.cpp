@@ -17,7 +17,7 @@ struct tagSYM {
 int FgTransferLabelRefs(Tuple *, Tuple *);
 unsigned char SbvTestBit(tagBV *, unsigned long);
 
-// @ 0x101a32e0 open 62% frame: no stack word, so the transfer becomes a tail jump; second flag update stays hot
+// @ 0x101a32e0 forced 0,3,1/2; frame align pad
 void FgCoalesceLabel(Tuple *from, Tuple *to)
 {
     if (((LabelInfo *)from->indirectSym)->flags & 4) {

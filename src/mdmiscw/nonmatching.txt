@@ -16,6 +16,7 @@
 101f6eb0  open  -
 101f70d0  open  -
 101f7240  open  frame: the original pushes ebx, esi, edi (not ebx, edi, esi) after the frame
+101f72f0  open  regalloc: the original keeps esi live past the je and pops it on the call path only
 101f7310  open  -
 101f74e0  open  -
 101f75d0  open  -

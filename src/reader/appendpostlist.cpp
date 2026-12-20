@@ -12,7 +12,7 @@ struct tagTUPSTACK {
 Tuple *__fastcall RdrTupStackGen(tagTUPSTACK *stack, Tuple *tail);
 void __fastcall RdrFreeTupStack(tagTUPSTACK *stack);
 
-// @ 0x1016cb50 open 96% frame: whole body; every instruction matches except push esi/pop esi shrink-wrapped around the loop instead of in the prologue
+// @ 0x1016cb50 forced frame align pad
 void __fastcall RdrAppendPostList(tagTUPSTACK *stack)
 {
     tagTUPSTACK *cur = stack->postList;

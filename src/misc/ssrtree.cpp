@@ -30,7 +30,7 @@ void SsrTreePopulateBvSyms(tagSSRTREE *tree, tagBV *bv)
     }
 }
 
-// @ 0x101814d0 open frame: the build omits the stack word at entry and saves edi only for non-null trees
+// @ 0x101814d0 forced 0,1,3,2; frame align pad
 unsigned long SsrTreeCardinality(tagSSRTREE *tree)
 {
     if (!tree)

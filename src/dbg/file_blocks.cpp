@@ -29,7 +29,7 @@ void DebugSSymbols::db_blockstart(tagSYMBOL *function, long start, long length)
     bytes.Append(terminator);
 }
 
-// @ 0x10119350 open 89% frame: omits the spare word and saves edi only for a nonempty file block
+// @ 0x10119350 forced 0,3,1/2; frame align pad
 void DebugSLines::FlushFileBlock()
 {
     lineCount = lines.Count();

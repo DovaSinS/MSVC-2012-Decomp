@@ -40,7 +40,7 @@ protected:
     void GenGetPhysicalId(Tuple *t);
 };
 
-// @ 0x102302e0 open 87% frame: whole body; every instruction matches except a dead extra push ecx and leave epilogue in the original
+// @ 0x102302e0 forced frame align pad
 void DPCCodeEmitter::GenGetPhysicalId(Tuple *t)
 {
     void *first = t->srcs;

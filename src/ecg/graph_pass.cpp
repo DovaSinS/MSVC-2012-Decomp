@@ -47,7 +47,7 @@ void ECGBuildExtendedCallGraph()
     freemem(GraphPool);
 }
 
-// @ 0x1013ab90 open 92% layout: duplicates the site limit test at the loop latch and delays saving ebx
+// @ 0x1013ab90 forced 0,1,7,2,4,6,8,3,5; frame align pad
 void ECGAddCallGraphEdges(tagCALLGRAPHNODE *node)
 {
     if (!(node->flags & 2))

@@ -1,0 +1,86 @@
+#include "emission.h"
+extern "C" __declspec(dllimport) int __cdecl strncmp(const char *, const char *, unsigned);
+void data_cache_opt(tagSYMLIST *);
+void LiListSymbols();
+void BGICreateInitSections();
+tagSYMLIST *MscAllocateSegments(tagSYMLIST *);
+void obj_initsyms(tagSYMLIST *);
+void LiPrintInitSyms(tagSYMLIST *);
+void EmitResetEmitLists();
+
+// @ 0x100f5280 forced 0,1,4,5,3,7,8,6,2~
+void SymbolEmission::AppendToModuleEmitList(tagSYMBOL *sym, tagMOD *module)
+{
+    tagSYMLIST *entry = (tagSYMLIST *)getmem(40, sizeof(tagSYMLIST));
+    entry->next = 0;
+    entry->symbol = sym;
+    if (sym->name && !strncmp(sym->name, "__@@_PchSym_", 12)) {
+        entry->next = module->emitHead;
+        module->emitHead = entry;
+        if (!module->emitTail)
+            module->emitTail = entry;
+    } else {
+        if (module->emitTail)
+            module->emitTail->next = entry;
+        else
+            module->emitHead = entry;
+        module->emitTail = entry;
+    }
+}
+
+// @ 0x100f2c10 forced 0,1,2,5,3,4,6,7,8
+void SymbolEmission::EmitAllSegments()
+{
+    tagMOD *saved = tls_850;
+    for (tls_850 = ModListHead.value; tls_850; tls_850 = tls_850->next) {
+        tls_854 = tls_850->id;
+        tagSYMLIST *entry = tls_850->emitHead;
+        while (entry && entry->symbol->kind == 9) {
+            pob_outputsymbol.value(entry->symbol);
+            entry = entry->next;
+        }
+        tls_850->emitHead = entry;
+    }
+    tls_850 = saved;
+}
+
+// @ 0x10121a10 open 62% frame: LiListSymbols becomes a tail jump without the ebp frame; the second flag uses a memory test rather than a shift and mask
+void SymbolEmission::EmitSymbolList(tagSYMLIST *list)
+{
+    data_cache_opt(list);
+    for (; list; list = list->next) {
+        tagSYMBOL *sym = list->symbol;
+        if (!DeferSymbolEmission.value && sym->kind == 4) {
+            unsigned storage = (sym->flags_3b >> 5) & 15;
+            if (storage == 5 || storage == 3)
+                continue;
+        }
+        if (sym->kind == 4) {
+            bool external = (sym->flags_3b >> 15) & 1;
+            bool emitted = (sym->flags_36 >> 1) & 1;
+            if (external && emitted)
+                continue;
+        }
+        pob_outputsymbol.value(sym);
+    }
+    LiListSymbols();
+}
+
+// @ 0x100f4340 open 65% schedule: layout 0,2,3,4,1 leaves register saves after the BGI branch and the module reload before the id store
+void SymbolEmission::EmitSymbols()
+{
+    if (BGIEnabled.value)
+        BGICreateInitSections();
+    tagMOD *saved = tls_850;
+    tagSYMLIST *list = MscAllocateSegments(AllocInitSymbols(ProcessModuleLists()));
+    obj_startcode.value();
+    for (tls_850 = ModListHead.value; tls_850; tls_850 = tls_850->next) {
+        tls_854 = tls_850->id;
+        EmitSymbolList(tls_850->emitHead);
+    }
+    tls_850 = saved;
+    obj_initsyms(list);
+    LiPrintInitSyms(list);
+    obj_stopcode.value();
+    EmitResetEmitLists();
+}

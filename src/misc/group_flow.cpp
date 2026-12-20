@@ -6,7 +6,7 @@ struct tagSYM {
     Tuple *uses;
 };
 
-// @ 0x10141440 layout
+// @ 0x10141440 forced 0,1,2,3,4,5,6,10,9,11,7,8~
 tagSYM *AddToGroups(tagSYM *groups, tagSYM *sym, Tuple *use)
 {
     tagSYM *group = groups;

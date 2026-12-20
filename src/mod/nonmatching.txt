@@ -1,6 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100f17a0  open  81% frame: edi and esi restored before the branches instead of separately at each tail jump
-100f45d0  layout  -
 100fb190  open  71% frame: no spare stack word and the file mapping path reloads the embedded map address
 100ff890  open  93% other: as ModHashName: speed on gives the loop's instructions, and the null-name exit lacks its own xor and ret
 101183e0  open  82% other: the loop is the original's only with speed on (a load at [edx+1], then lea edx,[edx+1]); the null-name exit shares the last ret here, where the original gives it its own xor eax, eax; ret

@@ -19,7 +19,7 @@ void UWMakeUnwindOp(tagWRAPRGN *region, int offset, _UNWIND_CODE_OPS op,
     region->codes = code;
 }
 
-// @ 0x1019d350 open frame: LTCG drops the unused name argument contents but omits the original extra stack word
+// @ 0x1019d350 forced frame align pad
 void UWMakeUnwindOpShort(tagWRAPRGN *region, int offset, _UNWIND_CODE_OPS op,
                          unsigned char info, const char *const name, unsigned value)
 {
@@ -29,7 +29,7 @@ void UWMakeUnwindOpShort(tagWRAPRGN *region, int offset, _UNWIND_CODE_OPS op,
     ++region->slots;
 }
 
-// @ 0x1019d310 open frame: the instructions match except for the stack word reserved and released around the call
+// @ 0x1019d310 forced frame align pad
 void UWMakeUnwindOpLong(tagWRAPRGN *region, int offset, _UNWIND_CODE_OPS op,
                         unsigned char info, const char *const name, unsigned value)
 {

@@ -16,7 +16,7 @@ public:
 };
 
 // The number of an argument of a call, from 1.
-// @ 0x100cf8e0 layout
+// @ 0x100cf8e0 forced 0,1,3,4,5,6,8,11,9,10,2,7~
 int WpaGetActualParamPos(Tuple *call, Tuple *argument)
 {
     Tuple *p;

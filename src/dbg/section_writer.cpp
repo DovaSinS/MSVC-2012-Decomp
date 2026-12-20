@@ -54,7 +54,7 @@ public:
     unsigned AppendWriterToDebugList(tagFUNC *);
 };
 
-// @ 0x1018c2d0 open 88% frame: saves and restores esi only on the nonempty path, even with speed off
+// @ 0x1018c2d0 forced frame align pad
 void V7DebugSSectionWriter::WriteSubsection(int kind, const void *data, unsigned size)
 {
     if (!size)

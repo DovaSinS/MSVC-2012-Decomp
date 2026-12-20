@@ -15,17 +15,21 @@ misc/vectorzero.cpp  ?MscIsLoadingZero@@YIHPAVTuple@@@Z  100caa80  0,2,1
 misc/vectorzero.cpp  ?MscIsVectorZero@@YIHTtagYMMVALTYPE@@H@Z  100caad0  frame align pad
 misc/queries.cpp  ?MscCanReorderParams@@YIHPAUtagSYMBOL@@@Z  100ceab0  0,3/1,2
 misc/round_real.cpp  ?MscRoundFloatToSize@@YIXPAVTuple@@@Z  100f5150  0,2,3,4,1; frame align pad
+misc/numactualparameters.cpp  ?MscNumActualParameters@@YIHPAVTuple@@@Z  10107080  0,7,1,2,3,5,6,8,4~
 misc/constant_lists.cpp  ?MscFindFloatValue@@YIPAUs_realt@@PAUtagSYMBOL@@HJ@Z  10119620  0,1,2,6,7,3,4,5
 misc/groups.cpp  ?MscFindGroup@@YIPAUtagSYM@@PAU1@0@Z  101413d0  0,5,6,1,2,3,4,8,9,7
 misc/memopndnotvalid.cpp  ?MemOpndNotValid@@YIHPAVTuple@@0@Z  101413f0  0,2,3,4,5,7,9,10,8,6,1
+misc/group_flow.cpp  ?AddToGroups@@YIPAUtagSYM@@PAU1@0PAVTuple@@@Z  10141440  0,1,2,3,4,5,6,10,9,11,7,8~
 misc/intrinsics.cpp  ?our_abs64@@YI_J_J@Z  1014df30  0,1,2,4,3
 misc/srcnpas.cpp  ?MscGetSrcNPasIndex@@YIIPAVTuple@@H@Z  1014ecb0  0,1,3,4,5,2,6,8/7; reg _s$1 ecx; reg _count$1 esi
+misc/queries.cpp  ?IsStringLiteral@@YIHPAUtagSYMBOL@@@Z  1014f220  0,1,4,5,6/2,3~
 misc/getstringconst.cpp  ?GetStringConst@@YI_NPAVTuple@@_NPAPBEPAI@Z  10150570  0,1,9,2,4,5,6,7,8,3
 misc/buildtuples.cpp  ?MscMakeVectorConstTuple@@YIPAVTuple@@VTupleType@@PAE@Z  10150900  frame align pad
 misc/pas.cpp  ?MscGetSrcPasIndex@@YIIPAVTuple@@@Z  10153c00  0,1,2,3,5,7/4,6; reg * ecx
 misc/pas.cpp  ?MscGetDstPasIndex@@YIIPAVTuple@@@Z  10153c20  0,3,1,5,7,2/4,6; reg * ecx
 misc/register_collection.cpp  ?MscCanCollectInterProcRegInfo@@YIHPAUtagFUNC@@@Z  1016d570  0,1,2,3,4,5,6,7,8,10,11,9
 misc/register_collection.cpp  ?MscCollectRegsKilledByInstr@@YIXPAVTuple@@PAUtagFUNC@@PAUtagBV@@PAH@Z  1016d970  0,1,3,9,4,7,8,5,6,10,2; frame align pad
+misc/ssrtree.cpp  ?SsrTreeCardinality@@YIKPAUtagSSRTREE@@@Z  101814d0  0,1,3,2; frame align pad
 misc/parameters.cpp  ?MscRestrictAlign@@YIEVTupleType@@E@Z  10188e60  0,1,8,9,2,3,4,5,6,7
 misc/hoistintrin.cpp  ?MscHoistIntrinTuple@@YIHPAVTuple@@@Z  1018f3c0  0,1,2,5,6,7,3,4
 misc/warning_state.cpp  ?MscSetSkipLinenumber@@YIXPAUtagFUNC@@@Z  10198a10  frame align pad

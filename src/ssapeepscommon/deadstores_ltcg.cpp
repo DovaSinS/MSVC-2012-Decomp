@@ -12,7 +12,7 @@ __declspec(thread) struct DeadStoresTls {
     int flag_11cc8;
 } ds_tls;
 
-// @ 0x1007cec0 layout
+// @ 0x1007cec0 forced 0,1,2,4,3~
 void __fastcall PpSsaDeadStores(tagFUNC *func)
 {
     if (ds_tls.dc50 >= 0x7d0)

@@ -21,7 +21,7 @@ struct tagSYM {
 };
 
 // Counts the parameters of a call: leaves defined by one of the two parameter-passing instructions.
-// @ 0x10107080 layout
+// @ 0x10107080 forced 0,7,1,2,3,5,6,8,4~
 int MscNumActualParameters(Tuple *call)
 {
     int count = 0;

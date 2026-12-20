@@ -81,7 +81,6 @@
 101b1860  open  other: the TLS tables are cleared and the expression parsed, but the exact stores differ
 101b18f0  open  regalloc: the profiled build keeps t in EDI and the 1 constant in ESI and repeats the two-operand helper; our compiler picks ESI for t, EBX for 1, and a different switch epilogue
 101b1930  open  regalloc: original keeps the constant one in ebx across the calls; this build keeps it in edx and rematerialises it, with a frame and different instruction scheduling
-101b2e80  open  frame: every instruction matches except that the original reserves an extra unused 4-byte local (a second push ecx); no source form was found that keeps the slot without adding a store
 101d1c90  open  other: not attempted yet
 101d1d30  open  other: not attempted yet
 101d1dd0  open  other: not attempted yet

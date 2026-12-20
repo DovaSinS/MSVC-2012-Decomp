@@ -9,10 +9,13 @@ typeSysBuild/records.cpp  ?GetTypeRecord@PdbTRP@TypeSystem@@UAEPBUlfEasy@@IPAH@Z
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfProcedureRecord@$$CBUlfProc@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfProc@@AAVTIDependencyVisitor@0@@Z  101308c0  frame align pad
 typeSysBuild/records.cpp  ?GetTypeRecord@ILTRP@TypeSystem@@UAEPBUlfEasy@@IPAH@Z  10131d90  reg t135 esi
 typeSysBuild/appendparameter.cpp  ?AppendParameterToFuncType@LookupContext@TypeSystem@@SIXPAUtagRICHTYPE@@0W4PARAMETERKIND@@@Z  101326c0  0,1,2,3,4,6,5
+typeSysBuild/table.cpp  ?CreateEmptyType@LookupContext@TypeSystem@@AAEPAUtagRICHTYPE@@XZ  101335c0  0,2,1; frame align pad
+typeSysBuild/module_types.cpp  ?BuildTypesForModule@Builder@TypeSystem@@QAEXPAUtagMOD@@@Z  10134e80  0,1,2,4,5,3; frame align pad
 typeSysBuild/module_types.cpp  ?ShouldBuildTypes@Builder@TypeSystem@@QAEHPAUtagMOD@@@Z  10134fd0  0,12,13,1,2,3,4,5,6,7,8,9,11,10
 typeSysBuild/appendparameter.cpp  ?AddEllipsisParameter@Builder@TypeSystem@@QAEXPAUtagSYMBOL@@PAUtagRICHTYPE@@@Z  10135220  0,1,2,5,3/4
 typeSysBuild/records.cpp  ?EndReadingVftableRecords@ILTRP@TypeSystem@@UAEXXZ  10135d00  0,1,2,4,3
 typeSysBuild/records.cpp  ?ReadString@TRReader@TypeSystem@@QAEPAGXZ  1019da00  0,1,2,4,3
+typeSysBuild/dependency.cpp  ??$WalkDependenciesOfEnumRecord@UlfEnum@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPAUlfEnum@@AAVTIDependencyVisitor@0@@Z  101a5720  0,1,3/2; frame align pad
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfVirtualBaseClassLeaf@$$CBUlfVBClass@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfVBClass@@AAVTIDependencyVisitor@0@@Z  101acac0  frame align pad
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfClassRecord@$$CBUlfClass@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfClass@@AAVTIDependencyVisitor@0@@Z  101e6bf0  frame align pad
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfFunctionArgumentList@$$CBUlfArgList@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfArgList@@AAVTIDependencyVisitor@0@@Z  101e6c30  frame align pad

@@ -12,7 +12,7 @@ int __fastcall PogoFgAnnotateFlowGraph(tagFUNC *);
 extern __declspec(thread) int tls_dc4c;
 extern __declspec(thread) int tls_1073c;
 
-// @ 0x10108b80 open frame: the original has an unused push ecx slot; the build omits it
+// @ 0x10108b80 forced 0,2,1; frame align pad
 void __fastcall FgBuildFlowGraph(tagFUNC *func, int)
 {
     FgFreeExistingGraph(func);

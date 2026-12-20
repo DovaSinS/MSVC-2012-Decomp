@@ -101,7 +101,7 @@ unsigned char WpaTDConvertIntValToAlign(__int64 value)
     }
 }
 
-// @ 0x1007a2c0 open frame: the original reserves a stack word and places the unchanged return before the kind checks
+// @ 0x1007a2c0 forced 0,4,1,3,2; frame align pad
 int WpaTDCollectSSAConstInfoInstr(Tuple *instr, int mode)
 {
     int changed = WpaAnalyzeConstInfo(instr, g_103f985c, mode);

@@ -35,7 +35,7 @@ class LookupContext {
     tagRICHTYPE *CreateEmptyType();
 };
 
-// @ 0x101335c0 open frame: the original reserves a second stack word beside the pointer passed to push_back
+// @ 0x101335c0 forced 0,2,1; frame align pad
 tagRICHTYPE *LookupContext::CreateEmptyType()
 {
     tagRICHTYPE *allocated = (tagRICHTYPE *)getmem(TypePool, sizeof(tagRICHTYPE));

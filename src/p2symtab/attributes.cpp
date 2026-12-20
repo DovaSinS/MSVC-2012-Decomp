@@ -51,7 +51,7 @@ void SsrSetAlignment(tagSYMBOL *sym)
     }
 }
 
-// @ 0x1007adc0 layout
+// @ 0x1007adc0 forced 0,1,12,13,2,3,4,6,11,7,8,9,10,5~
 int SsrIsAllocateGlobal(tagSYMBOL *sym)
 {
     if (sym->field_34 != 1)

@@ -1,6 +1,6 @@
 #include "tuple.h"
 
-// @ 0x100b6190 layout
+// @ 0x100b6190 forced 0,1,2,4,5,6,7,9,10,8~,3,11,12
 Tuple *__fastcall FgDagFindEndTuple(Tuple *t, Tuple *end)
 {
     Tuple *result = nullptr;

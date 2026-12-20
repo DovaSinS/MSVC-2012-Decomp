@@ -1,6 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
 100e9050  open  93% other: whole body; original relies on LTCG dropping an unused parameter in DD_Test_MIV so out sits at [ebp+0x20] instead of [ebp+0x24]
-100e90c0  layout  -
 100eae70  open  regalloc: forcing level to esi and loop to edi still pushes esi rather than ecx and uses eax for the outer-loop walk
 100ec990  open  88% frame: one fewer push ecx and passes func to DD_TestReferences where the original drops it
 100ed0d0  open  frame: the build omits the second stack slot holding the initial predecessor of the scan
@@ -8,7 +7,6 @@
 1015f5b0  open  80% schedule: clears the reference count before setting the graph flag and reuses al to clear the flag on failure
 101647f0  open  inline: the linked helper ignores its first two arguments; this build saves and reloads them for the second call
 10165c60  open  88% frame: omits the ebp frame and spare word and tests both kind masks in al
-101910b0  open  97% frame: only the stack allocation differs, 12 bytes instead of 16 with all three local offsets matching
 10191350  open  schedule: the build restores edi and esi before testing the old head; forced block order still gives a separate return
 101a0fb0  open  frame: missing the stack word at entry; both coefficient calls still receive the unused expression argument
 101a1090  open  97% schedule: loads the definition before testing it instead of comparing the member to zero first

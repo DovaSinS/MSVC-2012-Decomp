@@ -2,7 +2,7 @@
 // build: ltcg
 #include "vect.h"
 
-// @ 0x10162070 layout
+// @ 0x10162070 forced 0,2,4,5,1,3~
 bool __fastcall VECT_IsMemoryOperation(Tuple *t)
 {
     if (t->opcode == 0x512)

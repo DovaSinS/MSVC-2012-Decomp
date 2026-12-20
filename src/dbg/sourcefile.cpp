@@ -7,7 +7,7 @@ __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned, unsigned, cons
 void __fastcall sub_1018cea0(char *, unsigned char, unsigned, unsigned);  // DbgNewSourceFile
 }
 
-// @ 0x101bf300 open frame: the original reserves 0x10 bytes of locals (0xc here); only sub esp and the lea esp differ
+// @ 0x101bf300 forced frame align pad
 extern "C" void __fastcall DbgNewSourceFileW(unsigned wstr, unsigned char b, unsigned a3, unsigned a4)
 {
     int n = WideCharToMultiByte(0xfde9, 0, (const wchar_t *)wstr, -1, 0, 0, 0, 0);

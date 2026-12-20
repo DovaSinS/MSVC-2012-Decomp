@@ -37,7 +37,7 @@ int MscCanReorderParams(tagSYMBOL *sym)
     return !(sym->flags & 0x2440);
 }
 
-// @ 0x1014f220 layout
+// @ 0x1014f220 forced 0,1,4,5,6/2,3~
 int IsStringLiteral(tagSYMBOL *sym)
 {
     return sym->kind == 1 && (sym->subkind == 0x25 ||
