@@ -41,9 +41,9 @@ template<class T> T *MscListNew(int, T **freeList)
 
 // @ 0x101a7770 forced 0,1,3,4,2
 template import_st *MscListNew(int, import_st **);
-// @ 0x1019b140 open frame: the build saves edi only on the free-list path; the original saves it on entry
+// @ 0x1019b140 forced 0,1,2,4,3; frame align pad
 template tagSYMLISTOFKEYS *MscListNew(int, tagSYMLISTOFKEYS **);
 // @ 0x10197690 forced 0,1,2,4,3
 template tagSYMKEYLIST *MscListNew(int, tagSYMKEYLIST **);
-// @ 0x101ac040 open frame: the build saves edi only when clearing a reused node, and places allocation last
+// @ 0x101ac040 forced 0,1,3,4,2; frame align pad
 template tagSYMINITLIST *MscListNew(int, tagSYMINITLIST **);

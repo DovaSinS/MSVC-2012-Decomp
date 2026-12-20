@@ -76,7 +76,7 @@ void LoptTermFunc(tagFUNC *func)
     tls_dd90 = 0;
 }
 
-// @ 0x101887e0 open frame: the original reserves a dead word with push ecx/pop ecx around the body (no source form keeps it); its inner-loop test block is also rotated
+// @ 0x101887e0 forced 0,6,7,8,1,5,2,3,4; frame align pad
 void LoptInitFunc(tagFUNC *func)
 {
     // Clear the per-tuple scratch fields in the profiler's tuple buffer.

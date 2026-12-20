@@ -43,7 +43,7 @@ public:
 };
 extern AccessControlled<CallGraphPass *, ValidateNoWorkerWrite> GlobalCallGraphPass;
 
-// @ 0x10136410 open frame: the build omits the stack word around the graph check and Allocate
+// @ 0x10136410 forced frame align pad
 void RunAfterBottomUpPassInitialize()
 {
     if (CallGraphInstance.value)

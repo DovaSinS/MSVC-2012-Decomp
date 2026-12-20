@@ -18,7 +18,7 @@ unsigned char __fastcall OptDoubleConstCanMakeSingle(Tuple *t, s_realt *real);
 extern unsigned g_103e81fc;         // the TupleType word of the single-precision type
 
 // When the double constant fits a single, store the rounded real and the single type in the tuple.
-// @ 0x100f7080 open 96% frame: with the original's block order forced (layout 0,1,3,2) the only difference left is
+// @ 0x100f7080 forced 0,1,3,2; frame align pad
 // the saves of esi and edi: the original pushes both in the prologue and the early exit pops all three saved
 // registers; this build pushes them lazily at the top of the success path, which then runs its own epilogue. The
 // same delay is open in NColRemovePlaceholders (0x1018a510), GdfRemoveArtificialAssigns and

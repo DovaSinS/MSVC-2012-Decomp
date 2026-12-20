@@ -71,7 +71,7 @@ void FixedSizeArray<TheArray::Row, 256, PoolAlloc4>::SetSize(unsigned n, bool ze
 }
 
 // The linked specialization always allocates uninitialized rows.
-// @ 0x100fe570 open frame: the build omits the stack word before saving esi and restoring it at exit
+// @ 0x100fe570 forced frame align pad
 FixedSizeArray<TheArray::Row, 256, PoolAlloc4>::FixedSizeArray(unsigned n, bool)
     : count(0)
 {

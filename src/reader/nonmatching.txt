@@ -3,7 +3,6 @@
 10113480  open  96% frame: reserves 16 rather than 20 bytes and loads the old list before testing it
 10135040  open  85% layout: forcing state and the kind test to ecx leaves a different back edge in the underlying-type walk
 10164be0  open  90% frame: eight rather than twelve bytes and reloads the arithmetic type from its local rather than through eax
-1016cb50  open  96% frame: whole body; every instruction matches except push esi/pop esi shrink-wrapped around the loop instead of in the prologue
 10177bd0  open  85% regalloc: whole body; compiler caches zero in ebx (push/pop ebx) instead of immediate 0 with a dead push/pop ecx frame slot
 10194c90  open  100% regalloc: forcing the stack reload to edx also puts the tail in edx instead of eax
 101a9b50  open  83% frame: whole body (206B vs 206B); every call and offset matches except two push ecx slots, kind tested via (1<<kind)&6 bitmask, and cold block placement
@@ -14,7 +13,6 @@
 101e1de0  open  other: the exact sequence of Unlink/InsertListAfter calls and temporary slots does not match yet
 101e1e80  open  other: the by-value small-struct argument pushes of MakeUnary/MakeIndir do not match yet
 101e1f90  open  other: the replicated-definition tree walk and the two InsertListAfter paths do not match yet
-101e20b0  open  frame: the build reserves two stack words and delays pushing esi; the original reserves three and pushes it in the prologue
 101e2100  open  other: the 64-bit overflow arithmetic and FixIval/RdrQuestionOp sequence does not match yet
 101e2300  open  other: the disassembly's masked-kind loop and constant-building sequence do not follow from a straightforward source yet
 101e23b0  open  other: the end-to-start comparison loop and the trailing-zero scan do not match yet

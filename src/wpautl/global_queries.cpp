@@ -64,7 +64,7 @@ struct tagWPARANGEDESC {
 };
 unsigned char WpaConstInRange(tagWPACONSTINFO, tagWPARANGEDESC *);
 
-// @ 0x1012dde0 open frame: missing the stack word before saving ebx; the loop test follows the flags update
+// @ 0x1012dde0 forced 0,5,1,3,4,6,2; frame align pad
 void WpaCheckRangesForConst(tagWPACONSTINFO value, tagWPARANGEDESC *range)
 {
     for (; range; range = range->next) {

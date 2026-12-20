@@ -27,7 +27,7 @@ class TransitiveClosure {
 
 class TIDependencyVisitor { public: void* field_0; TransitiveClosure* field_4; };
 
-// @ 0x101a5720 open frame: the build omits the stack word reserved across AddToWorkList
+// @ 0x101a5720 forced 0,1,3/2; frame align pad
 template<typename T, typename V>
 void WalkDependenciesOfEnumRecord(T *p, V &v)
 {

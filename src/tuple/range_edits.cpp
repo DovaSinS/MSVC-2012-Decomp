@@ -25,7 +25,7 @@ void Tuple::Remove(Tuple *t, int)
     Free(t);
 }
 
-// @ 0x10086fc0 open 93% frame: missing local word and esi saved only after the empty range check
+// @ 0x10086fc0 forced 0,1,2,3,4,5,9,10,8,6,7; frame align pad
 void Tuple::RemoveRange(Tuple *first, Tuple *end)
 {
     while (first != end) {

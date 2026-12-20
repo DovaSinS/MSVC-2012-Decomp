@@ -10,6 +10,7 @@ ptinl/graph.cpp  ?PtInlUnsafeSuccessors@@YIHPAUtagBLOCK@@@Z  1017d7d0  0,4,5,1,2
 ptinl/graph.cpp  ?PtInlUniqueEntryPred@@YIPAUtagBLOCK@@PAU1@@Z  1017d800  0,4,1,2,3,5
 ptinl/motion.cpp  ?PtInlMovableExpr@@YIHPAVTuple@@PAUtagBV@@1@Z  1017dc90  0,1,2,3,9,4,7,8,10,11,12,14,13,5,6~
 ptinl/motion.cpp  ?PtInlRedefdExpr@@YIHPAVTuple@@PAUtagBV@@@Z  1017dd10  0,1,2,3,9,4,7,8,10,11,12,14,13,5,6~
+ptinl/motion_blocks.cpp  ?PtInlCopyExprOneBlock@@YIXPAVTuple@@PAUtagBLOCK@@@Z  1017df00  0,1,2,6,7,8,9,10,3,4,5; frame align pad
 ptinl/findtailltcg.cpp  ?PtInlFindInlineeTail@@YIHPAUtagFUNC@@PAUtagBLOCK@@PAH@Z  1017f5b0  0,6,1,2,3,4,5,7
 ptinl/exit_branches.cpp  ?PtInlRemoveExitGotos@@YIHPAUtagFUNC@@@Z  1017fe40  0,1,2,7,8,3,4,6,5
 ptinl/graph.cpp  ?PtInlFindRmdrEntry@@YIHPAUtagFUNC@@@Z  1017fea0  0,7,8,1,2,3,6,4,9,5,10,11
@@ -18,5 +19,6 @@ ptinl/callassigned.cpp  ?PtInlTupCallAssignedInNextTuple@@YIHPAVTuple@@@Z  10181
 ptinl/stack.cpp  ?PtInlHasBigStackHelper@@YIXPAUtagSYMBOL@@@Z  1019d810  0,3,1,2
 ptinl/callee_paths.cpp  ?PtInlCGPathMixesSegments@@YIHPAUtagCALLGRAPHNODE@@0@Z  101a9190  0,2,3,4,5,1,15,16/6,7,8,9,10,11,12,13,14
 ptinl/eligibility.cpp  ?PtInlCGPathMixesPrecision@@YIHPAUtagCALLGRAPHNODE@@0@Z  101a9d30  0,3,4,5,6,1,2
+ptinl/callee_paths.cpp  ?PtInlMarkInlinedCallees@@YIXPAUtagFUNC@@@Z  101aa770  0,14,1,13,2,12,3,11,15,4,5,6,7,8,9,10; frame align pad
 ptinl/callee_paths.cpp  ?PtInlCGCycle@@YIHPAUtagCALLGRAPHNODE@@00@Z  101b1240  0,7,8,1,2,6,10,11,3,9/4,5
 ptinl/motion.cpp  ?PtInlArgNeededAtEntry@@YIHPAUtagBLOCK@@PAUtagSYM@@@Z  101b2f20  0,6,7,1,2,8,10,5,9/3,4

@@ -43,7 +43,7 @@ void RgnTranslateFilter(tagREGION *region)
     }
 }
 
-// @ 0x101a2e70 open 100% frame: push edi follows the null check instead of joining the other saves at entry
+// @ 0x101a2e70 forced frame align pad
 void RgnAddErrorTargets(Tuple *where)
 {
     tagREGION *region = RgnFindContainingKind((tagREGION *)where->block, RK_TRY);

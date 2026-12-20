@@ -120,7 +120,7 @@ static __forceinline bool ContainsBlock(tagLOOP *loop, tagBLOCK *block)
     return false;
 }
 
-// @ 0x10189010 open frame: forcing 0,1,2,3,4,6,7,10,8,12,13,14,16,17,18,19,9,11,15,5 leaves ebx and edi saved after the early checks
+// @ 0x10189010 forced 0,1,2,3,4,6,7,10,11,8,12,13,14,16,17,9,15,5; frame align pad
 void LgFindExitBlocks1(tagLOOP *loop, tagFUNC *, int depth)
 {
     if (!loop)

@@ -4,9 +4,9 @@
 
 // @ 0x100ee650 forced 0,1,2,4,3; order 1 1 < 0
 template tagCALLGRAPHNODE *MscListNew(int, tagCALLGRAPHNODE **);
-// @ 0x10117070 open frame: even with the recycle block split out, the build saves edi around memset instead of at entry
+// @ 0x10117070 forced 0,1,3,4/2; frame align pad
 template tagCALLGRAPHEDGE *MscListNew(int, tagCALLGRAPHEDGE **);
-// @ 0x10115de0 open frame: edi is saved in the recycle path rather than across both allocation paths
+// @ 0x10115de0 forced 0,1,3,4/2; frame align pad
 template tagCALLGRAPHCALLSITE *MscListNew(int, tagCALLGRAPHCALLSITE **);
 
 // @ 0x1013ac30 exact

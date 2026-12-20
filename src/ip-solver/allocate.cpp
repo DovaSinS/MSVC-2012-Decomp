@@ -25,7 +25,7 @@ template<int Pool, class T, class A> T *Allocate(A &&arg)
     void *p = getmem(Pool, sizeof(T));
     return p ? new (p) T(arg.value) : 0;
 }
-// @ 0x10136430 open 75% frame: the original keeps a 4-byte slot it never uses (push ecx on entry, pop ecx at each
+// @ 0x10136430 forced frame align pad
 // return): the place where the unspecialized form saves esi for its argument (0x101b2330), left empty once the
 // argument became the global. This build has no slot
 template InterProceduralSolver::CallGraphPass *Allocate<43, InterProceduralSolver::CallGraphPass,

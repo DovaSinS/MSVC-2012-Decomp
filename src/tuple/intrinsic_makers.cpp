@@ -112,7 +112,7 @@ Tuple *Tuple::MakeIntrinsicNoDst(unsigned short n, TupleType type, Insert, Tuple
     return MakeIntrinsic(0x553, type, 0, 0, 0, 0, 0, n, InsertBefore, where);
 }
 
-// @ 0x10176f10 open frame: the build omits the push ecx and pop ecx around the forwarding call
+// @ 0x10176f10 forced frame align pad
 Tuple *Tuple::MakeIntrinsic(unsigned short n, TupleType type, Tuple *dst, Insert, Tuple *where)
 {
     return MakeIntrinsic(0x553, type, dst, 0, 0, 0, 0, n, InsertBefore, where);
@@ -124,7 +124,7 @@ Tuple *Tuple::MakeIntrinsic(unsigned short n, TupleType type, Tuple *dst, Tuple 
     return MakeIntrinsic(0x553, type, dst, a, 0, 0, 0, n, insert, where);
 }
 
-// @ 0x10175e40 open frame: the build omits the push ecx and pop ecx around the forwarding call
+// @ 0x10175e40 forced frame align pad
 Tuple *Tuple::MakeIntrinsic(unsigned short n, TupleType type, Tuple *dst, Tuple *a, Tuple *b, Insert insert, Tuple *where)
 {
     return MakeIntrinsic(0x553, type, dst, a, b, 0, 0, n, insert, where);
@@ -142,7 +142,7 @@ Tuple *Tuple::MakeTmpIntrinsic(unsigned short n, TupleType type, Insert, Tuple *
     return MakeTmpIntrinsic(0x553, type, 0, 0, 0, 0, n, InsertBefore, where);
 }
 
-// @ 0x10175310 open frame: the build omits the push ecx and pop ecx around the forwarding call
+// @ 0x10175310 forced frame align pad
 Tuple *Tuple::MakeTmpIntrinsic(unsigned short n, TupleType type, Tuple *a, Insert, Tuple *where)
 {
     return MakeTmpIntrinsic(0x553, type, a, 0, 0, 0, n, InsertBefore, where);

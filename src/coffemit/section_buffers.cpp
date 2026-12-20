@@ -121,7 +121,7 @@ DATABUF *CoffGetDataBuffer(tagSYMBOL *sym, int allocate)
     return buf;
 }
 
-// @ 0x1011a5f0 open 88% frame: forcing order 0,2,1 leaves two pushes instead of reserving twelve bytes for locals
+// @ 0x1011a5f0 forced 0,2,1; frame align pad
 void CoffEmitRelocation(tagSYMBOL *sym, unsigned long offset, unsigned long value, unsigned short type)
 {
     tagCOFF_VIRTSECT *section = tls_58e4;

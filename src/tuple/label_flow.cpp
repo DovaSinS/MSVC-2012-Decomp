@@ -42,7 +42,7 @@ Tuple *Tuple::GetCopiedLabel(Tuple *label, Tuple *first, Tuple *copy)
     return copy;
 }
 
-// @ 0x10181300 open 89% frame: no spare word before the esi and edi saves
+// @ 0x10181300 forced 0,1,4,5,7,6,2,3; frame align pad
 Tuple *Tuple::FindOrMakeAnAdjacentLabel(Tuple *t)
 {
     Tuple *label = (t->flags & TUPLE_IS_INSTR) ? t->next : t;

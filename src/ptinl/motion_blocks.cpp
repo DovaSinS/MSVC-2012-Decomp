@@ -44,7 +44,7 @@ void PtInlCodeMotionEnd(tagFUNC *func, tagBLOCKLIST *)
     }
 }
 
-// @ 0x1017df00 open 98% schedule: even with block order forced, restores edi, esi and ebx before the label test and InsertListAfter
+// @ 0x1017df00 forced 0,1,2,6,7,8,9,10,3,4,5; frame align pad
 void PtInlCopyExprOneBlock(Tuple *expr, tagBLOCK *block)
 {
     SduMoveExpr(expr);

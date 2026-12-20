@@ -48,7 +48,7 @@ struct tagFUNC {
 int InlIsNormalCall(Tuple *);
 tagSYMBOL *GetCandidateEntry(Tuple *);
 
-// @ 0x101aa770 open 95% frame: saves edi after testing the first block and rotates both block and tuple walks
+// @ 0x101aa770 forced 0,14,1,13,2,12,3,11,15,4,5,6,7,8,9,10; frame align pad
 void PtInlMarkInlinedCallees(tagFUNC *func)
 {
     for (tagBLOCK *b = func->graph->first; b; b = b->next) {

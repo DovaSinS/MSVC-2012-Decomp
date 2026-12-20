@@ -14,7 +14,7 @@ public:
 
 // Makes the segment the value lives in (the xdata section Microsoft's unwind data goes by), gives it its
 // key, and adds the value to it.
-// @ 0x101adf80 open 86% schedule: the original sets the second argument of symadd (the zero) before the first;
+// @ 0x101adf80 forced frame align pad
 // this build sets the first one first, and no order line takes
 tagSYMBOL *InitEHDataSeg::create_new_value()
 {
