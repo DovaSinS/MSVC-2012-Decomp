@@ -19,9 +19,3 @@ void __fastcall TryToRecalc(tagSYM *sym)
     (void)sym;
 }
 
-// @ 0x101bbb10 open other: computes spill costs across the function with multiple nested passes; source shape not yet found
-void __fastcall Spillcosts(tagFUNC *func, GLOBREGLASS_ENUM cls, tagBV *bv)
-{
-    (void)func; (void)cls; (void)bv;
-}
-
