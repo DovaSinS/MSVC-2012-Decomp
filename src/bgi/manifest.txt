@@ -18,6 +18,7 @@ bgi/globals.cpp  ?IsUnsafeLocal@@YIHPAUtagSYM@@@Z  101c8860
 bgi/analysis.cpp  ?MaxAlignment@@YIHPAU_tag_NSYMLIST@@@Z  101c8940
 bgi/lists.cpp  ?MergeLists@@YIXPAU_tag_NSYMLIST@@0@Z  101c8980  ltcg
 bgi/move_intrinsic.cpp  ?MoveLgMbargIntrinsic@@YIPAVTuple@@PAV1@0@Z  101c89c0
+bgi/numzerobits_ltcg.cpp  ?NumZeroBits@@YIIPAUtagSYMBOL@@0@Z  101c8a60  ltcg
 bgi/stubs.cpp  ?RemoveArgTuple@@YIXPAVTuple@@@Z  101c8be0
 bgi/analysis.cpp  ?SetProtected@@YIXU_tag_NSYMLIST@@@Z  101c8d40
 bgi/stubs.cpp  ?SetStackAlignment@@YIXPAUtagFUNC@@@Z  101c8d80

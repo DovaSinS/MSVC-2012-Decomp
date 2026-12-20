@@ -233,21 +233,7 @@ void __fastcall RgnPopFinally(Tuple*)
     tls_113fc = tls_113fc->parent;
 }
 
-struct RgnNode { char pad[4]; RgnNode* next; char pad2[4]; unsigned char op; unsigned char flags; };
-struct RgnList { char pad[4]; RgnNode* head; };
-struct tagBLOCK { char pad[0x1c]; RgnList* list; RgnNode* end; };
-void __cdecl set_region(tagREGION*);
-
-// @ 0x101e45b0 open regalloc: the original keeps the block in esi and the node in ecx
-void __fastcall RgnSetRegionBlock(tagBLOCK* b, tagREGION* r)
-{
-    tagBLOCK* block = b;
-    tagREGION* region = r;
-    for (RgnNode* n = block->list->head; n != block->end; n = n->next) {
-        if (!(n->flags & 1) && n->op == 0x1a)
-            set_region(region);
-    }
-}
+// RgnSetRegionBlock (0x101e45b0) is in rgn/setregionblock_ltcg.cpp: it needs the whole-program link.
 
 // @ 0x101e45e0 exact
 void __fastcall RgnTranslateFinally(tagREGION* r)

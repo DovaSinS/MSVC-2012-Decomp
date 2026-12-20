@@ -26,18 +26,7 @@ int IsVolatileAddr(Tuple *t)
     return 0;
 }
 
-// @ 0x101c7430 open other: ECX survives ShouldInsertGuard/SSGetBESym calls
-void InsertGuardAfter(tagSYMBOL *sym, int)
-{
-    if (!ShouldInsertGuard(sym))
-        return;
-    tagSYM *info = SSGetBESym(sym);
-    int off = sym->field_18 + info->field_24;
-    unsigned pad = ((off + 15) & ~15) - off;
-    if (pad >= 8)
-        return;
-    allotemp(8, 16);
-}
+// InsertGuardAfter (0x101c7430) is in bgi/insertguard_ltcg.cpp: it needs the whole-program link.
 
 // @ 0x101c4010 open other: register allocation (ESI vs EDI for sym and alignment)
 void BGIAllocateUnsafeLocal(tagSYMBOL *sym)

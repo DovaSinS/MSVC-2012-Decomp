@@ -1,5 +1,5 @@
 # whole bodies, not byte-exact: va  state  note   (tools/manifests.py)
-1009b380  open  other: profiled block order and register/stack-slot choices differ across the cleanup and cold diagnostic paths
+1009b380  open  67% other: profiled block order and register/stack-slot choices differ across the cleanup and cold diagnostic paths
 101606e0  open  layout: rare blocks were moved away; register masks and block order differ
 101620a0  open  layout: rare blocks were moved away; the build's register allocation also differs
 10163320  open  other: the many profile-split diagnostic returns and the STL set lookup keep this from being byte-exact
@@ -18,4 +18,4 @@
 101ea2a0  open  76% frame: whole body in ltcg; original aligns esp (and esp,-8 / sub esp,0x14) and keeps t and tmp in edi and esi
 101ea8f0  open  other: many nested loops over instruction chains, too large to reproduce byte-exactly here
 101eabe0  open  other: long dependence chain with many register masks and block comparisons
-101eae00  open  other: the original spills two pointers into [ebp-0x18] and [ebp-0x14], the build keeps them in registers
+101eae00  open  95% other: calls, opcode choice and tail right; left: the original pushes esi in the prologue (this build delays it past the first exit: frame 0x1c, the original 0x20) and keeps b20/b24 in [ebp-0x18]/[ebp-0x14]

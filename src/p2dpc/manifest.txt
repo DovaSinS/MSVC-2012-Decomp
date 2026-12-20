@@ -35,6 +35,7 @@ p2dpc/shader.cpp  ?Init@ShaderDescriptor@@AAEXXZ  10234420
 p2dpc/invmb.cpp  ?InvaidateMBSym@PointsToAnalysis@@AAEXPAUtagSYM@@PATAddrOf@1@@Z  10234740
 p2dpc/invalidate.cpp  ?InvalidateAddrOf@PointsToAnalysis@@AAEXPATAddrOf@1@@Z  102347a0
 p2dpc/debug.cpp  ?IsDPDebugInfoGenerationEnabled@@YIHXZ  10234830
+p2dpc/intrinsic.cpp  ?IsDPWrappedIntrinsic@@YIHPAVTuple@@@Z  10234920  ltcg
 p2dpc/misc_s015.cpp  ?IsTuplePtr@DPCCodeEmitter@@KIHPAVTuple@@@Z  10234b10
 p2dpc/emit.cpp  ?LoopFastOptCheckNests@DPCCodeEmitter@@QAEXPAUtagLOOP@@@Z  10234c60
 p2dpc/marksym.cpp  ?MarkSymToDeclCallback@DPCCodeEmitter@@KIXPAUtagSYMWALKDATA@@@Z  102352f0
