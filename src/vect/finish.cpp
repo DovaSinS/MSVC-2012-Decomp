@@ -1,3 +1,4 @@
+// build: /O2
 // Vectoriser: finish processing a function after a loop has been transformed.
 // The many cleanup passes and the diagnostic paths are taken from 17.00.61030.
 #include "vect.h"
@@ -57,7 +58,7 @@ static inline bool IsPragmaOpcode(unsigned op)
     return op >= 0x5b0 && op <= 0x5b5;
 }
 
-// @ 0x1009b380 open other: profiled block order and register/stack-slot choices differ across the cleanup and cold diagnostic paths
+// @ 0x1009b380 open 67% other: profiled block order and register/stack-slot choices differ across the cleanup and cold diagnostic paths
 void __fastcall Vectorize_Finish(tagFUNC *func)
 {
     Init(func);

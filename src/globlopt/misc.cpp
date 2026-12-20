@@ -15,12 +15,15 @@ public:
     int opcode;           // 0x8
     unsigned char kind;   // 0xc
     unsigned char flags;  // 0xd
-    char pad_e[0xb];      // 0xe
+    char pad_e[2];        // 0xe
+    unsigned short type;  // 0x10
+    char pad_12[6];       // 0x12
     Tuple *field_18;      // 0x18
     char pad_1c[8];       // 0x1c
     Tuple *field_24;      // 0x24
     char pad_28[8];       // 0x28
     Tuple *src;           // 0x30
+    Tuple *dst;           // 0x34
     static Tuple *__fastcall MakeBlock();
     static void __fastcall Free(Tuple *t);
     static Tuple *__fastcall FindSrcSym(Tuple *t, tagSYM *sym);
@@ -101,7 +104,7 @@ int __fastcall LoptHasMoreUses(Tuple *t, Tuple *b)
     }
 }
 
-// @ 0x101a6330 open schedule: the original keeps the symbol in edx across both Find calls and tests the loop condition at the top
+// @ 0x101a6330 open 100% schedule: the original keeps the symbol in edx across both Find calls and tests the loop condition at the top
 Tuple *__fastcall LoptUseOrDefInRange(Tuple *t, Tuple *end, Tuple *symTuple)
 {
     tagSYM *sym = (tagSYM *)symTuple->field_24;
@@ -117,23 +120,20 @@ Tuple *__fastcall LoptUseOrDefInRange(Tuple *t, Tuple *end, Tuple *symTuple)
     return 0;
 }
 
-struct LengthenedSym { char pad_0[0x60]; Tuple *first; };
+struct LengthenedLink { LengthenedLink *next; Tuple *tuple; };
+struct LengthenedSym { char pad_0[0x60]; LengthenedLink *defs; };
 
-// @ 0x101a9ce0 open layout: the original places the opcode-0x514 comparison block at the end
+// A symbol is lengthened when its 0x514 (conversion) definition makes the value wider than its source.
+// @ 0x101a9ce0 open 75% other: pass 10 rule C: a search over the symbol's definition list for the 0x514 tuple
 unsigned char __fastcall LoptIsLengthened(Tuple *t)
 {
     LengthenedSym *sym = (LengthenedSym *)t->field_24;
-    Tuple *p = sym->first;
-    if (!p)
-        return 0;
-    Tuple *q = p->next;
-    if (q->opcode == 0x514)
-        return 0;
-    Tuple *r = q->src;
-    if (!r)
-        return 0;
-    q = q->field_24;
-    return ((unsigned short)q->opcode & 0xfff) > ((unsigned short)r->opcode & 0xfff);
+    for (LengthenedLink *l = sym->defs; l; l = l->next) {
+        Tuple *def = l->tuple;
+        if (def->opcode == 0x514)
+            return (def->dst->type & 0xfff) > (def->src->type & 0xfff);
+    }
+    return 0;
 }
 
 unsigned char __fastcall GoptInstrDominates(Tuple *a, Tuple *b);

@@ -55,7 +55,7 @@
 101c70e0  open  other: needs the alloca symbol walk
 101c71c0  open  other: needs the entrypoint wrapper call walk
 101c7300  open  other: needs the entrypoint wrapper call walk
-101c7430  open  other: ECX survives ShouldInsertGuard/SSGetBESym calls
+101c7430  open  85% other: ECX survives ShouldInsertGuard/SSGetBESym calls
 101c7460  open  other: needs the indirect-call check walk
 101c7700  open  frame: the original pushes the TupleType stack argument through ecx=esp and passes InsertBefore as the callback; the build pushes it directly and drops the callback to zero because of a calling-convention mismatch
 101c7780  open  -
@@ -76,7 +76,6 @@
 101c88b0  open  regalloc: original caches kind in AL and 0x100 in ESI across the two checks
 101c88f0  open  regalloc: the original computes the size in eax with ecx holding the sym and emits xor/eax/inc for the success return; the build computes it in ecx and uses setle al
 101c8a20  open  other: CeilDiv's divisor is already in EDX in the original, saving `push 8; pop edx`
-101c8a60  open  other: ECX survives SSGetBESym call; needs interprocedural register knowledge
 101c8a80  open  other: the call sequence needs the exact LTCG-dropped arguments of MakeCall and Copy
 101c8b50  open  -
 101c8c10  open  other: needs the intrinsic replacement walk

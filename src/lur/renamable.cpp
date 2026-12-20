@@ -9,31 +9,30 @@ struct tagLOOP {
 
 struct tagSYM;
 int __fastcall SymCmpSym(tagSYM *a, tagSYM *b);
-int __fastcall LurCanRenameSecondaryIV(void *node);
-
-struct RenameNode {
+// A secondary induction variable of the loop.
+struct tagSEC {
     Tuple *t;                                       // 0x0
-    void *next;                                     // 0x14
+    char pad_4[0x10];
+    tagSEC *next;                                   // 0x14
 };
+int __fastcall LurCanRenameSecondaryIV(tagSEC *sec);
 
 struct IvInfo {
     char pad_0[0x48];
-    tagSYM *sym;                                    // 0x48
+    Tuple *t;                                       // 0x48: the induction variable's tuple
 };
 
-// @ 0x1008a560 open other: both symbol comparisons and the secondary scan are present; the build places the early exits and the second comparison differently
+// @ 0x1008a560 forced 0,1,2,3,5,9,6,7,8,4,11,10; reg t194 eax
 int __fastcall LurTupIsPrimaryOrRenamableSecondary(Tuple *t, tagLOOP *loop)
 {
     if (t->kind == 2) {
         tagSYM *sym = *(tagSYM **)((char *)t + 0x24);
         IvInfo *iv = (IvInfo *)loop->ivs;
-        if (iv && iv->sym && SymCmpSym(sym, iv->sym))
+        // SymCmpSym returns 0 when the two symbols are the same.
+        if (iv && iv->t && !SymCmpSym(sym, *(tagSYM **)((char *)iv->t + 0x24)))
             return 1;
-        for (RenameNode *p = (RenameNode *)loop->secondary; p; p = (RenameNode *)p->next) {
-            if (!LurCanRenameSecondaryIV(p))
-                return 0;
-            tagSYM *cand = *(tagSYM **)((char *)p->t + 0x24);
-            if (SymCmpSym(sym, cand))
+        for (tagSEC *p = (tagSEC *)loop->secondary; p; p = p->next) {
+            if (LurCanRenameSecondaryIV(p) && !SymCmpSym(sym, *(tagSYM **)((char *)p->t + 0x24)))
                 return 1;
         }
     }

@@ -1,7 +1,376 @@
-// Computing live sets over a function's blocks.
-#include "fleet/ncolor_internal_s003.h"
+// build: /O2
+// Number the tuple positions and solve the backward and forward data-flow equations.
+typedef unsigned __int64 BitWord;
+#pragma pack(push, 4)
+struct tagSBV {
+    unsigned firstBit;
+    BitWord bits;
+    tagSBV *next;
+};
+#pragma pack(pop)
+struct tagBV {
+    union { tagSBV *head; tagBV *next; BitWord *words; };
+    signed char pool;
+};
+struct tagSYM {
+    char pad[8];
+    unsigned char kind;
+    char pad_9[3];
+    tagSYM *root;
+    char pad_10[0x10];
+    unsigned regnum;
+    int width, offset;
+    char pad_2c[0xc];
+    unsigned index;                              // 0x38
+};
+struct tagBLOCK;
+class Tuple {
+public:
+    void *vtable;
+    Tuple *next;
+    unsigned opcode;
+    unsigned char kind, flags;
+    char pad_e[2];
+    unsigned type;
+    int field_14;
+    Tuple *prev;
+    char pad_1c[8];
+    tagSYM *sym;
+    union { tagSYM *reg; tagBLOCK *block; };     // 0x28
+    int field_2c;
+    Tuple *src, *dst;
+};
+struct Edge {
+    Edge *nextOut, *nextIn;
+    tagBLOCK *from, *to;
+};
+struct tagHOTZONE {
+    tagHOTZONE *parent;
+    char pad[0x14];
+    unsigned depth;                              // 0x18
+};
+struct Loop { char pad[0x14]; tagBLOCK *first; };
+struct tagBLOCK {
+    char pad[8];
+    Edge *pred, *succ;
+    char pad_10[0xc];
+    Tuple *first, *last;
+    char pad_24[0x78];
+    tagBV *dominators;                            // 0x9c
+    char pad_a0[0xc];
+    Loop *loop;
+    int field_b0;
+    tagHOTZONE *zone;
+    unsigned number;
+    short field_bc;
+    short depth;                                  // 0xbe
+};
+struct Blocks { tagBLOCK *first, *last; };
+struct tagFUNC { char pad[8]; Blocks *blocks; };
+struct BlockData {
+    tagBV *in, *out;
+    char pad[8];
+    tagBV *liveIn, *liveOut, *kill, *gen, *defs;  // 0x10..0x20
+    unsigned first, depth, zoneDepth;             // 0x24..0x2c
+    int field_30;
+};
+struct Life {
+    int field_0;
+    tagSYM *sym;
+    char pad[0x38];
+    unsigned first, last;                         // 0x40..0x44
+    char pad_48[0x10];
+    unsigned short width;                         // 0x58
+    short field_5a;
+};
+struct Phys { tagSYM *reg; unsigned first, last; };
+struct State {
+    char pad[0x5c0];
+    tagBV *freeLists[16];
+    char pad_600[0xdcec - 0x600];
+    int optimize;
+    char pad_dcf0[0x10];
+    int field_dd00;
+    char pad_dd04[0xf638 - 0xdd04];
+    Life *lifetimes;                             // 0xf638 relative to tls_8
+    Phys *physical;
+    BlockData *data;
+    tagBLOCK **blocks;
+    unsigned *blockOf;
+    Tuple **tuples;
+    char pad_f650[0x18];
+    unsigned *depth, *zoneDepth;
+    char pad_f670[0x34];
+    tagHOTZONE *zones;
+    char pad_f6a8[0x20];
+    unsigned *regUses;
+    char pad_f6cc[0x10734 - 0xf6cc];
+    int field_10734;
+};
+extern __declspec(thread) State tls_8;
+extern int FWvmSafe;
+extern const BitWord BIT_masks[], BIT_clear_masks[];
+char *getmem(unsigned, unsigned);
+void NColPruneProblematicHotZones(tagHOTZONE *);
+void SbvSetBit(tagBV *, unsigned long);
+void SbvFreeNode(tagBV *, tagSBV *);
+void SbvCopy(tagBV *, tagBV *);
+void SbvFreeList(tagBV *);
+void SbvOr(tagBV *, tagBV *);
+void SbvUnionMinus(tagBV *, tagBV *, tagBV *, tagBV *);
+void SbvAnd(tagBV *, tagBV *);
+void SbvFree(tagBV *);
 
-// @ 0x10221640 open other: not yet implemented; the original is a 2950-byte fixed-point liveness walk
-void NColDoLiveness(tagFUNC *func, unsigned a, unsigned b)
+static __forceinline tagBV *NewSet(State *state, int pool = 8)
 {
+    tagBV *bv = state->freeLists[pool];
+    if (bv) {
+        state->freeLists[pool] = bv->next;
+        bv->head = 0;
+    } else {
+        bv = (tagBV *)getmem(pool, sizeof(tagBV));
+    }
+    bv->pool = (signed char)pool;
+    return bv;
+}
+
+static __forceinline tagSBV *FindNode(tagBV *set, unsigned bit)
+{
+    unsigned first = bit & ~63U;
+    for (tagSBV *node = set->head; node; node = node->next)
+        if (node->firstBit >= first)
+            return node->firstBit == first ? node : 0;
+    return 0;
+}
+
+static __forceinline bool Killed(tagBV *set, unsigned bit)
+{
+    tagSBV *node = FindNode(set, bit);
+    return node && (node->bits & BIT_masks[bit & 63]);
+}
+
+static __forceinline void ClearBit(tagBV *set, unsigned bit)
+{
+    tagSBV *node = FindNode(set, bit);
+    if (node) {
+        node->bits &= BIT_clear_masks[bit & 63];
+        if (!node->bits)
+            SbvFreeNode(set, node);
+    }
+}
+
+static __forceinline bool Equal(tagBV *a, tagBV *b)
+{
+    tagSBV *right = b->head;
+    for (tagSBV *left = a->head; left; left = left->next) {
+        if (!right || left->firstBit != right->firstBit || left->bits != right->bits)
+            return false;
+        right = right->next;
+    }
+    return !right;
+}
+
+static __forceinline bool IgnorePhys(tagSYM *root, tagSYM *reg)
+{
+    return root->kind == 1 || reg->regnum >= 0x161 || (reg->regnum >= 0x53 && reg->regnum <= 0x57);
+}
+
+static __forceinline bool CrossesBlocks(State *state, Tuple *leaf, unsigned candidates, bool def, unsigned &bit)
+{
+    tagSYM *sym = leaf->sym->root;
+    bit = sym->index;
+    unsigned first, last;
+    if (!leaf->reg) {
+        Life *life = &state->lifetimes[bit];
+        first = life->first;
+        last = life->last;
+    } else {
+        if (IgnorePhys(sym, leaf->reg))
+            return false;
+        if (def)
+            state->regUses[leaf->reg->root->regnum] = 0x7fffffff;
+        Phys *phys = &state->physical[bit];
+        first = phys->first;
+        last = phys->last;
+        bit += candidates;
+    }
+    return state->blockOf[first] != state->blockOf[last];
+}
+
+// @ 0x10221640 open 93% regalloc: numbering loop and set iterators differ, including TLS state and table offsets
+void NColDoLiveness(tagFUNC *func, unsigned candidates, unsigned tupleCount)
+{
+    State *state = &tls_8;
+    unsigned bytes = (tupleCount + 1) * sizeof(unsigned);
+    state->blockOf = (unsigned *)getmem(8, bytes);
+    state->tuples = (Tuple **)getmem(8, bytes);
+    state->depth = (unsigned *)getmem(8, bytes);
+    state->zoneDepth = (unsigned *)getmem(8, bytes);
+
+    unsigned depth = 0, zoneDepth = 0, pos = 0;
+    unsigned block = -1;
+    int switchBlock = 0;
+    tagBV *kill = 0, *defs = 0, *gen = 0;
+    for (Tuple *t = func->blocks->first->first; t; t = t->next) {
+        ++pos;
+        state->tuples[pos] = t;
+        state->blockOf[pos] = block;
+        state->depth[pos] = depth;
+        state->zoneDepth[pos] = zoneDepth;
+        if (!(t->flags & 1)) {
+            if (t->kind == 0x19 && t->block) {
+                tagBLOCK *b = t->block;
+                state->blockOf[pos] = ++block;
+                BlockData *data = &state->data[block];
+                data->first = pos;
+                unsigned loopDepth = b->depth;
+                depth = loopDepth < 5 ? loopDepth : 5;
+                data->depth = depth;
+                state->depth[pos] = depth;
+                tagHOTZONE *zone = b->zone;
+                if (switchBlock) {
+                    tagBV *dom = state->blocks[block]->dominators;
+                    if (!(dom->words[switchBlock >> 6] & BIT_masks[switchBlock & 63]))
+                        switchBlock = 0;
+                    else if (depth && zone && (int)b->loop->first->number <= switchBlock)
+                        zone = zone->parent;
+                }
+                zoneDepth = zone ? zone->depth : 0;
+                data->zoneDepth = zoneDepth;
+                state->zoneDepth[pos] = zoneDepth;
+            }
+            continue;
+        }
+        if (t->kind == 0x13 && !switchBlock && state->optimize && !FWvmSafe)
+            switchBlock = block;
+        for (unsigned pass = 0; pass < 2; ++pass) {
+            for (Tuple *leaf = pass ? t->src : t->dst; leaf; leaf = leaf->next) {
+                if (leaf->kind != 1)
+                    continue;
+                tagSYM *root = leaf->sym->root;
+                tagSYM *reg = leaf->reg;
+                if (!reg) {
+                    Life *life = &state->lifetimes[root->index];
+                    if (!life->first) {
+                        life->first = pos;
+                        life->sym = root;
+                    }
+                    life->last = pos;
+                    unsigned short width = (unsigned short)leaf->type & 0xfff;
+                    if (!life->width)
+                        life->width = width;
+                    else
+                        life->width = life->width > width ? life->width : width;
+                } else if (!IgnorePhys(root, reg)) {
+                    Phys *phys = &state->physical[root->index];
+                    if (!phys->first)
+                        phys->first = pos;
+                    phys->last = pos;
+                    tagSYM *old = phys->reg;
+                    if (!old || (reg->offset <= old->offset && reg->offset + reg->width >= old->offset + old->width))
+                        phys->reg = reg;
+                }
+            }
+        }
+    }
+    if (state->field_10734 == 2 && state->optimize && !FWvmSafe && state->field_dd00)
+        NColPruneProblematicHotZones(state->zones);
+
+    unsigned last = func->blocks->last->number;
+    block = last;
+    BlockData *exitBlock = &state->data[block];
+    exitBlock->kill = NewSet(state);
+    exitBlock->defs = NewSet(state);
+    exitBlock->gen = NewSet(state);
+    int any = 0;
+    for (Tuple *t = func->blocks->last->last; t; t = t->prev) {
+        if (!(t->flags & 1)) {
+            if (t->kind == 0x19 && t->block && block) {
+                BlockData *data = &state->data[--block];
+                data->kill = kill = NewSet(state);
+                data->defs = defs = NewSet(state);
+                data->gen = gen = NewSet(state);
+            }
+            continue;
+        }
+        for (Tuple *leaf = t->dst; leaf; leaf = leaf->next) {
+            unsigned bit;
+            if (leaf->kind != 1 || !CrossesBlocks(state, leaf, candidates, true, bit))
+                continue;
+            any = 1;
+            if (!Killed(kill, bit)) {
+                SbvSetBit(kill, bit);
+                SbvSetBit(defs, bit);
+            }
+            ClearBit(gen, bit);
+        }
+        for (Tuple *leaf = t->src; leaf; leaf = leaf->next) {
+            unsigned bit;
+            if (leaf->kind != 1 || !CrossesBlocks(state, leaf, candidates, false, bit))
+                continue;
+            any = 1;
+            if (!Killed(kill, bit))
+                SbvSetBit(defs, bit);
+            SbvSetBit(gen, bit);
+        }
+    }
+    if (!any) {
+        for (unsigned i = 0; i <= last; ++i) {
+            state->data[i].in = NewSet(state);
+            state->data[i].out = NewSet(state);
+        }
+        return;
+    }
+
+    for (unsigned i = 0; i <= last; ++i) {
+        BlockData *data = &state->data[i];
+        tagBV *src = data->gen;
+        tagBV *copy = NewSet(state, src->pool);
+        SbvCopy(copy, src);
+        data->liveIn = copy;
+        data->liveOut = NewSet(state);
+    }
+    tagBV *work = NewSet(state);
+    int changed;
+    do {
+        changed = 0;
+        for (unsigned i = last - 1; i; --i) {
+            SbvFreeList(work);
+            for (Edge *edge = state->blocks[i]->succ; edge; edge = edge->nextOut)
+                SbvOr(work, state->data[edge->to->number].liveIn);
+            BlockData *data = &state->data[i];
+            if (!Equal(work, data->liveOut)) {
+                SbvCopy(data->liveOut, work);
+                SbvUnionMinus(data->liveIn, work, data->kill, data->gen);
+                changed = 1;
+            }
+        }
+    } while (changed);
+
+    for (unsigned i = 0; i <= last; ++i) {
+        BlockData *data = &state->data[i];
+        data->in = NewSet(state);
+        tagBV *src = data->defs;
+        tagBV *copy = NewSet(state, src->pool);
+        SbvCopy(copy, src);
+        data->out = copy;
+        SbvAnd(copy, data->liveOut);
+    }
+    do {
+        changed = 0;
+        for (unsigned i = 0; i <= last; ++i) {
+            SbvFreeList(work);
+            for (Edge *edge = state->blocks[i]->pred; edge; edge = edge->nextIn)
+                SbvOr(work, state->data[edge->from->number].out);
+            BlockData *data = &state->data[i];
+            SbvAnd(work, data->liveIn);
+            if (!Equal(work, data->in)) {
+                SbvCopy(data->in, work);
+                SbvUnionMinus(data->out, work, data->kill, data->defs);
+                SbvAnd(data->out, data->liveOut);
+                changed = 1;
+            }
+        }
+    } while (changed);
+    SbvFree(work);
 }

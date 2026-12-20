@@ -1,3 +1,4 @@
+// build: ltcg
 // Moving the body of an assumption tuple out of the main instruction stream.
 #include "tuple.h"
 
@@ -22,7 +23,24 @@ struct tagFUNC {
 
 void __fastcall SduMoveTreeBefore(Tuple *a, Tuple *b);
 
-// @ 0x100525e0 open regalloc: the original reaches Tuple::Remove(t,0) with edx already zero (no xor edx,edx) and hoists the push 0 ahead of GetListTail; the branch on opcode 0x58d is taken with je there, here with jne, and the shared advance does mov eax,[ebp-4]/jmp instead of falling through
+// Tuple::Remove never reads its second argument: with its body here the link leaves edx alone at the call.
+__declspec(noinline) void Tuple::Remove(Tuple *t, int)
+{
+    t->prev->next = t->next;
+    t->next->prev = t->prev;
+    Free(t);
+}
+
+// GetListTail touches only eax and ecx: with its body here the link may push the next call's argument before it.
+__declspec(noinline) Tuple *Tuple::GetListTail(Tuple *t)
+{
+    Tuple *tail = 0;
+    for (; t; t = t->next)
+        tail = t;
+    return tail;
+}
+
+// @ 0x100525e0 forced 0,1,2,7,8,3,4,6,5
 void __fastcall ItfOutlineAssumptions(tagFUNC *func)
 {
     TupleType ty = g_103e7a9c;

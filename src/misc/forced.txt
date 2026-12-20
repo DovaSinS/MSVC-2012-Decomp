@@ -7,6 +7,7 @@ misc/properties.cpp  ?MscCheckNoReturn@@YIXPAUtagFUNC@@@Z  10084fd0  0,2,1
 misc/noreturnblock.cpp  ?MscCheckNoReturnBlock@@YIHPAUtagBLOCK@@@Z  10085000  0,7,1,4,5,9,2,3,6,8,10,11
 misc/savelocations.cpp  ?MscSaveLocationsDontReachExit@@YIHPAUtagFUNC@@PAPAUtagSHRINKLOC@@K@Z  10085a70  0,1,10,2,3,5,8,9,4,6,7
 misc/rvo.cpp  ?MscRVOCleanup@@YIXPAUtagFUNC@@@Z  100954f0  0,1,2,3,10,11,4,5,9,6,7,8
+misc/rvo.cpp  ?MscClearParamUsedAttrib@@YIXPAVTuple@@@Z  10097750  0,8,1,2,7,3,4,5,6
 misc/queries.cpp  ?MscAvoidGlobalRefetching@@YIEPAVTuple@@@Z  1009b080  0,5,6/1,2,3,4
 misc/formal_count.cpp  ?MscNumFormalParameters@@YIHPAUtagSYMBOL@@@Z  100be3e0  0,2,1
 misc/parameters.cpp  ?MscHasStructParam@@YIHHVTupleType@@K@Z  100be590  0,1,2,6,10,9,3,4,5,7,8
@@ -25,6 +26,7 @@ misc/srcnpas.cpp  ?MscGetSrcNPasIndex@@YIIPAVTuple@@H@Z  1014ecb0  0,1,3,4,5,2,6
 misc/queries.cpp  ?IsStringLiteral@@YIHPAUtagSYMBOL@@@Z  1014f220  0,1,4,5,6/2,3~
 misc/getstringconst.cpp  ?GetStringConst@@YI_NPAVTuple@@_NPAPBEPAI@Z  10150570  0,1,9,2,4,5,6,7,8,3
 misc/buildtuples.cpp  ?MscMakeVectorConstTuple@@YIPAVTuple@@VTupleType@@PAE@Z  10150900  frame align pad
+misc/unlinkandfreeargs_ltcg.cpp  ?MscUnlinkAndFreeArgs@@YIXPAVTuple@@@Z  10152e60  0,4,1,2,3,5
 misc/pas.cpp  ?MscGetSrcPasIndex@@YIIPAVTuple@@@Z  10153c00  0,1,2,3,5,7/4,6; reg * ecx
 misc/pas.cpp  ?MscGetDstPasIndex@@YIIPAVTuple@@@Z  10153c20  0,3,1,5,7,2/4,6; reg * ecx
 misc/register_collection.cpp  ?MscCanCollectInterProcRegInfo@@YIHPAUtagFUNC@@@Z  1016d570  0,1,2,3,4,5,6,7,8,10,11,9

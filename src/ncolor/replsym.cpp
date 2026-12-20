@@ -1,47 +1,47 @@
+// build: ltcg
 // Choosing a replacement symbol for a value that spans two ranges.
-#include "fleet/ncolor_s003.h"
+#include "tuple.h"                                  // TupleType with its copy constructor: passed by value as a copy
 
+// The fields of a symbol this function reads: its type, the first symbol of its overlay chain, the chain link, and
+// the size and offset of the piece it covers.
 struct SymRange {
-    SymRange *next;                                 // 0x0
-    char pad[4];
-    SymRange *link;                                 // 0x8
-    char pad2[0x14];
-    int field_24;                                   // 0x24
-    int field_28;                                   // 0x28
+    TupleType type;                                 // 0x0
+    char pad[8];
+    SymRange *first;                                // 0xc
+    SymRange *next;                                 // 0x10
+    char pad2[0x10];
+    int size;                                       // 0x24
+    int offset;                                     // 0x28
 };
 
-extern "C" int NColMdCanEnregType(void *);
-extern "C" tagSYM *SymMakeEquiv(void *, int, int, int);
+// The body of ncolormd/regclass.cpp (0x101ab430), here so the whole-program link knows that the call leaves edx alone:
+// the original keeps the walk pointer `p` in edx over it.
+__declspec(noinline) int NColMdCanEnregType(TupleType type)
+{
+    unsigned short kind = (unsigned short)type.bits & 0xfff;
+    if (kind > 4 || kind == 3)
+        return 0;
+    return (type.bits & 0x1f000) != 0x5000;
+}
+tagSYM *SymMakeEquiv(tagSYM *sym, TupleType type, unsigned long size, long off);
 
-// @ 0x1008f7b0 open regalloc: the original starts with push ebx and holds the range pointers in different registers
+// @ 0x1008f7b0 forced 0,1,12,2,9,10,3,4,5,6,7,8,11
 tagSYM *NColGetReplacementSym(tagSYM *a, tagSYM *b)
 {
     SymRange *sa = (SymRange *)a;
     SymRange *sb = (SymRange *)b;
-    if (sa->field_24 == sb->field_24)
+    if (sa->size == sb->size)
         return b;
     SymRange *best = sa;
-    SymRange *p = sa->link;
-    while (p) {
-        if (p == sa) {
-            SymMakeEquiv(sb, sa->field_24, sa->field_28 - best->field_28, 0);
-            break;
+    for (SymRange *p = sa->first; p; p = p->next) {
+        if (sa != p) {
+            if (sa->offset >= p->size + p->offset)
+                continue;
+            if (p->offset >= sa->size + sa->offset)
+                continue;
         }
-        if (sa->field_28 >= p->field_24 + p->field_28) {
-            p = p->link;
-            continue;
-        }
-        if (p->field_28 >= sa->field_24 + sa->field_28) {
-            p = p->link;
-            continue;
-        }
-        if (p->field_24 <= best->field_24) {
-            p = p->link;
-            continue;
-        }
-        if (NColMdCanEnregType(p))
+        if (p->size > best->size && NColMdCanEnregType(p->type))
             best = p;
-        p = p->link;
     }
-    return (tagSYM *)best;
+    return SymMakeEquiv(b, sa->type, sa->size, sa->offset - best->offset);
 }

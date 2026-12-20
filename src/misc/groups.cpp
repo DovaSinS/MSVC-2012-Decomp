@@ -33,10 +33,4 @@ tagSYM *MscFindGroup(tagSYM *sym, tagSYM *groups)
     return 0;
 }
 
-// @ 0x10152e60 open other: the original drops the unused second argument of Tuple::Remove and tests the list at the loop head
-void MscUnlinkAndFreeArgs(Tuple *call)
-{
-    for (Tuple *arg = call->src; arg; arg = arg->next)
-        if (arg->kind != KIND_PAS)
-            Tuple::Remove(arg->sym->definition, 1);
-}
+// MscUnlinkAndFreeArgs (0x10152e60) is in unlinkandfreeargs_ltcg.cpp.

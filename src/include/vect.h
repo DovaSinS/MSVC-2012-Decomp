@@ -64,7 +64,7 @@ struct VectInfo {
     bool badDependence;
 };
 
-Tuple *__fastcall VECT_GetSubscriptedMemref(Tuple *t, Subscript &sub);
-bool __fastcall VECT_MatchLeafs(Tuple *t, Subscript *a, Subscript *b);
+Tuple *__fastcall VECT_GetSubscriptedMemref(Tuple *t, Subscript *&sub);            // vect/subscript.cpp
+bool __fastcall VECT_MatchLeafs(Tuple *a, Subscript *b, Tuple *c, Subscript *d);   // vect/leafs.cpp
 void __fastcall VECT_CreateMinMaxStmt(Tuple *t, QuestionInfo &a, unsigned long op, Tuple *b);
 int __fastcall SsaCountRealUses(int ssa);

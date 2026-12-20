@@ -105,15 +105,7 @@ void DataDependence::DD_AddUnParsableLoopReference(Tuple *, Tuple *ref, tagBLOCK
     }
 }
 
-// @ 0x101647f0 open inline: the linked helper ignores its first two arguments; this build saves and reloads them for the second call
-Tuple *DataDependence::DD_TrapezoidalAnalysis(tagFUNC *func, Tuple *loop)
-{
-    VectInfo *info = LoopInfo(loop);
-    DD_TrapezoidalAnalysisHelper(func, loop, info->lowerBound, &info->lowerCoefficients);
-    info = LoopInfo(loop);
-    DD_TrapezoidalAnalysisHelper(func, loop, info->upperBound, &info->upperCoefficients);
-    return LoopInfo(loop)->sibling;
-}
+// DD_TrapezoidalAnalysis (0x101647f0) is in vect_dd/trapezoidal_ltcg.cpp (its helper's dead arguments need ltcg).
 
 // @ 0x101a4570 open regalloc: the original loads kind into al and reloads stride after the comparison instead of keeping it in eax
 bool DataDependence::DD_LoopNotCanonical(Tuple *loop)

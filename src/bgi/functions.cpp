@@ -26,11 +26,5 @@ int IsBlockBoundary(Tuple *t)
     return t->kind == 0x19 || t->kind == 0x11 || t->kind == 0x1a || t->kind == 0xf;
 }
 
-// @ 0x101c8a60 open other: ECX survives SSGetBESym call; needs interprocedural register knowledge
-unsigned NumZeroBits(tagSYMBOL *a, tagSYMBOL *b)
-{
-    tagSYM *sym = SSGetBESym(a);
-    unsigned c = (a->field_18 + 7 + sym->field_24) & ~7u;
-    return (b->field_18 - c) >> 3;
-}
+// NumZeroBits (0x101c8a60) is in bgi/numzerobits_ltcg.cpp: it needs the whole-program link.
 

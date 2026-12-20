@@ -36,22 +36,7 @@ int __fastcall MscCompareSymPriority(tagSYMLIST *a, tagSYMLIST *b)
     return pa < pb ? 1 : -1;
 }
 
-extern "C" {
-    Tuple *__fastcall FindSrcSym(Tuple *t, tagSYM *sym);     // ?FindSrcSym@Tuple@@SIPAV1@PAV1@PAUtagSYM@@@Z
-    Tuple *__fastcall FindDstSym(Tuple *t, tagSYM *sym);     // ?FindDstSym@Tuple@@SIPAV1@PAV1@PAUtagSYM@@@Z
-}
-
-// @ 0x101d6ca0 open other: the compiler reloads edx from a saved register before each helper call; the original relies on edx surviving across the calls
-Tuple *__fastcall MscTupListFindSym(Tuple *list, tagSYM *sym)
-{
-    for (Tuple *p = list; p; p = p->next) {
-        if (p->flags & TUPLE_IS_INSTR) {
-            if (FindSrcSym(p, sym) || FindDstSym(p, sym))
-                return p;
-        }
-    }
-    return 0;
-}
+// MscTupListFindSym (0x101d6ca0) is in misc/tuplistfindsym_ltcg.cpp: it needs the whole-program link.
 
 // @ 0x101d5fb0 exact
 int __fastcall MscIsAsmOnly(tagFUNC *f)

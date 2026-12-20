@@ -1,9 +1,27 @@
+// build: ltcg
 #include "fleet/p2dpc_s016.h"
 
-extern "C" int __fastcall sub_102347e0(unsigned short op);
-extern "C" int __fastcall sub_102348f0(unsigned short op);
+// The whole-program link knows that the two class tests (p2dpc.obj helpers, not yet matched: 0x102347e0, 0x102348f0)
+// leave edx alone, so the opcode stays in edx over both calls. The bodies below stand in for them: they read the
+// intrinsic's class from its attribute record and touch only eax and ecx.
+struct IntrinsicAttrs {
+    unsigned flags;                                 // bits 0..3: the class
+    char field_4[0x14];
+};
+extern IntrinsicAttrs Intrin_attrs[];
 
-// @ 0x10234920 open regalloc: the build picks different registers for the result and the operand of the wrapped-intrinsic test
+extern "C" __declspec(noinline) int __fastcall sub_102347e0(unsigned short op)
+{
+    return (Intrin_attrs[op].flags & 0xf) == 9;
+}
+
+extern "C" __declspec(noinline) int __fastcall sub_102348f0(unsigned short op)
+{
+    unsigned cls = Intrin_attrs[op].flags & 0xf;
+    return cls == 0xa || cls == 0xb;
+}
+
+// @ 0x10234920 exact
 int IsDPWrappedIntrinsic(Tuple *t)
 {
     int result = 0;

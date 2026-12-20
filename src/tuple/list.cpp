@@ -37,12 +37,14 @@ Tuple *Tuple::FindLeafPrev(Tuple *list, Tuple *leaf)
     return prev;
 }
 
-// @ 0x101e74b0 open other: the original sets eax to 0 again before the last ret, the build knows it is 0
+// @ 0x101e74b0 exact
 Tuple *Tuple::FindNextInstrSegment(Tuple *t)
 {
     for (t = t->next; t; t = t->next) {
-        if ((t->flags & TUPLE_IS_INSTR) || t->opcode == 0x59f)
+        if (t->flags & TUPLE_IS_INSTR)
             return t;
+        if (t->opcode == 0x59f)     // the segment ends here: no instruction in it
+            return 0;
     }
     return 0;
 }

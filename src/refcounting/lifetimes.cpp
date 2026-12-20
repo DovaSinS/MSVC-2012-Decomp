@@ -160,14 +160,7 @@ bool RefCountingOpt::Instr1ReachesInstr2(Tuple *a, Tuple *b)
     return static_cast<bool>(FbvTestBit(b->block->reachingBlocks, a->block->number));
 }
 
-// @ 0x1008d4b0 open other: the original omits the unused second argument of Tuple::Remove, here edx is cleared
-Tuple *RefCounting::RemoveRefInstr(tagFUNC *func, Tuple *instr)
-{
-    RemoveEHFromRefInstr(func, instr);
-    Tuple *next = instr->next;
-    Tuple::Remove(instr, 0);
-    return next;
-}
+// RefCounting::RemoveRefInstr (0x1008d4b0) is in removerefinstr_ltcg.cpp.
 
 // @ 0x1008d370 forced 0,2,5,6,1/3,4
 Tuple *RefCounting::DefinedByRefBirth(Tuple *operand)

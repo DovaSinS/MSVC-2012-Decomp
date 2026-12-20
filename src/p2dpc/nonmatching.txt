@@ -14,7 +14,7 @@
 102273f0  open  other: needs the memory-op helper calls and exact operand order
 10227710  open  other: needs the memory-op helper calls and exact operand order
 102279f0  open  other: needs the memory-op helper calls and exact operand order
-10227c70  open  regalloc: the original uses esi/edi across the whole body; the build adds push ebx and pushes edi late
+10227c70  open  97% schedule: logic read off the targets (pass 9: equal -> 1; the sizes come from pi and t); left the load of &pi, hoisted above the branch here and repeated in each branch in the original
 10227cd0  open  regalloc: the original uses edi for `this` and esi for the result; the build keeps `this` in esi
 10227d20  open  regalloc: zero constant kept in edi and block order differ; offsets and logic match.
 10227d80  open  schedule: original keeps the result in esi and uses sete/imul for the size test.
@@ -35,7 +35,7 @@
 1022ac80  open  schedule: the compiler moves the load of the tree pointer past the pair stores, the original loads it first
 1022acc0  open  other: needs the array allocations and the AddressOfPhase1 calls
 1022afd0  open  other: needs the thread-local state and symbol-table walk
-1022b360  open  other: very large pass, needs the whole symbol analysis
+1022b360  open  94% regalloc: set iterator homes and the dependency and tag walks differ
 1022c110  open  regalloc: the original keeps a in edi and b in esi; the build uses esi and edx
 1022c160  open  regalloc: original keeps this in edx and uses a memory copy for the map value; this build uses different registers.
 1022c3b0  open  other: needs CFInfo layout and the dominance/tree helper calls
@@ -48,7 +48,7 @@
 1022d340  open  regalloc: original keeps this in edi and sym in esi; this build uses different registers.
 1022d3c0  open  other: the multiple stack arguments and the recursive call differ in ordering from the original
 1022d470  open  schedule: the original hoists one add ecx,0x18 into the middle branch and keeps another at the merge; the build emits just one
-1022d4b0  open  other: large block emitter, needs every statement helper
+1022d4b0  open  86% inline: statement helpers, memory operation arguments and block traversal spills differ
 1022e290  open  other: needs the buffer-list walk and exact TextBuffer appends
 1022e420  open  other: needs the ptrInfo map and interface-class emission
 1022e820  open  other: needs the interface declarations and string globals
@@ -94,7 +94,6 @@
 102341a0  open  regalloc: the original keeps the opcode in edx, this build spills it to esi across both calls
 102341d0  open  regalloc: original uses ecx/edx for the inline strlen loop; this build uses edx/eax. 90 bytes both, all else matches.
 10234330  open  other: the original keeps idiv for the divide by 4, this compiler always strength-reduces it to shifts
-10234920  open  regalloc: the build picks different registers for the result and the operand of the wrapped-intrinsic test
 10234ac0  open  regalloc: the original keeps this in edi, a in edx, b in ecx, i in esi and factors a-b; the build assigns other registers
 10234c90  open  other: large intrinsic switch with exact opcode constants
 10235350  open  other: the original passes the endl manipulator through a global function pointer and calls operator<< by name, this build uses the DLL-imported std::endl
@@ -110,7 +109,6 @@
 10237160  open  regalloc: original keeps curTuple in ecx with push/pop save; this build uses eax. 91 vs 95 bytes, logic and offsets match.
 102371c0  open  regalloc: original keeps the result in esi with ebx saved; this build uses eax directly and shares return points differently.
 10237230  open  regalloc: the original saves `this` on the stack (push ecx) and reloads it after the calls
-10237290  open  regalloc: the original saves `this` in a stack slot (push ecx), the build keeps it in ebx
 102372d0  open  other: the original passes the type through a stack slot and returns via a register, this build pushes directly
 10237300  open  other: needs the thread-local symbol flags and their exact offsets
 10237930  open  regalloc: the original keeps the result in edx and the type bits in ecx; this build swaps them

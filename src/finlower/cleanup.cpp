@@ -1,9 +1,10 @@
+// build: ltcg
 // Final-lowering cleanup of the funclet list (finlower.obj).
 #include "tuple.h"
 
 struct LoRegion { char pad[4]; int field_4; char pad8[0x50]; unsigned char field_58; };
-struct LoBlockSet { char pad[0x20]; Tuple *field_20; };
-struct LoFuncBody { char pad[4]; LoBlockSet *field_4; };
+struct LoBlock { char pad[0x1c]; Tuple *first; Tuple *last; };
+struct LoFuncBody { LoBlock *first; LoBlock *last; };
 struct tagFUNC {
     char pad[8];
     LoFuncBody *field_8;
@@ -13,24 +14,35 @@ struct tagFUNC {
     int field_70;
 };
 
-// @ 0x10193c70 open other: the original removes two tuples from two lists in a profile-driven order not reproduced here.
+// As in tuple/list_edits.cpp: the whole-program link drops Remove's unused second argument.
+void Tuple::Remove(Tuple *t, int)
+{
+    t->prev->next = t->next;
+    t->next->prev = t->prev;
+    Free(t);
+}
+
+// @ 0x10193c70 open 91% other: logic read off the branch targets (pass 9) and Remove's dead argument given; left the original's unrotated loops (test at the top), the early push esi and the 0x29e compare against an immediate
 void __fastcall LoFinalCleanupFunclet(tagFUNC *func)
 {
     LoRegion *region = func->field_2c;
     if (region->field_4 == 5 || func->field_70 != 0x20 || (region->field_58 & 3))
         return;
     LoFuncBody *body = func->field_8;
-    Tuple *t = body->field_4->field_20;
-    if (t) {
-        if (t->kind != 0xe)
-            Tuple::Remove(t->src, 0);
-        Tuple::Remove(t, 0);
-    }
-    Tuple *u = body->field_4->field_20;
-    if (u) {
-        if (u->opcode != 3)
-            Tuple::Remove(u->src, 0);
-        Tuple::Remove(u, 0);
-    }
+    for (Tuple *p = body->last->last; p; p = p->prev)
+        if (p->kind == 0xe)
+            return;
+    // The funclet's entry: the tuple of opcode 0x29e and the one before it.
+    Tuple *t = body->first->first;
+    while (t->opcode != 0x29e)
+        t = t->next;
+    Tuple::Remove(t->prev, 0);
+    Tuple::Remove(t, 0);
+    // Its exit: the last tuple of opcode 3 and the one after it.
+    Tuple *u = func->field_8->last->last;
+    while (u->opcode != 3)
+        u = u->prev;
+    Tuple::Remove(u->next, 0);
+    Tuple::Remove(u, 0);
     func->field_70 = 0;
 }

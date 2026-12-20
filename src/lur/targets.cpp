@@ -315,32 +315,4 @@ Tuple *__fastcall LurStrengthReductionNewInstr(Tuple *base, TupleType type, enum
     return 0;
 }
 
-// @ 0x1004a570 open  other: the kind dispatch and both helper calls are reproduced; the rare-block layout differs
-int __fastcall LurInvariantDst(tagLOOP *loop, Tuple *t)
-{
-    unsigned char kind = t->kind;
-    unsigned mask = 1u << kind;
-    if (mask & 0x60)
-        return 1;
-    if (kind == 2 && !((int)t->block & 0x2100))
-        return 1;
-    if (!(mask & 6) && kind != 1) {
-        Tuple *s = t->ud_link;
-        if (s && LurIsInstrInLoop(loop, s)) {
-            if (s->opcode != 0x529 && !s->dst->next) {
-                if (!Tuple::QuerySideEffectHelper(s, 1)) {
-                    Tuple *src = s->src;
-                    if (src && LurInvariantSrc(loop, src))
-                        return 1;
-                }
-            }
-        }
-        return 0;
-    }
-    Tuple *r = (Tuple *)t->reg;
-    if (r && r->kind == 1) {
-        if (!(RegAttrib[*((int *)((char *)r->src + 0x20))] & 4))
-            return 1;
-    }
-    return 0;
-}
+// LurInvariantDst (0x1004a570) is in lur/invariantdst.cpp (it uses the real RegAttrib word table).

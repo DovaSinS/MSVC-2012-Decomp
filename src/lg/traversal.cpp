@@ -198,7 +198,7 @@ void LgInvertBreak(tagBLOCK *block, tagLOOP *, tagFUNC *func)
         inverted->loop->latch = block->next;
 }
 
-// @ 0x10048580 open frame: the original saves and restores ecx and places the failed transfer after the shared epilogue
+// @ 0x10048580 forced 0,2,3,1; frame align pad
 int LgTransferDest(tagARC *arc, Tuple *dest, Tuple *oldTarget, tagFUNC *func)
 {
     Tuple *branch = FgIsTransferTarget(arc->source->end->prev, oldTarget);

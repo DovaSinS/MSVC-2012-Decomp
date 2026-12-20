@@ -6,7 +6,7 @@ namespace OptDbg {
 
 typedef std::vector<tagSYM *, UTCPoolAllocator<8, tagSYM *> > SymVector;
 
-// @ 0x101dcd70 open regalloc: the original keeps blk in edx, s2 in edi and list in esi and uses a single compare-and-save loop; this build spills this into ebx and turns the loop into a test against zero with a rotated pair of checks
+// @ 0x101dcd70 open 100% frame: only the push of esi differs (the original pushes it in the prologue, this build after the early exit: profile delayed push)
 void CDbgInfoGenerator::MergeSymList(tagLOCBLK *blk, CDbgInfoGenerator::LocBlkList *list)
 {
     tagLOCBLK *s2 = blk->next;
@@ -16,10 +16,11 @@ void CDbgInfoGenerator::MergeSymList(tagLOCBLK *blk, CDbgInfoGenerator::LocBlkLi
         list->head = blk;
         return;
     }
-    while (p->sym && ((tagLOCBLK *)p->sym)->sym)
-        p = (tagLOCBLK *)p->sym;
-    p->sym = (tagSYM *)s2;
-    ((SymVector *)((char *)this + 0x18))->push_back((tagSYM *)p);
+    // The walk reuses the parameter: the original pushes the parameter's own slot.
+    for (blk = p; blk->sym; blk = (tagLOCBLK *)blk->sym)
+        ;
+    blk->sym = (tagSYM *)s2;
+    ((SymVector *)((char *)this + 0x18))->push_back((tagSYM *&)blk);
 }
 
 } // OptDbg
