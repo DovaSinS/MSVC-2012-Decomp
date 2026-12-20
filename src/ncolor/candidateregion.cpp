@@ -1,3 +1,4 @@
+// build: ltcg
 // Deciding what happens to one region of a value's lifetime: it gets a register, is folded into the instructions that
 // use it, is replaced by its memory home, or is split. The costs and benefits count an instruction in a loop of depth n
 // as 4 to the power n.
@@ -32,8 +33,8 @@ struct NColLoad {
 struct tagNCOLREGION {
     char pad_0[0x10];
     tagNCOLTUPRGN *ranges;                          // 0x10
-    tagNCOLTUPNUMLIST *uses;                        // 0x14
-    tagNCOLTUPNUMLIST *defs;                        // 0x18
+    tagNCOLTUPNUMLIST *defs;                        // 0x14
+    tagNCOLTUPNUMLIST *uses;                        // 0x18
     tagSYM *reg;                                    // 0x1c
     NColLoad *loads;                                // 0x20
     unsigned start;                                 // 0x24
@@ -50,7 +51,7 @@ struct tagNCOLLIFETIME {
     tagSYM *sym;                                    // 0x4
     tagNCOLREGION *regions;                         // 0x8
     char pad_c[8];
-    tagNCOLTUPNUMLIST *uses;                        // 0x14
+    tagNCOLTUPNUMLIST *defs;                        // 0x14
     char pad_18[0xc];
     tagBV *field_24;                                // 0x24
     char pad_28[8];
@@ -93,7 +94,13 @@ struct AllocatorState {
 struct Window { unsigned start, end; };
 struct tagNCOLUSEBENEFITS;
 
-extern int FWvmSafe;
+class ValidateNoWorkerWrite;
+template <class T, class V> class AccessControlled {
+    T value;
+public:
+    __forceinline operator T() const { return value; }
+};
+extern AccessControlled<int, ValidateNoWorkerWrite> FWvmSafe;
 extern __declspec(thread) BvFreeLists tls_450;
 extern __declspec(thread) int tls_dcf4;
 extern __declspec(thread) int tls_dd08;             // optimising for speed
@@ -126,6 +133,64 @@ tagNCOLREGION *NColSplitRegion(tagNCOLREGION *, unsigned);
 int NColMdSpecialRegBenefit(Tuple *, tagSYM *);
 tagSYM *NColMakePhysregAvail(tagSYM *, tagNCOLREGION *, tagBV *);
 
+// Stand-ins for callees whose bodies the whole-program link has to see: those that get the address of a local only store
+// through it, and NColMdSpecialRegBenefit writes nothing, so that the table of tuples is read once before the loop.
+tagBV *BvAllocPbv(int);
+__declspec(noinline) tagBV *NColDeterminePhysregUseable(tagNCOLREGION *region, tagSYM *sym, tagSYM **extras, unsigned *splitAt)
+{
+    tagBV *useable = BvAllocPbv(8);
+    unsigned position = NColLastAppearInBlock(region, sym->index);
+    *splitAt = position;
+    *extras = sym->nextExtra;
+    return useable;
+}
+__declspec(noinline) tagSYM *NColDeterminePhysregAvail(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagBV *useable, unsigned first,
+                                  unsigned last, tagSYM *extras, int *whole, int *cost)
+{
+    int found = SbvTestBit(useable, first) && SbvTestBit(useable, last);
+    tagSYM *reg = NColMakePhysregAvail(life->sym, region, useable);
+    *cost = found;
+    *whole = reg == extras;
+    return reg;
+}
+__declspec(noinline) int NColIsLousyCoverage(tagNCOLREGION *region, int cost, unsigned *from, unsigned *to, unsigned first, unsigned last)
+{
+    unsigned position = NColLastAppearInBlock(region, first);
+    *from = position;
+    *to = NColLastAppearInBlock(region, last);
+    return position == (unsigned)cost;
+}
+__declspec(noinline) tagSYM *NColTryToImproveAllocation(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagBV *useable, unsigned from,
+                                   unsigned to, int *cost, int force)
+{
+    tagSYM *reg = NColMakePhysregAvail(life->sym, region, useable);
+    if (SbvTestBit(useable, from) && SbvTestBit(useable, to) && force)
+        *cost = reg->index;
+    return reg;
+}
+__declspec(noinline) int NColBenefitOfUsesInRange(tagNCOLUSEBENEFITS *benefits, unsigned first, unsigned last, int *possible, tagNCOLLIFETIME *life)
+{
+    int total = NColRecalcUsesExtraReg(life, first) + NColRecalcUsesExtraReg((tagNCOLLIFETIME *)benefits, last);
+    *possible = total != 0;
+    return total;
+}
+
+// It leaves edx alone, and the caller counts on that.
+__declspec(noinline) int NColDefContainsNoMem(Tuple *instr)
+{
+    for (Tuple *src = instr->src; src; src = src->next)
+        if (src->kind == 2 || src->kind == 6)
+            return 0;
+    return 1;
+}
+
+__declspec(noinline) int NColMdSpecialRegBenefit(Tuple *instr, tagSYM *sym)
+{
+    for (Tuple *src = instr->src; src; src = src->next)
+        if (src->kind == 7)
+            return src->opcode != sym->index;
+    return 0;
+}
 static __forceinline void ReturnList(tagBV *bv)
 {
     if (bv->head) {
@@ -164,7 +229,7 @@ static __forceinline tagSYM *FindExtra(tagSYM *list, tagSYM *reg)
     return list;
 }
 
-// @ 0x10068680 open 86% frame: the whole body. Forced with the double-aligned frame, for size and with an even profile (c2force frame align on, speed off, counts entry=1000 fill) it is 2,082 bytes against 2,054, 15 of the 606 instructions missing with registers left out and 5 of those jumps, and life, region and useable are in edi, esi and ebx as in the original. Left: 8 bytes of frame (the original puts last, the sum over the uses and the register list in one slot), the address of the list of extra registers taken as add eax, 8 first, and zeroes the original compares against a register
+// @ 0x10068680 open 89% frame: the whole body. The original keeps its frame 8-aligned (and esp, -8), which the plain build never does. Forced with that frame, for size and with a hand-made profile (c2force frame align on, speed off, counts) its hot part is 1,736 bytes against 1,737, and 751 of 791 instructions are the original's with their registers and stack slots, 103 of 124 blocks entirely. Left: the two loads of tls_f668 in the test of the window, which the original repeats and ours shares (c2force cse off at the second one gives the original's registers there), and the slots of the sum over the definitions and the sum over the loads, which are exchanged
 tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *region, tagNCOLREGION *rest,
                                           tagNCOLUSEBENEFITS *benefits, Tuple *def, int countLife)
 {
@@ -180,17 +245,20 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
             rest = NColSplitRegion(region, splitAt);
             useable = NColDeterminePhysregUseable(region, sym, &list, &splitAt);
         }
-        extras = list;
         if (!rest && !life->regions) {
-            for (ExtraAvail *e = tls_8.extraAvail; e; e = e->next) {
+            AllocatorState *state = &tls_8;
+            __assume(state != 0);                   // keeps the address in a register (docs/codegen.md)
+            for (ExtraAvail *e = state->extraAvail; e; e = e->next) {
                 tagSYM *reg = e->reg;
-                if (SbvTestBit(useable, reg->index) && !FindExtra(extras, reg)) {
-                    reg->nextExtra = extras;
-                    reg->extraPosition = e->instr->position;
-                    extras = reg;
+                if (SbvTestBit(useable, reg->index) && !FindExtra(list, reg)) {
+                    unsigned position = e->instr->position;
+                    reg->nextExtra = list;
+                    reg->extraPosition = position;
+                    list = reg;
                 }
             }
         }
+        extras = list;
     }
 
     unsigned first = region->ranges->start;
@@ -198,15 +266,17 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
     int foldable = 0;
     unsigned depth = 0;
     int defCount = 0;
-    int benefit = 0;
-    if (benefits && region->defs && !(life->flags & 8) && !NColRecalcUsesExtraReg(life, 0)) {
+    int benefit;
+    if (benefits && region->uses && !(life->flags & 8) && !NColRecalcUsesExtraReg(life, 0)) {
         if (tls_dd08)
-            depth = tls_f674[life->uses->position];
-        for (tagNCOLTUPNUMLIST *u = region->uses; u; u = u->next)
+            depth = tls_f674[life->defs->position];
+        for (tagNCOLTUPNUMLIST *d = region->defs; d; d = d->next)
             ++defCount;
         if (!defCount)
             defCount = 1;
         benefit = NColBenefitOfUsesInRange(benefits, first, last, &foldable, countLife ? life : 0);
+    } else {
+        benefit = 0;
     }
 
     int cost;
@@ -222,9 +292,10 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
         if (window && !tls_dd08) {
             if (FindExtra(extras, reg))
                 benefit += tls_f654[reg->extraPosition]->opcode == 0x13b ? 2 : 0;
-            if (reg->index == 0x31)
-                for (tagNCOLTUPNUMLIST *d = region->defs; d; d = d->next)
-                    benefit += NColMdSpecialRegBenefit(tls_f654[d->position], sym);
+            if (reg->index == 0x31) {
+                for (tagNCOLTUPNUMLIST *u = region->uses; u; u = u->next)
+                    benefit += NColMdSpecialRegBenefit(tls_f654[u->position], sym);
+            }
         }
         int again = (MdmDefCost(def) << (depth * 2)) * defCount;
         if (again >= benefit) {
@@ -232,7 +303,8 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
             NColFoldAwayRegion(region, life, def);
             return rest;
         }
-        region->margin = benefit - again;
+        benefit -= again;
+        region->margin = benefit;
     }
     int madeAvail;
     if (!reg) {
@@ -259,7 +331,9 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
             return rest;
         }
         unsigned start = region->start;
-        reg = NColTryToImproveAllocation(life, region, useable, start, NColLastAppearInBlock(region, tls_f650[start]), &cost, 1);
+        unsigned block = tls_f650[start];           // in a variable of its own: it decides the registers of the whole function
+        unsigned end = NColLastAppearInBlock(region, block);
+        reg = NColTryToImproveAllocation(life, region, useable, start, end, &cost, 1);
         if (!reg)
             reg = NColTryToImproveAllocation(life, region, useable, start, start, &cost, 1);
         if (!reg) {
@@ -279,7 +353,7 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
         region->last = last;
     } else {
         if (!foldable) {
-            unsigned from, to;
+            unsigned to, from;
             if (NColIsLousyCoverage(region, cost, &from, &to, first, last)) {
                 tagSYM *better = NColTryToImproveAllocation(life, region, useable, from, to, &cost, 0);
                 if (better)
@@ -295,31 +369,31 @@ tagNCOLREGION *NColProcessCandidateRegion(tagNCOLLIFETIME *life, tagNCOLREGION *
 
     int reused;
     if (window && !life->regions && !rest) {
+        reused = 1;
         region->loads = life->loads;
         life->flags |= 0x20;
-        reused = 1;
     } else {
         reused = 0;
         NColBuildRegionLoads(life, region, reg, rest);
     }
     if (tls_dcf4 && !FWvmSafe && !reused && foldable &&
-        (NColDefContainsNoMem(def) || !tls_dd08 || (region->defs && !region->defs->next))) {
-        int loads = 0, uses = 0;
+        (NColDefContainsNoMem(def) || !tls_dd08 || (region->uses && !region->uses->next))) {
+        int defs = 0, loads = 0;
         if (tls_dd08) {
             for (NColLoad *l = region->loads; l; l = l->next)
                 loads += 1 << (tls_f674[l->position] * 2);
-            for (tagNCOLTUPNUMLIST *u = region->uses; u; u = u->next)
-                uses += 1 << (tls_f674[u->position] * 2);
+            for (tagNCOLTUPNUMLIST *d = region->defs; d; d = d->next)
+                defs += 1 << (tls_f674[d->position] * 2);
         } else {
             for (NColLoad *l = region->loads; l; l = l->next)
                 ++loads;
-            for (tagNCOLTUPNUMLIST *u = region->uses; u; u = u->next)
-                ++uses;
+            for (tagNCOLTUPNUMLIST *d = region->defs; d; d = d->next)
+                ++defs;
         }
         int total = 0;
         for (tagNCOLTUPRGN *r = region->ranges; r; r = r->next)
             total += NColBenefitOfUsesInRange(benefits, r->start, r->end, &foldable, 0);
-        int again = MdmDefCost(def) * (loads + uses);
+        int again = MdmDefCost(def) * (loads + defs);
         if (again >= total) {
             region->loads = 0;
             NColFoldAwayRegion(region, life, def);
