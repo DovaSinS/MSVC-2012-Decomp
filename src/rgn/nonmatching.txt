@@ -8,4 +8,3 @@
 101e4160  open  other: walks back from a label through tuple and instruction trees
 101e41f0  open  other: removes a dead catch region from its parent
 101e4300  open  other: builds a return stub for local unwind (large switch on iltype)
-101e45b0  open  regalloc: the original keeps the block in esi and the node in ecx

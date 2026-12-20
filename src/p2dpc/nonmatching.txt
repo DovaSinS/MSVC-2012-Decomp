@@ -94,7 +94,6 @@
 102341a0  open  regalloc: the original keeps the opcode in edx, this build spills it to esi across both calls
 102341d0  open  regalloc: original uses ecx/edx for the inline strlen loop; this build uses edx/eax. 90 bytes both, all else matches.
 10234330  open  other: the original keeps idiv for the divide by 4, this compiler always strength-reduces it to shifts
-10234920  open  regalloc: the build picks different registers for the result and the operand of the wrapped-intrinsic test
 10234ac0  open  regalloc: the original keeps this in edi, a in edx, b in ecx, i in esi and factors a-b; the build assigns other registers
 10234c90  open  other: large intrinsic switch with exact opcode constants
 10235350  open  other: the original passes the endl manipulator through a global function pointer and calls operator<< by name, this build uses the DLL-imported std::endl
@@ -110,7 +109,6 @@
 10237160  open  regalloc: original keeps curTuple in ecx with push/pop save; this build uses eax. 91 vs 95 bytes, logic and offsets match.
 102371c0  open  regalloc: original keeps the result in esi with ebx saved; this build uses eax directly and shares return points differently.
 10237230  open  regalloc: the original saves `this` on the stack (push ecx) and reloads it after the calls
-10237290  open  regalloc: the original saves `this` in a stack slot (push ecx), the build keeps it in ebx
 102372d0  open  other: the original passes the type through a stack slot and returns via a register, this build pushes directly
 10237300  open  other: needs the thread-local symbol flags and their exact offsets
 10237930  open  regalloc: the original keeps the result in edx and the type bits in ecx; this build swaps them

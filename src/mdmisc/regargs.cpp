@@ -1,3 +1,4 @@
+// build: /O2
 // Saving register-argument information into the caller's array.
 extern const unsigned long RegAttrib[];
 
@@ -15,7 +16,7 @@ struct tagSYM {
 };
 tagSYM *__fastcall MscGetCorrespondingXMMRegister(tagSYM *sym, int n);
 
-// @ 0x1006caa0 open layout: profiled placement of the two rare store blocks; induction variables stay in edi/ebx
+// @ 0x1006caa0 open 76% layout: profiled placement of the two rare store blocks; induction variables stay in edi/ebx
 void __fastcall MdmRegArgInfoSave(unsigned long *regs)
 {
     int count = 0;

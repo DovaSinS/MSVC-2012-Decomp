@@ -151,23 +151,7 @@ void __fastcall SsaLoptRenameLval(Tuple *t, Tuple *t2, tagBLOCK *block, int arg)
     }
 }
 
-// @ 0x1008ee20 open regalloc: the original relies on ecx surviving set_ssa_DefNo so it needs no esi save
-void __fastcall SsaPotentialPRE(Tuple *t1, Tuple *t2)
-{
-    if (t2->field_24_byte) {
-        t1->set_ssa_DefNo(0);
-        t1->field_14 &= ~3;
-        return;
-    }
-    for (Tuple *p = t2->src; p; p = p->next) {
-        if (p->prev == t1) {
-            t1->prev = 0;
-            return;
-        }
-    }
-    t1->field_14 &= ~3;
-    t1->set_ssa_DefNo(0);
-}
+// SsaPotentialPRE (0x1008ee20) is in ssa_alias/potentialpre_ltcg.cpp: it needs the whole-program link.
 
 enum SSACLASS { SSACLASS_TWO = 2 };
 extern __declspec(thread) unsigned tls_114dc;
