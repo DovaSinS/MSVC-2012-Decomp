@@ -7,6 +7,7 @@ sehgenw/state.cpp  ?WvmPopTCState@@YIXXZ  10182e60
 sehgenw/state.cpp  ?WvmPushTCState@@YIXH@Z  10182e80
 sehgenw/tryforfault.cpp  ?WvmEhMakeTryForFault@@YIPAVTuple@@PAV1@@Z  10182eb0
 sehgenw/state.cpp  ?WvmPopTryNest@@YIXXZ  10182fa0
+sehgenw/fault.cpp  ?WvmEhMakeFault@@YIPAVTuple@@PAUtagFUNC@@PAV1@@Z  10182fc0
 sehgenw/state.cpp  ?WvmNewTryNest@@YIXPAVTuple@@@Z  10183030
 sehgenw/catch.cpp  ?TCFinTry@@YIPAU_eh_try_info@@XZ  10183a70
 sehgenw/state.cpp  ?ComEHState@@YIHXZ  10183db0
