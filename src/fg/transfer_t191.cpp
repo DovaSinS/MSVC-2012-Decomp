@@ -37,7 +37,7 @@ void FgTransferLabelRefsNoRemove(Tuple *, Tuple *);
 int FgCantCoalesceLabel(Tuple *);
 void FgCoalesceNBRefs(Tuple *, Tuple *);
 
-// @ 0x101a3310 open layout: the instructions match but the build inverts both branches and the original reserves a dead stack word with no tail-jump
+// @ 0x101a3310 forced 0,2,4,5,1,3; frame align pad
 int __fastcall FgTransferLabelRefs(Tuple *a, Tuple *b)
 {
     FgTransferLabelRefsNoRemove(a, b);

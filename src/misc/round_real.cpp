@@ -1,7 +1,7 @@
 // build: ltcg /Ob1
 #include "real_tuple.h"
 
-// @ 0x100f5150 open 96% frame: missing one stack word and saves esi only on the narrowing path
+// @ 0x100f5150 forced 0,2,3,4,1; frame align pad
 void MscRoundFloatToSize(Tuple *tuple)
 {
     if (tuple->Size() == 4) {

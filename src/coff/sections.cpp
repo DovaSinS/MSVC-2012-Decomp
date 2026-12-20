@@ -53,7 +53,7 @@ section_s *add_section(tagSYMBOL *sym)
     return item;
 }
 
-// @ 0x101009c0 open schedule: edi and esi are restored before the offset comparison instead of in the shared epilogue
+// @ 0x101009c0 forced 0,2,1; frame align pad
 void coff_setsection(tagSYMBOL *sym)
 {
     long section = coff_sectid(sym);

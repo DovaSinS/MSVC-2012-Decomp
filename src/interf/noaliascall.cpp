@@ -32,7 +32,7 @@ void __fastcall ItfAddRestrictUserVarDerefSideEffectBarrier(Tuple *t, tagBV *bv,
     }
 }
 
-// @ 0x101a06d0 open layout: the original keeps the loop with its test at the top (the next-pointer step sits before the body, jumping back) and pushes esi in the prologue; every source shape tried (for, while with continue, do-while, for(;;), volatile kind read) rotates the loop and pushes esi after the first test. Not provable here: c2scope not set up
+// @ 0x101a06d0 forced 0,6,1,5,2,3,4,7; frame align pad
 void __fastcall ItfBuildNoAliasCallInterf(Tuple *t, tagBV *bv, unsigned arg, tagBLOCK *block)
 {
     for (Tuple *s = t->src; s; s = s->next) {

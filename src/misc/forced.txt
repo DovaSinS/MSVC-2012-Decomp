@@ -2,6 +2,7 @@
 misc/buildquestion.cpp  ?BuildQuestion@@YIPAVTuple@@PAUtagFUNC@@PAV1@H@Z  1004e3d0  0,4,3,6,5/1,2
 misc/buildtuples.cpp  ?MscQuestionSkipDuringWalk@@YI_NPAVTuple@@@Z  1004e6c0  0,1,2,4,3,6,7,5
 misc/queries.cpp  ?MscInitializerOptsAreAllowed@@YIHPAUtagFUNC@@@Z  1004eeb0  0,1,5,6,2,3,4
+misc/sort_segments.cpp  ?MscAddToSegment@@YIXPAUtagSYMBOL@@@Z  10064cb0  frame align pad
 misc/properties.cpp  ?MscCheckNoReturn@@YIXPAUtagFUNC@@@Z  10084fd0  0,2,1
 misc/noreturnblock.cpp  ?MscCheckNoReturnBlock@@YIHPAUtagBLOCK@@@Z  10085000  0,7,1,4,5,9,2,3,6,8,10,11
 misc/savelocations.cpp  ?MscSaveLocationsDontReachExit@@YIHPAUtagFUNC@@PAPAUtagSHRINKLOC@@K@Z  10085a70  0,1,10,2,3,5,8,9,4,6,7
@@ -11,7 +12,9 @@ misc/formal_count.cpp  ?MscNumFormalParameters@@YIHPAUtagSYMBOL@@@Z  100be3e0  0
 misc/parameters.cpp  ?MscHasStructParam@@YIHHVTupleType@@K@Z  100be590  0,1,2,6,10,9,3,4,5,7,8
 misc/group_flow.cpp  ?MscGetNearestEnclosingTryRegion@@YIPAUtagREGION@@PAVTuple@@PAU1@@Z  100c71b0  0,3,4,9,11,12,1,2,5,8,6,7,10; speed off; reg t193 ecx
 misc/vectorzero.cpp  ?MscIsLoadingZero@@YIHPAVTuple@@@Z  100caa80  0,2,1
+misc/vectorzero.cpp  ?MscIsVectorZero@@YIHTtagYMMVALTYPE@@H@Z  100caad0  frame align pad
 misc/queries.cpp  ?MscCanReorderParams@@YIHPAUtagSYMBOL@@@Z  100ceab0  0,3/1,2
+misc/round_real.cpp  ?MscRoundFloatToSize@@YIXPAVTuple@@@Z  100f5150  0,2,3,4,1; frame align pad
 misc/constant_lists.cpp  ?MscFindFloatValue@@YIPAUs_realt@@PAUtagSYMBOL@@HJ@Z  10119620  0,1,2,6,7,3,4,5
 misc/groups.cpp  ?MscFindGroup@@YIPAUtagSYM@@PAU1@0@Z  101413d0  0,5,6,1,2,3,4,8,9,7
 misc/memopndnotvalid.cpp  ?MemOpndNotValid@@YIHPAVTuple@@0@Z  101413f0  0,2,3,4,5,7,9,10,8,6,1

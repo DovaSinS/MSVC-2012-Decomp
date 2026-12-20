@@ -46,7 +46,7 @@ void __fastcall PogoCgInitCallGraphPaths()
     }
 }
 
-// @ 0x10207f80 open layout: original pushes esi at entry and places the loop body after the tail block (jmp 0x10207fa2); ours pushes esi inside the branch and lays the loop out in source order; 53 vs 54 bytes
+// @ 0x10207f80 forced frame align pad
 void __fastcall PogoCgBottomUpVirtualCallees()
 {
     if (FPogoAnyVirtualCallees.value) {

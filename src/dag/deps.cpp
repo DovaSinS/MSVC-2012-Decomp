@@ -20,7 +20,7 @@ tagDAGEDGE *__fastcall DagBackwardDep(tagDAGNODE *on, tagDAGNODE *node);
 tagDAGEDGE *__fastcall DagMakeDep(tagDAGNODE *on, tagDAGNODE *node, unsigned mode);
 
 // Add a dependence if it is not already there, merging the modes when it is.
-// @ 0x100e4dc0 open other: the original relies on whole-program knowledge that DagBackwardDep preserves ecx/edx; it leaves a dead spill and does not tail-call DagMakeDep, ours does neither.
+// @ 0x100e4dc0 forced 0,2,3,1; frame align pad
 tagDAGEDGE *__fastcall DagMakeOrUpdateDep(tagDAGNODE *on, tagDAGNODE *node, unsigned mode)
 {
     tagDAGEDGE *e = DagBackwardDep(on, node);

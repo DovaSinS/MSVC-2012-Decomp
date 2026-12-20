@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+debug/output.cpp  ?dboutputToDbOutputStream@@YIHPBG@Z  101c0530  frame align pad

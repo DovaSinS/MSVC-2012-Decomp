@@ -5,7 +5,7 @@ Tuple *__fastcall GoptConstantFold(Tuple *t, tagBLOCK *blk, tagFUNC *fn);
 
 extern __declspec(thread) unsigned char tls_0[0xde80];
 
-// @ 0x1015b970 open regalloc: the original pushes esi in the prologue and loads __tls_index before fs:[2Ch]; the build pushes esi inside the loop
+// @ 0x1015b970 forced 0,1,2,6,7,8,3,4,5; frame align pad
 void __fastcall GoptSimpleConstantFoldBlock(tagBLOCK *blk, tagFUNC *fn)
 {
     Tuple *t = ((Tuple *)blk->field_1c)->next;

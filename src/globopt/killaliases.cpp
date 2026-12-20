@@ -22,7 +22,7 @@ struct AliasEntry {
 
 extern __declspec(thread) unsigned char tls_0[0xe300];
 
-// @ 0x1018ffa0 open layout: the original moves the alias-chain advance and the zero-index case into cold blocks after the return; the build keeps them inline
+// @ 0x1018ffa0 forced 0,1,3,4,6,7,8,2,5; frame align pad
 void __fastcall GoptKillAliasesSym(tagSYM *sym)
 {
     tagSYM *alias = ((AliasList *)sym->field_c)->first;

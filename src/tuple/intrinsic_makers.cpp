@@ -95,7 +95,7 @@ Tuple *Tuple::MakeIntrinsic(unsigned long, TupleType type, Tuple *dest, Tuple *a
 }
 
 // The temporary form uses at most three sources in this build.
-// @ 0x10175340 open frame: only the stack word reserved across MakeTmpReg and MakeIntrinsic is missing
+// @ 0x10175340 forced frame align pad
 Tuple *Tuple::MakeTmpIntrinsic(unsigned long op, TupleType type, Tuple *a, Tuple *b, Tuple *c,
                                Tuple *, unsigned short number, Insert insert, Tuple *where)
 {

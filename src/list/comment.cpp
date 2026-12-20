@@ -37,7 +37,7 @@ void LiPrintFeSym(tagSYMBOL *sym)
     tls_98a0 += LiPrint(g_10028320, name);
 }
 
-// @ 0x101cef20 open schedule: the original saves esi at entry and keeps a common tail block for LiPrintFeSym
+// @ 0x101cef20 forced 0,1,2,3,5,6,4; frame align pad
 void LiPrintBeSym(tagSYM *sym)
 {
     if (!sym) return;

@@ -11,7 +11,7 @@ extern __declspec(thread) _iobuf *tls_9878;     // current output stream
 int __fastcall dboutputToBuffer(_iobuf *, unsigned short const *);
 int __fastcall DbOutputToFile(_iobuf *, unsigned short const *);
 
-// @ 0x101c0530 open schedule: the original moves the text into edx before loading the stream into ecx
+// @ 0x101c0530 forced frame align pad
 int __fastcall dboutputToDbOutputStream(unsigned short const *s)
 {
     DbState *state = &tls_8;

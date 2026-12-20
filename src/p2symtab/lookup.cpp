@@ -24,7 +24,7 @@ tagSYMBOL *symtablook(tagSYMTAB *table, unsigned long key)
     return symtablook((tagMOD *)tls_850, table, key);
 }
 
-// @ 0x10115b80 open schedule: the build restores init in ecx before moving the symlook result to edx; the original reverses the two moves
+// @ 0x10115b80 forced frame align pad
 initil *put_init(initil *init)
 {
     tagSYMBOL *symbol = symlook(init->value, (tagMOD *)tls_850);

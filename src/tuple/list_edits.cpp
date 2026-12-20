@@ -20,7 +20,7 @@ void Tuple::Remove(Tuple *t, int)
     Free(t);
 }
 
-// @ 0x1004cf90 open layout: LTCG shares the pop esi and branches directly to Remove instead of two separate tail jumps
+// @ 0x1004cf90 forced frame align pad
 void Tuple::Replace(Tuple *old, Tuple *replacement)
 {
     InsertBefore(old, replacement);

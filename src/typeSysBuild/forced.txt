@@ -15,5 +15,6 @@ typeSysBuild/records.cpp  ?EndReadingVftableRecords@ILTRP@TypeSystem@@UAEXXZ  10
 typeSysBuild/records.cpp  ?ReadString@TRReader@TypeSystem@@QAEPAGXZ  1019da00  0,1,2,4,3
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfVirtualBaseClassLeaf@$$CBUlfVBClass@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfVBClass@@AAVTIDependencyVisitor@0@@Z  101acac0  frame align pad
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfClassRecord@$$CBUlfClass@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfClass@@AAVTIDependencyVisitor@0@@Z  101e6bf0  frame align pad
+typeSysBuild/dependency.cpp  ??$WalkDependenciesOfFunctionArgumentList@$$CBUlfArgList@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfArgList@@AAVTIDependencyVisitor@0@@Z  101e6c30  frame align pad
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfMemberFunctionRecord@$$CBUlfMFunc@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfMFunc@@AAVTIDependencyVisitor@0@@Z  101e6cb0  frame align pad
 typeSysBuild/dependency.cpp  ??$WalkDependenciesOfPointerRecord@$$CBUlfPointer@@VTIDependencyVisitor@TypeSystem@@@TypeSystem@@YIXPBUlfPointer@@AAVTIDependencyVisitor@0@@Z  101e6d10  frame align pad

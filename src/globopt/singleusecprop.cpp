@@ -27,7 +27,7 @@ tagGOPTLIST *__fastcall GoptListPush(tagGOPTLIST *list, void *item);
 tagGOPTLIST *__fastcall GoptListAddUnique(tagGOPTLIST *list, Tuple *item);
 int __fastcall ItfTotalInterf(Tuple *a, Tuple *b);
 
-// @ 0x101a7ba0 open layout: same calls and operands; the original places the unique-use block and the use loop in the cold area and pushes esi in the prologue, ours falls into the unique block and pushes esi later; not proven with c2force
+// @ 0x101a7ba0 forced 0,2,8,10,11,3,9/1,4,5,6,7; frame align pad
 void __fastcall GoptSingleUseCpropDef(tagSYM *sym, Tuple *def, Tuple *use, unsigned char unique)
 {
     if (unique) {

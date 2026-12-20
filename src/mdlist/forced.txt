@@ -1,2 +1,3 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 mdlist/print.cpp  ?MdPrintLocals@@YIXXZ  10251d60  frame align pad
+mdlist/print.cpp  ?MdPrintOffset@@YIXJH@Z  10251de0  frame align pad

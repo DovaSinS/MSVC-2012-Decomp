@@ -9,7 +9,7 @@ int WvmParamIsDirectSubstCandidate(tagSYMBOL *sym, int n)
     return (1 << (n - 1)) & sym->subst->bits;
 }
 
-// @ 0x101f72f0 open regalloc: the original keeps esi live past the je and pops it on the call path only
+// @ 0x101f72f0 forced frame align pad
 void WvmFixLocalCorSigs(tagFUNC *a, tagFUNC *b)
 {
     tagSYMBOL *sa = *(tagSYMBOL **)a;

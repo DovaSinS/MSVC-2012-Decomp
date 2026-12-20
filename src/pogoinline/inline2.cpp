@@ -16,7 +16,7 @@ tagBLOCK *__fastcall PogoInlinePickFromWorklist(tagBLOCKLIST **list)
     return result;
 }
 
-// @ 0x1020f6e0 open    regalloc: node is kept in esi by /O1 instead of ecx, and the memset epilogue differs
+// @ 0x1020f6e0 forced frame align pad
 template <class T> T *__fastcall MscListNew(int size, T **freeList)
 {
     T *p = 0;

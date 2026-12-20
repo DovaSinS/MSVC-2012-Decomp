@@ -90,7 +90,7 @@ extern __declspec(thread) int tls_114e0;
 extern __declspec(thread) void *tls_114cc;
 
 // Return the phi's new definition after rewriting each incoming value.
-// @ 0x10158720 open schedule: the original saves esi in the prologue, the build saves it just before its first use in the loop
+// @ 0x10158720 forced frame align pad
 Tuple *__fastcall SsaRewritePhiLval(Tuple *t, Tuple *a, Tuple *c, int d, Tuple **out)
 {
     Tuple::PrependDst(t, c);

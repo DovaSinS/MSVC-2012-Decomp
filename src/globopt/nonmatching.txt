@@ -9,7 +9,6 @@
 1009b790  open  other: the build keeps the bit-vector base in a stack slot and tail-merges the two free paths
 1009b880  open  frame: the original reserves 0x10 bytes of locals and keeps the kind test, the equality flag and sum1 in named slots; ours reserves 0xc and keeps them in registers; its TLS read is add eax,8 / cmp [eax+0x123ec]
 1009bd00  open  other: the build narrows the kind mask to al and folds the field_24 test; the original keeps a full-width and and reloads field_24 for the call
-1009cb80  open  schedule: the build restores esi before clearing both TLS flags instead of after them
 100a6240  open  other: the profiled build keeps `and eax,6` (this compiler emits `test al,6`), keeps ebx/edi live across the loop (this build spills fn to [ebp-4]) and does not tail-merge the three opcode branches
 100bd950  open  layout: the original has the side-effect and volatile arms in the cold area and keeps the summary in esi; this build keeps the arms inline and uses a frame slot
 100cee50  open  layout: the original moves the insertion of a fresh map entry to the cold area
@@ -30,7 +29,6 @@
 10157000  open  other: the compiler uses a different register for the tuple list and places the cold dead-store path out of line
 1015a960  open  regalloc: the build rotates the scan loop and keeps b in edi; the original keeps it in edx and tests the kind at the top
 1015b940  open  frame: the build saves and restores esi inside the nonempty block path
-1015b970  open  regalloc: the original pushes esi in the prologue and loads __tls_index before fs:[2Ch]; the build pushes esi inside the loop
 1015c3a0  open  other: the compiler keeps the live-out set and the block walk in different registers and merges the two free paths
 1015c4c0  open  other: the original keeps the loop, its nested loop and the TLS pointer in registers across the whole routine and tail-merges the two data-flow updates; this build reloads them and duplicates the blocks
 1015c650  open  other: the original keeps the dominator result and end marker in registers and merges the two bit-vector copy loops; this build stores them in its frame and keeps the loops apart
@@ -45,7 +43,6 @@
 10185ba0  open  schedule: the original's comparison and move arms sit in the cold area and it keeps the two candidate leaves in edi/ebx; this build leaves them inline and reloads the saved instruction
 1018af30  open  layout: the original has a cold arm for the type-mask comparison and keeps the block end and current instruction in registers; this build inlines the arm and spills them
 1018eb30  open  other: the original rebuilds the min/max operands into a temporary and an indirect store with a frame-based saved pair; this build uses a different register allocation around MakeTmpReg and MakeIndir
-1018ffa0  open  layout: the original moves the alias-chain advance and the zero-index case into cold blocks after the return; the build keeps them inline
 10192ca0  open  other: the original has a /GS cookie frame and an x87 fild/fadd sequence that the plain build does not emit
 10196680  open  other: the compiler here merges the second mask test and CSEs the s->sym load; the original keeps both
 10196ba0  open  layout: the original keeps a second b-base-type test block before the shared return; the build tail-merges it
@@ -54,7 +51,6 @@
 101a2780  open  layout: the original moves the 0x12/0xdf opcode test into a cold block; the build keeps it inline
 101a29b0  open  frame: the original uses a 0x1c frame, saves t and more in it, and keeps the rewrite in a cold block; ours has no frame and inlines it
 101a6420  open  frame: the original aligns the stack to 8 and spills the argument below the pushed registers; ours keeps a plain ebp frame
-101a7ba0  open  layout: same calls and operands; the original places the unique-use block and the use loop in the cold area and pushes esi in the prologue, ours falls into the unique block and pushes esi later; not proven with c2force
 101aa950  open  regalloc: the original keeps 1 out of a register (mov dl,1 / xor eax;inc eax) and keeps the top-tested loop; ours CSEs it into ebx and rotates the loop
 101adad0  open  schedule: the original uses the profiled layout with the 8-, 16- and 64-bit rotate arms in the cold area and reuses ebx/esi for the two halves; this build keeps one switch and recomputes the halves
 101b2f60  open  layout: the loop body is byte-exact; the original moves it to a cold section and keeps one top-of-loop comparison with an immediate, while the ordinary build duplicates the comparison and holds 0x57a in ebx
