@@ -103,7 +103,7 @@ static __forceinline decltype(tls_f5e8) &State_f5e8()
     return *(decltype(tls_f5e8) *)(state + 0xf5e0);
 }
 
-// @ 0x100519c0 layout
+// @ 0x100519c0 forced 0,3,7,4,5,6,1,2~
 void GSMarkPtrSym(Tuple *t)
 {
     if (t->kind == KIND_REG && t->reg && t->reg->kind == 1)

@@ -14,7 +14,7 @@ void RdrMatchIntrinsic(tagILTREE *t, tagRICHTYPE *&type, long &offset);
 void RdrMatchExtractOrField(tagILTREE *t, tagRICHTYPE *&type, long &offset);
 
 // Finds the type and offset behind the function pointer of a virtual call.
-// @ 0x10134f70 layout
+// @ 0x10134f70 forced 0,1,2,3,5,6,9,7,8,4~
 void RdrFindDevirtualizationParamsFromExtract(tagILTREE *t, tagRICHTYPE *&type, long &offset)
 {
     tagILTREE *left = t->left;

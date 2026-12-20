@@ -1,0 +1,55 @@
+#include "callgraph_pass.h"
+namespace InterProceduralExceptionOptimization {
+using namespace InterProceduralSolver;
+bool IsEnabled();
+class ThrownExceptionSolver : public CallGraphSolver {};
+class CppEHRegionNode;
+class CppEHRegionNodeVisitorBase {
+public:
+    virtual void VisitRoot(CppEHRegionNode *);
+    virtual void VisitTry(CppEHRegionNode *);
+    virtual void VisitCatch(CppEHRegionNode *);
+    virtual void VisitOther(CppEHRegionNode *);
+    virtual void Enter(CppEHRegionNode *);
+    virtual void Leave(CppEHRegionNode *);
+};
+class CppEHRegionNode {
+    CppEHRegionNode *next;
+    char field_4[0x10];
+    CppEHRegionNode *firstChild;
+    char field_18[0x18];
+    int field_30 : 8;
+    int kind : 4;
+public:
+    void PostOrderTraversal(CppEHRegionNodeVisitorBase *);
+};
+
+// @ 0x101387d0 forced 0,1,2,3,9,10,4,5,7,8,6
+void CppEHRegionNode::PostOrderTraversal(CppEHRegionNodeVisitorBase *visitor)
+{
+    visitor->Enter(this);
+    for (CppEHRegionNode *child = firstChild; child; child = child->next)
+        child->PostOrderTraversal(visitor);
+    visitor->Leave(this);
+    switch (kind) {
+    case 1: visitor->VisitRoot(this); break;
+    case 2: visitor->VisitTry(this); break;
+    case 3: visitor->VisitCatch(this); break;
+    default: visitor->VisitOther(this); break;
+    }
+}
+
+// @ 0x1013a890 open 75% frame: esi is saved only on the enabled path, so the disabled return has no pop
+void RunAfterBottomUpPass()
+{
+    if (IsEnabled()) {
+        ThrownExceptionSolver *solver = Allocate<44, ThrownExceptionSolver>();
+        GlobalCallGraphPass.value->RegisterCallGraphSolver(solver);
+        GlobalCallGraphPass.value->Initialize();
+        GlobalCallGraphPass.value->Run();
+        GlobalCallGraphPass.value->Finalize();
+        GlobalCallGraphPass.value->UnRegisterCallGraphSolver(solver);
+        freemem(ExceptionPool);
+    }
+}
+}

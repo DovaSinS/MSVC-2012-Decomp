@@ -1,0 +1,59 @@
+#include "builder_types.h"
+#include <string.h>
+
+extern char g_1002ba5c, g_1002ba70, g_1002bab0; // CondSetterList, Block and RegSet vtables
+extern __declspec(thread) Tuple *tls_7cc;
+char *getmem(unsigned, unsigned);
+
+// @ 0x1004b8e0 forced 0,1,3/2; frame align pad
+Tuple *Tuple::MakeCondSetterList(Tuple *instr, Tuple *setter)
+{
+    Tuple *storage = (Tuple *)Tuple::operator new(0x14, MP_HEAP);
+    Tuple *node;
+    if (storage) {
+        node = storage;
+        node->kind = 0x1e;
+        node->vtable = &g_1002ba5c;
+    } else {
+        node = 0;
+    }
+    node->setter = setter;
+    node->next = instr->setters;
+    instr->setters = node;
+    return node;
+}
+
+// @ 0x1019bd40 forced 0,1,3/2; frame align pad
+Tuple *Tuple::MakeRegSet(tagBV *regs)
+{
+    Tuple *storage = (Tuple *)Tuple::operator new(0x28, MP_HEAP);
+    Tuple *node;
+    if (storage) {
+        node = storage;
+        node->kind = 0xa;
+        node->vtable = &g_1002bab0;
+    } else {
+        node = 0;
+    }
+    node->opcode = MapOpcode(0x50b);
+    node->regs = regs;
+    return node;
+}
+
+// @ 0x100be380 forced 0,2,3,1; order 2 2 < 4; order 2 3 < 4
+Tuple *Tuple::MakeBlock()
+{
+    Tuple *block = tls_7cc;
+    if (block) {
+        tls_7cc = block->next;
+        memset(block, 0, 0x34);
+    } else {
+        block = (Tuple *)getmem(0, 0x34);
+    }
+    block->field_e |= 1;
+    block->kind = 0x19;
+    block->vtable = &g_1002ba70;
+    block->line = 0;
+    block->opcode = 0x591;
+    return block;
+}

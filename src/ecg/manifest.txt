@@ -2,6 +2,7 @@
 ecg/queries.cpp  ?ECGGetInvadingTypesFromEntryPoint@@YIXPAUtagSYMBOL@@PAUtagBV@@@Z  10052ea0
 ecg/addvirtualcall.cpp  ?AddVirtualCallForClass@@YIXIPAUtagCALLGRAPHNODE@@PAUtagSYMBOL@@IAAPAUVirtualCall@@@Z  10053730
 ecg/queries.cpp  ?IsConstructor@@YIHPAUtagSYMBOL@@@Z  100718c0
+ecg/virtual_callees.cpp  ?ECGAddTemporaryVirtualCallee@@YIXPAUtagCALLGRAPHNODE@@0PAUtagSYMBOL@@G@Z  100fd290
 ecg/complexity_counter.cpp  ??Y?$AccessControlledBase@_KVValidateNoWorkerWrite@@@@QAE?B_K_K@Z  10190510
 ecg/queries.cpp  ?ECGInvasionAnalysisProcessGlobals@@YIXXZ  101a0bf0
 ecg/queries.cpp  ?ECGAddUnknownVirtualCallee@@YIXPAUtagCALLGRAPHNODE@@G@Z  101acc90

@@ -15,7 +15,7 @@ extern tagSYMLIST *g_103e81ac;
 extern tagSYMLIST *g_103e81a8;
 
 // Remembers a function or variable of the module being read.
-// @ 0x100f45d0 layout
+// @ 0x100f45d0 forced 0,1,3,4,2~
 void ModAddToSsrList(tagSYMBOL *sym)
 {
     if (sym->module == g_103e81b4 && (sym->kind == 4 || sym->kind == 1)) {

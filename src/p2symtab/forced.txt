@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+p2symtab/attributes.cpp  ?SsrIsAllocateGlobal@@YIHPAUtagSYMBOL@@@Z  1007adc0  0,1,12,13,2,3,4,6,11,7,8,9,10,5~
 p2symtab/name_lookup.cpp  ?SsrIsExternGlobal@@YIHPAUtagSYMBOL@@@Z  1007b020  0,1,12,13,2,3,4,6,7,11,5/8,9,10
 p2symtab/names.cpp  ?funcnewlabel@@YIPAUtagSYMBOL@@PAUtagFUNC@@@Z  1008cf40  frame align pad
 p2symtab/names.cpp  ?newname_mustalign@@YIPAUtagSYMBOL@@IJGW4tagMEMPOOL@@HKE@Z  1008f740  reg t81 esi; reg kind ecx; prio kind first

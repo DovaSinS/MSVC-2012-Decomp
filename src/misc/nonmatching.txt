@@ -10,12 +10,9 @@
 100f4f00  open  86% inline: the two return paths share one lock release instead of separate destructor calls
 100f5150  open  96% frame: missing one stack word and saves esi only on the narrowing path
 100fa2f0  open  77% frame: edi is saved only on the non-null path, even with layout 0,1,2,4,5,6,7,8,3
-10107080  layout  -
 10139c30  open  regalloc: the high half of the 64-bit mask is folded into or ecx,0 instead of xor eax,eax and or eax,ecx
 1013c4e0  open  other: the compiler folds both signed bounds into one unsigned range test
-10141440  layout  -
 1014ed60  open  83% frame: guard at ebp-8 instead of ebp-12 and the 32-byte case stays in the hot body
-1014f220  layout  -
 101505c0  open  94% regalloc: whole body; original keeps symbol in edx across IsStringLiteral and loads bytes before the null checks without pushing edi
 10152e60  open  other: the original drops the unused second argument of Tuple::Remove and tests the list at the loop head
 101540d0  open  92% frame: the original aligns esp to eight bytes before the multiply; even an aligned local is optimized away
