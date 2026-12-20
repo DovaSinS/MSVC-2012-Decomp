@@ -18,6 +18,21 @@ struct ThreadState {
 };
 extern __declspec(thread) ThreadState tls_8;
 
+// @ 0x101b4470 forced 0,3,4/1,2; frame align pad
+Tuple *CgiReadWriteBarrier(Tuple *instr)
+{
+    ThreadState *state = &tls_8;
+    __assume(state != 0);
+    if (state->field_dcec && !FWvmSafe) {
+        Tuple *t = Tuple::MakeExcept(0x577, g_103fa5ec);
+        Tuple::AppendSrc(t, instr->src);
+        Tuple::AppendDst(t, instr->dst);
+        Tuple::InsertAfter(instr, t);
+        return t;
+    }
+    return instr->next;
+}
+
 // @ 0x1024dfa0 exact
 Tuple *CgiReadBarrier(Tuple *instr)
 {

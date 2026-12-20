@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+cgintrin/argument_lookup.cpp  ?CgiEnsureAlignedArg@@YIPAVTuple@@PAV1@0@Z  1014ff00  0,1,4,9,2,3,6,7,5/8; frame align pad; order 4 5 < 4; speed off
 cgintrin/memory_align.cpp  ?CgiFindMemIntrinAlignmentInBytes@@YIHGPAVTuple@@QAPAV1@@Z  10153650  0,1,2,3,6,5,4; speed off; reg _args$2 eax; reg _args$1 edx
 cgintrin/memory_align.cpp  ?CgiGetBlockIntrinArgAlign@@YIHPAVTuple@@0HH@Z  101536c0  0,1,2,5,6,7,8,9,10,12,11,4,3; speed off; reg alignment ecx
 cgintrin/memory_align.cpp  ?CgiPromoteMemIntrinOprAlignIfPossible@@YIXPAVTuple@@0HPAH@Z  10153740  0,1,2,8,3,4,5,6,7
@@ -9,6 +10,10 @@ cgintrin/memory_cost.cpp  ?CgiGcpuMemsetUnrollWorthIt@@YIHPAVTuple@@QAPAV1@H_KH@
 cgintrin/memory_loop.cpp  ?CgiGcpuBlkInitOrMovToLoopWorthIt@@YIHPAVTuple@@QAPAV1@H_KHH@Z  101af000  0,1,7,8,2,4,6,5,3~
 cgintrin/copycost.cpp  ?CgiGcpuMemcpyToLoopWorthIt@@YIHPAVTuple@@QAPAV1@H_KHH@Z  101af0e0  0,1,3,2
 cgintrin/memory_cost.cpp  ?CgiGcpuMemcpyUnrollWorthIt@@YIHPAVTuple@@QAPAV1@H_KH@Z  101af150  0,1,11,12,2,3,5,6,7,8,10,9/4
+cgintrin/combine.cpp  ?CgiMMReplicateConstantArg@@YIHPAVTuple@@0VTupleType@@0@Z  101afac0  0,1,3,2; frame align pad; reg call ebx; reg constant edx; reg t170 eax; reg t172 eax; speed off
+cgintrin/packing.cpp  ?CgiInsertInstrAvailableForPacking@@YIHH@Z  101b3760  0,1,2,3,5,13,14,15,4,17,6,7,16/8,9,10,11,12; speed off
+cgintrin/packing.cpp  ?CgiRequireScalarStoresForPacking@@YIHH@Z  101b40e0  0,1,5,6/2,3,4; speed off
+cgintrin/barriers.cpp  ?CgiReadWriteBarrier@@YIPAVTuple@@PAV1@@Z  101b4470  0,3,4/1,2; frame align pad
 cgintrin/slwpcb.cpp  ?CgiExpandSLWPCB@@YIPAVTuple@@PAV1@PAPAV1@@Z  1024a040  reg _result$1 ebx
 cgintrin/geteflags.cpp  ?CgiGetEflags@@YIPAVTuple@@PAV1@@Z  1024a9f0  reg _fn$1 ecx
 cgintrin/pas.cpp  ?CgiTransferPAS@@YIXPAVTuple@@0@Z  1024f220  frame align pad
