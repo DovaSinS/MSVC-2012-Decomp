@@ -14,7 +14,7 @@ int WvmEhReachable(int state, int target)
     return target == state;
 }
 
-// @ 0x10183e80 layout
+// @ 0x10183e80 forced 0,1,3,4,2~,5,6
 int WvmTryEnclosedBy(Tuple *inner, Tuple *outer)
 {
     while (inner) {

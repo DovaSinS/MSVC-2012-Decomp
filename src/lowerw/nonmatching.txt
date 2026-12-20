@@ -20,7 +20,6 @@
 10183070  open  frame: the original homes ECX with push/pop, splits the TLS offset into add eax,8 plus a displacement, and pushes the second stack argument through a scratch slot; the build folds all three
 101830b0  open  regalloc: the original keeps the flag in ESI and homes the by-value TupleType with
 10183110  open  regalloc: the original reserves a stack slot for the TupleType argument of WvmIsUnaligned (push ecx) and keeps ECX live across the call
-10183160  layout  -
 101831a0  open  frame: the original homes a 4-byte local and aligns the stack; plain source has a different frame
 10183250  open  other: the original switches on t->opcode-0x52c through a 37-entry jump table; the cold cases pick their opcode from the type's high bits and report through a TLS bit vector
 10183f60  open  other: the original lowers a multi-byte unary through IsStatementRoot, allshl and WvmMakeUnaligned; the cold path handles 0xba5/0xba7 byref forms

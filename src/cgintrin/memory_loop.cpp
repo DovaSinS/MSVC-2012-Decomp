@@ -23,7 +23,7 @@ int CgiGcpuBlkInitOrMovToCallWorthIt(Tuple *t, Tuple *args[], int, int allowCall
     return CgiBlkMovToCallLegal(t, args) != 0;
 }
 
-// @ 0x101af000 layout
+// @ 0x101af000 forced 0,1,7,8,2,4,6,5,3~
 int CgiGcpuBlkInitOrMovToLoopWorthIt(Tuple *t, Tuple *args[], int count,
                                     unsigned __int64, int alignment, int allowCall)
 {

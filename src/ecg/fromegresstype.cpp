@@ -18,7 +18,7 @@ struct tagRICHTYPE {
 };
 
 // Collects the types that come into the module through a call out of it: the result, and arguments the callee can write.
-// @ 0x10053250 layout
+// @ 0x10053250 forced 0,1,6,2,4,5,7,3~
 void ECGGetInvadingTypesFromEgressType(tagRICHTYPE *type, tagBV *types, tagRICHTYPE *(*closure)(tagRICHTYPE *, tagBV *, int))
 {
     Argument *a = type->signature->arguments;

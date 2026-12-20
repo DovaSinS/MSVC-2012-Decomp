@@ -3,7 +3,7 @@ class DataDependence {
 };
 
 // Sorts loop levels by insertion, the smallest first.
-// @ 0x100e90c0 layout
+// @ 0x100e90c0 forced 0,1,2,3,5,6,7,8,9,4~
 void DataDependence::DD_SortLoopLevels(int count, char *const levels)
 {
     for (int i = 1; i < count; i++) {

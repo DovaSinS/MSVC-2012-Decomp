@@ -18,7 +18,7 @@ struct LoopOutSym {
     int size;
 };
 
-// @ 0x1015f4e0 layout
+// @ 0x1015f4e0 forced 0,1,7,8,2,5,6,9,10,11,3,4~
 // A tuple is live out of a loop when its symbol, or an equivalent overlapping symbol,
 // has a bit in the live-out vector.
 unsigned char __fastcall LoptIsLoopLiveOut(Tuple *t)

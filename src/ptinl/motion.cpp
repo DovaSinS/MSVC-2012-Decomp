@@ -76,7 +76,7 @@ static __forceinline bool Conflicts(Tuple *expr, tagBV *set)
     return false;
 }
 
-// @ 0x1017dd10 layout
+// @ 0x1017dd10 forced 0,1,2,3,9,4,7,8,10,11,12,14,13,5,6~
 int PtInlRedefdExpr(Tuple *expr, tagBV *defs)
 {
     if (Conflicts(expr, defs))
@@ -84,7 +84,7 @@ int PtInlRedefdExpr(Tuple *expr, tagBV *defs)
     return PtInlRedefdTree(expr, defs);
 }
 
-// @ 0x1017dc90 layout
+// @ 0x1017dc90 forced 0,1,2,3,9,4,7,8,10,11,12,14,13,5,6~
 int PtInlMovableExpr(Tuple *expr, tagBV *defs, tagBV *uses)
 {
     if (Conflicts(expr, uses))

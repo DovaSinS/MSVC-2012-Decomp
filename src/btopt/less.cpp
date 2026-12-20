@@ -5,7 +5,7 @@ class btopt {
 };
 
 // Compares two range limits, signed or unsigned as the test is.
-// @ 0x10043210 layout
+// @ 0x10043210 forced 0,4,5,3,6,8,7,1,2~
 int btopt::less(__int64 a, __int64 b)
 {
     if (isUnsigned)

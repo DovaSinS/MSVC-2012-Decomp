@@ -1,0 +1,2 @@
+# byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+sched/readylist.cpp  ?SchAddToReadyList@@YIXPAUtagDAGNODE@@@Z  100e5ea0  0,1,2,3,4,6,7,8,10,11,12,13,5~,9
