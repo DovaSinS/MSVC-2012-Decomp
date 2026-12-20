@@ -7,6 +7,7 @@ misc/properties.cpp  ?MscCheckNoReturn@@YIXPAUtagFUNC@@@Z  10084fd0  0,2,1
 misc/noreturnblock.cpp  ?MscCheckNoReturnBlock@@YIHPAUtagBLOCK@@@Z  10085000  0,7,1,4,5,9,2,3,6,8,10,11
 misc/savelocations.cpp  ?MscSaveLocationsDontReachExit@@YIHPAUtagFUNC@@PAPAUtagSHRINKLOC@@K@Z  10085a70  0,1,10,2,3,5,8,9,4,6,7
 misc/rvo.cpp  ?MscRVOCleanup@@YIXPAUtagFUNC@@@Z  100954f0  0,1,2,3,10,11,4,5,9,6,7,8
+misc/rvo.cpp  ?MscClearParamUsedAttrib@@YIXPAVTuple@@@Z  10097750  0,8,1,2,7,3,4,5,6
 misc/queries.cpp  ?MscAvoidGlobalRefetching@@YIEPAVTuple@@@Z  1009b080  0,5,6/1,2,3,4
 misc/formal_count.cpp  ?MscNumFormalParameters@@YIHPAUtagSYMBOL@@@Z  100be3e0  0,2,1
 misc/parameters.cpp  ?MscHasStructParam@@YIHHVTupleType@@K@Z  100be590  0,1,2,6,10,9,3,4,5,7,8

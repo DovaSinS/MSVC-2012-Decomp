@@ -34,10 +34,12 @@ struct FunctionState {
 };
 extern __declspec(thread) FunctionState tls_8;
 
-// @ 0x10097750 open 81% other: the compiler folds the TLS base adjustment into the comparison instead of emitting add eax, 8
+// @ 0x10097750 forced 0,8,1,2,7,3,4,5,6
 void MscClearParamUsedAttrib(Tuple *call)
 {
-    if (tls_8.trackParameters && !FWvmSafe.value) {
+    FunctionState *state = &tls_8;
+    __assume(state != 0);                 // keeps the original's `add eax, 8` (docs/codegen.md, Thread-local state)
+    if (state->trackParameters && !FWvmSafe.value) {
         for (Tuple *arg = call->parameters; arg; arg = arg->next) {
             tagSYM *sym = arg->sym->base;
             if (!(sym->flags9 & 2) && !(sym->flagsA & 0x10))

@@ -1,3 +1,4 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 schedmd/latency.cpp  ?SchmdDagLatency@@YIHPAUtagDAGNODE@@@Z  100e4820  0,2,7,3,4,5,6,8,13,9,10,11,12,14,15,16,18,19,28,29,20,21,23,24,25,26,27,17,22,1
 schedmd/stall.cpp  ?SchmdAdjustRegOutputDepStall@@YIXPAUtagSYM@@PAUtagDAGEDGE@@@Z  100e53a0  0,2,1
+schedmd/separate.cpp  ?SchmdTupRequiresSeparaterResource@@YIHPAVTuple@@@Z  100e59d0  0,1,2,3,4,5,8,9,6,7

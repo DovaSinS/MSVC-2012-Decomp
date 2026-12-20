@@ -120,10 +120,11 @@ int PtInlIsConstantExpr(Tuple *expr)
     return 1;
 }
 
-// @ 0x1017e0a0 open other: the compiler folds the TLS base adjustment into the comparison instead of emitting add eax,8
+// @ 0x1017e0a0 exact
 void PtInlClearFuncAttribs(tagFUNC *func)
 {
     InlineState *state = &tls_8;
+    __assume(state != 0);                 // keeps the original's `add eax, 8` (docs/codegen.md, Thread-local state)
     if (state->field_dd28)
         func->flags &= ~0x1200000u;
     func->flags &= ~0x98c0u;

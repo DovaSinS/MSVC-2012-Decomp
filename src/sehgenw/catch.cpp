@@ -78,16 +78,14 @@ _finally_info *TCFinFinally()
     return tls_129a4 && tls_129a4->kind == FinallyClause ? tls_129a4->finallyInfo : 0;
 }
 
-// @ 0x101f9780 open schedule: the original tests the null pointer at the head and tail of the loop; the build moves it
+// @ 0x101f9780 exact
 tagEXCEPTINFO *__fastcall TCFgetCatch(void)
 {
-    tagSEHINFO *p = tls_129a4;
+    tagSEHINFO *p;
+    for (p = tls_129a4; p; p = p->next)
+        if (p->kind == CatchClause)
+            break;
     if (!p)
         return 0;
-    do {
-        if (p->kind == CatchClause)
-            return p->catchInfo;
-        p = p->next;
-    } while (p);
-    return 0;
+    return p->catchInfo;
 }
