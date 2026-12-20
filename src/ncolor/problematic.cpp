@@ -32,7 +32,7 @@ int NColHotZoneIsParent(tagHOTZONE *photz, tagHOTZONE *photzWalk)
     return 0;
 }
 
-// @ 0x10082120 layout
+// @ 0x10082120 forced 0,2,4,5,9,6,7,8,10,11,13,14,15,16,12,1,3
 int NColZoneIsProblematic(tagHOTZONE *zone)
 {
     if (zone->field_20)

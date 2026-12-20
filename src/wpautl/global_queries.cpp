@@ -42,7 +42,7 @@ int WpaGet_SS_EEIPSAFEGLOBALNOTKILLED(tagSYMBOL *sym)
     return 0;
 }
 
-// @ 0x101561b0 layout
+// @ 0x101561b0 forced 0,1,2,4,5,6,9,11,10,3~,7,8
 int WpaSymbolIsGlobConst(tagSYMBOL *sym)
 {
     int result = 0;

@@ -9,6 +9,8 @@ ptinl/motion_blocks.cpp  ?PtInlCodeMotionEnd@@YIXPAUtagFUNC@@PAUtagBLOCKLIST@@@Z
 ptinl/graph.cpp  ?PtInlUnsafeSuccessors@@YIHPAUtagBLOCK@@@Z  1017d7d0  0,4,5,1,2,3,7,8,6
 ptinl/graph.cpp  ?PtInlUniqueEntryPred@@YIPAUtagBLOCK@@PAU1@@Z  1017d800  0,4,1,2,3,5
 ptinl/motion_blocks.cpp  ?PtInlCopyExprOneBlock@@YIXPAVTuple@@PAUtagBLOCK@@@Z  1017df00  0,1,2,6,7,8,9,10,3,4,5; frame align pad
+ptinl/motion.cpp  ?PtInlMovableExpr@@YIHPAVTuple@@PAUtagBV@@1@Z  1017dc90  0,1,2,3,9,4,7,8,10,11,12,14,13,5,6~
+ptinl/motion.cpp  ?PtInlRedefdExpr@@YIHPAVTuple@@PAUtagBV@@@Z  1017dd10  0,1,2,3,9,4,7,8,10,11,12,14,13,5,6~
 ptinl/findtailltcg.cpp  ?PtInlFindInlineeTail@@YIHPAUtagFUNC@@PAUtagBLOCK@@PAH@Z  1017f5b0  0,6,1,2,3,4,5,7
 ptinl/exit_branches.cpp  ?PtInlRemoveExitGotos@@YIHPAUtagFUNC@@@Z  1017fe40  0,1,2,7,8,3,4,6,5
 ptinl/graph.cpp  ?PtInlFindRmdrEntry@@YIHPAUtagFUNC@@@Z  1017fea0  0,7,8,1,2,3,6,4,9,5,10,11

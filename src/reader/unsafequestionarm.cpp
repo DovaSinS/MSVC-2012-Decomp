@@ -19,7 +19,7 @@ unsigned char MscUnsafeQuestionArmLeaf(Tuple *t);
 unsigned char RdrUnsafeQuestionArm1(Tuple *t, int);
 
 // Whether an arm of ?: must stay behind its condition.
-// @ 0x101132f0 layout
+// @ 0x101132f0 forced 0,1,2,3,7,8,5,6~,4
 unsigned char RdrUnsafeQuestionArm(Tuple *t, int empty)
 {
     if (t && !empty) {

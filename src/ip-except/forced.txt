@@ -1,6 +1,7 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
 ip-except/visitors.cpp  ?PropagateToCallee@ThrownExceptionSolver@InterProceduralExceptionOptimization@@UAE_NPAUtagCALLGRAPHNODE@@PAUtagCALLGRAPHEDGE@@_N2@Z  10137be0  0,1,2,3,6,4,5
 ip-except/visitors.cpp  ?PropagateToCaller@ThrownExceptionSolver@InterProceduralExceptionOptimization@@UAE_NPAUtagCALLGRAPHNODE@@PAUtagCALLGRAPHEDGE@@_N2@Z  10138260  0,1,2,4,6,3,5
+ip-except/postorder.cpp  ?PostOrderTraversal@CppEHRegionNode@InterProceduralExceptionOptimization@@QAEXPAVCppEHRegionNodeVisitorBase@2@@Z  101387d0  0,1,2,3,9,10,4,5,7,8,6
 ip-except/regions.cpp  ?GetChildCumulativeThrownTypes@CppEHRegionNode@InterProceduralExceptionOptimization@@QAE_NPAUtagBV@@@Z  101389f0  0,5,6,8,9,1,2,4,7,3
 ip-except/visitors.cpp  ??0CollectDeadCatchesVisitor@InterProceduralExceptionOptimization@@QAE@W4tagMEMPOOL@@@Z  10138aa0  frame align pad
 ip-except/regions.cpp  ?Calls@CppEHRegionNode@InterProceduralExceptionOptimization@@QAE_NPAUtagCALLGRAPHNODE@@@Z  10138bf0  0,2,3,1

@@ -4,6 +4,8 @@ cg/pools.cpp  ??$MscListNew@UtagCALLGRAPHCALLSITE@@@@YIPAUtagCALLGRAPHCALLSITE@@
 cg/pools.cpp  ??$MscListNew@UtagCALLGRAPHEDGE@@@@YIPAUtagCALLGRAPHEDGE@@HPAPAU0@@Z  10117070  0,1,3,4/2; frame align pad
 cg/order.cpp  ?CgRemoveFromOrderList@@YIXPAUtagCALLGRAPHNODE@@@Z  10118590  0,3,1,2
 cg/entrypointlist.cpp  ?CgBuildEntryPointList@@YIXXZ  101360b0  0,4,1,3,2,5
+cg/real_edges.cpp  ?beginRealCalleeEdge@CallGraph@@QAE?AUEdgeIterator@1@PAUtagCALLGRAPHNODE@@@Z  10137b90  prio node first; reg node eax
+cg/real_edges.cpp  ?beginRealCallerEdge@CallGraph@@QAE?AUEdgeIterator@1@PAUtagCALLGRAPHNODE@@@Z  10137f50  prio node first; reg node eax
 cg/identifyentrypoints.cpp  ?IdentifyEntryPoints@CallGraph@@AAEXXZ  10137fa0  0,5,1,2,4,3,6
 cg/edges.cpp  ??8EdgeIterator@CallGraph@@QBE_NABU01@@Z  10138230  0,1,5,6,2,3,4
 cg/edges.cpp  ?IsValidNode@CallGraph@@QBE_NPAUtagCALLGRAPHNODE@@@Z  101382d0  0,1,2,4,3

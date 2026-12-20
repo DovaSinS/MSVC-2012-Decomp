@@ -1,0 +1,118 @@
+#include "alignment.h"
+extern const unsigned long RegAttrib[];
+extern __declspec(thread) unsigned char *tls_11564;
+struct tagWPACONSTINFO {
+    unsigned char kind;
+    char field_1[7];
+    __int64 value;
+};
+extern tagWPACONSTINFO *g_103f985c;
+int SsrIsAllocateGlobal(tagSYMBOL *);
+int SsrIsExternGlobal(tagSYMBOL *);
+int MdmDataAlignment(tagSYMBOL *);
+
+__forceinline bool trackedLeaf(Tuple *leaf)
+{
+    if (!((1u << leaf->kind) & 0x66))
+        return 0;
+    if (leaf->kind == KIND_REG && leaf->reg && leaf->reg->storage == 1 &&
+        (RegAttrib[leaf->reg->reg] & 4))
+        return 0;
+    return true;
+}
+
+// @ 0x1007ac90 forced 0,1,2,14,3,4,5,9,13,10,11,6,7/8,12; speed off
+int WpaTDLeafIsConst(Tuple *leaf, __int64 *value)
+{
+    if (leaf->kind == 7) {
+        *value = *(__int64 *)&leaf->field_28;
+        return 1;
+    }
+    if (NoCodeGenPass.value && trackedLeaf(leaf) && leaf->ud_link) {
+        unsigned id = (unsigned)leaf->ud_link->field_14 >> 2;
+        if (id && g_103f985c[id].kind == 1) {
+            *value = g_103f985c[id].value;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// @ 0x1007ad50 open 95% type: forcing the two loop positions leaves the return without the original movzx eax, al
+unsigned char WpaTDFindSymAlignment(tagSYM *sym)
+{
+    int bytes = sym->symbol && (SsrIsAllocateGlobal(sym->symbol) || SsrIsExternGlobal(sym->symbol))
+        ? MdmDataAlignment(sym->symbol) : sym->alignment;
+    long offset = sym->offset - sym->base->offset;
+    if (offset > 0) {
+        long lowBit = offset - (offset & (offset - 1));
+        return encodeAlignment(bytes < lowBit ? bytes : lowBit);
+    }
+    return encodeAlignment(bytes);
+}
+
+// @ 0x1007ab60 forced 0,1,13,14,18,19,20,12,22,21,3,7,8,9,10,11,15,16,4,5,6,2/17; reg id esi; speed off
+int WpaTDLeafIsSymWithMemRefAlignInfo(Tuple *leaf, __int64 *alignment)
+{
+    tagSYM *sym;
+    switch (leaf->kind) {
+    case 2:
+        if (leaf->sym->storage == 4 && (leaf->sym->flags & 0x20) && NoCodeGenPass.value)
+            sym = leaf->sym->original;
+        else
+            sym = 0;
+        break;
+    case 3:
+        sym = leaf->sym;
+        break;
+    default:
+        sym = 0;
+        break;
+    }
+    if (sym) {
+        if (sym->symbol && (sym->symbol->flags & 0x20000000))
+            return 0;
+        *alignment = WpaTDFindSymAlignment(sym);
+        return 1;
+    }
+    if (!trackedLeaf(leaf) || !leaf->ud_link)
+        return 0;
+    unsigned id = (unsigned)leaf->ud_link->field_14 >> 2;
+    if (!id)
+        return 0;
+    *alignment = tls_11564[id];
+    return 1;
+}
+
+// @ 0x1007ac30 open 93% schedule: the zero test combines the halves with or instead of comparing each with ebx, and the result stores are reversed
+int WpaTDLeafIsConstWithMemRefAlignInfo(Tuple *leaf, __int64 *alignment)
+{
+    int found = 0;
+    __int64 value;
+    if (WpaTDLeafIsConst(leaf, &value)) {
+        unsigned char encoded;
+        if (value) {
+            unsigned char bytes = WpaTDConvertIntValToAlign(value);
+            if (!bytes)
+                return found;
+            encoded = encodeAlignment(bytes);
+        } else {
+            encoded = encodeAlignment(64);
+        }
+        *alignment = encoded;
+        found = 1;
+    }
+    return found;
+}
+
+// @ 0x1007a270 open 81% regalloc: leaf spills; prioritizing alignment in edi removes the frame but changes the TLS index register and adds a reload
+int WpaTDLeafHasMemRefAlignInfoExtended(Tuple *leaf, __int64 *alignment)
+{
+    int found = 0;
+    if (skipAlignment())
+        return 0;
+    if (WpaTDLeafIsSymWithMemRefAlignInfo(leaf, alignment) ||
+        WpaTDLeafIsConstWithMemRefAlignInfo(leaf, alignment))
+        found = 1;
+    return found;
+}

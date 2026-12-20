@@ -1,4 +1,5 @@
 # byte-exact with these lines forced (docs/acceptance.md): source  symbol  va  lines   (tools/manifests.py)
+vect_dd/sortlevels.cpp  ?DD_SortLoopLevels@DataDependence@@CIXHQAD@Z  100e90c0  0,1,2,3,5,6,7,8,9,4~
 vect_dd/checked.cpp  ?Negative@?$NegationHelper@HVDDSafeIntException@@$00@details@utilities@msl@@SI?AW4SafeIntError@34@HAAH@Z  100e9120  0,2,3/1
 vect_dd/checked.cpp  ?Multiply@?$MultiplicationHelper@HHVDDSafeIntException@@$00@details@utilities@msl@@SI?AW4SafeIntError@34@ABH0AAH@Z  100ea600  0,1,2,3,5,4
 vect_dd/checked.cpp  ?Addition@?$AdditionHelper@HHVDDSafeIntException@@$05@details@utilities@msl@@SI?AW4SafeIntError@34@ABH0AAH@Z  100ea680  0,1,2,3,5,4
