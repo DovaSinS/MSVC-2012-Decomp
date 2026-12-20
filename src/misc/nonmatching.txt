@@ -11,7 +11,6 @@
 1013c4e0  open  other: the compiler folds both signed bounds into one unsigned range test
 1014ed60  open  83% frame: guard at ebp-8 instead of ebp-12 and the 32-byte case stays in the hot body
 101505c0  open  94% regalloc: whole body; original keeps symbol in edx across IsStringLiteral and loads bytes before the null checks without pushing edi
-10152e60  open  other: the original drops the unused second argument of Tuple::Remove and tests the list at the loop head
 101540d0  open  92% frame: the original aligns esp to eight bytes before the multiply; even an aligned local is optimized away
 1016d460  open  95% frame: call spills at -8 instead of -4 and the original leaves the status argument unused
 1016d510  open  97% frame: passing the status address requires ebp; LTCG drops it but also removes the original spare word

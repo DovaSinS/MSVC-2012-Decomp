@@ -483,19 +483,20 @@ template <class T> struct DelayLoadFunctor {
 template <class T>
 long DelayLoadFunctor<T>::Init(HINSTANCE__ *h, const char *)
 {
-    field_8 = GetProcAddress(h, delayFuncName<T>());
-    if (!field_8) {
+    void *proc = GetProcAddress(h, delayFuncName<T>());
+    if (!proc) {
         unsigned long e = GetLastError();
-        if ((long)e > 0) field_8 = (void *)((e & 0xffff) | 0x80070000);
-        else field_8 = (void *)e;
+        // HRESULT_FROM_WIN32
+        return (long)e <= 0 ? (long)e : (long)((e & 0xffff) | 0x80070000);
     }
+    field_8 = proc;
     return 0;
 }
-// @ 0x101f1c30 open schedule: the original emits a jmp to the shared store block
+// @ 0x101f1c30 exact
 template struct DelayLoadFunctor<int __stdcall(unsigned char *, unsigned long, unsigned char **, unsigned long *)>;
-// @ 0x101f1c70 open other: the function-name global differs (g_1003a7dc)
+// @ 0x101f1c70 exact
 template struct DelayLoadFunctor<long __stdcall(const unsigned short *, const unsigned short *, const unsigned short *, unsigned long, unsigned long, unsigned short *, unsigned long, unsigned long *, unsigned short *, unsigned long, unsigned long *)>;
-// @ 0x101f1cb0 open other: the function-name global differs (g_1003a7f4)
+// @ 0x101f1cb0 exact
 template struct DelayLoadFunctor<void __stdcall(unsigned char *)>;
 
 }}

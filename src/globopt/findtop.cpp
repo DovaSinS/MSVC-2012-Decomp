@@ -17,7 +17,7 @@ public:
     static Tuple *__fastcall FindUseSym(Tuple *t, tagSYM *sym, Tuple **out);
 };
 
-// @ 0x1009bd00 open other: the build narrows the kind mask to al and folds the field_24 test; the original keeps a full-width and and reloads field_24 for the call
+// @ 0x1009bd00 open 93% other: the build narrows the kind mask to al and folds the field_24 test; the original keeps a full-width and and reloads field_24 for the call
 Tuple *__fastcall GoptFindTreeTop(Tuple *t)
 {
     tagSYM *sym = t->dst;
@@ -25,7 +25,7 @@ Tuple *__fastcall GoptFindTreeTop(Tuple *t)
         Tuple *use;
         Tuple *found = Tuple::FindUseSym(t, sym->field_24, &use);
         if (found)
-            return GoptFindTreeTop(found);
+            t = GoptFindTreeTop(found);
     }
     return t;
 }

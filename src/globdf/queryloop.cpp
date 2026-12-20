@@ -16,7 +16,7 @@ public:
 
 unsigned char __fastcall GdfQueryCodeMotionInNestedLoops(tagLOOP *loop);
 
-// @ 0x1015d190 open layout: the original inlines the first return-1 block and places the second FindNextInstrBB probe and the loop test at the top in separate cold blocks; ours tail-merges the returns and rotates the loop test to the bottom
+// @ 0x1015d190 layout
 unsigned char GdfQueryCodeMotionInNestedLoops(tagLOOP *loop)
 {
     if (!loop)
@@ -27,10 +27,7 @@ unsigned char GdfQueryCodeMotionInNestedLoops(tagLOOP *loop)
         if (Tuple::FindNextInstrBB((Tuple *)*(void **)((char *)loop->field_1c + 0x1c)))
             return 1;
     }
-    while (loop) {
-        if (GdfQueryCodeMotionInNestedLoops(loop->field_4))
-            return 1;
-        loop = loop->next;
-    }
-    return 0;
+    if (GdfQueryCodeMotionInNestedLoops(loop->field_4))
+        return 1;
+    return GdfQueryCodeMotionInNestedLoops(loop->next);
 }

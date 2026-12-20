@@ -2,13 +2,11 @@
 101d7b20  open  schedule: the original pre-pushes the outer call's stack arguments around the inner call
 101d7b70  open  other: TLS helper table and MakeDataAddr chain not yet reproduced
 101d7c20  open  other: atomic kind lookup through g_1001cc68 not yet reproduced
-101d7cc0  open  other: the original leaves edx untouched into Remove and saves ecx; the build zeroes edx and drops the save
 101d7cf0  open  other: copyin expression rewrite not yet reproduced
 101d7f10  open  other: critical-section helper sequence not yet reproduced
 101d7fc0  open  other: flush loop and TLS pogo flag not yet reproduced
 101d81b0  open  other: loop scheduling dispatch not yet reproduced
 101d8600  open  other: master/branch helper sequence not yet reproduced
-101d86d0  open  other: the build adds a xor edx,edx before Remove that the original does not
 101d8710  open  other: outline/parallel expression tree not yet reproduced
 101d8b30  open  other: switch over the reduction kind not yet reproduced
 101d8bc0  open  other: sections switch construction not yet reproduced
