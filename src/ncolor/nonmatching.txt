@@ -13,7 +13,6 @@
 10071950  open  88% regalloc: the whole body; left are the registers (the original keeps reg in ebx and life in edi over the tests), the walk over the window's tuples through a pointer, and the block order of the profile
 10082040  open  other: not yet reproduced; a walk over the function's blocks that enters and leaves loop and hot zones, with a cold path that scales pogo counts
 10082290  open  frame: the original has an ebp frame with `and esp, -8` and a dead 4-byte slot; every instruction in the loop already matches, but this build uses a plain prologue without the frame and slot.
-1008f7b0  open  regalloc: the original starts with push ebx and holds the range pointers in different registers
 1009aa20  open  other: the two tuple-list removals and the use reinsertion need the exact order and the insert-use signature before the register choices settle
 1009cbb0  open  -
 100c64b0  open  regalloc: the original saves ecx, esi and edi in the prologue and keeps the load in edi and the index in esi across the test; c2 shrink-wraps esi into the cold block or swaps the two registers

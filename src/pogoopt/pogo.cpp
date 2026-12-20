@@ -475,16 +475,34 @@ void __fastcall PogoOptLayoutTrace(tagTRACE **head, tagTRACE *t, tagTRACE ***tai
     *old = t;
 }
 
-// @ 0x102158a0 open regalloc: the original holds the trace node in edi and the last block in ecx, the build uses different registers
+// Stands in for PogoOptMoveBlock (0x10214ef0, 396 bytes; placeholder in pogoopt/rest.cpp): it links b in after a
+// and, when flag is 0, looks at the branch that ended a (the original may invert it). Like the original it never
+// reads func, so the whole-program link lets the caller push any value for it.
+__declspec(noinline) void __fastcall PogoOptMoveBlock(tagBLOCK *a, tagBLOCK *b, tagFUNC *, int flag)
+{
+    if (a->next != b) {
+        b->prev->next = b->next;
+        b->next->prev = b->prev;
+        b->next = a->next;
+        b->prev = a;
+        a->next->prev = b;
+        a->next = b;
+    }
+    if (!flag && Tuple::HasBranchLabel(a->last))
+        Tuple::InvertCBranch(a->last);
+}
+
+// @ 0x102158a0 exact
 tagBLOCK *__fastcall PogoOptReorderTrace(tagBLOCK *b, tagTRACE *t, tagFUNC *func, int flag)
 {
-    tagBLOCK *last = 0;
+    // Each block goes after the one moved before it; only the first move gets the caller's flag.
     for (TRACEBLOCK *n = t->blocks; n; n = n->next) {
         tagBLOCK *block = n->block;
         PogoOptMoveBlock(b, block, func, flag);
-        last = block;
+        flag = 0;
+        b = block;
     }
-    return last;
+    return b;
 }
 
 // @ 0x102147f0 exact

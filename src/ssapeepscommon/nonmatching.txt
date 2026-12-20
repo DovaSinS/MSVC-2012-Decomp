@@ -43,7 +43,7 @@
 10191de0  open  layout: the loop's continue block and both return blocks stand in the profile's order; the built code has the same instructions but a rotated loop
 1019a890  open  other: the immediate-range tests, interference checks and rewrite sequence are not reproduced
 1019aac0  open  regalloc: the original keeps the range cursor in edi and the source cursor in esi; this compiler swaps them and also spills the range end to a stack slot
-1019ab30  open  regalloc: the original keeps the first tuple in esi and the second in edi; this compiler keeps them in edi and ebx and needs a third callee-saved register
+1019ab30  open  92% regalloc: the original keeps the first tuple in esi and the second in edi; this compiler keeps them in edi and ebx and needs a third callee-saved register
 1019af00  open  other: the opcode forms, 64-bit constant comparison and rewrite sequence are not reproduced
 1019b320  open  regalloc: the original keeps def-use indices in ebx/esi and rotates them through the stack slots; the build uses a different register plan
 1019c060  open  layout: the original keeps the opcode dispatch and the value-range checks in a cold piece; the build leaves them in the hot path
